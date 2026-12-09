@@ -1,0 +1,13 @@
+---
+// Replaces Blume's header on every page (`layout.Header` in components.ts and
+// the 404 page). Persisted across client-router navigations so the star count
+// and toaster survive page changes.
+//
+// Sonner injects its stylesheet into <head> once, at import. The client
+// router swaps <head> on navigation and drops it while the persisted toaster
+// lives on, so the stylesheet ships with every page instead.
+import "sonner/dist/styles.css";
+import { Header } from "./header";
+---
+
+<Header client:load transition:persist="site-header" />

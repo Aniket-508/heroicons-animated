@@ -1,0 +1,113 @@
+---
+title: Angular
+description: Animated Heroicons as standalone Angular components, animated with CSS keyframes or @angular/animations.
+---
+
+:::warning[Not published yet]
+`@heroicons-animated/angular` is in the [repository](https://github.com/Aniket-508/heroicons-animated/tree/main/packages/angular) but not on npm yet. This page describes the API in the source. Until it's released, use the [static SVGs](/docs/frameworks/static-svg) or copy icons from the [icon library](/icons).
+:::
+
+`@heroicons-animated/angular` ships all 316 icons as standalone Angular components with signal inputs. By default they animate with CSS keyframes; `mode="motion"` uses `@angular/animations` instead.
+
+## Install
+
+```package-install
+npm i @heroicons-animated/angular
+```
+
+Requires Angular 19 (`@angular/core`, `@angular/common` and `@angular/animations`).
+
+For `mode="motion"`, enable animations once when you bootstrap the app:
+
+```ts main.ts
+import { bootstrapApplication } from "@angular/platform-browser";
+import { provideAnimations } from "@angular/platform-browser/animations";
+import { AppComponent } from "./app/app.component";
+
+bootstrapApplication(AppComponent, { providers: [provideAnimations()] });
+```
+
+## Usage
+
+Import the icon class into your component and use its `ha-<name>` selector:
+
+```ts app.component.ts
+import { Component } from "@angular/core";
+import { BeakerIcon } from "@heroicons-animated/angular";
+
+@Component({
+  selector: "app-root",
+  imports: [BeakerIcon],
+  template: `
+    <ha-beaker [size]="32" color="orange" [strokeWidth]="2.5" />
+    <ha-beaker [size]="32" mode="motion" />
+  `,
+})
+export class AppComponent {}
+```
+
+Each icon is exported as `BeakerIcon` and as `Beaker`, from the package root or from its own entry point (`@heroicons-animated/angular/beaker`). Selectors are the kebab-case icon name with an `ha-` prefix: `arrow-path` is `<ha-arrow-path>`.
+
+## Inputs
+
+<TypeTable
+  type={{
+    size: {
+      type: "number",
+      default: "28",
+      description: "Width and height of the SVG, in pixels.",
+    },
+    color: {
+      type: "string",
+      default: '"currentColor"',
+      description: "Stroke colour. Any CSS colour.",
+    },
+    strokeWidth: {
+      type: "number",
+      default: "1.5",
+      description: "SVG stroke width, in the icon's 24-unit grid.",
+    },
+    animate: {
+      type: "boolean",
+      default: "false",
+      description: "Plays the animation when it turns true, as hovering does.",
+    },
+    mode: {
+      type: '"css" | "motion"',
+      default: '"css"',
+      description:
+        "css runs CSS keyframes. motion runs @angular/animations and needs provideAnimations().",
+    },
+  }}
+/>
+
+The host element is `display: inline-block`, with `role="img"` and an `aria-label` set to the icon's name. Add `aria-hidden="true"` on the element when the icon is decorative.
+
+## Play from a parent
+
+Bind `animate` to your own state:
+
+```ts save-button.component.ts
+import { Component, signal } from "@angular/core";
+import { ArrowDownTrayIcon } from "@heroicons-animated/angular";
+
+@Component({
+  selector: "app-save-button",
+  imports: [ArrowDownTrayIcon],
+  template: `
+    <button
+      type="button"
+      (mouseenter)="active.set(true)"
+      (mouseleave)="active.set(false)"
+      (focus)="active.set(true)"
+      (blur)="active.set(false)"
+    >
+      <ha-arrow-down-tray [animate]="active()" [size]="20" aria-hidden="true" />
+      Save
+    </button>
+  `,
+})
+export class SaveButtonComponent {
+  readonly active = signal(false);
+}
+```

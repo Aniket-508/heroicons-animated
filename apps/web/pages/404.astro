@@ -1,0 +1,28 @@
+---
+import RootLayout from "blume/components/layout/RootLayout.astro";
+import data from "blume:data";
+
+import { NotFound } from "../components/not-found";
+import SiteHeader from "../components/site-header.astro";
+---
+
+<RootLayout
+  site={{ title: data.config.title, description: data.config.description }}
+  layout={{ Header: SiteHeader }}
+  logo={data.config.logo}
+  favicon={data.config.favicon}
+  appleIcon={data.config.appleIcon}
+  analytics={data.config.analytics}
+  navigation={data.navigation}
+  ui={data.ui}
+  page={{ title: "Page Not Found", route: "/404" }}
+  headings={[]}
+  themeMode={data.config.theme.mode}
+  fontCssVars={data.fontCssVars}
+  searchEnabled={data.config.search.enabled}
+  indexable={false}
+  noindex={true}
+  pageMode="custom"
+>
+  <NotFound client:load />
+</RootLayout>

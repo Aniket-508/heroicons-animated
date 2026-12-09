@@ -1,5 +1,15 @@
 import Animated from "react-native-reanimated";
-import { Circle, Ellipse, G, Line, Path, Polygon, Polyline, Rect, Svg } from "react-native-svg";
+import {
+  Circle,
+  Ellipse,
+  G,
+  Line,
+  Path,
+  Polygon,
+  Polyline,
+  Rect,
+  Svg,
+} from "react-native-svg";
 
 /**
  * Pre-created animated SVG components for use in icon implementations.

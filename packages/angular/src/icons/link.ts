@@ -5,9 +5,16 @@ import {
   input,
   signal,
 } from "@angular/core";
+import {
+  animate,
+  keyframes,
+  style,
+  transition,
+  trigger,
+} from "@angular/animations";
 
 @Component({
-  selector: "hi-link",
+  selector: "ha-link",
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -16,25 +23,53 @@ import {
     "(mouseenter)": "onMouseEnter()",
     "(mouseleave)": "onMouseLeave()",
   },
-  template: `<svg
+  animations: [
+    trigger("heroicon", [
+      transition("normal => animate", [
+        animate("500ms ease-in-out", keyframes([
+          style({ transform: "rotate(0deg)", offset: 0 }),
+          style({ transform: "rotate(-5deg)", offset: 0.5 }),
+          style({ transform: "rotate(0deg)", offset: 1 }),
+        ])),
+      ]),
+      transition("animate => normal", [
+        animate("200ms ease-in-out", style({ transform: "rotate(0deg)" })),
+      ]),
+    ]),
+  ],
+  template: `@if (mode() === "motion") {
+  <svg
+    [@heroicon]="state()"
     xmlns="http://www.w3.org/2000/svg"
-    [attr.width]="size()"
-    [attr.height]="size()"
-    viewBox="0 0 24 24"
-    fill="none"
-    [attr.stroke]="color()"
-    [attr.stroke-width]="strokeWidth()"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     class="icon-svg"
   >
-    <path
-      class="link-path"
-      [class.link-squeeze]="shouldAnimate()"
-      pathLength="100"
-      d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"
-    />
-  </svg>`,
+      <path d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+  </svg>
+} @else {
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    class="icon-svg"
+    [class.animate]="shouldAnimate()"
+  >
+      <path d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+  </svg>
+}`,
   styles: [
     `
       :host {
@@ -46,43 +81,14 @@ import {
         transform-origin: center;
       }
 
-      .link-path {
-        stroke-dasharray: 100 100;
-        stroke-dashoffset: 0;
-        transform-origin: center;
+      .icon-svg.animate {
+        animation: heroicon-link 0.5s ease-in-out;
       }
 
-      .link-path.link-squeeze {
-        animation: link-squeeze 1s ease-in-out forwards;
-      }
-
-      @keyframes link-squeeze {
-        0% {
-          stroke-dasharray: 100 100;
-          stroke-dashoffset: 0;
-          transform: rotate(0deg);
-        }
-        20% {
-          stroke-dasharray: 97 100;
-          stroke-dashoffset: -5;
-          transform: rotate(-2.5deg);
-        }
-        40% {
-          stroke-dasharray: 100 100;
-          stroke-dashoffset: 0;
-          transform: rotate(-5deg);
-        }
-        50% {
-          transform: rotate(0deg);
-        }
-        60% {
-          stroke-dasharray: 97 100;
-          stroke-dashoffset: -5;
-        }
-        100% {
-          stroke-dasharray: 100 100;
-          stroke-dashoffset: 0;
-        }
+      @keyframes heroicon-link {
+          0% { transform: rotate(0deg); }
+          50% { transform: rotate(-5deg); }
+          100% { transform: rotate(0deg); }
       }
     `,
   ],
@@ -92,9 +98,17 @@ export class LinkIcon {
   readonly size = input(28);
   readonly strokeWidth = input(1.5);
   readonly animate = input(false);
+  readonly mode = input<"css" | "motion">("css");
 
   protected isHovered = signal(false);
-  protected shouldAnimate = computed(() => this.animate() || this.isHovered());
+  protected state = computed(() =>
+    this.mode() === "motion" && (this.animate() || this.isHovered())
+      ? "animate"
+      : "normal"
+  );
+  protected shouldAnimate = computed(() =>
+    this.mode() === "css" && (this.animate() || this.isHovered())
+  );
 
   onMouseEnter() {
     this.isHovered.set(true);

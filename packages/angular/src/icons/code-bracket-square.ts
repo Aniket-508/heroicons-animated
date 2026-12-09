@@ -5,9 +5,16 @@ import {
   input,
   signal,
 } from "@angular/core";
+import {
+  animate,
+  keyframes,
+  style,
+  transition,
+  trigger,
+} from "@angular/animations";
 
 @Component({
-  selector: "hi-code-bracket-square",
+  selector: "ha-code-bracket-square",
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -16,32 +23,57 @@ import {
     "(mouseenter)": "onMouseEnter()",
     "(mouseleave)": "onMouseLeave()",
   },
-  template: `<svg
+  animations: [
+    trigger("heroicon", [
+      transition("normal => animate", [
+        animate("400ms ease-in-out", keyframes([
+          style({ transform: "scale(1)", offset: 0 }),
+          style({ transform: "scale(1.06)", offset: 0.5 }),
+          style({ transform: "scale(1)", offset: 1 }),
+        ])),
+      ]),
+      transition("animate => normal", [
+        animate("200ms ease-in-out", style({ transform: "scale(1)" })),
+      ]),
+    ]),
+  ],
+  template: `@if (mode() === "motion") {
+  <svg
+    [@heroicon]="state()"
     xmlns="http://www.w3.org/2000/svg"
-    [attr.width]="size()"
-    [attr.height]="size()"
-    viewBox="0 0 24 24"
-    fill="none"
-    [attr.stroke]="color()"
-    [attr.stroke-width]="strokeWidth()"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     class="icon-svg"
   >
-    <path
-      d="M6 20.25h12A2.25 2.25 0 0 0 20.25 18V6A2.25 2.25 0 0 0 18 3.75H6A2.25 2.25 0 0 0 3.75 6v12A2.25 2.25 0 0 0 6 20.25Z"
-    />
-    <path
-      d="M9.75 9.75L7.5 12l2.25 2.25"
-      class="left-bracket"
-      [class.left-bracket-animate]="shouldAnimate()"
-    />
-    <path
-      d="M14.25 9.75 16.5 12l-2.25 2.25"
-      class="right-bracket"
-      [class.right-bracket-animate]="shouldAnimate()"
-    />
-  </svg>`,
+      <path d="M6 20.25h12A2.25 2.25 0 0 0 20.25 18V6A2.25 2.25 0 0 0 18 3.75H6A2.25 2.25 0 0 0 3.75 6v12A2.25 2.25 0 0 0 6 20.25Z" />
+      <path d="M9.75 9.75L7.5 12l2.25 2.25" />
+      <path d="M14.25 9.75 16.5 12l-2.25 2.25" />
+  </svg>
+} @else {
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    class="icon-svg"
+    [class.animate]="shouldAnimate()"
+  >
+      <path d="M6 20.25h12A2.25 2.25 0 0 0 20.25 18V6A2.25 2.25 0 0 0 18 3.75H6A2.25 2.25 0 0 0 3.75 6v12A2.25 2.25 0 0 0 6 20.25Z" />
+      <path d="M9.75 9.75L7.5 12l2.25 2.25" />
+      <path d="M14.25 9.75 16.5 12l-2.25 2.25" />
+  </svg>
+}`,
   styles: [
     `
       :host {
@@ -53,42 +85,14 @@ import {
         transform-origin: center;
       }
 
-      .left-bracket,
-      .right-bracket {
-        transform-box: fill-box;
-        transform-origin: center;
+      .icon-svg.animate {
+        animation: heroicon-code-bracket-square 0.4s ease-in-out;
       }
 
-      .left-bracket.left-bracket-animate {
-        animation: codebracketsquare-left 0.5s ease-in-out;
-      }
-
-      .right-bracket.right-bracket-animate {
-        animation: codebracketsquare-right 0.5s ease-in-out;
-      }
-
-      @keyframes codebracketsquare-left {
-        0% {
-          transform: translateX(0) rotate(0deg);
-        }
-        50% {
-          transform: translateX(-1.5px) rotate(6deg);
-        }
-        100% {
-          transform: translateX(0) rotate(0deg);
-        }
-      }
-
-      @keyframes codebracketsquare-right {
-        0% {
-          transform: translateX(0) rotate(0deg);
-        }
-        50% {
-          transform: translateX(1.5px) rotate(-6deg);
-        }
-        100% {
-          transform: translateX(0) rotate(0deg);
-        }
+      @keyframes heroicon-code-bracket-square {
+          0% { transform: scale(1); }
+          50% { transform: scale(1.06); }
+          100% { transform: scale(1); }
       }
     `,
   ],
@@ -98,9 +102,17 @@ export class CodeBracketSquareIcon {
   readonly size = input(28);
   readonly strokeWidth = input(1.5);
   readonly animate = input(false);
+  readonly mode = input<"css" | "motion">("css");
 
   protected isHovered = signal(false);
-  protected shouldAnimate = computed(() => this.animate() || this.isHovered());
+  protected state = computed(() =>
+    this.mode() === "motion" && (this.animate() || this.isHovered())
+      ? "animate"
+      : "normal"
+  );
+  protected shouldAnimate = computed(() =>
+    this.mode() === "css" && (this.animate() || this.isHovered())
+  );
 
   onMouseEnter() {
     this.isHovered.set(true);

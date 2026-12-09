@@ -1,4 +1,5 @@
 import type { JSX } from "preact";
+import { useRef } from "preact/hooks";
 import { cn } from "@/lib/utils";
 
 export interface WifiIconHandle {
@@ -8,15 +9,58 @@ export interface WifiIconHandle {
 
 interface WifiIconProps extends JSX.HTMLAttributes<HTMLDivElement> {
   size?: number;
+  mode?: "css" | "motion";
 }
 
-const WifiIcon = ({ className, size = 28, ...props }: WifiIconProps) => {
+const PROP = "scale";
+const KEYFRAMES = [1,1.06,1];
+const DURATION = 0.4;
+const NEUTRAL = 1;
+
+// motion is an optional peer, needed only in motion mode: load it on demand.
+const runMotion = async (svg: SVGSVGElement, state: "animate" | "normal") => {
+  const { animate } = await import("motion");
+  const values =
+    state === "animate" ? { [PROP]: KEYFRAMES } : { [PROP]: NEUTRAL };
+  animate(svg, values, {
+    duration: state === "animate" ? DURATION : 0.2,
+  });
+};
+
+const WifiIcon = ({
+  className,
+  size = 28,
+  mode = "css",
+  onMouseEnter,
+  onMouseLeave,
+  ...props
+}: WifiIconProps) => {
+  const svgRef = useRef<SVGSVGElement>(null);
+
+  const run = (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgRef.current) return;
+    runMotion(svgRef.current, state);
+  };
+
+  const handleMouseEnter = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
+    run("animate");
+    onMouseEnter?.(event);
+  };
+
+  const handleMouseLeave = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
+    run("normal");
+    onMouseLeave?.(event);
+  };
+
   return (
     <div
-      className={cn("heroicon-animated heroicon-animate-scale", className)}
+      className={cn("heroicon", `heroicon-wifi`, className)}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
       {...props}
     >
       <svg
+        ref={svgRef}
         fill="none"
         height={size}
         stroke="currentColor"
@@ -27,18 +71,10 @@ const WifiIcon = ({ className, size = 28, ...props }: WifiIconProps) => {
         width={size}
         xmlns="http://www.w3.org/2000/svg"
       >
-        
-          <path d="M12.53 18.22l-.53.53-.53-.53a.75.75 0 0 1 1.06 0" />
-          <path
-            d="M8.288 15.038a5.25 5.25 0 0 1 7.424 0"
-          />
-          <path
-            d="M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0"
-          />
-          <path
-            d="M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0"
-          />
-        
+        <path d="M12.53 18.22l-.53.53-.53-.53a.75.75 0 0 1 1.06 0" />
+        <path d="M8.288 15.038a5.25 5.25 0 0 1 7.424 0" />
+        <path d="M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0" />
+        <path d="M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0" />
       </svg>
     </div>
   );

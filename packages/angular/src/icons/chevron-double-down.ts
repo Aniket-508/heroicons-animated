@@ -5,9 +5,16 @@ import {
   input,
   signal,
 } from "@angular/core";
+import {
+  animate,
+  keyframes,
+  style,
+  transition,
+  trigger,
+} from "@angular/animations";
 
 @Component({
-  selector: "hi-chevron-double-down",
+  selector: "ha-chevron-double-down",
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -16,24 +23,53 @@ import {
     "(mouseenter)": "onMouseEnter()",
     "(mouseleave)": "onMouseLeave()",
   },
-  template: `<svg
+  animations: [
+    trigger("heroicon", [
+      transition("normal => animate", [
+        animate("500ms ease-in-out", keyframes([
+          style({ transform: "translateY(0px)", offset: 0 }),
+          style({ transform: "translateY(2px)", offset: 0.5 }),
+          style({ transform: "translateY(0px)", offset: 1 }),
+        ])),
+      ]),
+      transition("animate => normal", [
+        animate("200ms ease-in-out", style({ transform: "translateY(0px)" })),
+      ]),
+    ]),
+  ],
+  template: `@if (mode() === "motion") {
+  <svg
+    [@heroicon]="state()"
     xmlns="http://www.w3.org/2000/svg"
-    [attr.width]="size()"
-    [attr.height]="size()"
-    viewBox="0 0 24 24"
-    fill="none"
-    [attr.stroke]="color()"
-    [attr.stroke-width]="strokeWidth()"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     class="icon-svg"
   >
-    <path
-      class="chevron-path"
-      [class.chevron-animate]="shouldAnimate()"
-      d="m4.5 5.25 7.5 7.5 7.5-7.5m-15 6 7.5 7.5 7.5-7.5"
-    />
-  </svg>`,
+      <path d="m4.5 5.25 7.5 7.5 7.5-7.5m-15 6 7.5 7.5 7.5-7.5" />
+  </svg>
+} @else {
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    class="icon-svg"
+    [class.animate]="shouldAnimate()"
+  >
+      <path d="m4.5 5.25 7.5 7.5 7.5-7.5m-15 6 7.5 7.5 7.5-7.5" />
+  </svg>
+}`,
   styles: [
     `
       :host {
@@ -43,23 +79,16 @@ import {
       .icon-svg {
         transform-box: fill-box;
         transform-origin: center;
-        transition: transform 0.3s ease;
       }
 
-      .chevron-path.chevron-animate {
-        animation: chevron-double-down-animate 0.5s ease-out forwards;
+      .icon-svg.animate {
+        animation: heroicon-chevron-double-down 0.5s ease-in-out;
       }
 
-      @keyframes chevron-double-down-animate {
-        0% {
-          transform: translateY(0);
-        }
-        40% {
-          transform: translateY(2px);
-        }
-        100% {
-          transform: translateY(0);
-        }
+      @keyframes heroicon-chevron-double-down {
+          0% { transform: translateY(0px); }
+          50% { transform: translateY(2px); }
+          100% { transform: translateY(0px); }
       }
     `,
   ],
@@ -69,9 +98,17 @@ export class ChevronDoubleDownIcon {
   readonly size = input(28);
   readonly strokeWidth = input(1.5);
   readonly animate = input(false);
+  readonly mode = input<"css" | "motion">("css");
 
   protected isHovered = signal(false);
-  protected shouldAnimate = computed(() => this.animate() || this.isHovered());
+  protected state = computed(() =>
+    this.mode() === "motion" && (this.animate() || this.isHovered())
+      ? "animate"
+      : "normal"
+  );
+  protected shouldAnimate = computed(() =>
+    this.mode() === "css" && (this.animate() || this.isHovered())
+  );
 
   onMouseEnter() {
     this.isHovered.set(true);

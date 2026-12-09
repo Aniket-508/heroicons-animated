@@ -1,0 +1,31 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="heroicon-rss"
+>
+  <style>
+  .heroicon-rss { display: inline-block; }
+  .heroicon-rss {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .heroicon-rss:hover {
+    animation: heroicon-rss 0.4s ease-in-out;
+  }
+  @keyframes heroicon-rss {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+  </style>
+    <path d="M6 18.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+    <path d="M12.75 19.5v-.75a7.5 7.5 0 0 0-7.5-7.5H4.5" />
+    <path d="M4.5 4.5h.75c7.87 0 14.25 6.38 14.25 14.25v.75" />
+</svg>

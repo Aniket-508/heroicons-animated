@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "rotate";
+  const KEYFRAMES = [0,-10,0,0];
+  const DURATION = 0.5;
+  const NEUTRAL = 0;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,12 +66,11 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"
-      class="play-triangle"
-      class:play-triangle-animate={shouldAnimate}
-    />
+    <path d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z" />
   </svg>
 </div>
 
@@ -59,27 +84,11 @@
     transform-origin: center;
   }
 
-  .play-triangle {
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-
-  .play-triangle.play-triangle-animate {
-    animation: play-triangle-bounce 0.5s ease-in-out forwards;
-  }
-
-  @keyframes play-triangle-bounce {
-    0% {
-      transform: translateX(0) rotate(0deg);
-    }
-    20% {
-      transform: translateX(-1px) rotate(-10deg);
-    }
-    50% {
-      transform: translateX(2px) rotate(0deg);
-    }
-    100% {
-      transform: translateX(0) rotate(0deg);
-    }
+  .icon-svg.animate { animation: heroicon-play 0.5s ease-in-out; }
+  @keyframes heroicon-play {
+    0% { transform: rotate(0deg); }
+    33% { transform: rotate(-10deg); }
+    67% { transform: rotate(0deg); }
+    100% { transform: rotate(0deg); }
   }
 </style>

@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "translateX";
+  const KEYFRAMES = [0,-3,0];
+  const DURATION = 0.5;
+  const NEUTRAL = 0;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,12 +66,11 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      class="head-path"
-      class:animate={shouldAnimate}
-      d="m4.5 4.5 15 15m0 0V8.25m0 11.25H8.25"
-    />
+    <path d="m4.5 4.5 15 15m0 0V8.25m0 11.25H8.25" />
   </svg>
 </div>
 
@@ -59,25 +84,10 @@
     transform-origin: center;
   }
 
-  .head-path {
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: transform 0.5s ease-in-out;
-  }
-
-  .head-path.animate {
-    animation: head-move 0.5s ease-in-out forwards;
-  }
-
-  @keyframes head-move {
-    0% {
-      transform: translate(0, 0);
-    }
-    50% {
-      transform: translate(-3px, -3px);
-    }
-    100% {
-      transform: translate(0, 0);
-    }
+  .icon-svg.animate { animation: heroicon-arrow-down-right 0.5s ease-in-out; }
+  @keyframes heroicon-arrow-down-right {
+    0% { transform: translateX(0px); }
+    50% { transform: translateX(-3px); }
+    100% { transform: translateX(0px); }
   }
 </style>

@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "translateY";
+  const KEYFRAMES = [0,-2,0];
+  const DURATION = 0.5;
+  const NEUTRAL = 0;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,11 +66,12 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
     <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-    <g class="arrow-group" class:animate={shouldAnimate}>
-      <path d="m15 11.25-3-3m0 0-3 3m3-3v7.5" />
-    </g>
+    <path d="m15 11.25-3-3m0 0-3 3m3-3v7.5" />
   </svg>
 </div>
 
@@ -58,25 +85,10 @@
     transform-origin: center;
   }
 
-  .arrow-group {
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: transform 0.5s ease-in-out;
-  }
-
-  .arrow-group.animate {
-    animation: arrow-translate 0.5s ease-in-out forwards;
-  }
-
-  @keyframes arrow-translate {
-    0% {
-      transform: translateY(0);
-    }
-    40% {
-      transform: translateY(-2px);
-    }
-    100% {
-      transform: translateY(0);
-    }
+  .icon-svg.animate { animation: heroicon-arrow-up-circle 0.5s ease-in-out; }
+  @keyframes heroicon-arrow-up-circle {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-2px); }
+    100% { transform: translateY(0px); }
   }
 </style>

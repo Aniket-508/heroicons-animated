@@ -1,4 +1,4 @@
-import { forwardRef, useCallback, useImperativeHandle } from "react";
+import { forwardRef, useCallback, useImperativeHandle, useMemo } from "react";
 import Animated, {
   useAnimatedProps,
   useSharedValue,
@@ -6,6 +6,7 @@ import Animated, {
   withSequence,
   withTiming,
 } from "react-native-reanimated";
+import type { SharedValue } from "react-native-reanimated";
 import Svg, { Path } from "react-native-svg";
 import { IconWrapper } from "../icon-wrapper";
 import type { IconHandle, IconProps } from "../types";
@@ -44,7 +45,10 @@ const CalendarDaysIcon = forwardRef<CalendarDaysIconHandle, IconProps>(
     const d10 = useSharedValue(1);
     const d11 = useSharedValue(1);
 
-    const dots = [d0, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11] as const;
+    const dots: readonly SharedValue<number>[] = useMemo(
+      () => [d0, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11] as const,
+      [d0, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11]
+    );
 
     const startAnimation = useCallback(() => {
       dots.forEach((dot, index) => {

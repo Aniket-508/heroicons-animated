@@ -5,9 +5,16 @@ import {
   input,
   signal,
 } from "@angular/core";
+import {
+  animate,
+  keyframes,
+  style,
+  transition,
+  trigger,
+} from "@angular/animations";
 
 @Component({
-  selector: "hi-at-symbol",
+  selector: "ha-at-symbol",
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -16,33 +23,54 @@ import {
     "(mouseenter)": "onMouseEnter()",
     "(mouseleave)": "onMouseLeave()",
   },
-  template: `<svg
+  animations: [
+    trigger("heroicon", [
+      transition("normal => animate", [
+        animate("300ms ease-in-out", keyframes([
+          style({ opacity: 0, offset: 0 }),
+          style({ opacity: 1, offset: 1 }),
+        ])),
+      ]),
+      transition("animate => normal", [
+        animate("200ms ease-in-out", style({ opacity: 1 })),
+      ]),
+    ]),
+  ],
+  template: `@if (mode() === "motion") {
+  <svg
+    [@heroicon]="state()"
     xmlns="http://www.w3.org/2000/svg"
-    [attr.width]="size()"
-    [attr.height]="size()"
-    viewBox="0 0 24 24"
-    fill="none"
-    [attr.stroke]="color()"
-    [attr.stroke-width]="strokeWidth()"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     class="icon-svg"
   >
-    <circle
-      cx="12"
-      cy="12"
-      r="4.5"
-      pathLength="1"
-      class="atsymbol-circle"
-      [class.atsymbol-circle-animate]="shouldAnimate()"
-    />
-    <path
-      d="M16.5 12c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 1 0-2.636 6.364M16.5 12V8.25"
-      pathLength="1"
-      class="atsymbol-path"
-      [class.atsymbol-path-animate]="shouldAnimate()"
-    />
-  </svg>`,
+      <circle cx="12" cy="12" r="4.5" />
+      <path d="M16.5 12c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 1 0-2.636 6.364M16.5 12V8.25" />
+  </svg>
+} @else {
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    class="icon-svg"
+    [class.animate]="shouldAnimate()"
+  >
+      <circle cx="12" cy="12" r="4.5" />
+      <path d="M16.5 12c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 1 0-2.636 6.364M16.5 12V8.25" />
+  </svg>
+}`,
   styles: [
     `
       :host {
@@ -54,41 +82,13 @@ import {
         transform-origin: center;
       }
 
-      .atsymbol-circle,
-      .atsymbol-path {
-        stroke-dasharray: 1;
-        stroke-dashoffset: 0;
-        opacity: 1;
+      .icon-svg.animate {
+        animation: heroicon-at-symbol 0.3s ease-in-out;
       }
 
-      .atsymbol-circle.atsymbol-circle-animate {
-        animation: atsymbol-circle-draw 0.3s ease-out forwards;
-      }
-
-      .atsymbol-path.atsymbol-path-animate {
-        animation: atsymbol-path-draw 0.3s ease-out 0.3s both;
-      }
-
-      @keyframes atsymbol-circle-draw {
-        0% {
-          stroke-dashoffset: 1;
-          opacity: 0;
-        }
-        100% {
-          stroke-dashoffset: 0;
-          opacity: 1;
-        }
-      }
-
-      @keyframes atsymbol-path-draw {
-        0% {
-          stroke-dashoffset: 1;
-          opacity: 0;
-        }
-        100% {
-          stroke-dashoffset: 0;
-          opacity: 1;
-        }
+      @keyframes heroicon-at-symbol {
+          0% { opacity: 0; }
+          100% { opacity: 1; }
       }
     `,
   ],
@@ -98,9 +98,17 @@ export class AtSymbolIcon {
   readonly size = input(28);
   readonly strokeWidth = input(1.5);
   readonly animate = input(false);
+  readonly mode = input<"css" | "motion">("css");
 
   protected isHovered = signal(false);
-  protected shouldAnimate = computed(() => this.animate() || this.isHovered());
+  protected state = computed(() =>
+    this.mode() === "motion" && (this.animate() || this.isHovered())
+      ? "animate"
+      : "normal"
+  );
+  protected shouldAnimate = computed(() =>
+    this.mode() === "css" && (this.animate() || this.isHovered())
+  );
 
   onMouseEnter() {
     this.isHovered.set(true);

@@ -1,71 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  let topBarPath: SVGPathElement;
-  let middleBarPath: SVGPathElement;
-  let bottomBarPath: SVGPathElement;
-  let bottomBarAnimation: Animation | null = null;
+  const PROP = "translateX";
+  const KEYFRAMES = [0,2,0];
+  const DURATION = 0.5;
+  const NEUTRAL = 0;
 
-  function startAnimation() {
-    // Animate pathLength and pathOffset using Web Animations API
-    if (bottomBarPath) {
-      const pathLength = bottomBarPath.getTotalLength();
-      bottomBarPath.style.strokeDasharray = `${pathLength}`;
-      bottomBarPath.style.strokeDashoffset = "0";
+  let svgElement: SVGSVGElement;
 
-      bottomBarAnimation = bottomBarPath.animate(
-        [
-          { strokeDashoffset: 0 },
-          { strokeDashoffset: pathLength * 0.5 },
-          { strokeDashoffset: 0 },
-        ],
-        {
-          duration: 500,
-          easing: "ease-in-out",
-          delay: 150,
-          fill: "forwards",
-        }
-      );
-    }
-  }
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
 
-  function stopAnimation() {
-    if (bottomBarAnimation) {
-      bottomBarAnimation.cancel();
-      bottomBarAnimation = null;
-    }
-
-    if (bottomBarPath) {
-      bottomBarPath.style.strokeDasharray = "";
-      bottomBarPath.style.strokeDashoffset = "";
-    }
-  }
-  $effect(() => {
-    if (shouldAnimate) {
-      startAnimation();
-    } else {
-      stopAnimation();
-    }
-  });
-
-  function handleMouseEnter() {
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -77,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -87,25 +66,13 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      bind:this={topBarPath}
-      class="top-bar"
-      class:animate={shouldAnimate}
-      d="M3.75 6.75h16.5"
-    />
-    <path
-      bind:this={middleBarPath}
-      class="middle-bar"
-      class:animate={shouldAnimate}
-      d="M3.75 12h16.5"
-    />
-    <path
-      bind:this={bottomBarPath}
-      class="bottom-bar"
-      class:animate={shouldAnimate}
-      d="M12 17.25h8.25"
-    />
+    <path d="M3.75 6.75h16.5" />
+    <path d="M3.75 12h16.5" />
+    <path d="M12 17.25h8.25" />
   </svg>
 </div>
 
@@ -119,47 +86,10 @@
     transform-origin: center;
   }
 
-  .top-bar,
-  .middle-bar,
-  .bottom-bar {
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: transform 0.4s ease-in-out;
-  }
-
-  .top-bar.animate {
-    animation: slide-right 0.4s ease-in-out forwards;
-  }
-
-  .middle-bar.animate {
-    animation: slide-right 0.4s ease-in-out 0.05s forwards;
-  }
-
-  .bottom-bar.animate {
-    animation: slide-right-short 0.5s ease-in-out 0.15s forwards;
-  }
-
-  @keyframes slide-right {
-    0% {
-      transform: translateX(0);
-    }
-    50% {
-      transform: translateX(3px);
-    }
-    100% {
-      transform: translateX(0);
-    }
-  }
-
-  @keyframes slide-right-short {
-    0% {
-      transform: translateX(0);
-    }
-    50% {
-      transform: translateX(2px);
-    }
-    100% {
-      transform: translateX(0);
-    }
+  .icon-svg.animate { animation: heroicon-bars-3-bottom-right 0.5s ease-in-out; }
+  @keyframes heroicon-bars-3-bottom-right {
+    0% { transform: translateX(0px); }
+    50% { transform: translateX(2px); }
+    100% { transform: translateX(0px); }
   }
 </style>

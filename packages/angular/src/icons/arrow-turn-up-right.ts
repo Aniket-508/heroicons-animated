@@ -5,9 +5,16 @@ import {
   input,
   signal,
 } from "@angular/core";
+import {
+  animate,
+  keyframes,
+  style,
+  transition,
+  trigger,
+} from "@angular/animations";
 
 @Component({
-  selector: "hi-arrow-turn-up-right",
+  selector: "ha-arrow-turn-up-right",
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -16,21 +23,53 @@ import {
     "(mouseenter)": "onMouseEnter()",
     "(mouseleave)": "onMouseLeave()",
   },
-  template: `<svg
+  animations: [
+    trigger("heroicon", [
+      transition("normal => animate", [
+        animate("450ms ease-in-out", keyframes([
+          style({ transform: "translateX(0px)", offset: 0 }),
+          style({ transform: "translateX(2px)", offset: 0.5 }),
+          style({ transform: "translateX(0px)", offset: 1 }),
+        ])),
+      ]),
+      transition("animate => normal", [
+        animate("200ms ease-in-out", style({ transform: "translateX(0px)" })),
+      ]),
+    ]),
+  ],
+  template: `@if (mode() === "motion") {
+  <svg
+    [@heroicon]="state()"
     xmlns="http://www.w3.org/2000/svg"
-    [attr.width]="size()"
-    [attr.height]="size()"
-    viewBox="0 0 24 24"
-    fill="none"
-    [attr.stroke]="color()"
-    [attr.stroke-width]="strokeWidth()"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     class="icon-svg"
-    [class.arrowturnupright-animate]="shouldAnimate()"
   >
-    <path d="m16.49 12 3.75-3.751m0 0-3.75-3.75m3.75 3.75H3.74V19.5" />
-  </svg>`,
+      <path d="m16.49 12 3.75-3.751m0 0-3.75-3.75m3.75 3.75H3.74V19.5" />
+  </svg>
+} @else {
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    class="icon-svg"
+    [class.animate]="shouldAnimate()"
+  >
+      <path d="m16.49 12 3.75-3.751m0 0-3.75-3.75m3.75 3.75H3.74V19.5" />
+  </svg>
+}`,
   styles: [
     `
       :host {
@@ -40,23 +79,16 @@ import {
       .icon-svg {
         transform-box: fill-box;
         transform-origin: center;
-        transition: transform 0.45s ease-in-out;
       }
 
-      .icon-svg.arrowturnupright-animate {
-        animation: arrowturnupright-animate 0.45s ease-in-out forwards;
+      .icon-svg.animate {
+        animation: heroicon-arrow-turn-up-right 0.45s ease-in-out;
       }
 
-      @keyframes arrowturnupright-animate {
-        0% {
-          transform: scaleX(1) translateX(0);
-        }
-        50% {
-          transform: scaleX(1.15) translateX(2px);
-        }
-        100% {
-          transform: scaleX(1) translateX(0);
-        }
+      @keyframes heroicon-arrow-turn-up-right {
+          0% { transform: translateX(0px); }
+          50% { transform: translateX(2px); }
+          100% { transform: translateX(0px); }
       }
     `,
   ],
@@ -66,9 +98,17 @@ export class ArrowTurnUpRightIcon {
   readonly size = input(28);
   readonly strokeWidth = input(1.5);
   readonly animate = input(false);
+  readonly mode = input<"css" | "motion">("css");
 
   protected isHovered = signal(false);
-  protected shouldAnimate = computed(() => this.animate() || this.isHovered());
+  protected state = computed(() =>
+    this.mode() === "motion" && (this.animate() || this.isHovered())
+      ? "animate"
+      : "normal"
+  );
+  protected shouldAnimate = computed(() =>
+    this.mode() === "css" && (this.animate() || this.isHovered())
+  );
 
   onMouseEnter() {
     this.isHovered.set(true);

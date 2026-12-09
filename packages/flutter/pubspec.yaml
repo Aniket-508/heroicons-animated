@@ -24,4 +24,3 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   very_good_analysis: ^10.1.0
-

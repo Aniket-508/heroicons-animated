@@ -1,10 +1,10 @@
-import { createIcon } from '../createIcon';
+import { createIcon } from '../create-icon';
 
 const NumberedListIcon = createIcon({
   name: 'numbered-list',
   animation: 'fade',
   node: [
-  ['g', {  }],
+  ['g', {}],
   ],
 });
 

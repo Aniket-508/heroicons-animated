@@ -1,4 +1,4 @@
-import { createIcon } from '../createIcon';
+import { createIcon } from '../create-icon';
 
 const Bars3CenterLeftIcon = createIcon({
   name: 'bars-3-center-left',

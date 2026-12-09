@@ -1,0 +1,29 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="heroicon-arrow-turn-right-up"
+>
+  <style>
+  .heroicon-arrow-turn-right-up { display: inline-block; }
+  .heroicon-arrow-turn-right-up {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .heroicon-arrow-turn-right-up:hover {
+    animation: heroicon-arrow-turn-right-up 0.45s ease-in-out;
+  }
+  @keyframes heroicon-arrow-turn-right-up {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-2px); }
+    100% { transform: translateY(0px); }
+  }
+  </style>
+    <path d="m11.99 7.5 3.75-3.75m0 0 3.75 3.75m-3.75-3.75v16.499H4.49" />
+</svg>

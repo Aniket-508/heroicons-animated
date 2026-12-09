@@ -1,0 +1,99 @@
+---
+title: Contributing
+description: Set up the repository, add or improve an animation, and open a pull request.
+---
+
+Contributions are welcome, from fixing an animation to adding a missing icon. The code is on [GitHub](https://github.com/Aniket-508/heroicons-animated).
+
+## Repository layout
+
+<FileTree>
+
+- heroicons-animated/
+  - apps/
+    - web/ — this website and its docs, built with Blume
+  - packages/
+    - catalog/ — icon names, categories, keywords and styles, shared by the site and tooling
+    - react/ — the source of truth for every drawing and animation
+    - vue/, solid/, react-native/ — framework packages
+    - svelte/, angular/, preact/, hono/, core/, static/ — generated from the React icons
+    - astro/ — Astro package
+    - swiftui/, jetpack-compose/ — generated native packages
+    - flutter/ — Flutter package
+  - scripts/ — icon extraction, generators and checks
+  - registry.json — the shadcn registry definition
+
+</FileTree>
+
+The React icons in `packages/react/src/icons` define each drawing and animation. `pnpm generate` extracts them, merges each icon's entry from `packages/catalog`, and regenerates the Static SVG, Vanilla JS, Hono, Svelte, Angular, Preact, SwiftUI and Jetpack Compose packages. Every icon needs a catalog entry; extraction fails if one is missing.
+
+## Set up
+
+You need Node.js 20 or later and pnpm 10.
+
+<Steps>
+  <Step title="Fork and clone">
+
+Fork the repository on GitHub, then clone your fork:
+
+```bash
+git clone https://github.com/<your-username>/heroicons-animated.git
+cd heroicons-animated
+```
+
+  </Step>
+  <Step title="Create a branch">
+
+```bash
+git checkout -b your-branch-name
+```
+
+  </Step>
+  <Step title="Install dependencies">
+
+```bash
+pnpm install
+```
+
+  </Step>
+  <Step title="Make your change">
+
+Edit or add the icon in `packages/react/src/icons`, add or update its entry in `packages/catalog/src/core-icons.ts`, then regenerate the other packages:
+
+```bash
+pnpm generate
+```
+
+  </Step>
+  <Step title="Build and check">
+
+```bash
+pnpm build
+pnpm lint
+```
+
+  </Step>
+  <Step title="Commit and push">
+
+Describe the animation in the commit message:
+
+```bash
+git commit -m "Add [animation-type] animation to [icon-name]"
+git push origin your-branch-name
+```
+
+  </Step>
+  <Step title="Open a pull request">
+
+Open a pull request against `main` on the original repository, with a clear description of the animation you implemented.
+
+  </Step>
+</Steps>
+
+## Releases
+
+Packages are versioned with [Changesets](https://github.com/changesets/changesets). If your change affects a published package, run `pnpm changeset` and describe it; the description ends up in the package's changelog and release notes.
+
+## Credits
+
+heroicons-animated builds on [lucide-animated](https://lucide-animated.com/) by [@pqoqubbw](https://x.com/pqoqubbw) and [Heroicons](https://heroicons.com) by Tailwind Labs.

@@ -1,0 +1,150 @@
+---
+title: React
+description: Animated Heroicons as React components, animated with Motion, with a ref handle to play them from code.
+---
+
+`@heroicons-animated/react` ships all 316 icons as React components. Each one animates with [Motion](https://motion.dev) when the pointer enters it, and exposes `startAnimation` and `stopAnimation` through a ref.
+
+## Install
+
+```package-install
+npm i @heroicons-animated/react motion
+```
+
+Requires `react` 18 or 19 and `motion` 11 or 12.
+
+## Usage
+
+```tsx app.tsx
+import { BeakerIcon } from "@heroicons-animated/react";
+
+export default function App() {
+  return <BeakerIcon size={24} />;
+}
+```
+
+Import from the package root, or from an icon's own entry point:
+
+```tsx
+import { BeakerIcon } from "@heroicons-animated/react/beaker";
+```
+
+Component names are the icon's name in PascalCase plus `Icon`, with `3d` and `2x2` written as `3D` and `2X2`: `cog-6-tooth` is `Cog6ToothIcon`, `square-3-stack-3d` is `Square3Stack3DIcon`.
+
+## Props
+
+<TypeTable
+  type={{
+    size: {
+      type: "number",
+      default: "28",
+      description: "Width and height of the SVG, in pixels.",
+    },
+    className: {
+      type: "string",
+      description: "Classes for the wrapper div. Merged with tailwind-merge.",
+    },
+    ref: {
+      type: "Ref<{Name}IconHandle>",
+      description:
+        "Gives you startAnimation() and stopAnimation(). Attaching a ref turns off the built-in hover animation.",
+    },
+    onMouseEnter: {
+      type: "MouseEventHandler<HTMLDivElement>",
+      description:
+        "Called only when a ref is attached. Without a ref, the icon uses the event to start its animation.",
+    },
+    onMouseLeave: {
+      type: "MouseEventHandler<HTMLDivElement>",
+      description:
+        "Called only when a ref is attached. Without a ref, the icon uses the event to stop its animation.",
+    },
+    "...rest": {
+      type: "HTMLAttributes<HTMLDivElement>",
+      description:
+        "Any other div attribute (style, id, aria-*, onClick, data-*) goes on the wrapper div.",
+    },
+  }}
+/>
+
+Each component renders a `div` around a 24 × 24 `svg`. The SVG uses `stroke="currentColor"` and `stroke-width="1.5"`; there are no `color` or `strokeWidth` props, so set them with CSS (see [Styling](#styling)).
+
+## Ref handle
+
+Every icon exports a handle type named after it, such as `BeakerIconHandle`:
+
+```ts
+interface BeakerIconHandle {
+  startAnimation: () => void;
+  stopAnimation: () => void;
+}
+```
+
+`startAnimation` plays the animation; `stopAnimation` returns the icon to rest. Once a ref is attached, the icon no longer animates on its own hover and forwards `onMouseEnter` and `onMouseLeave` to you instead, so you choose when it plays:
+
+```tsx save-button.tsx
+import { useRef } from "react";
+import {
+  ArrowDownTrayIcon,
+  type ArrowDownTrayIconHandle,
+} from "@heroicons-animated/react";
+
+export function SaveButton() {
+  const iconRef = useRef<ArrowDownTrayIconHandle>(null);
+
+  return (
+    <button
+      onBlur={() => iconRef.current?.stopAnimation()}
+      onFocus={() => iconRef.current?.startAnimation()}
+      onMouseEnter={() => iconRef.current?.startAnimation()}
+      onMouseLeave={() => iconRef.current?.stopAnimation()}
+      type="button"
+    >
+      <ArrowDownTrayIcon aria-hidden="true" ref={iconRef} size={20} />
+      Save
+    </button>
+  );
+}
+```
+
+## Styling
+
+```tsx
+// Colour: the SVG strokes with currentColor.
+<BeakerIcon className="text-violet-500" />
+
+// Size: the size prop, or CSS on the inner svg.
+<BeakerIcon size={20} />
+<BeakerIcon className="[&_svg]:size-5" />
+
+// Stroke width: CSS overrides the stroke-width attribute.
+<BeakerIcon className="[&_svg]:[stroke-width:2]" />
+```
+
+The stroke rule has to target the `svg` itself: a CSS rule on the element beats its `stroke-width` attribute, but a value inherited from the wrapper doesn't. More in [Styling](/docs/guides/styling).
+
+## Next.js and server components
+
+Each icon file starts with `"use client"`, so you can import icons straight into server components in the Next.js App Router. They render on the server and hydrate on the client for the animation.
+
+## Reduced motion
+
+The components don't check `prefers-reduced-motion` themselves. Wrap your app in Motion's `MotionConfig` to skip transform animations for people who ask for less motion:
+
+```tsx
+import { MotionConfig } from "motion/react";
+
+<MotionConfig reducedMotion="user">
+  <App />
+</MotionConfig>
+```
+
+See [Accessibility](/docs/guides/accessibility#reduced-motion) for details.
+
+## Copying single icons
+
+If you'd rather own the source, the same components are available one by one through the [shadcn registry](/docs/getting-started/shadcn-registry):
+
+```bash
+npx shadcn@latest add @heroicons-animated/beaker
+```

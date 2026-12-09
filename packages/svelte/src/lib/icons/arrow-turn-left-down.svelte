@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "y";
+  const KEYFRAMES = [0,2,0];
+  const DURATION = 0.45;
+  const NEUTRAL = 0;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,7 +66,9 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
-    class:arrowturnleftdown-animate={shouldAnimate}
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
     <path d="m11.99 16.5-3.75 3.75m0 0L4.49 16.5m3.75 3.75V3.75h11.25" />
   </svg>
@@ -56,19 +84,10 @@
     transform-origin: center;
   }
 
-  .icon-svg.arrowturnleftdown-animate {
-    animation: arrowturnleftdown-animate 0.45s ease-in-out forwards;
-  }
-
-  @keyframes arrowturnleftdown-animate {
-    0% {
-      transform: scaleY(1) translateY(0);
-    }
-    50% {
-      transform: scaleY(1.15) translateY(2px);
-    }
-    100% {
-      transform: scaleY(1) translateY(0);
-    }
+  .icon-svg.animate { animation: heroicon-arrow-turn-left-down 0.45s ease-in-out; }
+  @keyframes heroicon-arrow-turn-left-down {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(2px); }
+    100% { transform: translateY(0px); }
   }
 </style>

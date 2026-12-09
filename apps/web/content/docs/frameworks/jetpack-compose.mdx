@@ -1,0 +1,110 @@
+---
+title: Jetpack Compose
+description: Animated Heroicons as a Compose function, drawn on a Canvas and animated with Animatable keyframes.
+---
+
+:::warning[Source only]
+The Compose library lives in [`packages/jetpack-compose`](https://github.com/Aniket-508/heroicons-animated/tree/main/packages/jetpack-compose) and has no published Maven artifact yet. Include it in your build from source until it's released.
+:::
+
+The `io.github.heroiconsanimated` library draws each icon on a Compose `Canvas` and animates it with `Animatable` and a `keyframes` spec. Icons play when tapped.
+
+## Install
+
+The library is an Android library module: `compileSdk` 35, `minSdk` 21, Java 17, Kotlin 2.1 with the Compose compiler plugin, and the Compose BOM.
+
+<Steps>
+  <Step title="Get the source">
+
+Clone the repository, or add it as a Git submodule next to your app:
+
+```bash
+git clone https://github.com/Aniket-508/heroicons-animated.git
+```
+
+  </Step>
+  <Step title="Include the module">
+
+```kotlin settings.gradle.kts
+include(":heroicons-animated")
+project(":heroicons-animated").projectDir =
+  file("../heroicons-animated/packages/jetpack-compose")
+```
+
+```kotlin app/build.gradle.kts
+dependencies {
+  implementation(project(":heroicons-animated"))
+}
+```
+
+The module's `build.gradle.kts` refers to version-catalog aliases (`libs.plugins.android.library`, `libs.plugins.kotlin.android`, `libs.plugins.kotlin.compose`, `libs.compose.bom`, `libs.compose.ui`, `libs.compose.ui.graphics`, `libs.compose.animation`, `libs.compose.foundation`). Your project's `gradle/libs.versions.toml` needs entries with those names; the module's own catalog in `packages/jetpack-compose/gradle/libs.versions.toml` lists the versions it was built with.
+
+  </Step>
+</Steps>
+
+## Usage
+
+```kotlin Example.kt
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import io.github.heroiconsanimated.Heroicon
+import io.github.heroiconsanimated.Heroicons
+
+@Composable
+fun Example() {
+  Heroicon(
+    data = Heroicons.beaker,
+    modifier = Modifier.size(32.dp),
+    color = Color(0xFFF97316),
+    size = 32.dp,
+    strokeWidth = 2.5.dp,
+  )
+}
+```
+
+Give the `modifier` a size that matches `size`. The `size` parameter scales the drawing; the canvas takes its dimensions from the modifier.
+
+Icons are properties on `Heroicons`, with the kebab-case name written in snake_case: `Heroicons.arrow_path`. `Heroicons.all` maps every kebab-case name to its icon:
+
+```kotlin
+Heroicons.all["arrow-path"]?.let { Heroicon(data = it, modifier = Modifier.size(24.dp), color = Color.Black, size = 24.dp) }
+```
+
+## Parameters
+
+<TypeTable
+  type={{
+    data: {
+      type: "HeroiconData",
+      required: true,
+      description: "The icon, such as Heroicons.beaker.",
+    },
+    modifier: {
+      type: "Modifier",
+      default: "Modifier",
+      description: "Layout modifier. Set its size.",
+    },
+    color: {
+      type: "Color",
+      default: "Color.Unspecified",
+      description: "Stroke colour. Pass a colour; the default doesn't come from the theme.",
+    },
+    size: {
+      type: "Dp",
+      default: "28.dp",
+      description: "The size the 24-unit drawing is scaled to.",
+    },
+    strokeWidth: {
+      type: "Dp",
+      default: "1.5.dp",
+      description: "Line width.",
+    },
+  }}
+/>
+
+## Animation
+
+Each tap plays the icon's animation once, with no ripple. The animation is a single keyframe track (rotation, scale, horizontal or vertical offset, or opacity). There's no API to start it from code or on hover yet, and it doesn't check the system's animation scale.

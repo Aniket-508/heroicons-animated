@@ -1,4 +1,4 @@
-import { createIcon } from '../createIcon';
+import { createIcon } from '../create-icon';
 
 const ArrowPathRoundedSquareIcon = createIcon({
   name: 'arrow-path-rounded-square',

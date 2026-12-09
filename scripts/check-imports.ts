@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import path from "node:path";
 
-const ICONS_DIR = join(process.cwd(), "packages/react/src/icons");
+const ICONS_DIR = path.join(process.cwd(), "packages/react/src/icons");
 
 interface CheckResult {
   missingImports: string[];
@@ -10,7 +10,7 @@ interface CheckResult {
   totalImports: number;
 }
 
-function getAllIconFiles(): string[] {
+const getAllIconFiles = (): string[] => {
   if (!existsSync(ICONS_DIR)) {
     console.error("Icons directory not found:", ICONS_DIR);
     process.exit(1);
@@ -19,11 +19,11 @@ function getAllIconFiles(): string[] {
   return readdirSync(ICONS_DIR)
     .filter((file) => file.endsWith(".tsx"))
     .map((file) => file.replace(".tsx", ""))
-    .sort();
-}
+    .toSorted();
+};
 
-function getImportsFromIndex(): Set<string> {
-  const indexPath = join(process.cwd(), "packages/react/src", "index.ts");
+const getImportsFromIndex = (): Set<string> => {
+  const indexPath = path.join(process.cwd(), "packages/react/src", "index.ts");
 
   if (!existsSync(indexPath)) {
     console.error("index.ts not found:", indexPath);
@@ -32,18 +32,20 @@ function getImportsFromIndex(): Set<string> {
 
   const content = readFileSync(indexPath, "utf-8");
   const imports = new Set<string>();
-  const matches = content.matchAll(/from\s+["']\.\/icons\/([^"']+)["']/g);
+  const matches = content.matchAll(
+    /from\s+["']\.\/icons\/(?<file>[^"']+)["']/gu
+  );
 
   for (const match of matches) {
-    if (match[1]) {
-      imports.add(match[1]);
+    if (match.groups?.file) {
+      imports.add(match.groups.file);
     }
   }
 
   return imports;
-}
+};
 
-function checkImports(): CheckResult {
+const checkImports = (): CheckResult => {
   const iconFiles = getAllIconFiles();
   const imports = getImportsFromIndex();
 
@@ -62,9 +64,9 @@ function checkImports(): CheckResult {
     totalIconFiles: iconFiles.length,
     totalImports: imports.size,
   };
-}
+};
 
-function printReport() {
+const printReport = () => {
   console.log("Checking icon imports...");
 
   const result = checkImports();
@@ -91,6 +93,6 @@ function printReport() {
   }
 
   console.log("All icon files are imported\n");
-}
+};
 
 printReport();

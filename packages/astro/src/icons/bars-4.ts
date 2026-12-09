@@ -1,4 +1,4 @@
-import { createIcon } from '../createIcon';
+import { createIcon } from '../create-icon';
 
 const Bars4Icon = createIcon({
   name: 'bars-4',

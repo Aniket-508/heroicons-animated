@@ -2,23 +2,41 @@
   "name": "@heroicons-animated/vue",
   "version": "2.0.0",
   "description": "Beautifully animated Heroicons for Vue",
-  "author": "Aniket-508",
-  "license": "MIT",
+  "keywords": [
+    "animated",
+    "heroicons",
+    "icons",
+    "motion",
+    "vue"
+  ],
   "homepage": "https://vue.heroicons-animated.com",
+  "bugs": {
+    "url": "https://github.com/heroicons-animated/heroicons-animated/issues"
+  },
+  "license": "MIT",
+  "author": "Aniket-508",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/heroicons-animated/heroicons-animated.git",
     "directory": "packages/vue"
   },
-  "bugs": {
-    "url": "https://github.com/heroicons-animated/heroicons-animated/issues"
-  },
-  "keywords": ["heroicons", "vue", "icons", "animated", "motion"],
-  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "type": "module",
+  "sideEffects": false,
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "*": [
+        "./dist/icons/*.d.ts"
+      ]
+    }
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -31,20 +49,10 @@
       "default": "./dist/icons/*.js"
     }
   },
-  "typesVersions": {
-    "*": {
-      "*": ["./dist/icons/*.d.ts"]
-    }
-  },
-  "files": ["dist", "README.md", "LICENSE"],
   "scripts": {
     "build": "vite build -c vite.lib.config.ts",
     "dev": "vite build -c vite.lib.config.ts --watch",
     "type-check": "vue-tsc --noEmit -p tsconfig.lib.json"
-  },
-  "peerDependencies": {
-    "motion-v": "^1.10.2",
-    "vue": "^3.0.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.1",
@@ -53,5 +61,9 @@
     "vite-plugin-dts": "^4.3.0",
     "vue": "^3.5.27",
     "vue-tsc": "^2.1.30"
+  },
+  "peerDependencies": {
+    "motion-v": "^1.10.2",
+    "vue": "^3.0.0"
   }
 }

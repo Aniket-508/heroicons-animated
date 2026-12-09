@@ -1,4 +1,4 @@
-import { createIcon } from '../createIcon';
+import { createIcon } from '../create-icon';
 
 const ChartBarSquareIcon = createIcon({
   name: 'chart-bar-square',

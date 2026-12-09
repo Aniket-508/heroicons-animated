@@ -1,0 +1,83 @@
+---
+title: Preact
+description: Animated Heroicons as Preact components, animated by a shared CSS stylesheet or by Motion.
+---
+
+:::warning[Not published yet]
+`@heroicons-animated/preact` is in the [repository](https://github.com/Aniket-508/heroicons-animated/tree/main/packages/preact) but not on npm yet. This page describes the API in the source. Until it's released, use the [static SVGs](/docs/frameworks/static-svg) or copy icons from the [icon library](/icons).
+:::
+
+`@heroicons-animated/preact` ships all 316 icons as Preact components. In the default CSS mode the animation comes from a stylesheet the package ships; `mode="motion"` animates with [Motion](https://motion.dev) instead.
+
+## Install
+
+```package-install
+npm i @heroicons-animated/preact
+```
+
+Requires `preact` 10. Install `motion` (11 or 12) as well only if you use `mode="motion"`.
+
+## Usage
+
+Load the stylesheet once, then render icons:
+
+```tsx app.tsx
+import "@heroicons-animated/preact/heroicons-animated.css";
+import { BeakerIcon } from "@heroicons-animated/preact";
+
+export function App() {
+  return <BeakerIcon size={32} style={{ color: "orange" }} />;
+}
+```
+
+The stylesheet holds the hover keyframes for every icon. Without it, CSS-mode icons render but don't move.
+
+Import from the package root, or from an icon's own entry point:
+
+```tsx
+import { BeakerIcon } from "@heroicons-animated/preact/beaker";
+```
+
+## Props
+
+<TypeTable
+  type={{
+    size: {
+      type: "number",
+      default: "28",
+      description: "Width and height of the SVG, in pixels.",
+    },
+    mode: {
+      type: '"css" | "motion"',
+      default: '"css"',
+      description:
+        "css relies on heroicons-animated.css. motion loads Motion on first hover and animates with it.",
+    },
+    className: {
+      type: "string",
+      description:
+        "Extra classes for the wrapper div, merged with the classes the stylesheet targets.",
+    },
+    onMouseEnter: {
+      type: "JSX.MouseEventHandler<HTMLDivElement>",
+      description: "Called on hover, after the icon starts its animation.",
+    },
+    onMouseLeave: {
+      type: "JSX.MouseEventHandler<HTMLDivElement>",
+      description: "Called when the pointer leaves.",
+    },
+    "...rest": {
+      type: "JSX.HTMLAttributes<HTMLDivElement>",
+      description: "Any other div attribute (style, aria-*, onClick) goes on the wrapper div.",
+    },
+  }}
+/>
+
+The wrapper `div` carries the classes `heroicon` and `heroicon-<name>`, which the stylesheet animates. Pass your classes through `className` rather than `class`: a `class` prop replaces those two classes and stops the CSS animation.
+
+The SVG strokes with `currentColor` at a width of 1.5. There are no `color` or `strokeWidth` props; set `color` on the icon or a parent, and change the stroke with CSS on the inner `svg` (see [Styling](/docs/guides/styling)).
+
+## Limitations
+
+- The Preact components have no ref handle: they play only on hover. To play an icon from a parent, use the [Vanilla JS](/docs/frameworks/vanilla-js) functions or the [shared stylesheet](/docs/frameworks/static-svg#shared-stylesheet) with your own CSS.
+- In CSS mode the whole wrapper animates, so keep the wrapper the size of the icon.

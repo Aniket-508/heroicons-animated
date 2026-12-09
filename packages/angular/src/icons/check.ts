@@ -2,17 +2,19 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  DestroyRef,
-  type ElementRef,
-  effect,
-  inject,
   input,
   signal,
-  viewChild,
 } from "@angular/core";
+import {
+  animate,
+  keyframes,
+  style,
+  transition,
+  trigger,
+} from "@angular/animations";
 
 @Component({
-  selector: "hi-check",
+  selector: "ha-check",
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -21,20 +23,52 @@ import {
     "(mouseenter)": "onMouseEnter()",
     "(mouseleave)": "onMouseLeave()",
   },
-  template: `<svg
+  animations: [
+    trigger("heroicon", [
+      transition("normal => animate", [
+        animate("400ms ease-in-out", keyframes([
+          style({ transform: "scale(0.5)", offset: 0 }),
+          style({ transform: "scale(1)", offset: 1 }),
+        ])),
+      ]),
+      transition("animate => normal", [
+        animate("200ms ease-in-out", style({ transform: "scale(1)" })),
+      ]),
+    ]),
+  ],
+  template: `@if (mode() === "motion") {
+  <svg
+    [@heroicon]="state()"
     xmlns="http://www.w3.org/2000/svg"
-    [attr.width]="size()"
-    [attr.height]="size()"
-    viewBox="0 0 24 24"
-    fill="none"
-    [attr.stroke]="color()"
-    [attr.stroke-width]="strokeWidth()"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     class="icon-svg"
   >
-    <path #pathElement d="m4.5 12.75 6 6 9-13.5" />
-  </svg>`,
+      <path d="m4.5 12.75 6 6 9-13.5" />
+  </svg>
+} @else {
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    class="icon-svg"
+    [class.animate]="shouldAnimate()"
+  >
+      <path d="m4.5 12.75 6 6 9-13.5" />
+  </svg>
+}`,
   styles: [
     `
       :host {
@@ -46,9 +80,13 @@ import {
         transform-origin: center;
       }
 
-      .icon-svg path {
-        transform-box: fill-box;
-        transform-origin: center;
+      .icon-svg.animate {
+        animation: heroicon-check 0.4s ease-in-out;
+      }
+
+      @keyframes heroicon-check {
+          0% { transform: scale(0.5); }
+          100% { transform: scale(1); }
       }
     `,
   ],
@@ -58,70 +96,18 @@ export class CheckIcon {
   readonly size = input(28);
   readonly strokeWidth = input(1.5);
   readonly animate = input(false);
+  readonly mode = input<"css" | "motion">("css");
 
   protected isHovered = signal(false);
-  protected shouldAnimate = computed(() => this.animate() || this.isHovered());
+  protected state = computed(() =>
+    this.mode() === "motion" && (this.animate() || this.isHovered())
+      ? "animate"
+      : "normal"
+  );
+  protected shouldAnimate = computed(() =>
+    this.mode() === "css" && (this.animate() || this.isHovered())
+  );
 
-  protected readonly pathElement =
-    viewChild<ElementRef<SVGPathElement>>("pathElement");
-
-  private pathAnimation: Animation | null = null;
-  private readonly destroyRef = inject(DestroyRef);
-
-  constructor() {
-    effect(() => {
-      if (this.shouldAnimate()) {
-        this.startAnimation();
-      } else {
-        this.stopAnimation();
-      }
-    });
-    this.destroyRef.onDestroy(() => this.stopAnimation());
-  }
-
-  private startAnimation() {
-    const el = this.pathElement()?.nativeElement;
-    if (el) {
-      const len = el.getTotalLength();
-      el.style.strokeDasharray = `${len}`;
-      el.style.strokeDashoffset = `${len}`;
-      el.style.opacity = "0";
-      el.style.transform = "scale(0.5)";
-      el.style.transformOrigin = "center";
-
-      this.pathAnimation =
-        el.animate(
-          [
-            {
-              strokeDashoffset: len,
-              opacity: 0,
-              transform: "scale(0.5)",
-            },
-            {
-              strokeDashoffset: 0,
-              opacity: 1,
-              transform: "scale(1)",
-            },
-          ],
-          { duration: 400, easing: "ease-out", fill: "forwards" }
-        ) ?? null;
-    }
-  }
-
-  private stopAnimation() {
-    if (this.pathAnimation) {
-      this.pathAnimation.cancel();
-      this.pathAnimation = null;
-    }
-
-    const el = this.pathElement()?.nativeElement;
-    if (el) {
-      el.style.strokeDasharray = "";
-      el.style.strokeDashoffset = "";
-      el.style.opacity = "";
-      el.style.transform = "";
-    }
-  }
   onMouseEnter() {
     this.isHovered.set(true);
   }

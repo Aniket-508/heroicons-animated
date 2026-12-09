@@ -1,0 +1,100 @@
+---
+title: Vue
+description: Animated Heroicons as Vue 3 components, animated with Motion for Vue, with methods to play them from a template ref.
+---
+
+`@heroicons-animated/vue` ships all 316 icons as Vue 3 single-file components, animated with [Motion for Vue](https://motion.dev/docs/vue) (`motion-v`). Icons animate on hover and expose methods through a template ref.
+
+## Install
+
+```package-install
+npm i @heroicons-animated/vue motion-v
+```
+
+Requires `vue` 3 and `motion-v` 1.10 or later.
+
+## Usage
+
+```vue App.vue
+<script setup lang="ts">
+import { BeakerIcon } from "@heroicons-animated/vue";
+</script>
+
+<template>
+  <BeakerIcon :size="32" color="orange" :stroke-width="2.5" />
+</template>
+```
+
+Import from the package root as named exports, or import one icon's entry point as a default export:
+
+```ts
+import BeakerIcon from "@heroicons-animated/vue/beaker";
+```
+
+Component names follow the React package: PascalCase plus `Icon`, with `3d` and `2x2` written as `3D` and `2X2` (`Square3Stack3DIcon`).
+
+## Props
+
+<TypeTable
+  type={{
+    size: {
+      type: "number",
+      default: "28",
+      description: "Width and height of the SVG, in pixels.",
+    },
+    color: {
+      type: "string",
+      default: '"currentColor"',
+      description: "Stroke colour. Any CSS colour.",
+    },
+    strokeWidth: {
+      type: "number | string",
+      default: "1.5",
+      description: "SVG stroke width, in the icon's 24-unit grid.",
+    },
+    class: {
+      type: "string",
+      description: "Classes for the wrapper div.",
+    },
+  }}
+/>
+
+Other attributes and listeners (`style`, `aria-*`, `@click`) fall through to the wrapper `div`.
+
+## Exposed methods
+
+| Method | What it does |
+| --- | --- |
+| `startAnimation()` | Plays the animation. |
+| `stopAnimation()` | Returns the icon to rest. |
+| `setControlled(value: boolean)` | `true` turns off the built-in hover animation so only your calls play it. |
+
+The icon keeps animating on its own hover until you call `setControlled(true)`. To play an icon from its parent, take it over in `onMounted`:
+
+```vue SaveButton.vue
+<script setup lang="ts">
+import { onMounted, ref } from "vue";
+import ArrowDownTrayIcon from "@heroicons-animated/vue/arrow-down-tray";
+
+const icon = ref<InstanceType<typeof ArrowDownTrayIcon> | null>(null);
+
+onMounted(() => icon.value?.setControlled(true));
+</script>
+
+<template>
+  <button
+    type="button"
+    @mouseenter="icon?.startAnimation()"
+    @mouseleave="icon?.stopAnimation()"
+    @focus="icon?.startAnimation()"
+    @blur="icon?.stopAnimation()"
+  >
+    <ArrowDownTrayIcon ref="icon" :size="20" aria-hidden="true" />
+    Save
+  </button>
+</template>
+```
+
+## Reduced motion
+
+The components don't check `prefers-reduced-motion`. To respect it, call `setControlled(true)` on icons when the user asks for less motion, and skip your own `startAnimation()` calls. See [Accessibility](/docs/guides/accessibility#reduced-motion).

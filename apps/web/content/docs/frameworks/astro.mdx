@@ -1,0 +1,76 @@
+---
+title: Astro
+description: Animated Heroicons for Astro, rendered at build time and animated on hover with CSS only.
+---
+
+:::warning[Not published yet]
+`@heroicons-animated/astro` is in the [repository](https://github.com/Aniket-508/heroicons-animated/tree/main/packages/astro) but not on npm yet. This page describes the API in the source, which may still change. Until it's released, use the [static SVGs](/docs/frameworks/static-svg) or copy icons from the [icon library](/icons).
+:::
+
+`@heroicons-animated/astro` renders icons as plain HTML and SVG with no client JavaScript. The hover animation is CSS, so you don't need a `client:*` directive.
+
+## Install
+
+```package-install
+npm i @heroicons-animated/astro
+```
+
+Works with Astro 4 to 7. The package ships its `.astro` and `.ts` source, which Astro compiles with your project.
+
+## Usage
+
+The package root exports an `Icon` component. Each icon's data lives at `@heroicons-animated/astro/icons/<name>`; pass it to `Icon`:
+
+```astro index.astro
+---
+import { Icon } from "@heroicons-animated/astro";
+import Beaker from "@heroicons-animated/astro/icons/beaker";
+---
+
+<Icon icon={Beaker.iconData} size={32} color="orange" strokeWidth={2.5} />
+```
+
+`createIcon(data)` builds an icon module from your own data, in the same shape (`name`, `node`, `animation`).
+
+## Props
+
+<TypeTable
+  type={{
+    icon: {
+      type: "IconData",
+      required: true,
+      description: "The icon to draw, from an icons/<name> module's iconData.",
+    },
+    size: {
+      type: "number | string",
+      default: "24",
+      description: "Width and height of the SVG.",
+    },
+    color: {
+      type: "string",
+      default: '"currentColor"',
+      description: "Stroke colour. Any CSS colour.",
+    },
+    strokeWidth: {
+      type: "number | string",
+      default: "1.5",
+      description: "SVG stroke width, in the icon's 24-unit grid.",
+    },
+    class: {
+      type: "string",
+      description: "Extra classes for the wrapper div.",
+    },
+    title: {
+      type: "string",
+      description: "Adds a title element inside the wrapper.",
+    },
+  }}
+/>
+
+Any other attribute goes on the wrapper `div`. Note the default size here is 24, not 28 as in the other web packages.
+
+## Animation
+
+Each icon is assigned one of 13 shared CSS animations (scale, rotate, shake, bounce, swing, pulse, spin, wiggle, flip, fade, slide, float, rubber-band). On hover it plays twice, lasting 0.45 s each time. These are simpler than the per-icon animations in the other packages.
+
+The styles are scoped to the component, so there's nothing to import.

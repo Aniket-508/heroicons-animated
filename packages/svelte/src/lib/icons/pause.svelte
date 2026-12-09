@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "y";
+  const KEYFRAMES = [0,0,2,0];
+  const DURATION = 0.4;
+  const NEUTRAL = 0;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,17 +66,12 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      d="M15.75 5.25v13.5"
-      class="pause-left"
-      class:pause-left-animate={shouldAnimate}
-    />
-    <path
-      d="M8.25 5.25v13.5"
-      class="pause-right"
-      class:pause-right-animate={shouldAnimate}
-    />
+    <path d="M15.75 5.25v13.5" />
+    <path d="M8.25 5.25v13.5" />
   </svg>
 </div>
 
@@ -64,43 +85,11 @@
     transform-origin: center;
   }
 
-  .pause-left,
-  .pause-right {
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-
-  .pause-left.pause-left-animate {
-    animation: pause-left-bounce 0.5s ease-in-out forwards;
-  }
-
-  .pause-right.pause-right-animate {
-    animation: pause-right-bounce 0.5s ease-in-out forwards;
-  }
-
-  @keyframes pause-left-bounce {
-    0%,
-    20% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(2px);
-    }
-    100% {
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes pause-right-bounce {
-    0% {
-      transform: translateY(0);
-    }
-    20% {
-      transform: translateY(2px);
-    }
-    50%,
-    100% {
-      transform: translateY(0);
-    }
+  .icon-svg.animate { animation: heroicon-pause 0.4s ease-in-out; }
+  @keyframes heroicon-pause {
+    0% { transform: translateY(0px); }
+    33% { transform: translateY(0px); }
+    67% { transform: translateY(2px); }
+    100% { transform: translateY(0px); }
   }
 </style>

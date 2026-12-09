@@ -1,4 +1,4 @@
-import { createIcon } from '../createIcon';
+import { createIcon } from '../create-icon';
 
 const ArrowTopRightOnSquareIcon = createIcon({
   name: 'arrow-top-right-on-square',

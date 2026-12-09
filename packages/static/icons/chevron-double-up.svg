@@ -1,0 +1,30 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="heroicon-chevron-double-up"
+>
+  <style>
+  .heroicon-chevron-double-up { display: inline-block; }
+  .heroicon-chevron-double-up {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .heroicon-chevron-double-up:hover {
+    animation: heroicon-chevron-double-up 0.5s ease-in-out;
+  }
+  @keyframes heroicon-chevron-double-up {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-2px); }
+    100% { transform: translateY(0px); }
+  }
+  </style>
+    <path d="m4.5 18.75 7.5-7.5 7.5 7.5" />
+    <path d="m4.5 12.75 7.5-7.5 7.5 7.5" />
+</svg>

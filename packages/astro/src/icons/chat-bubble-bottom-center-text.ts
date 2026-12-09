@@ -1,4 +1,4 @@
-import { createIcon } from '../createIcon';
+import { createIcon } from '../create-icon';
 
 const ChatBubbleBottomCenterTextIcon = createIcon({
   name: 'chat-bubble-bottom-center-text',

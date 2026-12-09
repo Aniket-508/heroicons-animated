@@ -1,14 +1,14 @@
 import { existsSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import path from "node:path";
 
-const ICONS_DIR = join(process.cwd(), "packages/react/src/icons");
+const ICONS_DIR = path.join(process.cwd(), "packages/react/src/icons");
 
 interface DuplicateEntry {
   name: string;
   count: number;
 }
 
-function getAllIconFiles(): string[] {
+const getAllIconFiles = (): string[] => {
   if (!existsSync(ICONS_DIR)) {
     console.error("Icons directory not found:", ICONS_DIR);
     process.exit(1);
@@ -17,10 +17,10 @@ function getAllIconFiles(): string[] {
   return readdirSync(ICONS_DIR)
     .filter((file) => file.endsWith(".tsx"))
     .map((file) => file.replace(".tsx", ""))
-    .sort();
-}
+    .toSorted();
+};
 
-function checkDuplicates(): DuplicateEntry[] {
+const checkDuplicates = (): DuplicateEntry[] => {
   const iconFiles = getAllIconFiles();
   const nameCounts = new Map<string, number>();
 
@@ -37,9 +37,9 @@ function checkDuplicates(): DuplicateEntry[] {
   }
 
   return duplicates;
-}
+};
 
-function printReport() {
+const printReport = () => {
   console.log("Checking for duplicates...");
 
   const duplicates = checkDuplicates();
@@ -59,6 +59,6 @@ function printReport() {
   }
 
   console.log("No duplicate names found\n");
-}
+};
 
 printReport();

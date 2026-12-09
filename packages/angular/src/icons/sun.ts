@@ -5,9 +5,16 @@ import {
   input,
   signal,
 } from "@angular/core";
+import {
+  animate,
+  keyframes,
+  style,
+  transition,
+  trigger,
+} from "@angular/animations";
 
 @Component({
-  selector: "hi-sun",
+  selector: "ha-sun",
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -16,44 +23,68 @@ import {
     "(mouseenter)": "onMouseEnter()",
     "(mouseleave)": "onMouseLeave()",
   },
-  template: `<svg
+  animations: [
+    trigger("heroicon", [
+      transition("normal => animate", [
+        animate("300ms ease-in-out", keyframes([
+          style({ opacity: 0, offset: 0 }),
+          style({ opacity: 1, offset: 1 }),
+        ])),
+      ]),
+      transition("animate => normal", [
+        animate("200ms ease-in-out", style({ opacity: 1 })),
+      ]),
+    ]),
+  ],
+  template: `@if (mode() === "motion") {
+  <svg
+    [@heroicon]="state()"
     xmlns="http://www.w3.org/2000/svg"
-    [attr.width]="size()"
-    [attr.height]="size()"
-    viewBox="0 0 24 24"
-    fill="none"
-    [attr.stroke]="color()"
-    [attr.stroke-width]="strokeWidth()"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     class="icon-svg"
   >
-    <circle cx="12" cy="12" r="3.75" />
-    <path class="sun-ray sun-ray-0" [class.sun-ray-fade]="shouldAnimate()" d="M12 3V5.25" />
-    <path
-      class="sun-ray sun-ray-1"
-      [class.sun-ray-fade]="shouldAnimate()"
-      d="M18.364 5.63604L16.773 7.22703"
-    />
-    <path class="sun-ray sun-ray-2" [class.sun-ray-fade]="shouldAnimate()" d="M21 12H18.75" />
-    <path
-      class="sun-ray sun-ray-3"
-      [class.sun-ray-fade]="shouldAnimate()"
-      d="M18.364 18.364L16.773 16.773"
-    />
-    <path class="sun-ray sun-ray-4" [class.sun-ray-fade]="shouldAnimate()" d="M12 18.75V21" />
-    <path
-      class="sun-ray sun-ray-5"
-      [class.sun-ray-fade]="shouldAnimate()"
-      d="M7.22703 16.773L5.63604 18.364"
-    />
-    <path class="sun-ray sun-ray-6" [class.sun-ray-fade]="shouldAnimate()" d="M5.25 12H3" />
-    <path
-      class="sun-ray sun-ray-7"
-      [class.sun-ray-fade]="shouldAnimate()"
-      d="M7.22703 7.22703L5.63604 5.63604"
-    />
-  </svg>`,
+      <circle cx="12" cy="12" r="3.75" />
+      <path d="M12 3V5.25" />
+      <path d="M18.364 5.63604L16.773 7.22703" />
+      <path d="M21 12H18.75" />
+      <path d="M18.364 18.364L16.773 16.773" />
+      <path d="M12 18.75V21" />
+      <path d="M7.22703 16.773L5.63604 18.364" />
+      <path d="M5.25 12H3" />
+      <path d="M7.22703 7.22703L5.63604 5.63604" />
+  </svg>
+} @else {
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    class="icon-svg"
+    [class.animate]="shouldAnimate()"
+  >
+      <circle cx="12" cy="12" r="3.75" />
+      <path d="M12 3V5.25" />
+      <path d="M18.364 5.63604L16.773 7.22703" />
+      <path d="M21 12H18.75" />
+      <path d="M18.364 18.364L16.773 16.773" />
+      <path d="M12 18.75V21" />
+      <path d="M7.22703 16.773L5.63604 18.364" />
+      <path d="M5.25 12H3" />
+      <path d="M7.22703 7.22703L5.63604 5.63604" />
+  </svg>
+}`,
   styles: [
     `
       :host {
@@ -65,46 +96,13 @@ import {
         transform-origin: center;
       }
 
-      .sun-ray {
-        opacity: 1;
+      .icon-svg.animate {
+        animation: heroicon-sun 0.3s ease-in-out;
       }
 
-      .sun-ray.sun-ray-fade {
-        animation: sun-ray-fade 0.3s ease-out forwards;
-      }
-
-      .sun-ray-0.sun-ray-fade {
-        animation-delay: 0s;
-      }
-      .sun-ray-1.sun-ray-fade {
-        animation-delay: 0.1s;
-      }
-      .sun-ray-2.sun-ray-fade {
-        animation-delay: 0.2s;
-      }
-      .sun-ray-3.sun-ray-fade {
-        animation-delay: 0.3s;
-      }
-      .sun-ray-4.sun-ray-fade {
-        animation-delay: 0.4s;
-      }
-      .sun-ray-5.sun-ray-fade {
-        animation-delay: 0.5s;
-      }
-      .sun-ray-6.sun-ray-fade {
-        animation-delay: 0.6s;
-      }
-      .sun-ray-7.sun-ray-fade {
-        animation-delay: 0.7s;
-      }
-
-      @keyframes sun-ray-fade {
-        0% {
-          opacity: 0;
-        }
-        100% {
-          opacity: 1;
-        }
+      @keyframes heroicon-sun {
+          0% { opacity: 0; }
+          100% { opacity: 1; }
       }
     `,
   ],
@@ -114,9 +112,17 @@ export class SunIcon {
   readonly size = input(28);
   readonly strokeWidth = input(1.5);
   readonly animate = input(false);
+  readonly mode = input<"css" | "motion">("css");
 
   protected isHovered = signal(false);
-  protected shouldAnimate = computed(() => this.animate() || this.isHovered());
+  protected state = computed(() =>
+    this.mode() === "motion" && (this.animate() || this.isHovered())
+      ? "animate"
+      : "normal"
+  );
+  protected shouldAnimate = computed(() =>
+    this.mode() === "css" && (this.animate() || this.isHovered())
+  );
 
   onMouseEnter() {
     this.isHovered.set(true);

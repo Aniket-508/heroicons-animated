@@ -2,32 +2,37 @@
   "name": "heroicons-animated",
   "version": "0.1.0",
   "private": true,
-  "description": "Beautifully animated Heroicons for React, Vue, Svelte, Solid, Angular, React Native, Preact, Astro, and Flutter",
-  "author": "Aniket-508",
-  "license": "MIT",
+  "description": "Beautifully animated Heroicons for React, Vue, Svelte, Solid, Angular, React Native, Preact, Astro, Hono, vanilla JS, SwiftUI, Jetpack Compose, and Flutter",
+  "keywords": [
+    "angular",
+    "animated",
+    "astro",
+    "flutter",
+    "heroicons",
+    "hono",
+    "icons",
+    "jetpack-compose",
+    "motion",
+    "preact",
+    "react",
+    "react-native",
+    "solid",
+    "static",
+    "svelte",
+    "swiftui",
+    "vanilla",
+    "vue"
+  ],
   "homepage": "https://heroicons-animated.com",
+  "bugs": {
+    "url": "https://github.com/heroicons-animated/heroicons-animated/issues"
+  },
+  "license": "MIT",
+  "author": "Aniket-508",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/heroicons-animated/heroicons-animated.git"
   },
-  "bugs": {
-    "url": "https://github.com/heroicons-animated/heroicons-animated/issues"
-  },
-  "keywords": [
-    "heroicons",
-    "animated",
-    "icons",
-    "react",
-    "vue",
-    "svelte",
-    "solid",
-    "angular",
-    "react-native",
-    "preact",
-    "astro",
-    "flutter",
-    "motion"
-  ],
   "scripts": {
     "build": "pnpm -r --filter './packages/**' build",
     "build:lib": "pnpm -r --filter './packages/**' build",
@@ -42,9 +47,13 @@
     "react-native": "pnpm --filter @heroicons-animated/react-native",
     "preact": "pnpm --filter @heroicons-animated/preact",
     "astro": "pnpm --filter @heroicons-animated/astro",
-    "docs": "pnpm --filter @heroicons-animated/docs",
-    "docs:dev": "pnpm --filter @heroicons-animated/docs dev",
-    "docs:build": "pnpm --filter @heroicons-animated/docs build",
+    "hono": "pnpm --filter @heroicons-animated/hono",
+    "core": "pnpm --filter @heroicons-animated/core",
+    "static": "pnpm --filter @heroicons-animated/static",
+    "generate": "node --import tsx scripts/extract-icons.ts && node --import tsx scripts/gen-static.ts && node --import tsx scripts/gen-core.ts && node --import tsx scripts/gen-hono.ts && node --import tsx scripts/gen-svelte.ts && node --import tsx scripts/gen-angular.ts && node --import tsx scripts/gen-preact.ts && node --import tsx scripts/gen-swiftui.ts && node --import tsx scripts/gen-compose.ts && oxfmt packages",
+    "web": "pnpm --filter @heroicons-animated/web",
+    "web:dev": "pnpm --filter @heroicons-animated/web dev",
+    "web:build": "pnpm --filter @heroicons-animated/web build",
     "check-duplicates": "node --import tsx scripts/check-duplicates.ts",
     "check-imports": "node --import tsx scripts/check-imports.ts",
     "check-style": "node --import tsx scripts/check-icon-style.ts",
@@ -52,15 +61,21 @@
     "build-registry": "node --import tsx scripts/registry-build.ts",
     "changeset": "changeset",
     "version": "changeset version",
-    "release": "changeset publish"
+    "release": "changeset publish",
+    "check": "ultracite check",
+    "fix": "ultracite fix",
+    "prepare": "lefthook install"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.3.10",
+    "@astrojs/compiler-rs": "^0.5.3",
     "@changesets/changelog-github": "^0.5.2",
     "@changesets/cli": "^2.29.8",
+    "lefthook": "^2.2.4",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.96.0",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
-    "ultracite": "7.0.5"
+    "ultracite": "8.3.2"
   },
   "engines": {
     "node": ">=20.x",

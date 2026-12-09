@@ -1,0 +1,29 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="heroicon-bars-2"
+>
+  <style>
+  .heroicon-bars-2 { display: inline-block; }
+  .heroicon-bars-2 {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .heroicon-bars-2:hover {
+    animation: heroicon-bars-2 0.4s ease-in-out;
+  }
+  @keyframes heroicon-bars-2 {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+  </style>
+    <path  />
+</svg>

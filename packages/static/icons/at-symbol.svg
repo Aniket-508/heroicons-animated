@@ -1,0 +1,27 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="heroicon-at-symbol"
+>
+  <style>
+  .heroicon-at-symbol { display: inline-block; }
+  .heroicon-at-symbol {
+  }
+  .heroicon-at-symbol:hover {
+    animation: heroicon-at-symbol 0.3s ease-in-out;
+  }
+  @keyframes heroicon-at-symbol {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  </style>
+    <circle cx="12" cy="12" r="4.5" />
+    <path d="M16.5 12c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 1 0-2.636 6.364M16.5 12V8.25" />
+</svg>

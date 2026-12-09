@@ -28,8 +28,7 @@ HeroiconAnimatedIcon(
 );
 ```
 
-The package exports all 316 icon constants, plus `allHeroicons` for galleries
-and search interfaces.
+The package exports all 316 icon constants, plus `allHeroicons` for galleries and search interfaces.
 
 ## Animation triggers
 
@@ -49,14 +48,11 @@ controller.reverse();
 controller.reset();
 ```
 
-Use `AnimationTrigger.onHover` for pointer-driven desktop and web interfaces,
-or `AnimationTrigger.loop` for continuous playback.
+Use `AnimationTrigger.onHover` for pointer-driven desktop and web interfaces, or `AnimationTrigger.loop` for continuous playback.
 
 ## Customization
 
-`HeroiconAnimatedIcon` accepts `size`, `color`, `strokeWidth`, `duration`, and
-`curve`. Each icon uses the original 24-by-24 Heroicons geometry and scales to
-the requested logical size.
+`HeroiconAnimatedIcon` accepts `size`, `color`, `strokeWidth`, `duration`, and `curve`. Each icon uses the original 24-by-24 Heroicons geometry and scales to the requested logical size.
 
 ## License
 
