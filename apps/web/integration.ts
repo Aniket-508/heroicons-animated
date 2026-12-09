@@ -8,9 +8,11 @@ import type { AstroIntegration } from "astro";
 const ROUTES = [
   { pattern: "/api/open-in-v0", entrypoint: "./endpoints/open-in-v0.ts" },
   { pattern: "/rss.xml", entrypoint: "./endpoints/rss.ts" },
-  // The Pro licence check lives with the Pro library in the private repo; it
-  // exists only when scripts/pull-pro.mjs has pulled that into `pro/`.
+  // The Pro licence check and the licensed-only art bundles live with the Pro
+  // library in the private repo; they exist only when scripts/pull-pro.mjs has
+  // pulled that into `pro/`.
   { pattern: "/api/pro/licence", entrypoint: "./pro/endpoints/licence.ts" },
+  { pattern: "/api/pro/bundle", entrypoint: "./pro/endpoints/bundle.ts" },
 ].filter((route) =>
   existsSync(fileURLToPath(new URL(route.entrypoint, import.meta.url)))
 );

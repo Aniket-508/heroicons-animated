@@ -39,6 +39,7 @@ const SITE = {
 
 const LINK = {
   TWITTER: "https://x.com/alaymanguy",
+  PORTFOLIO: "https://www.aniketpawar.com",
   GITHUB: "https://github.com/Aniket-508/heroicons-animated",
   HEROICONS: "https://heroicons.com",
   MOTION: "https://motion.dev",

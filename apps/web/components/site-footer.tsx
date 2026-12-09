@@ -119,7 +119,7 @@ const SiteFooter = () => (
           © {YEAR} {SITE.NAME}. Built by{" "}
           <a
             className="text-foreground decoration-border hover:decoration-foreground underline underline-offset-4"
-            href={LINK.TWITTER}
+            href={LINK.PORTFOLIO}
             rel="noopener noreferrer"
             target="_blank"
           >
