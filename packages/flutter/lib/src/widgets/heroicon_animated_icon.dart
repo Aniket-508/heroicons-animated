@@ -28,7 +28,7 @@ class HeroiconAnimatedIcon extends StatefulWidget {
     required this.icon,
     super.key,
     this.size = 24,
-    this.color = Color(0xFFFFFFFF),
+    this.color = const Color(0xFFFFFFFF),
     this.trigger = AnimationTrigger.onTap,
     this.controller,
     this.onTap,
