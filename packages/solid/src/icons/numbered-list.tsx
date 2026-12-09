@@ -137,6 +137,7 @@ const NumberedListIcon = (rawProps: NumberedListIconProps) => {
           return (
             <g>
               <Motion.path
+          pathLength="1"
                 animate={resolveValues(
                   CREATE_NUMBER_VARIANTS(numberDelay),
                   variant()
@@ -148,6 +149,7 @@ const NumberedListIcon = (rawProps: NumberedListIconProps) => {
                 )}
               />
               <Motion.path
+          pathLength="1"
                 animate={resolveValues(
                   CREATE_LINE_VARIANTS(lineDelay),
                   variant()

@@ -38,9 +38,9 @@
     }
   },
   "scripts": {
-    "build": "ng build",
-    "dev": "ng build --watch",
-    "type-check": "ngc -p tsconfig.lib.json"
+    "build": "ngc -p tsconfig.lib.json",
+    "dev": "ngc -p tsconfig.lib.json --watch",
+    "type-check": "ngc -p tsconfig.lib.json --noEmit"
   },
   "dependencies": {
     "tslib": "^2.3.0"

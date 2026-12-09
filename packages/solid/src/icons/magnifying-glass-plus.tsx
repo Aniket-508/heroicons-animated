@@ -108,11 +108,13 @@ const MagnifyingGlassPlusIcon = (rawProps: MagnifyingGlassPlusIconProps) => {
       >
         <path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
         <Motion.path
+          pathLength="1"
           animate={resolveValues(VERTICAL_LINE_VARIANT, variant())}
           d="M10.5 7.5v6"
           transition={resolveTransition(VERTICAL_LINE_VARIANT, variant())}
         />
         <Motion.path
+          pathLength="1"
           animate={resolveValues(HORIZONTAL_LINE_VARIANT, variant())}
           d="M7.5 10.5h6"
           transition={resolveTransition(HORIZONTAL_LINE_VARIANT, variant())}

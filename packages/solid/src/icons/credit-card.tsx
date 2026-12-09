@@ -104,6 +104,7 @@ const CreditCardIcon = (rawProps: CreditCardIconProps) => {
           { d: "M5.25 16.5h3", index: 1 },
         ].map((line) => (
           <Motion.path
+          pathLength="1"
             animate={resolveValues(LINE_VARIANTS, variant(), line.index)}
             d={line.d}
             initial="visible"
