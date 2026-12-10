@@ -58,6 +58,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # Signed provenance on npm, from this workflow's OIDC token.
+          NPM_CONFIG_PROVENANCE: "true"
 
       - name: Dry Run - Changeset Status
         if: ${{ github.event_name == 'workflow_dispatch' && inputs['dry-run'] }}

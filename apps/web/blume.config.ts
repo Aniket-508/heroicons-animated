@@ -2,7 +2,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 
 import { defineConfig } from "blume";
-import { script } from "blume/analytics";
+import { script, vercel as vercelAnalytics } from "blume/analytics";
 import { vercel } from "blume/deploy";
 import { custom, filesystem } from "blume/sources";
 
@@ -15,6 +15,8 @@ import {
   LLMS_DETAILS,
   libraryMarkdown,
   pricingMarkdown,
+  sponsorMarkdown,
+  contactMarkdown,
 } from "./lib/llms";
 
 // Goeist ships its variable fonts as files only (no package export for them),
@@ -70,9 +72,20 @@ export default defineConfig({
   },
   // The site's own icon search (the /icons library) replaces Blume's search.
   search: false,
-  // `/docs` is its own section: its sidebar lists only the docs pages.
+  // Each tab owns its section: `/docs` lists only the docs pages in its
+  // sidebar, and changelog entries, posts and comparisons stay out of it.
   navigation: {
-    tabs: [{ label: "Docs", path: "/docs", icon: "book-open" }],
+    tabs: [
+      { label: "Docs", path: "/docs", icon: "book-open" },
+      { label: "Changelog", path: "/changelog", icon: "history" },
+      { label: "Blog", path: "/blog", icon: "newspaper" },
+      { label: "Compare", path: "/compare", icon: "scale" },
+    ],
+  },
+  changelog: {
+    title: "Changelog",
+    description:
+      "Every heroicons-animated release, newest first, from the packages to the site and Pro.",
   },
   analytics: [
     script({
@@ -80,6 +93,8 @@ export default defineConfig({
       strategy: "defer",
       attributes: { "data-website-id": "44fee883-c580-4bb0-a818-5df02b4b4005" },
     }),
+    // Also feeds the sponsor page's live pageviews (/api/stats).
+    vercelAnalytics(),
   ],
   agents: {
     llmsTxt: { details: LLMS_DETAILS },
@@ -89,6 +104,8 @@ export default defineConfig({
         (props.name ? iconMarkdown(String(props.name)) : null) ??
         libraryMarkdown(),
       PricingPage: pricingMarkdown,
+      SponsorPage: sponsorMarkdown,
+      ContactPage: contactMarkdown,
     },
   },
   seo: {
@@ -97,7 +114,7 @@ export default defineConfig({
     organization: {
       name: SITE.NAME,
       logo: `${SITE.URL}${SITE.OG_IMAGE}`,
-      sameAs: [LINK.GITHUB, LINK.TWITTER],
+      sameAs: [LINK.GITHUB, LINK.X],
     },
     software: {
       name: SITE.NAME,

@@ -8,6 +8,7 @@ import type { AstroIntegration } from "astro";
 const ROUTES = [
   { pattern: "/api/open-in-v0", entrypoint: "./endpoints/open-in-v0.ts" },
   { pattern: "/rss.xml", entrypoint: "./endpoints/rss.ts" },
+  { pattern: "/api/stats", entrypoint: "./endpoints/stats.ts" },
   // The Pro licence check and the licensed-only art bundles live with the Pro
   // library in the private repo; they exist only when scripts/pull-pro.mjs has
   // pulled that into `pro/`.

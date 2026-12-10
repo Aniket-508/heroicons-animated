@@ -235,15 +235,21 @@
   box-shadow: var(--elevation-raised);
 }
 
-/* Pages without the docs sidebar (License, Terms, Privacy, Refunds): the card
-   keeps the docs column's width, between two 17.5rem rails. */
-[data-blume-doc-grid]:not(:has(#blume-nav-drawer))
+/* Pages without the docs sidebar (License, Terms, Privacy, Refunds; Blume's
+   `center` mode, whose nav drawer exists only for mobile, `lg:hidden`): the
+   card keeps the docs column's width, between two 17.5rem rails, and the
+   article inside it the docs article's width (center mode widens it). */
+[data-blume-doc-grid]:has(> #blume-nav-drawer[class~="lg:hidden"])
   > #blume-content:not(:has([data-site-page])) {
   margin-inline: 0.75rem;
+
+  > article {
+    max-width: var(--container-content);
+  }
 }
 
 @media (min-width: 64rem) {
-  [data-blume-doc-grid]:not(:has(#blume-nav-drawer))
+  [data-blume-doc-grid]:has(> #blume-nav-drawer[class~="lg:hidden"])
     > #blume-content:not(:has([data-site-page])) {
     margin-inline: 17.5rem;
   }

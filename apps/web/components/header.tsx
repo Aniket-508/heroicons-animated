@@ -21,7 +21,6 @@ import { Logo } from "@/components/logo";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
-import { LINK } from "@/constants";
 import { cn } from "@/lib/utils";
 import type { AnimatedIconHandle } from "@/types/icon";
 
@@ -195,11 +194,9 @@ const Header = () => {
                 buttonVariants({ variant: "outline", size: "icon-lg" }),
                 "hidden md:inline-flex"
               )}
-              href={LINK.SPONSOR}
+              href="/sponsor"
               onMouseEnter={handleMouseEnter}
               onMouseLeave={handleMouseLeave}
-              rel="noopener noreferrer"
-              target="_blank"
             >
               <FilledHeartIcon
                 className="text-primary"

@@ -19,10 +19,10 @@ const PricingPage = () => (
           </span>
         </h1>
         <p className="text-muted-foreground mt-5 font-sans text-[17px] leading-relaxed">
-          The animated outline and solid icons are free and MIT licensed. Pro
-          adds {PRO.NEW_ICONS.toLocaleString("en-US")} new icons, duostroke,
-          duosolid, contrast and glass styles, sharp corners and sound, for one
-          payment.
+          The animated outline and solid icons, each with its sound, are free
+          and MIT licensed. Pro adds {PRO.NEW_ICONS.toLocaleString("en-US")} new
+          icons with sound, duostroke, duosolid, contrast and glass styles, and
+          sharp corners, for one payment.
         </p>
       </div>
       <PricingTable />

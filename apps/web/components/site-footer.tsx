@@ -9,30 +9,28 @@ import { cn } from "@/lib/utils";
 const GROUPS = [
   {
     links: [
-      { href: "/icons", label: "Icon library" },
+      { href: "/icons", label: "Icons" },
+      { href: "/docs", label: "Docs" },
       { href: "/pricing", label: "Pricing" },
-      { href: `${LINK.GITHUB}/issues/new`, label: "Request an icon" },
+      { href: "/contact?topic=request", label: "Request an icon" },
     ],
-    title: "Icons",
+    title: "Product",
   },
   {
     links: [
-      { href: "/docs", label: "Docs" },
-      { href: "/docs/getting-started/installation", label: "Installation" },
-      {
-        href: "/docs/getting-started/shadcn-registry",
-        label: "shadcn registry",
-      },
-      { href: "/docs/pro", label: "Pro" },
+      { href: "/blog", label: "Blog" },
+      { href: "/compare", label: "Compare" },
+      { href: "/changelog", label: "Changelog" },
       { href: "/llms.txt", label: "llms.txt" },
     ],
     title: "Resources",
   },
   {
     links: [
-      { href: LINK.GITHUB, label: "GitHub" },
-      { href: LINK.TWITTER, label: "X" },
-      { href: `mailto:${SITE.EMAIL}`, label: "Contact" },
+      { href: "/about", label: "About" },
+      { href: "/brand", label: "Brand" },
+      { href: "/contact", label: "Contact" },
+      { href: "/sponsor", label: "Sponsor" },
     ],
     title: "More",
   },
@@ -66,7 +64,7 @@ const XLogoIcon = ({ className }: { className?: string }) => (
 
 const SOCIALS = [
   { href: LINK.GITHUB, icon: GitHubLogoIcon, label: "GitHub" },
-  { href: LINK.TWITTER, icon: XLogoIcon, label: "X" },
+  { href: LINK.X, icon: XLogoIcon, label: "X" },
 ];
 
 /** Laid out after Pikaicons' footer: what it is, where to go, and the mark. */
@@ -84,8 +82,8 @@ const SiteFooter = () => (
           </a>
           <p className="text-muted-foreground mt-4 font-sans text-sm/relaxed">
             {PRO.ICONS.toLocaleString("en-US")} Heroicons-style icons, animated
-            by hand with Motion. The Heroicons are free and MIT licensed; Pro
-            adds every style, corner and sound.
+            by hand with Motion. The Heroicons are free and MIT licensed, in
+            outline and solid, with sound; Pro adds every style and corner.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-4 sm:gap-16">

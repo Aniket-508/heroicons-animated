@@ -39,12 +39,13 @@ const SITE = {
 
 const LINK = {
   TWITTER: "https://x.com/alaymanguy",
+  /** The project's own X account. */
+  X: "https://x.com/heroiconsanim",
   PORTFOLIO: "https://www.aniketpawar.com",
   GITHUB: "https://github.com/Aniket-508/heroicons-animated",
   HEROICONS: "https://heroicons.com",
   MOTION: "https://motion.dev",
   LICENSE: "https://github.com/Aniket-508/heroicons-animated/blob/main/LICENSE",
-  SPONSOR: "https://github.com/sponsors/Aniket-508",
   VERCEL_OSS:
     "https://vercel.com/blog/vercel-open-source-program-winter-2026-cohort#heroicons-animated",
 } as const;
@@ -64,22 +65,85 @@ const PRICING = {
   EXTRA_SEAT: 12.79,
 } as const;
 
-// Dodo Payments static checkout links for the Pro products (brand
-// "heroicons-animated"). Team is pay-what-you-want with $95.99 as its
-// minimum, so the pricing page passes the price for the chosen seats.
+// Dodo Payments static checkout links (brand "heroicons-animated"). Team is
+// pay-what-you-want with $95.99 as its minimum, so the pricing page passes the
+// price for the chosen seats. Sponsor is pay-what-you-want from $1: the
+// sponsor page passes the amount picked or typed. The tiers are monthly
+// subscriptions.
 const CHECKOUT = {
   PERSONAL: "pdt_0Ntjakv4Z9Nu6aMuywkyL",
   TEAM: "pdt_0Ntjakx7TivyRbZ4yQzEd",
+  SPONSOR: "pdt_0NtlknZCsSwGDDmhZaHKA",
+  SPONSOR_DIAMOND: "pdt_0NtmKqpyr1VrGHjwXsU7e",
+  SPONSOR_GOLD: "pdt_0NtmKqrshxb6uOO9ktCgW",
+  SPONSOR_SILVER: "pdt_0NtmKqtrrdoDE6KlLayK1",
 } as const;
 
-/** Where a Pro purchase starts; buyers land in the icon library after paying. */
-const checkoutUrl = (product: string, amount?: number) => {
-  const params = new URLSearchParams({ redirect_url: `${SITE.URL}/icons` });
+/**
+ * Where a purchase starts. Buyers land on `returnPath` after paying: the icon
+ * library for Pro, where the licence key from the URL unlocks it.
+ */
+const checkoutUrl = (
+  product: string,
+  amount?: number,
+  returnPath = "/icons"
+) => {
+  const params = new URLSearchParams({
+    redirect_url: `${SITE.URL}${returnPath}`,
+  });
   if (amount !== undefined) {
     params.set("paymentAmount", amount.toFixed(2));
   }
   return `https://checkout.dodopayments.com/buy/${product}?${params.toString()}`;
 };
+
+// Sponsorship: monthly tiers, and a one-time amount offered as presets or any
+// other from the minimum.
+const SPONSOR = {
+  PRESETS: [5, 10, 25, 50, 100, 250, 500, 1000],
+  DEFAULT: 25,
+  MIN: 1,
+  TIERS: [
+    {
+      id: "diamond",
+      name: "Diamond",
+      price: 150,
+      product: CHECKOUT.SPONSOR_DIAMOND,
+      perks: [
+        "Largest logo on the sponsors page",
+        "Largest logo on the home page",
+        "Largest logo in the README",
+        "Shoutout on X",
+        "Direct line for feedback and icon requests",
+      ],
+    },
+    {
+      id: "gold",
+      name: "Gold",
+      price: 75,
+      product: CHECKOUT.SPONSOR_GOLD,
+      perks: [
+        "Larger logo on the sponsors page",
+        "Logo on the home page",
+        "Larger logo in the README",
+        "Shoutout on X",
+      ],
+    },
+    {
+      id: "silver",
+      name: "Silver",
+      price: 25,
+      product: CHECKOUT.SPONSOR_SILVER,
+      perks: ["Logo in the README", "Listed on the sponsors page"],
+    },
+  ],
+} as const;
+
+// Vercel Web Analytics, read by /api/stats for the sponsor page.
+const VERCEL_PROJECT = {
+  ID: "prj_ebfPadE2OjgJbLaUKFXeDy5hfIid",
+  TEAM_ID: "team_1Eu3uQveMlBXY6vdEvP3yBvY",
+} as const;
 
 // What Pro holds, for the landing and pricing copy. The art itself is never
 // in this repo; these are its counts.
@@ -120,4 +184,6 @@ export {
   PRICING,
   PRO,
   SITE,
+  SPONSOR,
+  VERCEL_PROJECT,
 };

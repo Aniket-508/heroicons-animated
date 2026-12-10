@@ -1,12 +1,23 @@
 // Agent-facing Markdown: the llms.txt details block and the `.md` mirrors of
-// the home page (`<HomePage />`), the library and icon pages (`<IconPage />`)
-// and the pricing page (`<PricingPage />`), wired through
-// `agents.markdownComponents` in blume.config.ts. Imported by the config, so
+// the home page (`<HomePage />`), the library and icon pages (`<IconPage />`),
+// the pricing page (`<PricingPage />`) and the sponsor page
+// (`<SponsorPage />`), wired through `agents.markdownComponents` in
+// blume.config.ts. Imported by the config, so
 // imports stay relative (jiti does not apply the `@/` alias).
 
 import { CATEGORIES, ICONS } from "@heroicons-animated/catalog";
 
-import { FRAMEWORKS, LINK, PRICING, PRO, SITE } from "../constants";
+import {
+  CHECKOUT,
+  checkoutUrl,
+  FRAMEWORKS,
+  LINK,
+  PRICING,
+  PRO,
+  SITE,
+  SPONSOR,
+} from "../constants";
+import { CONTACT_TOPICS } from "./contact";
 import { FAQ } from "./faq";
 import { kebabToPascalCase, reactComponentName } from "./kebab-to-pascal";
 import { getSimilarIcons } from "./similar-icons";
@@ -27,8 +38,8 @@ const FAQ_MARKDOWN = FAQ.map(
 
 const PRICING_MARKDOWN = `| Plan | Price | For |
 | --- | --- | --- |
-| Free | $0, MIT | ${ICONS.length} animated outline icons, ${FRAMEWORKS.length} frameworks and plain SVG |
-| Personal | $${PRICING.PERSONAL} once | One person: ${PRO.ICONS} icons, the Pro styles, sharp corners and sound |
+| Free | $0, MIT | ${ICONS.length} Heroicons animated in outline and solid, each with its sound; ${FRAMEWORKS.length} frameworks and plain SVG |
+| Personal | $${PRICING.PERSONAL} once | One person: ${PRO.ICONS} icons with sound, the Pro styles and sharp corners |
 | Team | $${PRICING.TEAM} once | ${PRICING.TEAM_SEATS} seats, +$${PRICING.EXTRA_SEAT} per extra seat |
 
 One payment, no subscription.`;
@@ -71,7 +82,7 @@ ${SITE.NAME} is an open-source (MIT License) collection of ${ICONS.length} anima
 - Pricing: ${SITE.URL}/pricing
 - License: ${SITE.URL}/license
 - GitHub: ${LINK.GITHUB}
-- Sponsor: ${LINK.SPONSOR}
+- Sponsor: ${SITE.URL}/sponsor
 
 ## Installation
 
@@ -84,7 +95,7 @@ ${COPY_PASTE}
 ## Styles
 
 - Outline: free, animated
-- Solid: free, animated version coming soon
+- Solid: free, animated
 - Duostroke, duosolid, contrast and glass: Pro, in standard or sharp corners
 
 ## Frameworks
@@ -182,7 +193,7 @@ ${similarIcons.length > 0 ? similarIcons.map((similar) => `- [${kebabToPascalCas
 
 const pricingMarkdown = (): string => `# Pricing
 
-> The animated outline and solid icons are free and MIT licensed. Pro adds ${PRO.NEW_ICONS} new icons, duostroke, duosolid, contrast and glass styles, sharp corners and sound, for one payment.
+> The animated outline and solid icons, each with its sound, are free and MIT licensed. Pro adds ${PRO.NEW_ICONS} new icons with sound, duostroke, duosolid, contrast and glass styles, and sharp corners, for one payment.
 
 ${PRICING_MARKDOWN}
 
@@ -190,10 +201,44 @@ ${PRICING_MARKDOWN}
 
 ${FAQ_MARKDOWN}`;
 
+const sponsorMarkdown = (): string => `# Sponsor ${SITE.NAME}
+
+> Your support keeps ${SITE.NAME} free and open source. The free icons are MIT licensed for personal and commercial use, and stay that way.
+
+## Monthly tiers
+
+Billed monthly in USD until you cancel.
+
+${SPONSOR.TIERS.map((tier) => `### ${tier.name}, $${tier.price}/month\n\n${tier.perks.map((perk) => `- ${perk}`).join("\n")}\n\nCheckout: ${checkoutUrl(tier.product, undefined, `/sponsor?tier=${tier.id}`)}`).join("\n\n")}
+
+## Sponsor once
+
+Pick any amount from $${SPONSOR.MIN} at ${SITE.URL}/sponsor, or open checkout directly:
+
+${SPONSOR.PRESETS.map((amount) => `- $${amount}: ${checkoutUrl(CHECKOUT.SPONSOR, amount, "/sponsor")}`).join("\n")}
+
+## Other ways to help
+
+- Star the repo: ${LINK.GITHUB}
+- Contribute icons or fixes: ${LINK.GITHUB}/blob/main/CONTRIBUTING.md
+- Follow on X: ${LINK.X}`;
+
+const contactMarkdown = (): string => `# Contact
+
+> Questions, icon requests, Pro and licences, sponsorship, press and brand, or bug reports.
+
+Write to ${SITE.EMAIL}, or use the form at ${SITE.URL}/contact. Pick a topic with \`?topic=\`:
+
+${CONTACT_TOPICS.map((topic) => `- ${topic.label}: ${SITE.URL}/contact?topic=${topic.id}`).join("\n")}
+
+Bugs in the open-source packages can also go to GitHub: ${LINK.GITHUB}/issues`;
+
 export {
+  contactMarkdown,
   homeMarkdown,
   iconMarkdown,
   LLMS_DETAILS,
   libraryMarkdown,
   pricingMarkdown,
+  sponsorMarkdown,
 };

@@ -1,0 +1,32 @@
+---
+title: Giving every icon a sound
+type: blog
+date: 2026-12-10
+mode: center
+description: Every heroicons-animated icon has a short sound, synthesised in the browser with the Web Audio API. Here is how it works, and why no audio file ships.
+---
+
+An icon that moves can also make a sound: a bell rings, a lock clicks, a page rustles. heroicons-animated gives every icon one, free icons included, and none of them is a recording.
+
+## Synthesised, not recorded
+
+Each sound is a short list of **strikes**: when it lands, what it is made of, how loud and how high. A strike lands on a visible beat of the motion, so the sound and the movement arrive together.
+
+The material decides the recipe. There are thirteen: brass, steel, glass, ceramic, wood, plastic, paper, cloth, rubber, stone, water, air and digital.
+
+- **Struck solids** (brass, steel, glass, ceramic) ring as damped sine waves at inharmonic ratios, the way a real bell's partials do.
+- **Knocks and clicks** (wood, plastic) add a short filtered noise burst to a few quickly fading modes.
+- **Rustles and puffs** (paper, cloth, air) are filtered noise.
+- **Thumps, plips and blips** (rubber, water, digital) are a gently gliding sine.
+
+The browser renders these recipes into a buffer the moment a sound is needed, then plays it through the **Web Audio API**. Nothing is downloaded but a few lines of numbers per icon.
+
+## Kept quiet on purpose
+
+Interface sounds should be felt more than heard. Every cue stays in a mid register that small speakers reproduce well, nothing rings far above 3 kHz, and no glide moves a full semitone, so nothing reads as a laser or a riser. A gentle limiter catches pile-ups when several icons play at once, and repeated plays in a burst get softer instead of louder.
+
+The sound also follows the motion between the speakers: a layer that swings to the left pans a little to the left, never hard to one side.
+
+## Off until you turn it on
+
+Browsers only allow sound after someone has interacted with the page, and the library respects that: a sound that cannot start right away is skipped, never queued to play late. Sound is off by default in the [icon library](/icons). Turn it on to hear it, and to include it in copied code; leave it off to copy the animation alone.

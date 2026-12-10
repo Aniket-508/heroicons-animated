@@ -30,14 +30,23 @@ const FinalCta = () => (
           <span className="text-primary">feel alive.</span>
         </h2>
         <p className="text-muted-foreground mt-4 max-w-[420px] font-sans text-base">
-          {ICONS.length} animated icons, free and MIT licensed. Pick one and
-          see.
+          {ICONS.length} animated icons with sound, free and MIT licensed. Pro
+          adds every style and corner.
         </p>
         <div className="pointer-events-auto mt-8 flex flex-wrap justify-center gap-3">
           <a
             className={cn(
               buttonVariants({ size: "lg" }),
-              "group h-12 pr-5 pl-6 text-[15px] shadow-[0_8px_24px_-8px_var(--color-primary)]"
+              "h-12 px-6 text-[15px] shadow-[0_8px_24px_-8px_var(--color-primary)]"
+            )}
+            href="/pricing"
+          >
+            Get Pro
+          </a>
+          <a
+            className={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "group h-12 pr-5 pl-6 text-[15px]"
             )}
             href="/icons"
           >
@@ -46,15 +55,6 @@ const FinalCta = () => (
               aria-hidden="true"
               className="transition-transform group-hover:translate-x-0.5"
             />
-          </a>
-          <a
-            className={cn(
-              buttonVariants({ variant: "secondary", size: "lg" }),
-              "h-12 px-6 text-[15px]"
-            )}
-            href="/pricing"
-          >
-            See Pro
           </a>
         </div>
       </div>

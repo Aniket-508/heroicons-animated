@@ -40,28 +40,32 @@ type Feature = {
   text: ReactNode;
 };
 
+// Free is everything open: the Heroicons, animated in outline and solid, with
+// their sounds. Pro is everything drawn on top of that.
 const FREE: Feature[] = [
-  { icon: SparklesIcon, text: `${ICONS.length} animated outline icons` },
-  { icon: SwatchIcon, text: "Animated solid style, coming soon" },
+  {
+    icon: SparklesIcon,
+    text: `${ICONS.length} Heroicons, animated in outline and solid`,
+  },
+  { icon: SpeakerWaveIcon, text: "A sound for each of them" },
   {
     icon: CodeBracketIcon,
     text: `${FRAMEWORKS.length} frameworks and plain SVG`,
   },
   { icon: CommandLineIcon, text: "shadcn registry and CLI" },
-  { icon: ScaleIcon, text: "MIT licence" },
+  { icon: ScaleIcon, text: "MIT licence, open source" },
 ];
 
 const PERSONAL: Feature[] = [
   {
     icon: SquaresPlusIcon,
-    text: `${PRO.NEW_ICONS.toLocaleString("en-US")} new icons, drawn in Heroicons' style`,
+    text: `${PRO.NEW_ICONS.toLocaleString("en-US")} new icons in Heroicons' style, each with its sound`,
   },
   {
     icon: SwatchIcon,
     text: "Duostroke, duosolid, contrast and glass for every icon",
   },
   { icon: Square2StackIcon, text: "Standard and sharp corners" },
-  { icon: SpeakerWaveIcon, text: "A sound for every icon" },
   { icon: CubeIcon, text: "Pro registry, CLI and ZIP downloads" },
   { icon: ArrowPathIcon, text: "Every future icon, style and sound" },
   { icon: BriefcaseIcon, text: "Commercial use, client work included" },
@@ -74,6 +78,10 @@ const TEAM: Feature[] = [
   { icon: LifebuoyIcon, text: "Priority icon requests and support" },
 ];
 
+/** The row above each plan's button: one height in every plan, so the buttons line up. */
+const OPTION_ROW =
+  "bg-secondary/60 flex h-11 items-center justify-between gap-2 rounded-xl p-1 pl-4 font-sans text-sm";
+
 const Plan = ({
   name,
   description,
@@ -83,22 +91,23 @@ const Plan = ({
   features,
   featured = false,
   action,
-  extra,
+  option,
 }: {
   name: string;
   description: string;
   price: string;
   priceNote: string;
-  lead?: string;
+  lead: string;
   features: Feature[];
   featured?: boolean;
   action: ReactNode;
-  extra?: ReactNode;
+  /** The row above the button, one line tall. */
+  option: ReactNode;
 }) => (
   <Raised
     caption={
       <>
-        {lead && <p className="text-muted-foreground mb-3">{lead}</p>}
+        <p className="text-muted-foreground mb-3">{lead}</p>
         <ul className="flex flex-col gap-3">
           {features.map(({ icon: Icon, text }) => (
             <li className="flex items-start gap-3" key={String(text)}>
@@ -121,7 +130,9 @@ const Plan = ({
     )}
   >
     {featured && (
-      <Badge className="absolute -top-3 left-7 h-6 px-3">Most popular</Badge>
+      <Badge className="absolute -top-3 left-1/2 h-6 -translate-x-1/2 px-3">
+        Most popular
+      </Badge>
     )}
     <CardHeader className="px-0">
       <CardTitle className="text-lg font-normal">
@@ -139,7 +150,7 @@ const Plan = ({
         </span>
       </p>
       <div className="mt-6 flex flex-col gap-2">
-        {extra}
+        {option}
         {action}
       </div>
     </CardContent>
@@ -160,8 +171,8 @@ const PricingTable = () => {
           action={
             <a
               className={cn(
-                buttonVariants({ size: "lg" }),
-                "bg-foreground text-background hover:bg-foreground/85 h-11 w-full"
+                buttonVariants({ size: "lg", variant: "outline" }),
+                BUY
               )}
               href="/icons"
             >
@@ -170,9 +181,18 @@ const PricingTable = () => {
           }
           description="For everyone, forever."
           features={FREE}
+          lead="Everything open source:"
           name="Free"
+          option={
+            <p className={OPTION_ROW}>
+              No sign-up, no key
+              <span className="text-muted-foreground pr-3 font-mono text-xs">
+                MIT
+              </span>
+            </p>
+          }
           price="$0"
-          priceNote="MIT"
+          priceNote="forever"
         />
         <Plan
           action={
@@ -188,25 +208,30 @@ const PricingTable = () => {
           features={PERSONAL}
           lead="Everything in Free, plus:"
           name="Personal"
+          option={
+            <p className={OPTION_ROW}>
+              1 seat, every project
+              <span className="text-muted-foreground pr-3 font-mono text-xs">
+                lifetime updates
+              </span>
+            </p>
+          }
           price={formatPrice(PRICING.PERSONAL)}
           priceNote="one-time"
         />
         <Plan
           action={
             <a
-              className={cn(
-                buttonVariants({ size: "lg", variant: "outline" }),
-                BUY
-              )}
+              className={cn(buttonVariants({ size: "lg" }), BUY)}
               href={checkoutUrl(CHECKOUT.TEAM, teamPrice)}
             >
               Get Team, {seats} seats
             </a>
           }
           description={`Up to ${seats} people at one company.`}
-          extra={
-            <div className="bg-secondary/60 flex items-center justify-between rounded-xl p-1 pl-4">
-              <span className="font-sans text-sm">
+          option={
+            <div className={OPTION_ROW}>
+              <span>
                 {seats} seats
                 <span className="text-muted-foreground ml-2 font-mono text-xs">
                   +{formatPrice(PRICING.EXTRA_SEAT)} each
