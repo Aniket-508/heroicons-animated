@@ -12,8 +12,8 @@ interface GitHubRepoResponse {
 }
 
 const GithubStarsButton = () => {
-  // Shown once the count arrives.
-  const [stars, setStars] = useState<number>();
+  // Undefined while the request runs, null if it failed: a dash for both.
+  const [stars, setStars] = useState<number | null>();
 
   useEffect(() => {
     let current = true;
@@ -28,9 +28,9 @@ const GithubStarsButton = () => {
           ? (response.json() as Promise<GitHubRepoResponse>)
           : undefined
       )
-      .then((data) => current && setStars(data?.stargazers_count))
+      .then((data) => current && setStars(data?.stargazers_count ?? null))
       // Unreachable or rate-limited: the button stays, without a count.
-      .catch(() => current && setStars(undefined));
+      .catch(() => current && setStars(null));
     return () => {
       current = false;
     };
@@ -38,7 +38,7 @@ const GithubStarsButton = () => {
 
   return (
     <a
-      aria-label={`Star on GitHub${stars === undefined ? "" : ` (${stars.toLocaleString("en-US")} stars)`}`}
+      aria-label={`Star on GitHub${typeof stars === "number" ? ` (${stars.toLocaleString("en-US")} stars)` : ""}`}
       className={cn(
         buttonVariants({ variant: "outline", size: "lg" }),
         "group/github-stars px-3"
@@ -48,14 +48,16 @@ const GithubStarsButton = () => {
       target="_blank"
     >
       <GitHubLogoIcon aria-hidden="true" className="size-4" />
-      {stars !== undefined && (
-        <span
-          aria-hidden="true"
-          className="font-mono text-sm tracking-[-0.4px] tabular-nums"
-        >
-          {stars.toLocaleString("en-US")}
-        </span>
-      )}
+      {/* A dash until the count arrives (or if it can't), in a slot sized in
+          rem, not `ch`: `ch` follows the font, so the slot would change
+          width when the web font replaces the fallback. 28px holds three
+          digits. */}
+      <span
+        aria-hidden="true"
+        className="w-7 text-center font-mono text-sm tracking-[-0.4px] tabular-nums"
+      >
+        {typeof stars === "number" ? stars.toLocaleString("en-US") : "–"}
+      </span>
       <svg
         aria-hidden="true"
         className="text-neutral-400 transition-colors duration-100 group-hover/github-stars:text-[#e3b341]"

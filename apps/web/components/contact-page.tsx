@@ -113,30 +113,53 @@ const ContactPage = () => {
           panelClassName="p-7"
         >
           <form className="flex flex-col gap-5 font-sans" onSubmit={send}>
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="contact-topic">Topic</Label>
-              <Select
-                items={CONTACT_TOPICS.map(({ id, label }) => ({
-                  label,
-                  value: id,
-                }))}
-                onValueChange={(next) => next && setTopic(next as ContactTopic)}
-                value={topic}
-              >
-                <SelectTrigger
-                  className="w-full data-[size=default]:h-10"
-                  id="contact-topic"
+            {/* The icon field is always here, enabled for requests, so a
+                topic read from the URL at hydration (the footer's "Request
+                an icon") doesn't push the form down. */}
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div className="flex flex-col gap-2">
+                <Label htmlFor="contact-topic">Topic</Label>
+                <Select
+                  items={CONTACT_TOPICS.map(({ id, label }) => ({
+                    label,
+                    value: id,
+                  }))}
+                  onValueChange={(next) =>
+                    next && setTopic(next as ContactTopic)
+                  }
+                  value={topic}
                 >
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {CONTACT_TOPICS.map(({ id, label }) => (
-                    <SelectItem key={id} value={id}>
-                      {label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                  <SelectTrigger
+                    className="w-full data-[size=default]:h-10"
+                    id="contact-topic"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {CONTACT_TOPICS.map(({ id, label }) => (
+                      <SelectItem key={id} value={id}>
+                        {label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="flex flex-col gap-2">
+                <Label htmlFor="contact-icon">Icon</Label>
+                <Input
+                  className="h-10"
+                  disabled={topic !== "request"}
+                  id="contact-icon"
+                  onChange={(event) => setIcon(event.target.value)}
+                  placeholder={
+                    topic === "request"
+                      ? "For example: rocket-launch"
+                      : "For icon requests"
+                  }
+                  required={topic === "request"}
+                  value={icon}
+                />
+              </div>
             </div>
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="flex flex-col gap-2">
@@ -161,19 +184,6 @@ const ContactPage = () => {
                 />
               </div>
             </div>
-            {topic === "request" && (
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="contact-icon">Icon</Label>
-                <Input
-                  className="h-10"
-                  id="contact-icon"
-                  onChange={(event) => setIcon(event.target.value)}
-                  placeholder="For example: shopping-basket, rocket-launch"
-                  required
-                  value={icon}
-                />
-              </div>
-            )}
             <div className="flex flex-col gap-2">
               <Label htmlFor="contact-message">Message</Label>
               <Textarea

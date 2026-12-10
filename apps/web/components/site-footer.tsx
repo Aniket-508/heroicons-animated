@@ -2,9 +2,8 @@ import { GitHubLogoIcon } from "@radix-ui/react-icons";
 
 import { Logo } from "@/components/logo";
 import { buttonVariants } from "@/components/ui/button";
-import { Digits } from "@/components/ui/digits";
 import { Separator } from "@/components/ui/separator";
-import { LINK, PRO, SITE } from "@/constants";
+import { LINK, SITE } from "@/constants";
 import { cn } from "@/lib/utils";
 
 const GROUPS = [
@@ -74,18 +73,18 @@ const SiteFooter = () => (
     <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6">
       <div className="grid gap-12 lg:grid-cols-[1fr_auto]">
         <div className="max-w-[320px]">
+          {/* The mark and name exactly as the header draws them. */}
           <a
-            className="flex items-center gap-2 font-sans text-lg font-semibold tracking-[-0.02em]"
+            aria-label="Heroicons Animated - Home"
+            className="focus-visible:outline-primary flex w-fit items-center gap-2 font-sans text-lg focus-visible:outline-1 focus-visible:outline-offset-4"
             href="/"
           >
-            <Logo className="text-primary w-7" />
+            <Logo className="text-primary w-8" />
             {SITE.NAME}
           </a>
-          <p className="text-muted-foreground mt-4 font-sans text-sm/relaxed">
-            <Digits>{PRO.ICONS.toLocaleString("en-US")}</Digits> Heroicons-style
-            icons, animated by hand with Motion. The Heroicons are free and MIT
-            licensed, in outline and solid, with sound; Pro adds every style and
-            corner.
+          <p className="text-muted-foreground mt-3 font-sans text-sm">
+            Heroicons and an extended set in their style, animated by hand, with
+            sound.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-4 sm:gap-16">
@@ -151,6 +150,9 @@ const SiteFooter = () => (
     <div className="mx-auto w-full max-w-[1600px]">
       <img
         alt=""
+        // Blume zooms images inside `.prose` on click, adding a class the
+        // server render doesn't have; this one is decoration.
+        data-no-zoom=""
         className="pointer-events-none block h-auto w-full select-none"
         decoding="async"
         draggable={false}

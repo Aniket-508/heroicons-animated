@@ -17,7 +17,6 @@ import {
   SwatchIcon,
   UserGroupIcon,
 } from "@heroicons/react/24/outline";
-import NumberFlow from "@number-flow/react";
 import { useEffect, useRef, useState } from "react";
 import type { ComponentType, ReactNode } from "react";
 
@@ -29,6 +28,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { NumberFlow } from "@/components/ui/number-flow";
 import { Raised } from "@/components/ui/raised";
 import { CHECKOUT, checkoutUrl, FRAMEWORKS, PRICING, PRO } from "@/constants";
 import { cn } from "@/lib/utils";
@@ -63,10 +63,15 @@ const PlanPrice = ({ value }: { value: number }) => {
   }, []);
 
   return (
-    // A block of its own, so the observer has a box to see.
-    <span className="inline-block" ref={ref}>
+    // A block of its own, so the observer has a box to see, as wide as the
+    // final price from the start: "/ month" beside it stays put as the
+    // digits count up from $0.
+    <span
+      className="inline-block font-mono text-[40px] leading-none tracking-[-0.04em] tabular-nums"
+      ref={ref}
+      style={{ minWidth: `${formatPrice(value).length}ch` }}
+    >
       <NumberFlow
-        className="font-mono text-[40px] leading-none tracking-[-0.04em] tabular-nums"
         format={{
           currency: "USD",
           maximumFractionDigits: 2,

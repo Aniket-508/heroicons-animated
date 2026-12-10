@@ -70,8 +70,12 @@ const Toaster = ({ ...props }: ToasterProps) => {
         classNames: {
           actionButton:
             "!bg-primary !text-primary-foreground hover:!bg-primary/85 !ml-3 !h-7 !rounded-lg !px-3 !text-[13px] !font-medium",
+          // One line: a long name ("Copied arrow-left-start-on-rectangle
+          // as React Native TS") truncates instead of overflowing the toast.
+          content: "min-w-0",
           description: "!text-muted-foreground",
-          title: "!font-medium whitespace-nowrap",
+          icon: "shrink-0",
+          title: "!font-medium truncate",
           toast: "font-sans",
         },
       }}

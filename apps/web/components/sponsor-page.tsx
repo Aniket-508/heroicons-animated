@@ -3,7 +3,6 @@ import {
   CheckIcon,
   CodeBracketIcon,
   DocumentTextIcon,
-  HeartIcon,
   HomeIcon,
   ListBulletIcon,
   MegaphoneIcon,
@@ -11,8 +10,7 @@ import {
   ShareIcon,
   StarIcon,
 } from "@heroicons/react/24/outline";
-import { HeartIcon as SolidHeartIcon } from "@heroicons/react/24/solid";
-import NumberFlow from "@number-flow/react";
+import { HeartIcon } from "@heroicons/react/24/solid";
 import type { Format } from "@number-flow/react";
 import { useEffect, useState } from "react";
 import type { ComponentType } from "react";
@@ -25,6 +23,7 @@ import {
 } from "@/components/pricing-table";
 import { SiteFooter } from "@/components/site-footer";
 import { buttonVariants } from "@/components/ui/button";
+import { NumberFlow } from "@/components/ui/number-flow";
 import { Raised } from "@/components/ui/raised";
 import { Skeleton } from "@/components/ui/skeleton";
 import { checkoutUrl, LINK, PRO, SITE, SPONSOR } from "@/constants";
@@ -137,7 +136,7 @@ const SponsorRow = ({ tier, size }: { tier: string; size: string }) => (
         Be the first {tier} sponsor
       </span>
       <span className="col-start-1 row-start-1 flex items-center gap-2 opacity-0 transition-opacity group-hover:opacity-100">
-        <SolidHeartIcon aria-hidden="true" className="text-primary size-4" />
+        <HeartIcon aria-hidden="true" className="text-primary size-4" />
         Take this spot
       </span>
     </a>
@@ -201,18 +200,26 @@ const SponsorPage = () => {
               free.
             </span>
           </h1>
+          {/* Back from checkout, the thanks takes the subtitle's place at
+              about its length, so nothing below moves when it appears. */}
           <p className="text-muted-foreground mt-5 font-sans text-[17px] leading-relaxed">
-            Your support keeps {SITE.NAME} free and open source for developers
-            everywhere: new icons, new platforms, and the upkeep in between.
+            {thanked ? (
+              <>
+                <span className="text-primary">
+                  Thank you for sponsoring {SITE.NAME}.
+                </span>{" "}
+                Reply to your receipt with your logo, name and link, and it goes
+                up where your tier says.
+              </>
+            ) : (
+              <>
+                Your support keeps {SITE.NAME} free and open source for
+                developers everywhere: new icons, new platforms, and the upkeep
+                in between.
+              </>
+            )}
           </p>
         </div>
-
-        {thanked && (
-          <p className="bg-primary/10 text-primary mx-auto mb-10 flex max-w-[520px] items-center justify-center gap-2 rounded-xl px-4 py-3 font-sans text-sm">
-            <HeartIcon aria-hidden="true" className="size-4 shrink-0" />
-            Thank you for sponsoring {SITE.NAME}.
-          </p>
-        )}
 
         <Raised
           caption={
@@ -232,15 +239,19 @@ const SponsorPage = () => {
                 className="bg-card shadow-raised flex flex-col gap-2 rounded-2xl p-6"
                 key={label}
               >
-                {value === undefined && <Skeleton className="h-[30px] w-20" />}
-                {value === null && (
-                  <span className="text-muted-foreground font-mono text-[30px] leading-none">
-                    –
-                  </span>
-                )}
-                {typeof value === "number" && (
-                  <StatNumber live={live} value={value} />
-                )}
+                {/* One fixed-height slot for the skeleton, dash and number,
+                    so the card keeps its height as the count arrives. */}
+                <div className="flex h-9 items-center">
+                  {value === undefined && <Skeleton className="h-7 w-20" />}
+                  {value === null && (
+                    <span className="text-muted-foreground font-mono text-[30px] leading-none">
+                      –
+                    </span>
+                  )}
+                  {typeof value === "number" && (
+                    <StatNumber live={live} value={value} />
+                  )}
+                </div>
                 <span className="text-muted-foreground font-sans text-sm">
                   {label}
                 </span>

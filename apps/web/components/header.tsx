@@ -45,9 +45,11 @@ const toggleDocsNav = () => {
 const closeDocsNav = () => document.documentElement.removeAttribute(NAV_OPEN);
 
 // The header persists across client-router navigations, so it follows the
-// route itself instead of reading it once.
-const usePathname = () => {
-  const [pathname, setPathname] = useState("");
+// route itself instead of reading it once. It starts from the path the
+// server rendered, so the docs menu button and the current link are there
+// from the first paint instead of appearing at hydration.
+const usePathname = (initial: string) => {
+  const [pathname, setPathname] = useState(initial);
 
   useEffect(() => {
     const update = () => setPathname(window.location.pathname);
@@ -72,8 +74,8 @@ const useCloseDocsNav = () => {
   }, []);
 };
 
-const Header = () => {
-  const pathname = usePathname();
+const Header = ({ pathname: initial = "" }: { pathname?: string }) => {
+  const pathname = usePathname(initial);
   const inDocs = pathname.startsWith("/docs");
   useCloseDocsNav();
 

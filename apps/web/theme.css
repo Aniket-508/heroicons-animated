@@ -177,6 +177,12 @@
     scrollbar-color: var(--color-neutral-700) transparent;
   }
 
+  /* Always keep the scrollbar's room, so the page doesn't shift sideways
+     when it starts to scroll, or when a dialog locks scrolling. */
+  html {
+    scrollbar-gutter: stable;
+  }
+
   body {
     @apply bg-background text-foreground;
     overscroll-behavior: none;

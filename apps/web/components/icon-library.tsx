@@ -506,7 +506,8 @@ const IconLibrary = ({ initialName }: IconLibraryProps) => {
                   )}
                 </ToggleGroup>
                 <p className="text-muted-foreground font-mono text-xs">
-                  <Digits>{results.length}</Digits> icons · {activeLabel}
+                  <Digits>{results.length}</Digits>{" "}
+                  {results.length === 1 ? "icon" : "icons"} · {activeLabel}
                 </p>
               </div>
             </div>
