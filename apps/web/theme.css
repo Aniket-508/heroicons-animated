@@ -1,6 +1,8 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+@custom-variant dark (&:is(.dark *));
+
 /* The Pro library pulled by scripts/pull-pro.mjs is gitignored, which
    Tailwind's source detection skips: scan it explicitly. */
 @source "./pro";
@@ -38,6 +40,8 @@
   --shadow-edge: var(--elevation-edge);
   --shadow-raised: var(--elevation-raised);
   --shadow-floating: var(--elevation-floating);
+  --color-shell-fg-muted: var(--shell-fg-muted);
+  --color-shell-fg-faint: var(--shell-fg-faint);
 }
 
 :root {
@@ -81,6 +85,10 @@
     0 12px 32px -16px rgb(0 0 0 / 0.15);
 
   --header-height: 64px;
+
+  --shell-fg-muted: #333333;
+
+  --shell-fg-faint: #6d6d6d;
 }
 
 :root[data-theme="dark"] {
@@ -269,4 +277,104 @@
   color: var(--foreground);
   font-size: 1rem;
   line-height: 1.5;
+}
+
+.dark {
+  --shell-fg-muted: #d4d4d4;
+  --shell-fg-faint: #8e8e8e;
+}
+.sound-slash {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.02;
+  --slash-ms: 200ms;
+  transition: stroke-dashoffset var(--slash-ms) var(--ease-out);
+}
+[data-muted="true"] .sound-slash {
+  stroke-dashoffset: 0;
+  --slash-ms: 260ms;
+}
+.sound-wave {
+  transform-box: view-box;
+  transform-origin: 11px 12px;
+  transition:
+    opacity 130ms var(--ease-out) var(--wave-delay),
+    transform 130ms var(--ease-out) var(--wave-delay),
+    filter 130ms var(--ease-out) var(--wave-delay);
+}
+[data-muted="true"] .sound-wave {
+  opacity: 0;
+  transform: scale(0.25);
+  filter: blur(1px);
+}
+.sound-wave-inner {
+  --wave-delay: 45ms;
+}
+.sound-wave-outer {
+  --wave-delay: 20ms;
+}
+[data-muted="true"] .sound-wave-inner {
+  --wave-delay: 50ms;
+}
+[data-muted="true"] .sound-wave-outer {
+  --wave-delay: 75ms;
+}
+.sound-speaker {
+  --speaker-ms: 220ms;
+  --speaker-delay: 0ms;
+  transition: transform var(--speaker-ms) var(--ease-out) var(--speaker-delay);
+}
+[data-muted="true"] .sound-speaker {
+  transform: translateX(5.5px);
+  --speaker-ms: 260ms;
+  --speaker-delay: 80ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sound-slash,
+  .sound-wave,
+  .sound-speaker {
+    transition: none;
+  }
+}
+
+/* Toasts (components/ui/sonner.tsx): one short line, centred on the page,
+   as wide as its message. `translate` and `scale` compose with the transform
+   Sonner animates, so neither fights its enter and stack motion. */
+[data-sonner-toaster][data-x-position="center"]
+  [data-sonner-toast][data-styled="true"] {
+  left: 50%;
+  width: max-content;
+  max-width: var(--width);
+  translate: -50% 0;
+}
+[data-sonner-toast][data-styled="true"] {
+  gap: 10px;
+  padding: 10px 12px 10px 14px;
+  font-size: 14px;
+}
+[data-sonner-toast][data-styled="true"] [data-icon] {
+  width: 20px;
+  height: 20px;
+}
+.toast-bump-a {
+  animation: toast-bump 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.toast-bump-b {
+  animation: toast-bump-again 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes toast-bump {
+  50% {
+    scale: 1.06;
+  }
+}
+@keyframes toast-bump-again {
+  50% {
+    scale: 1.06;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast-bump-a,
+  .toast-bump-b {
+    animation: none;
+  }
 }

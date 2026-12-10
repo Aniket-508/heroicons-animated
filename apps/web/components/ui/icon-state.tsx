@@ -3,8 +3,10 @@ import {
   CheckIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { useEffect, useState } from "react";
+
+import { IconSwap, IconSwapItem } from "@/components/ui/icon-swap";
 
 const DEFAULT_LOADING_DELAY = 150;
 
@@ -39,11 +41,11 @@ const IconState = ({ children, status = "idle" }: IconStateProps) => {
     }
 
     if (status === "done") {
-      return <CheckIcon aria-hidden="true" className="text-green-600" />;
+      return <CheckIcon aria-hidden="true" />;
     }
 
     if (status === "error") {
-      return <XMarkIcon aria-hidden="true" className="text-red-500" />;
+      return <XMarkIcon aria-hidden="true" />;
     }
 
     return children;
@@ -51,27 +53,18 @@ const IconState = ({ children, status = "idle" }: IconStateProps) => {
 
   const key = status === "loading" && !showLoading ? "idle" : status;
 
+  // The done and error marks take the button's text colour: white on a
+  // primary button, where green or red would clash.
   return (
-    <AnimatePresence initial={false} mode="popLayout">
-      <motion.span
-        animate="animate"
+    <IconSwap>
+      <IconSwapItem
+        as={motion.span}
         className="flex items-center justify-center [&>svg]:size-4 [&>svg]:shrink-0"
-        exit="exit"
-        initial="initial"
         key={key}
-        transition={{
-          duration: 0.1,
-          ease: "easeOut",
-        }}
-        variants={{
-          initial: { opacity: 0, scale: 0.6, filter: "blur(3px)" },
-          animate: { opacity: 1, scale: 1, filter: "blur(0px)" },
-          exit: { opacity: 0, scale: 0.6, filter: "blur(3px)" },
-        }}
       >
         {renderIcon()}
-      </motion.span>
-    </AnimatePresence>
+      </IconSwapItem>
+    </IconSwap>
   );
 };
 

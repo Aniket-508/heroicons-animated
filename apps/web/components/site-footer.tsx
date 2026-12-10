@@ -2,6 +2,7 @@ import { GitHubLogoIcon } from "@radix-ui/react-icons";
 
 import { Logo } from "@/components/logo";
 import { buttonVariants } from "@/components/ui/button";
+import { Digits } from "@/components/ui/digits";
 import { Separator } from "@/components/ui/separator";
 import { LINK, PRO, SITE } from "@/constants";
 import { cn } from "@/lib/utils";
@@ -32,7 +33,7 @@ const GROUPS = [
       { href: "/contact", label: "Contact" },
       { href: "/sponsor", label: "Sponsor" },
     ],
-    title: "More",
+    title: "Company",
   },
   {
     links: [
@@ -64,7 +65,7 @@ const XLogoIcon = ({ className }: { className?: string }) => (
 
 const SOCIALS = [
   { href: LINK.GITHUB, icon: GitHubLogoIcon, label: "GitHub" },
-  { href: LINK.X, icon: XLogoIcon, label: "X" },
+  { href: LINK.TWITTER, icon: XLogoIcon, label: "X" },
 ];
 
 /** Laid out after Pikaicons' footer: what it is, where to go, and the mark. */
@@ -81,9 +82,10 @@ const SiteFooter = () => (
             {SITE.NAME}
           </a>
           <p className="text-muted-foreground mt-4 font-sans text-sm/relaxed">
-            {PRO.ICONS.toLocaleString("en-US")} Heroicons-style icons, animated
-            by hand with Motion. The Heroicons are free and MIT licensed, in
-            outline and solid, with sound; Pro adds every style and corner.
+            <Digits>{PRO.ICONS.toLocaleString("en-US")}</Digits> Heroicons-style
+            icons, animated by hand with Motion. The Heroicons are free and MIT
+            licensed, in outline and solid, with sound; Pro adds every style and
+            corner.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-4 sm:gap-16">
@@ -112,7 +114,7 @@ const SiteFooter = () => (
         </div>
       </div>
       <Separator className="mt-16" />
-      <div className="flex flex-wrap items-center justify-between gap-4 py-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 pt-6">
         <p className="text-muted-foreground font-sans text-sm">
           © {YEAR} {SITE.NAME}. Built by{" "}
           <a
@@ -145,18 +147,18 @@ const SiteFooter = () => (
         </ul>
       </div>
     </div>
-    {/* The mark and the wordmark together span the footer's width, fading
-        out toward the page's edge. */}
-    <div className="[container-type:inline-size] mx-auto w-full max-w-[1600px] px-4 sm:px-6">
-      <div
-        aria-hidden="true"
-        className="mt-4 -mb-[0.24em] flex flex-nowrap items-end justify-between gap-[0.04em] [mask-image:linear-gradient(to_bottom,black_35%,transparent_95%)] text-[20.1cqw] leading-none whitespace-nowrap text-neutral-200 select-none dark:text-white/[0.06]"
-      >
-        <Logo className="mb-[0.16em] h-[0.78em] w-auto shrink-0" type="tone" />
-        <span className="shrink-0 font-sans font-semibold tracking-[-0.06em]">
-          heroicons
-        </span>
-      </div>
+    {/* The shield mascots at their print workshop, along the foot of the page. */}
+    <div className="mx-auto w-full max-w-[1600px]">
+      <img
+        alt=""
+        className="pointer-events-none block h-auto w-full select-none"
+        decoding="async"
+        draggable={false}
+        height={523}
+        loading="lazy"
+        src="/footer-illustration.png"
+        width={1568}
+      />
     </div>
   </footer>
 );

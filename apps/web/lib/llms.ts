@@ -8,7 +8,6 @@
 import { CATEGORIES, ICONS } from "@heroicons-animated/catalog";
 
 import {
-  CHECKOUT,
   checkoutUrl,
   FRAMEWORKS,
   LINK,
@@ -211,17 +210,11 @@ Billed monthly in USD until you cancel.
 
 ${SPONSOR.TIERS.map((tier) => `### ${tier.name}, $${tier.price}/month\n\n${tier.perks.map((perk) => `- ${perk}`).join("\n")}\n\nCheckout: ${checkoutUrl(tier.product, undefined, `/sponsor?tier=${tier.id}`)}`).join("\n\n")}
 
-## Sponsor once
-
-Pick any amount from $${SPONSOR.MIN} at ${SITE.URL}/sponsor, or open checkout directly:
-
-${SPONSOR.PRESETS.map((amount) => `- $${amount}: ${checkoutUrl(CHECKOUT.SPONSOR, amount, "/sponsor")}`).join("\n")}
-
 ## Other ways to help
 
 - Star the repo: ${LINK.GITHUB}
 - Contribute icons or fixes: ${LINK.GITHUB}/blob/main/CONTRIBUTING.md
-- Follow on X: ${LINK.X}`;
+- Follow on X: ${LINK.TWITTER}`;
 
 const contactMarkdown = (): string => `# Contact
 

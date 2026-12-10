@@ -3,6 +3,7 @@ import type { ComponentType } from "react";
 
 import { IconLibrary } from "@/components/icon-library";
 import { JsonLd } from "@/components/json-ld";
+import { SiteFooter } from "@/components/site-footer";
 import { LINK, SITE } from "@/constants";
 import { kebabToPascalCase } from "@/lib/kebab-to-pascal";
 
@@ -52,6 +53,8 @@ const IconPage = ({ name, category }: Props) => {
       ) : (
         <IconLibrary initialName={icon?.name} />
       )}
+      {/* Under the library, which fills the viewport from `lg`: scroll past it. */}
+      <SiteFooter />
     </div>
   );
 };

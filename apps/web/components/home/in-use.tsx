@@ -179,18 +179,12 @@ const Checkout = () => (
 const InUse = () => (
   <section className="view-container py-24">
     <div className="mb-12 max-w-[560px]">
-      <p className="text-primary font-mono text-xs tracking-wider uppercase">
-        In use
-      </p>
-      <h2 className="mt-3 font-sans text-[32px] leading-tight font-semibold tracking-[-0.035em] sm:text-[40px]">
+      <h2 className="font-sans text-[32px] leading-tight font-semibold tracking-[-0.035em] sm:text-[40px]">
         Right at home{" "}
         <span className="text-neutral-400 dark:text-neutral-500">
           in your product.
         </span>
       </h2>
-      <p className="text-muted-foreground mt-3 font-sans">
-        Hover the mock-ups: every icon moves the way it would in your app.
-      </p>
     </div>
     <div className="grid gap-3 md:grid-cols-3">
       <Mockup

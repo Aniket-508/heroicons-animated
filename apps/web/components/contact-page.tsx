@@ -32,6 +32,7 @@ const LABEL: Record<ContactTopic, string> = Object.fromEntries(
 const PLACEHOLDER: Record<ContactTopic, string> = {
   brand: "Who you are, where it will appear, and what you need.",
   bug: "What you did, what you expected, and what happened instead.",
+  feedback: "What works, what doesn't, and what you'd change.",
   general: "How can we help?",
   pro: "Your question about Pro, a licence or a key.",
   request: "What the icon shows and where you'd use it.",
@@ -82,10 +83,7 @@ const ContactPage = () => {
     <div className="not-prose" data-site-page>
       <section className="view-container pt-16 pb-16 sm:pt-24">
         <div className="mx-auto mb-12 flex max-w-[640px] flex-col items-center text-center">
-          <p className="text-primary font-mono text-xs tracking-wider uppercase">
-            Contact
-          </p>
-          <h1 className="mt-3 font-sans text-[40px] leading-[1.05] font-semibold tracking-[-0.04em] sm:text-[56px]">
+          <h1 className="font-sans text-[40px] leading-[1.05] font-semibold tracking-[-0.04em] sm:text-[56px]">
             Get in touch.
             <span className="text-neutral-400 dark:text-neutral-500">
               {" "}
@@ -125,7 +123,10 @@ const ContactPage = () => {
                 onValueChange={(next) => next && setTopic(next as ContactTopic)}
                 value={topic}
               >
-                <SelectTrigger className="h-10 w-full" id="contact-topic">
+                <SelectTrigger
+                  className="w-full data-[size=default]:h-10"
+                  id="contact-topic"
+                >
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -209,7 +210,7 @@ const ContactPage = () => {
           </a>
           <a
             className="bg-card shadow-edge hover:bg-muted flex flex-col gap-2 rounded-2xl p-5 font-sans transition-colors"
-            href={LINK.X}
+            href={LINK.TWITTER}
             rel="noopener noreferrer"
             target="_blank"
           >
@@ -219,7 +220,7 @@ const ContactPage = () => {
             />
             <span className="text-sm font-medium">Message us on X</span>
             <span className="text-muted-foreground text-sm">
-              News, previews and quick questions at @heroiconsanim.
+              News, previews and quick questions at {SITE.AUTHOR.TWITTER}.
             </span>
           </a>
         </div>

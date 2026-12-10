@@ -4,6 +4,7 @@ import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { HoverIcon } from "@/components/home/hover-icon";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Digits } from "@/components/ui/digits";
 import { cn } from "@/lib/utils";
 
 const WALL = ICONS.filter((_, index) => index % 4 === 1).slice(0, 72);
@@ -30,14 +31,14 @@ const FinalCta = () => (
           <span className="text-primary">feel alive.</span>
         </h2>
         <p className="text-muted-foreground mt-4 max-w-[420px] font-sans text-base">
-          {ICONS.length} animated icons with sound, free and MIT licensed. Pro
-          adds every style and corner.
+          <Digits>{ICONS.length}</Digits> animated icons with sound, free and
+          MIT licensed. Pro adds every style and corner.
         </p>
         <div className="pointer-events-auto mt-8 flex flex-wrap justify-center gap-3">
           <a
             className={cn(
               buttonVariants({ size: "lg" }),
-              "h-12 px-6 text-[15px] shadow-[0_8px_24px_-8px_var(--color-primary)]"
+              "h-12 px-6 text-[15px]"
             )}
             href="/pricing"
           >

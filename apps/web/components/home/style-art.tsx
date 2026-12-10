@@ -65,7 +65,7 @@ const FreeStyleMatrix = () => {
           {FREE_STYLES.map((style, row) => (
             <div className="contents" key={style}>
               <div
-                className="text-muted-foreground col-start-1 flex h-14 items-center font-mono text-[11px]"
+                className="text-muted-foreground col-start-1 flex h-14 items-center font-mono text-[11px] capitalize"
                 style={{ gridRowStart: row + 1 }}
               >
                 {style}
@@ -108,7 +108,9 @@ const FreeStyleMatrix = () => {
         </div>
       </Card>
       <div className="text-muted-foreground flex items-center justify-between gap-4 px-4 pt-2.5 pb-1.5 font-mono text-[11px]">
-        <span className="text-foreground shrink-0">{MATRIX[active]}</span>
+        <span className="text-foreground shrink-0 capitalize">
+          {MATRIX[active]?.replaceAll("-", " ")}
+        </span>
         <span className="truncate">
           <span className="text-primary">{ICONS.length}</span> free icons
         </span>
@@ -145,7 +147,7 @@ const FreeCornerPair = () => (
             shape
           )}
         />
-        <span className="text-muted-foreground font-mono text-[11px]">
+        <span className="text-muted-foreground font-mono text-[11px] capitalize">
           {label}
         </span>
       </div>

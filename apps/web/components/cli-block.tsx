@@ -29,9 +29,7 @@ const CliBlock = ({ name, className }: CliBlockProps) => {
       await navigator.clipboard.writeText(getCLICommand(packageManager, name));
       setState("done");
     } catch {
-      toast.error("Failed to copy to clipboard", {
-        description: "Please check your browser permissions.",
-      });
+      toast.error("Couldn't copy to the clipboard");
       setState("error");
     }
     setTimeout(() => setState("idle"), 2000);

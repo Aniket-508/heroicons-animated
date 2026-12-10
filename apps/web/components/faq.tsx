@@ -19,10 +19,7 @@ const Faq = () => {
     <section className="view-container py-24">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,360px)_1fr] lg:gap-16">
         <div>
-          <p className="text-primary font-mono text-xs tracking-wider uppercase">
-            FAQ
-          </p>
-          <h2 className="mt-3 font-sans text-[32px] leading-tight font-semibold tracking-[-0.035em] sm:text-[40px]">
+          <h2 className="font-sans text-[32px] leading-tight font-semibold tracking-[-0.035em] sm:text-[40px]">
             Questions
           </h2>
           <p className="text-muted-foreground mt-3 font-sans">

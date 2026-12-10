@@ -1,51 +1,50 @@
-import { CATEGORIES, ICONS } from "@heroicons-animated/catalog";
+import { ICONS } from "@heroicons-animated/catalog";
 import { SpeakerWaveIcon } from "@heroicons/react/24/outline";
 import type { ReactNode } from "react";
 
+import { FrameworkLogo } from "@/components/framework-logo";
+import type { FrameworkMark } from "@/components/framework-logo";
 import { StyleGlyph } from "@/components/home/glyph";
 import { HoverIcon } from "@/components/home/hover-icon";
 import { CornerPair, StyleStack } from "@/components/home/style-art";
 import { Badge } from "@/components/ui/badge";
 import { CardDescription, CardTitle } from "@/components/ui/card";
+import { Digits } from "@/components/ui/digits";
 import { Raised } from "@/components/ui/raised";
 import { FRAMEWORKS, PRO, SITE } from "@/constants";
 import { FORMATS } from "@/lib/formats";
+import type { FormatId } from "@/lib/formats";
 import { cn } from "@/lib/utils";
 
+/** A feature: its visual centred in the panel, its title and line left-aligned below. */
 const Tile = ({
   title,
   body,
   visual,
   className,
-  pro = false,
 }: {
-  title: string;
+  title: ReactNode;
   body: ReactNode;
   visual: ReactNode;
   className?: string;
-  pro?: boolean;
 }) => (
   <Raised
     caption={
       <div>
-        <CardTitle className="flex items-center gap-2 font-normal">
+        <CardTitle className="font-normal">
           <h3>{title}</h3>
-          {pro && (
-            <Badge className="bg-primary/10 text-primary" variant="secondary">
-              Pro
-            </Badge>
-          )}
         </CardTitle>
         <CardDescription className="mt-1.5 text-sm/relaxed">
           {body}
         </CardDescription>
       </div>
     }
-    captionClassName="text-foreground block px-5 pt-4 pb-3.5 font-sans text-sm"
+    captionClassName="text-foreground block flex-1 px-5 pt-4 pb-3.5 font-sans text-sm"
     className={className}
-    panelClassName="overflow-hidden"
+    // A fixed height, so every panel in a row matches whatever its caption.
+    panelClassName="h-[220px] flex-none overflow-hidden"
   >
-    <div className="relative flex min-h-[200px] flex-1 items-center justify-center overflow-hidden">
+    <div className="relative flex h-full items-center justify-center overflow-hidden">
       {visual}
     </div>
   </Raised>
@@ -157,11 +156,40 @@ const CodeChips = () => (
   </div>
 );
 
+/** Each format's mark, as the library's format picker shows it. */
+const FORMAT_MARK: Record<FormatId, FrameworkMark> = {
+  angular: "angular",
+  astro: "astro",
+  hono: "hono",
+  preact: "preact",
+  react: "react",
+  "react-native": "react",
+  solid: "solid",
+  svelte: "svelte",
+  svg: "svg",
+  vanilla: "javascript",
+  vue: "vue",
+};
+
+/** Formats Pro also copies in TypeScript: with them, the 15 ways. */
+const TYPESCRIPT: Partial<Record<FormatId, true>> = {
+  preact: true,
+  react: true,
+  "react-native": true,
+  solid: true,
+};
+
 const FormatCloud = () => (
-  <div className="flex max-w-[300px] flex-wrap justify-center gap-1.5 px-6 pt-6">
+  <div className="flex max-w-[340px] flex-wrap justify-center gap-1.5 px-6">
     {FORMATS.map((format) => (
-      <Badge className="font-mono" key={format.id} variant="secondary">
+      <Badge className="h-6 gap-1.5 px-2" key={format.id} variant="secondary">
+        <FrameworkLogo className="size-3.5" mark={FORMAT_MARK[format.id]} />
         {format.label}
+        {TYPESCRIPT[format.id] && (
+          <span className="text-muted-foreground font-mono text-[10px]">
+            +TS
+          </span>
+        )}
       </Badge>
     ))}
   </div>
@@ -170,10 +198,7 @@ const FormatCloud = () => (
 const Bento = () => (
   <section className="view-container py-24">
     <div className="mb-12 max-w-[560px]">
-      <p className="text-primary font-mono text-xs tracking-wider uppercase">
-        What you get
-      </p>
-      <h2 className="mt-3 font-sans text-[32px] leading-tight font-semibold tracking-[-0.035em] sm:text-[40px]">
+      <h2 className="font-sans text-[32px] leading-tight font-semibold tracking-[-0.035em] sm:text-[40px]">
         Small icons.{" "}
         <span className="text-neutral-400 dark:text-neutral-500">
           Lots of care.
@@ -182,14 +207,23 @@ const Bento = () => (
     </div>
     <div className="grid gap-3 md:grid-cols-3">
       <Tile
-        body={`${ICONS.length} Heroicons free across ${CATEGORIES.length} categories, and ${PRO.NEW_ICONS.toLocaleString("en-US")} more drawn in their style with Pro. Hover any of them.`}
+        body="Every icon moves its own way, drawn by hand. Hover any of them."
         className="md:col-span-2"
-        title={`${PRO.ICONS.toLocaleString("en-US")} icons, all animated`}
+        title={
+          <>
+            <Digits>{PRO.ICONS.toLocaleString("en-US")}</Digits> icons, all
+            animated
+          </>
+        }
         visual={<IconWall />}
       />
       <Tile
-        body={`Outline and solid are free. ${PRO.STYLES.slice(2, -1).join(", ")} and ${PRO.STYLES.at(-1)} come with Pro.`}
-        title={`${PRO.STYLES.length} styles`}
+        body="Outline, solid, duostroke, duosolid, contrast and glass, all from one drawing."
+        title={
+          <>
+            <Digits>{PRO.STYLES.length}</Digits> styles
+          </>
+        }
         visual={<StyleStack />}
       />
       <Tile
@@ -199,13 +233,11 @@ const Bento = () => (
       />
       <Tile
         body="Every icon in Heroicons' rounded corners, or redrawn with sharp ones."
-        pro
         title="Standard or sharp"
         visual={<CornerPair />}
       />
       <Tile
         body="A short, quiet sound for every icon, off until you turn it on."
-        pro
         title="Sound design"
         visual={<SoundWave />}
       />
@@ -217,7 +249,11 @@ const Bento = () => (
       />
       <Tile
         body="Copy the SVG or a component for your framework, in JavaScript or TypeScript, straight from the library."
-        title={`${PRO.FORMATS} ways to copy`}
+        title={
+          <>
+            <Digits>{PRO.FORMATS}</Digits> ways to copy
+          </>
+        }
         visual={<FormatCloud />}
       />
     </div>

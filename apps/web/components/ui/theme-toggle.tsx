@@ -1,132 +1,131 @@
-import { MoonIcon, SunIcon } from "@heroicons-animated/react";
-import type { MoonIconHandle, SunIconHandle } from "@heroicons-animated/react";
-import { AnimatePresence, motion } from "motion/react";
-import { useRef, useSyncExternalStore } from "react";
+import {
+  ComputerDesktopIcon,
+  MoonIcon,
+  SunIcon,
+} from "@heroicons/react/24/outline";
+import { useEffect, useSyncExternalStore } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 
-import { Button } from "@/components/ui/button";
+import { Segmented } from "@/components/ui/segmented";
+
+type ThemePreference = "system" | "light" | "dark";
 
 const KEYS = ["ctrl+u", "meta+u"];
 
-// The localStorage key Blume's pre-paint theme script reads.
+// The localStorage key Blume's pre-paint theme script reads; absent means
+// the OS setting.
 const THEME_STORAGE_KEY = "blume-theme";
+const DARK_QUERY = "(prefers-color-scheme: dark)";
+const CHANGE_EVENT = "ha-theme-preference";
 
-const ICON_VARIANTS = {
-  initial: { opacity: 0, scale: 0.6, filter: "blur(3px)" },
-  animate: { opacity: 1, scale: 1, filter: "blur(0px)" },
-  exit: { opacity: 0, scale: 0.6, filter: "blur(3px)" },
+const readPreference = (): ThemePreference => {
+  try {
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
+    return stored === "light" || stored === "dark" ? stored : "system";
+  } catch {
+    return "system";
+  }
 };
 
-// Blume owns the theme: its head script sets `data-theme` on <html> before
-// paint (and again after every client-router swap), so the toggle reads that
-// attribute rather than keeping its own copy.
-const subscribeToTheme = (onChange: () => void) => {
-  const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["data-theme"],
-  });
-  return () => observer.disconnect();
+const subscribePreference = (onChange: () => void) => {
+  window.addEventListener(CHANGE_EVENT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(CHANGE_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
 };
 
-const getIsDark = () => document.documentElement.dataset.theme === "dark";
-
-const getServerIsDark = () => false;
-
-const setTheme = (theme: "light" | "dark") => {
+/** Paints a theme as Blume's head script does: `data-theme` and the `dark` class. */
+const apply = (theme: "light" | "dark") => {
   // Suppress transitions for the swap so every element changes at once.
   const style = document.createElement("style");
   style.append(
     document.createTextNode("*,*::before,*::after{transition:none!important}")
   );
   document.head.append(style);
-  document.documentElement.dataset.theme = theme;
+  const root = document.documentElement;
+  root.dataset.theme = theme;
+  root.classList.toggle("dark", theme === "dark");
   // Force a style flush before transitions come back.
   // oxlint-disable-next-line no-unused-expressions -- reading forces the flush
-  window.getComputedStyle(document.documentElement).opacity;
+  window.getComputedStyle(root).opacity;
   setTimeout(() => style.remove(), 1);
+};
 
+const systemTheme = () =>
+  window.matchMedia(DARK_QUERY).matches ? "dark" : "light";
+
+/** Saves and paints a preference; "system" follows the OS. */
+const setThemePreference = (preference: ThemePreference) => {
   try {
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
+    if (preference === "system") {
+      localStorage.removeItem(THEME_STORAGE_KEY);
+    } else {
+      localStorage.setItem(THEME_STORAGE_KEY, preference);
+    }
   } catch {
     // Storage blocked: the choice holds for this page only.
   }
+  apply(preference === "system" ? systemTheme() : preference);
+  window.dispatchEvent(new Event(CHANGE_EVENT));
 };
 
-// Nothing to subscribe to: the value only flips once, at hydration.
-// oxlint-disable-next-line no-empty-function -- no unsubscribe work
-const subscribeNever = () => () => {};
-
-const ThemeToggle = () => {
-  const isDark = useSyncExternalStore(
-    subscribeToTheme,
-    getIsDark,
-    getServerIsDark
-  );
-  const sunRef = useRef<SunIconHandle>(null);
-  const moonRef = useRef<MoonIconHandle>(null);
-  // False in the server render and during hydration, true after.
-  const mounted = useSyncExternalStore(
-    subscribeNever,
-    () => true,
-    () => false
+/**
+ * The saved theme preference, "system" in the server render. While it is
+ * "system", an OS change repaints the page. Ctrl/⌘ U flips light and dark.
+ */
+const useThemePreference = () => {
+  const preference = useSyncExternalStore(
+    subscribePreference,
+    readPreference,
+    () => "system" as const
   );
 
-  const nextTheme = isDark ? "light" : "dark";
+  useEffect(() => {
+    if (preference !== "system") {
+      return;
+    }
+    const query = window.matchMedia(DARK_QUERY);
+    const follow = () => apply(systemTheme());
+    query.addEventListener("change", follow);
+    return () => query.removeEventListener("change", follow);
+  }, [preference]);
 
   useHotkeys(
     KEYS,
-    () => {
-      setTheme(nextTheme);
-    },
+    () =>
+      setThemePreference(
+        document.documentElement.dataset.theme === "dark" ? "light" : "dark"
+      ),
     { preventDefault: true }
   );
 
-  const handleMouseEnter = () => {
-    sunRef.current?.startAnimation();
-    moonRef.current?.startAnimation();
-  };
-
-  const handleMouseLeave = () => {
-    sunRef.current?.stopAnimation();
-    moonRef.current?.stopAnimation();
-  };
-
-  return (
-    <Button
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      aria-pressed={isDark}
-      onClick={() => setTheme(nextTheme)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      size="icon-lg"
-      suppressHydrationWarning
-      variant="outline"
-    >
-      <AnimatePresence initial={false} mode="popLayout">
-        {mounted && (
-          <motion.span
-            animate="animate"
-            className="flex items-center justify-center"
-            exit="exit"
-            initial="initial"
-            key={isDark ? "moon" : "sun"}
-            transition={{
-              duration: 0.15,
-              ease: "easeOut",
-            }}
-            variants={ICON_VARIANTS}
-          >
-            {isDark ? (
-              <MoonIcon aria-hidden="true" ref={moonRef} size={16} />
-            ) : (
-              <SunIcon aria-hidden="true" ref={sunRef} size={16} />
-            )}
-          </motion.span>
-        )}
-      </AnimatePresence>
-    </Button>
-  );
+  return preference;
 };
 
-export { ThemeToggle };
+const THEMES = ["system", "light", "dark"] as const;
+
+const THEME_ICON = {
+  dark: MoonIcon,
+  light: SunIcon,
+  system: ComputerDesktopIcon,
+};
+
+/** System, light and dark, as the inspector's segmented pickers draw options. */
+const ThemePicker = ({ value }: { value: ThemePreference }) => (
+  <Segmented
+    label="Theme"
+    onChange={setThemePreference}
+    optionClassName="w-7"
+    options={THEMES}
+    render={(option) => {
+      const Icon = THEME_ICON[option];
+      return <Icon aria-hidden="true" className="size-4" />;
+    }}
+    value={value}
+  />
+);
+
+export { setThemePreference, ThemePicker, useThemePreference };
+export type { ThemePreference };

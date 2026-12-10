@@ -5,67 +5,15 @@ import {
   DocumentTextIcon,
   Squares2X2Icon,
 } from "@heroicons/react/24/outline";
-import type { Variants } from "motion/react";
-import { motion, useAnimation } from "motion/react";
-import {
-  forwardRef,
-  useCallback,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useState } from "react";
 
 import { GithubStarsButton } from "@/components/github-button";
 import { Logo } from "@/components/logo";
+import { SiteMenu } from "@/components/site-menu";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { SoundEffects } from "@/components/ui/sound";
 import { cn } from "@/lib/utils";
-import type { AnimatedIconHandle } from "@/types/icon";
-
-interface FilledHeartIconProps {
-  size?: number;
-  className?: string;
-}
-
-const HEART_VARIANTS: Variants = {
-  normal: { scale: 1 },
-  animate: { scale: [1, 1.08, 1] },
-};
-
-const FilledHeartIcon = forwardRef<AnimatedIconHandle, FilledHeartIconProps>(
-  ({ className, size = 16 }, ref) => {
-    const controls = useAnimation();
-
-    useImperativeHandle(ref, () => ({
-      startAnimation: () => controls.start("animate"),
-      stopAnimation: () => controls.start("normal"),
-    }));
-
-    return (
-      <motion.svg
-        animate={controls}
-        className={cn(className)}
-        fill="currentColor"
-        height={size}
-        initial="normal"
-        transition={{
-          duration: 0.45,
-          repeat: 2,
-        }}
-        variants={HEART_VARIANTS}
-        viewBox="0 0 24 24"
-        width={size}
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path d="m11.645 20.91-.007-.003-.022-.012a15.247 15.247 0 0 1-.383-.218 25.18 25.18 0 0 1-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0 1 12 5.052 5.5 5.5 0 0 1 16.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 0 1-4.244 3.17 15.247 15.247 0 0 1-.383.219l-.022.012-.007.004-.003.001a.752.752 0 0 1-.704 0l-.003-.001Z" />
-      </motion.svg>
-    );
-  }
-);
-
-FilledHeartIcon.displayName = "FilledHeartIcon";
 
 const NAV_LINKS = [
   { href: "/icons", label: "Icons", icon: Squares2X2Icon },
@@ -128,18 +76,11 @@ const Header = () => {
   const pathname = usePathname();
   const inDocs = pathname.startsWith("/docs");
   useCloseDocsNav();
-  const heartRef = useRef<AnimatedIconHandle>(null);
-
-  const handleMouseEnter = useCallback(() => {
-    heartRef.current?.startAnimation();
-  }, []);
-
-  const handleMouseLeave = useCallback(() => {
-    heartRef.current?.stopAnimation();
-  }, []);
 
   return (
-    <>
+    // Interface sounds for the whole page: the header is on every page and
+    // persists across navigations, and the listener watches the document.
+    <SoundEffects>
       <header
         className="bg-background/80 sticky top-0 z-40 h-(--header-height) backdrop-blur-lg"
         data-blume-header=""
@@ -188,23 +129,6 @@ const Header = () => {
             ))}
           </nav>
           <div className="flex shrink-0 items-center gap-2">
-            <a
-              aria-label="Sponsor Project"
-              className={cn(
-                buttonVariants({ variant: "outline", size: "icon-lg" }),
-                "hidden md:inline-flex"
-              )}
-              href="/sponsor"
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
-            >
-              <FilledHeartIcon
-                className="text-primary"
-                ref={heartRef}
-                size={16}
-              />
-            </a>
-            <ThemeToggle />
             <div className="hidden md:block">
               <GithubStarsButton />
             </div>
@@ -217,11 +141,12 @@ const Header = () => {
             >
               Get Pro
             </a>
+            <SiteMenu />
           </div>
         </div>
       </header>
       <Toaster position="bottom-center" />
-    </>
+    </SoundEffects>
   );
 };
 

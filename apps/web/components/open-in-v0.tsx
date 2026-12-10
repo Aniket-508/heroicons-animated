@@ -42,8 +42,7 @@ const OpenInV0Action = ({ name }: Pick<CatalogIcon, "name">) => {
       const { url } = (await response.json()) as { url: string | null };
 
       if (url && window.open(url, "_blank") === null) {
-        toast.warning("Pop-up window blocked.", {
-          description: "Click below to continue in a new tab.",
+        toast.warning("Pop-up blocked", {
           duration: 5000,
           action: {
             label: "Open in new tab",
@@ -55,9 +54,7 @@ const OpenInV0Action = ({ name }: Pick<CatalogIcon, "name">) => {
         setState("done");
       }
     } catch {
-      toast.error("Failed to open in v0", {
-        description: "Please try again later.",
-      });
+      toast.error("Couldn't open in v0. Try again later.");
       setState("error");
     }
     setTimeout(() => setState("idle"), 2000);

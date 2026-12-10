@@ -114,7 +114,7 @@ export default defineConfig({
     organization: {
       name: SITE.NAME,
       logo: `${SITE.URL}${SITE.OG_IMAGE}`,
-      sameAs: [LINK.GITHUB, LINK.X],
+      sameAs: [LINK.GITHUB, LINK.TWITTER],
     },
     software: {
       name: SITE.NAME,

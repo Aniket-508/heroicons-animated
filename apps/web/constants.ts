@@ -39,8 +39,6 @@ const SITE = {
 
 const LINK = {
   TWITTER: "https://x.com/alaymanguy",
-  /** The project's own X account. */
-  X: "https://x.com/heroiconsanim",
   PORTFOLIO: "https://www.aniketpawar.com",
   GITHUB: "https://github.com/Aniket-508/heroicons-animated",
   HEROICONS: "https://heroicons.com",
@@ -67,13 +65,10 @@ const PRICING = {
 
 // Dodo Payments static checkout links (brand "heroicons-animated"). Team is
 // pay-what-you-want with $95.99 as its minimum, so the pricing page passes the
-// price for the chosen seats. Sponsor is pay-what-you-want from $1: the
-// sponsor page passes the amount picked or typed. The tiers are monthly
-// subscriptions.
+// price for the chosen seats. The sponsor tiers are monthly subscriptions.
 const CHECKOUT = {
   PERSONAL: "pdt_0Ntjakv4Z9Nu6aMuywkyL",
   TEAM: "pdt_0Ntjakx7TivyRbZ4yQzEd",
-  SPONSOR: "pdt_0NtlknZCsSwGDDmhZaHKA",
   SPONSOR_DIAMOND: "pdt_0NtmKqpyr1VrGHjwXsU7e",
   SPONSOR_GOLD: "pdt_0NtmKqrshxb6uOO9ktCgW",
   SPONSOR_SILVER: "pdt_0NtmKqtrrdoDE6KlLayK1",
@@ -97,17 +92,14 @@ const checkoutUrl = (
   return `https://checkout.dodopayments.com/buy/${product}?${params.toString()}`;
 };
 
-// Sponsorship: monthly tiers, and a one-time amount offered as presets or any
-// other from the minimum.
+// Sponsorship: monthly tiers.
 const SPONSOR = {
-  PRESETS: [5, 10, 25, 50, 100, 250, 500, 1000],
-  DEFAULT: 25,
-  MIN: 1,
   TIERS: [
     {
       id: "diamond",
       name: "Diamond",
       price: 150,
+      description: "For companies that want to lead the list.",
       product: CHECKOUT.SPONSOR_DIAMOND,
       perks: [
         "Largest logo on the sponsors page",
@@ -121,6 +113,7 @@ const SPONSOR = {
       id: "gold",
       name: "Gold",
       price: 75,
+      description: "Steady support, front and centre.",
       product: CHECKOUT.SPONSOR_GOLD,
       perks: [
         "Larger logo on the sponsors page",
@@ -133,6 +126,7 @@ const SPONSOR = {
       id: "silver",
       name: "Silver",
       price: 25,
+      description: "For small teams and solo makers.",
       product: CHECKOUT.SPONSOR_SILVER,
       perks: ["Logo in the README", "Listed on the sponsors page"],
     },

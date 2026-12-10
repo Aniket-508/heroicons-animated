@@ -17,6 +17,7 @@ import { SearchInput } from "@/components/search-input";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Digits } from "@/components/ui/digits";
 import { Raised } from "@/components/ui/raised";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -26,6 +27,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
+import { inPlace } from "@/components/ui/sonner";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   Tooltip,
@@ -35,7 +37,6 @@ import {
 } from "@/components/ui/tooltip";
 import { ANALYTIC_EVENT, track } from "@/lib/analytics";
 import { exportIcon, FORMATS } from "@/lib/formats";
-import { kebabToPascalCase } from "@/lib/kebab-to-pascal";
 import { cn } from "@/lib/utils";
 import type { AnimatedIconHandle } from "@/types/icon";
 
@@ -262,6 +263,10 @@ const IconLibrary = ({ initialName }: IconLibraryProps) => {
     const fromUrl = params.get("category");
     setCategory(isCategory(fromUrl) ? fromUrl : null);
     setSettings(readSettings());
+    const fromIcon = params.get("icon");
+    if (fromIcon && ICONS.some((icon) => icon.name === fromIcon)) {
+      setSelectedName(fromIcon);
+    }
   }, []);
 
   // Show the icon a `/icons/<name>` page is about: scrolled into the grid
@@ -356,19 +361,28 @@ const IconLibrary = ({ initialName }: IconLibraryProps) => {
 
   const select = (name: string, { copyIt = false } = {}) => {
     setSelectedName(name);
-    const url = new URL(window.location.href);
-    url.pathname = `/icons/${name}`;
-    window.history.replaceState(window.history.state, "", url);
-    document.title = `${kebabToPascalCase(name)} Icon - Animated Icon for React - heroicons-animated`;
+    // A query parameter, not a page: the grid stays put.
+    writeQuery("icon", name);
     if (!window.matchMedia(LG).matches) {
       setSheetOpen(true);
     }
     if (copyIt && settings.copyOnClick) {
       copy(name)
         .then(() =>
-          toast.success(`Copied ${name}`, { description: formatLabel })
+          toast.success(`Copied ${name} as ${formatLabel}`, {
+            ...inPlace("library"),
+            // The icon itself, in place of a tick.
+            icon: (
+              <AnimatedIcon
+                className="text-foreground flex size-5 [&_svg]:size-full"
+                name={name}
+              />
+            ),
+          })
         )
-        .catch(() => toast.error("Couldn't copy to the clipboard"));
+        .catch(() =>
+          toast.error("Couldn't copy to the clipboard", inPlace("library"))
+        );
     }
   };
 
@@ -492,7 +506,7 @@ const IconLibrary = ({ initialName }: IconLibraryProps) => {
                   )}
                 </ToggleGroup>
                 <p className="text-muted-foreground font-mono text-xs">
-                  {results.length} icons · {activeLabel}
+                  <Digits>{results.length}</Digits> icons · {activeLabel}
                 </p>
               </div>
             </div>

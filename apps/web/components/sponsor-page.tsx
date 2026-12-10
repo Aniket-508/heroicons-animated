@@ -1,30 +1,35 @@
-import { ICONS } from "@heroicons-animated/catalog";
 import {
+  ChatBubbleLeftRightIcon,
   CheckIcon,
   CodeBracketIcon,
+  DocumentTextIcon,
   HeartIcon,
+  HomeIcon,
+  ListBulletIcon,
+  MegaphoneIcon,
+  PhotoIcon,
   ShareIcon,
   StarIcon,
 } from "@heroicons/react/24/outline";
+import { HeartIcon as SolidHeartIcon } from "@heroicons/react/24/solid";
+import NumberFlow from "@number-flow/react";
+import type { Format } from "@number-flow/react";
 import { useEffect, useState } from "react";
 import type { ComponentType } from "react";
 
-import { SiteFooter } from "@/components/site-footer";
-import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
 import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-  InputGroupText,
-} from "@/components/ui/input-group";
+  BUY,
+  FootnoteLink,
+  Plan,
+  PlanFootnote,
+} from "@/components/pricing-table";
+import { SiteFooter } from "@/components/site-footer";
+import { buttonVariants } from "@/components/ui/button";
 import { Raised } from "@/components/ui/raised";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { CHECKOUT, checkoutUrl, LINK, PRO, SITE, SPONSOR } from "@/constants";
+import { Skeleton } from "@/components/ui/skeleton";
+import { checkoutUrl, LINK, PRO, SITE, SPONSOR } from "@/constants";
 import type { Stats } from "@/endpoints/stats";
 import { cn } from "@/lib/utils";
-
-const AMOUNT_RE = /^\d{0,6}(?:\.\d{0,2})?$/u;
 
 const HELP: {
   icon: ComponentType<{ className?: string }>;
@@ -52,67 +57,122 @@ const HELP: {
   },
 ];
 
-/** A whole-dollar amount without cents, else two decimals. */
-const formatAmount = (value: number) =>
-  Number.isInteger(value) ? `$${value}` : `$${value.toFixed(2)}`;
+/** The icon beside each perk in a tier's list. */
+const PERK_ICON: Record<string, ComponentType<{ className?: string }>> = {
+  "Direct line for feedback and icon requests": ChatBubbleLeftRightIcon,
+  "Larger logo in the README": DocumentTextIcon,
+  "Larger logo on the sponsors page": PhotoIcon,
+  "Largest logo in the README": DocumentTextIcon,
+  "Largest logo on the home page": HomeIcon,
+  "Largest logo on the sponsors page": PhotoIcon,
+  "Listed on the sponsors page": ListBulletIcon,
+  "Logo in the README": DocumentTextIcon,
+  "Logo on the home page": HomeIcon,
+  "Shoutout on X": MegaphoneIcon,
+};
 
-const COMPACT = new Intl.NumberFormat("en-US", {
-  maximumFractionDigits: 1,
-  notation: "compact",
-});
+/** Live counts as "441K+"; the fixed ones in full. */
+const COMPACT: Format = { maximumFractionDigits: 1, notation: "compact" };
 
-/** A live number as "441K+", or nothing when its source couldn't be read. */
-const live = (label: string, value: number | null | undefined) =>
-  typeof value === "number"
-    ? [{ label, value: `${COMPACT.format(value)}+` }]
-    : [];
+/**
+ * A count that rolls up from zero once it's known: it mounts at 0, then
+ * NumberFlow animates to the value.
+ */
+const StatNumber = ({ value, live }: { value: number; live: boolean }) => {
+  const [rolled, setRolled] = useState(false);
+  useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- the roll starts after the first paint at 0
+    setRolled(true);
+  }, []);
+  return (
+    <NumberFlow
+      className="font-mono text-[30px] leading-none tracking-[-0.04em] tabular-nums"
+      format={live ? COMPACT : undefined}
+      locales="en-US"
+      suffix={live ? "+" : undefined}
+      value={rolled ? value : 0}
+    />
+  );
+};
 
-/** The headline numbers: live ones from /api/stats, then the fixed ones. */
-const statItems = (stats: Stats | undefined) => [
-  ...live("Pageviews last month", stats?.pageviewsLastMonth),
-  ...live("GitHub stars", stats?.stars),
-  ...live("npm downloads last month", stats?.downloadsLastMonth),
-  { label: "Free icons, animated", value: String(ICONS.length) },
-  { label: "Icons with Pro", value: PRO.ICONS.toLocaleString("en-US") },
-  ...live("Pageviews since launch", stats?.pageviewsTotal),
+/**
+ * The four headline numbers. The live ones are undefined while /api/stats
+ * loads (a skeleton) and null when their source couldn't be read (a dash).
+ */
+const statItems = (stats: Stats | undefined, loaded: boolean) => [
+  {
+    label: "Pageviews last month",
+    live: true,
+    value: loaded ? (stats?.pageviewsLastMonth ?? null) : undefined,
+  },
+  {
+    label: "GitHub stars",
+    live: true,
+    value: loaded ? (stats?.stars ?? null) : undefined,
+  },
+  {
+    label: "npm downloads last month",
+    live: true,
+    value: loaded ? (stats?.downloadsLastMonth ?? null) : undefined,
+  },
+  { label: "Icons with Pro", live: false, value: PRO.ICONS },
 ];
 
-/** A tier's row of sponsors: none yet, so an invitation to be the first. */
+/**
+ * A tier's row of sponsors: none yet, so an invitation to be the first,
+ * which turns to "Take this spot" with a heart on hover.
+ */
 const SponsorRow = ({ tier, size }: { tier: string; size: string }) => (
-  <div className="flex flex-col items-center gap-4">
-    <h2 className="text-muted-foreground font-mono text-xs tracking-wider uppercase">
-      {tier}
-    </h2>
+  <div className="flex flex-col items-center gap-3">
+    <h2 className="text-muted-foreground font-sans text-sm">{tier} sponsors</h2>
     <a
       className={cn(
-        "border-border text-muted-foreground hover:text-foreground hover:border-foreground/30 flex items-center justify-center rounded-2xl border border-dashed font-sans text-sm transition-colors",
+        "group border-border text-muted-foreground hover:text-foreground hover:border-primary/40 grid place-items-center rounded-2xl border border-dashed font-sans text-sm transition-colors",
         size
       )}
       href="#tiers"
     >
-      Be the first {tier} sponsor
+      {/* Both in one cell, so the box keeps its size as they swap. */}
+      <span className="col-start-1 row-start-1 transition-opacity group-hover:opacity-0">
+        Be the first {tier} sponsor
+      </span>
+      <span className="col-start-1 row-start-1 flex items-center gap-2 opacity-0 transition-opacity group-hover:opacity-100">
+        <SolidHeartIcon aria-hidden="true" className="text-primary size-4" />
+        Take this spot
+      </span>
     </a>
   </div>
 );
 
-const SponsorPage = () => {
-  // The amount as typed, so a half-typed "12." stays as it is.
-  const [typed, setTyped] = useState(String(SPONSOR.DEFAULT));
-  const [thanked, setThanked] = useState(false);
-  const [stats, setStats] = useState<Stats>();
-  const amount = Number(typed);
-  const valid = Number.isFinite(amount) && amount >= SPONSOR.MIN;
-  const preset = SPONSOR.PRESETS.find((value) => value === amount);
+/** Vercel's triangle and wordmark. */
+const VercelLogo = ({ className }: { className?: string }) => (
+  <span
+    className={cn(
+      "inline-flex items-center gap-2.5 font-sans font-semibold tracking-[-0.04em]",
+      className
+    )}
+  >
+    <svg
+      aria-hidden="true"
+      className="h-[0.85em] w-auto"
+      fill="currentColor"
+      viewBox="0 0 76 65"
+    >
+      <path d="M37.527 0 75.054 65H0L37.527 0Z" />
+    </svg>
+    Vercel
+  </span>
+);
 
-  // `?amount=` prefills the one-time amount; Dodo's return adds
-  // `status=succeeded`.
+const SponsorPage = () => {
+  const [thanked, setThanked] = useState(false);
+  // What /api/stats answered, `{}` if it failed; null until then (skeletons).
+  const [answer, setAnswer] = useState<{ stats?: Stats } | null>(null);
+
+  // Dodo's return adds `status=succeeded`.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const prefill = Number(params.get("amount"));
-    if (Number.isFinite(prefill) && prefill >= SPONSOR.MIN) {
-      // oxlint-disable-next-line react/set-state-in-effect -- hydration-safe read of the URL
-      setTyped(String(prefill));
-    }
+    // oxlint-disable-next-line react/set-state-in-effect -- hydration-safe read of the URL
     setThanked(params.get("status") === "succeeded");
   }, []);
 
@@ -122,24 +182,19 @@ const SponsorPage = () => {
       .then((response) =>
         response.ok ? (response.json() as Promise<Stats>) : undefined
       )
-      .then((loaded) => current && loaded && setStats(loaded))
-      // A failed read leaves the live numbers out; the rest of the page works.
-      .catch(() => current && setStats(undefined));
+      .then((stats) => current && setAnswer({ stats }))
+      // A failed read shows dashes for the live numbers; the rest still works.
+      .catch(() => current && setAnswer({}));
     return () => {
       current = false;
     };
   }, []);
 
-  const items = statItems(stats);
-
   return (
     <div className="not-prose" data-site-page>
       <section className="view-container pt-16 pb-16 sm:pt-24">
         <div className="mx-auto mb-12 flex max-w-[640px] flex-col items-center text-center">
-          <p className="text-primary font-mono text-xs tracking-wider uppercase">
-            Sponsors
-          </p>
-          <h1 className="mt-3 font-sans text-[40px] leading-[1.05] font-semibold tracking-[-0.04em] sm:text-[56px]">
+          <h1 className="font-sans text-[40px] leading-[1.05] font-semibold tracking-[-0.04em] sm:text-[56px]">
             Keep the icons
             <span className="text-neutral-400 dark:text-neutral-500">
               {" "}
@@ -165,19 +220,33 @@ const SponsorPage = () => {
               live from Vercel Web Analytics, GitHub and npm · updated hourly
             </span>
           }
+          captionClassName="justify-center"
           className="mx-auto max-w-[960px]"
-          panelClassName="grid grid-cols-2 gap-6 p-7 sm:grid-cols-3"
+          // Each stat is its own card: the panel around them draws nothing.
+          // `!`: tailwind-merge doesn't know `shadow-raised` is a shadow.
+          panelClassName="grid grid-cols-2 gap-1.5 bg-transparent shadow-none! sm:grid-cols-4"
         >
-          {items.map(({ label, value }) => (
-            <div className="flex flex-col gap-1" key={label}>
-              <span className="font-sans text-[32px] leading-none tracking-[-0.03em] tabular-nums">
-                {value}
-              </span>
-              <span className="text-muted-foreground font-sans text-sm">
-                {label}
-              </span>
-            </div>
-          ))}
+          {statItems(answer?.stats, answer !== null).map(
+            ({ label, value, live }) => (
+              <div
+                className="bg-card shadow-raised flex flex-col gap-2 rounded-2xl p-6"
+                key={label}
+              >
+                {value === undefined && <Skeleton className="h-[30px] w-20" />}
+                {value === null && (
+                  <span className="text-muted-foreground font-mono text-[30px] leading-none">
+                    –
+                  </span>
+                )}
+                {typeof value === "number" && (
+                  <StatNumber live={live} value={value} />
+                )}
+                <span className="text-muted-foreground font-sans text-sm">
+                  {label}
+                </span>
+              </div>
+            )
+          )}
         </Raised>
 
         <div className="mx-auto mt-16 flex max-w-[960px] flex-col gap-10">
@@ -196,161 +265,45 @@ const SponsorPage = () => {
               anytime.
             </p>
           </div>
-          <div className="grid gap-4 lg:grid-cols-3">
-            {SPONSOR.TIERS.map((tier, index) => (
-              <Raised
-                className={cn(index === 0 && "bg-primary/15")}
-                key={tier.id}
-                panelClassName={cn(
-                  "gap-6 p-7",
-                  index === 0 && "ring-primary ring-2"
-                )}
-              >
-                {index === 0 && (
-                  <Badge className="absolute -top-3 left-1/2 h-6 -translate-x-1/2 px-3">
-                    Most impact
-                  </Badge>
-                )}
-                <div>
-                  <h3 className="font-sans text-lg">{tier.name}</h3>
-                  <p className="mt-4 flex items-baseline gap-2">
-                    <span className="font-sans text-[44px] leading-none tracking-[-0.03em] tabular-nums">
-                      ${tier.price}
-                    </span>
-                    <span className="text-muted-foreground font-mono text-xs">
-                      / month
-                    </span>
-                  </p>
-                </div>
-                <ul className="flex flex-1 flex-col gap-3 font-sans text-sm">
-                  {tier.perks.map((perk) => (
-                    <li className="flex items-start gap-3" key={perk}>
-                      <CheckIcon
-                        aria-hidden="true"
-                        className="text-primary mt-px size-[18px] shrink-0"
-                      />
-                      {perk}
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  className={cn(buttonVariants({ size: "lg" }), "h-11 w-full")}
-                  href={checkoutUrl(
-                    tier.product,
-                    undefined,
-                    `/sponsor?tier=${tier.id}`
-                  )}
-                >
-                  Sponsor as {tier.name}
-                </a>
-              </Raised>
-            ))}
-          </div>
-          <p className="text-muted-foreground mt-6 text-center font-mono text-xs">
-            billed monthly in USD until you cancel · payments by Dodo Payments,
-            our merchant of record ·{" "}
-            <a
-              className="hover:text-foreground underline underline-offset-4"
-              href="/terms#sponsorships"
-            >
-              terms
-            </a>{" "}
-            ·{" "}
-            <a
-              className="hover:text-foreground underline underline-offset-4"
-              href="/refunds#sponsorships"
-            >
-              cancellation and refunds
-            </a>
-          </p>
-        </div>
-
-        <div className="mx-auto mt-24 max-w-[520px]">
-          <div className="mb-8 text-center">
-            <h2 className="font-sans text-[32px] leading-tight font-semibold tracking-[-0.035em]">
-              Or sponsor once
-            </h2>
-            <p className="text-muted-foreground mt-3 font-sans">
-              Any amount from {formatAmount(SPONSOR.MIN)}, one payment.
-            </p>
-          </div>
-          <Raised
-            caption={<span>one-time · from {formatAmount(SPONSOR.MIN)}</span>}
-            panelClassName="gap-6 p-7"
-          >
-            <div className="flex flex-col gap-3">
-              <p className="font-sans text-sm font-medium">Choose an amount</p>
-              <ToggleGroup
-                aria-label="Amount"
-                className="grid w-full grid-cols-4 gap-2"
-                onValueChange={(next: string[]) => {
-                  const [chosen] = next;
-                  if (chosen) {
-                    setTyped(chosen);
+          <div className="flex flex-col gap-6">
+            <div className="grid gap-4 pt-4 lg:grid-cols-3">
+              {SPONSOR.TIERS.map((tier, index) => (
+                <Plan
+                  action={
+                    <a
+                      className={cn(buttonVariants({ size: "lg" }), BUY)}
+                      href={checkoutUrl(
+                        tier.product,
+                        undefined,
+                        `/sponsor?tier=${tier.id}`
+                      )}
+                    >
+                      Sponsor as {tier.name}
+                    </a>
                   }
-                }}
-                spacing={2}
-                value={preset === undefined ? [] : [String(preset)]}
-              >
-                {SPONSOR.PRESETS.map((value) => (
-                  <ToggleGroupItem
-                    className="bg-card shadow-edge hover:bg-muted aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary/90 aria-pressed:hover:text-primary-foreground h-10 w-full rounded-lg font-sans text-sm tabular-nums"
-                    key={value}
-                    value={String(value)}
-                  >
-                    ${value}
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
-            </div>
-            <label className="flex flex-col gap-3">
-              <span className="font-sans text-sm font-medium">
-                Or enter your own
-              </span>
-              <InputGroup className="h-10">
-                <InputGroupAddon>
-                  <InputGroupText>$</InputGroupText>
-                </InputGroupAddon>
-                <InputGroupInput
-                  aria-invalid={typed !== "" && !valid}
-                  className="tabular-nums"
-                  inputMode="decimal"
-                  onChange={(event) => {
-                    const next = event.target.value.trim();
-                    if (AMOUNT_RE.test(next)) {
-                      setTyped(next);
-                    }
-                  }}
-                  placeholder={String(SPONSOR.DEFAULT)}
-                  value={typed}
+                  badge={index === 0 ? "Most impact" : undefined}
+                  description={tier.description}
+                  features={tier.perks.map((perk) => ({
+                    icon: PERK_ICON[perk] ?? CheckIcon,
+                    text: perk,
+                  }))}
+                  key={tier.id}
+                  lead="Your sponsorship includes:"
+                  name={tier.name}
+                  price={tier.price}
+                  priceNote="/ month"
                 />
-                <InputGroupAddon align="inline-end">
-                  <InputGroupText>USD</InputGroupText>
-                </InputGroupAddon>
-              </InputGroup>
-            </label>
-            <a
-              aria-disabled={!valid}
-              className={cn(
-                buttonVariants({ size: "lg", variant: "outline" }),
-                "h-11 w-full",
-                !valid && "pointer-events-none opacity-50"
-              )}
-              href={
-                valid
-                  ? checkoutUrl(CHECKOUT.SPONSOR, amount, "/sponsor")
-                  : undefined
-              }
-            >
-              <HeartIcon aria-hidden="true" />
-              {valid
-                ? `Sponsor ${formatAmount(amount)} once`
-                : `Enter ${formatAmount(SPONSOR.MIN)} or more`}
-            </a>
-          </Raised>
+              ))}
+            </div>
+            <PlanFootnote>
+              payments by Dodo Payments, our merchant of record ·{" "}
+              <FootnoteLink href="/terms#sponsorships">terms</FootnoteLink> ·{" "}
+              <FootnoteLink href="/refunds#sponsorships">refunds</FootnoteLink>
+            </PlanFootnote>
+          </div>
         </div>
 
-        <div className="mx-auto mt-24 max-w-[880px] text-center">
+        <div className="mx-auto mt-24 flex max-w-[880px] flex-col items-center text-center">
           <h2 className="font-sans text-xl font-semibold tracking-[-0.02em]">
             Platform sponsors
           </h2>
@@ -358,13 +311,13 @@ const SponsorPage = () => {
             Products that back {SITE.NAME} through their open-source programs.
           </p>
           <a
-            className="bg-card shadow-edge hover:bg-muted mt-6 inline-flex items-center gap-3 rounded-2xl px-6 py-4 font-sans transition-colors"
+            className="bg-card shadow-edge hover:bg-muted mt-8 flex min-w-[320px] flex-col items-center gap-3 rounded-3xl px-12 py-10 transition-colors"
             href={LINK.VERCEL_OSS}
             rel="noopener noreferrer"
             target="_blank"
           >
-            <span className="text-lg">▲ Vercel</span>
-            <span className="text-muted-foreground text-sm">
+            <VercelLogo className="text-[44px] leading-none" />
+            <span className="text-muted-foreground font-sans text-sm">
               Hosting sponsor
             </span>
           </a>

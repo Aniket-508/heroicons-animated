@@ -71,6 +71,8 @@ const SearchInput = ({
       </InputGroupAddon>
       <InputGroupInput
         aria-label="Search icons"
+        // No browser clear button, as in the Pro library's search.
+        className="[&::-webkit-search-cancel-button]:appearance-none"
         autoCapitalize="off"
         autoComplete="off"
         autoCorrect="off"

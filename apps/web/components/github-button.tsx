@@ -1,4 +1,3 @@
-import NumberFlow from "@number-flow/react";
 import { GitHubLogoIcon } from "@radix-ui/react-icons";
 import { useEffect, useState } from "react";
 
@@ -13,63 +12,33 @@ interface GitHubRepoResponse {
 }
 
 const GithubStarsButton = () => {
-  const [displayStars, setDisplayStars] = useState<number>(0);
-  const [starsLoaded, setStarsLoaded] = useState(false);
+  // Shown once the count arrives.
+  const [stars, setStars] = useState<number>();
 
   useEffect(() => {
-    let animationInterval: ReturnType<typeof setInterval> | undefined;
-
-    const animateStars = (targetStars: number) => {
-      let current = 0;
-      const duration = 1500;
-      const interval = 20;
-      const steps = duration / interval;
-      const increment = targetStars / steps;
-
-      animationInterval = setInterval(() => {
-        current += increment;
-        if (current >= targetStars) {
-          setDisplayStars(targetStars);
-          setStarsLoaded(true);
-          clearInterval(animationInterval);
-        } else {
-          setDisplayStars(Math.floor(current));
-        }
-      }, interval);
-    };
-
-    const fetchStars = async () => {
-      try {
-        const response = await fetch(GITHUB_API, {
-          headers: {
-            Accept: "application/vnd.github.v3+json",
-            "User-Agent": "heroicons-animated",
-          },
-        });
-
-        if (response.ok) {
-          const data = (await response.json()) as GitHubRepoResponse;
-          const count = data.stargazers_count ?? 0;
-          setDisplayStars(0);
-          animateStars(count);
-        }
-      } catch {
-        setStarsLoaded(true);
-      }
-    };
-
-    fetchStars();
-
+    let current = true;
+    fetch(GITHUB_API, {
+      headers: {
+        Accept: "application/vnd.github.v3+json",
+        "User-Agent": "heroicons-animated",
+      },
+    })
+      .then((response) =>
+        response.ok
+          ? (response.json() as Promise<GitHubRepoResponse>)
+          : undefined
+      )
+      .then((data) => current && setStars(data?.stargazers_count))
+      // Unreachable or rate-limited: the button stays, without a count.
+      .catch(() => current && setStars(undefined));
     return () => {
-      if (animationInterval) {
-        clearInterval(animationInterval);
-      }
+      current = false;
     };
   }, []);
 
   return (
     <a
-      aria-label={`Star on GitHub${starsLoaded ? ` (${displayStars.toLocaleString()} stars)` : ""}`}
+      aria-label={`Star on GitHub${stars === undefined ? "" : ` (${stars.toLocaleString("en-US")} stars)`}`}
       className={cn(
         buttonVariants({ variant: "outline", size: "lg" }),
         "group/github-stars px-3"
@@ -79,11 +48,14 @@ const GithubStarsButton = () => {
       target="_blank"
     >
       <GitHubLogoIcon aria-hidden="true" className="size-4" />
-      <NumberFlow
-        aria-hidden="true"
-        className="min-w-4 text-center font-sans text-sm tracking-[-0.4px] tabular-nums"
-        value={displayStars}
-      />
+      {stars !== undefined && (
+        <span
+          aria-hidden="true"
+          className="font-mono text-sm tracking-[-0.4px] tabular-nums"
+        >
+          {stars.toLocaleString("en-US")}
+        </span>
+      )}
       <svg
         aria-hidden="true"
         className="text-neutral-400 transition-colors duration-100 group-hover/github-stars:text-[#e3b341]"

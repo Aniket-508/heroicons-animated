@@ -6,7 +6,7 @@ import {
   ClipboardDocumentIcon,
   LockClosedIcon,
 } from "@heroicons/react/24/outline";
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { toast } from "sonner";
 
@@ -15,8 +15,10 @@ import { CliBlock } from "@/components/cli-block";
 import { OpenInV0Action } from "@/components/open-in-v0";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { IconGuide } from "@/components/ui/icon-guide";
 import { IconState } from "@/components/ui/icon-state";
 import type { IconStatus } from "@/components/ui/icon-state";
+import { IconSwap, IconSwapItem } from "@/components/ui/icon-swap";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -140,9 +142,7 @@ const useAction = (action: () => Promise<void>): ActionState => {
       await action();
       setStatus("done");
     } catch {
-      toast.error("That didn't work", {
-        description: "Check your browser's clipboard permission and try again.",
-      });
+      toast.error("Couldn't copy. Check the clipboard permission.");
       setStatus("error");
     }
     setTimeout(() => setStatus("idle"), 2000);
@@ -153,49 +153,72 @@ const useAction = (action: () => Promise<void>): ActionState => {
 
 const PLAY_MS = 1200;
 
-/** The large preview. Keyed by icon, so each new icon plays once. */
-const Preview = ({ name, style }: { name: string; style: CSSProperties }) => {
+/** The large icon, played once on arrival, on hover and on each `replay`. */
+const PreviewIcon = ({
+  name,
+  style,
+  replay,
+}: {
+  name: string;
+  style: CSSProperties;
+  replay: number;
+}) => {
   const ref = useRef<AnimatedIconHandle>(null);
   const stopTimer = useRef<number>(undefined);
 
-  const play = () => {
+  const play = useCallback(() => {
     clearTimeout(stopTimer.current);
     ref.current?.startAnimation();
     stopTimer.current = window.setTimeout(
       () => ref.current?.stopAnimation(),
       PLAY_MS
     );
-  };
+  }, []);
 
+  // On arrival (replay 0) unless motion is reduced; always when asked again.
   useEffect(() => {
-    const icon = ref.current;
     if (
-      !icon ||
+      replay === 0 &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       return;
     }
-    icon.startAnimation();
-    const timer = window.setTimeout(() => icon.stopAnimation(), PLAY_MS);
-    return () => {
-      clearTimeout(timer);
-      clearTimeout(stopTimer.current);
-    };
-  }, []);
+    play();
+    return () => clearTimeout(stopTimer.current);
+  }, [replay, play]);
 
   return (
-    <div className="bg-muted relative flex h-44 items-center justify-center rounded-2xl">
-      <AnimatedIcon
-        className="text-foreground flex items-center justify-center [&_svg]:size-20 [&_svg]:[stroke-width:var(--ha-stroke)]"
-        name={name}
-        onMouseEnter={play}
-        ref={ref}
-        style={style}
-      />
+    <AnimatedIcon
+      className="text-foreground absolute inset-0 [&_svg]:size-full [&_svg]:[stroke-width:var(--ha-stroke)]"
+      name={name}
+      onMouseEnter={play}
+      ref={ref}
+      style={style}
+    />
+  );
+};
+
+/** The large preview: a new icon swaps in for the last. */
+const Preview = ({ name, style }: { name: string; style: CSSProperties }) => {
+  const [replay, setReplay] = useState(0);
+
+  return (
+    <div className="bg-muted relative flex h-44 items-center justify-center overflow-hidden rounded-2xl">
+      {/* The keyline grid, still while icons swap in over it; each icon
+          draws at exactly its square. The size setting is for the grid and
+          what's copied, not this preview. */}
+      <div className="absolute top-[9%] left-1/2 aspect-square h-[82%] -translate-x-1/2">
+        <IconGuide />
+      </div>
+      <IconSwap>
+        <IconSwapItem className="relative aspect-square h-[82%]" key={name}>
+          <PreviewIcon name={name} replay={replay} style={style} />
+        </IconSwapItem>
+      </IconSwap>
       <Button
         aria-label="Play animation"
         className="absolute right-3 bottom-3"
-        onClick={play}
+        onClick={() => setReplay((count) => count + 1)}
         size="icon"
         variant="outline"
       >
@@ -246,14 +269,12 @@ const IconInspector = ({
             icons
           </a>
           <span aria-hidden="true">›</span>
-          <span className="shrink-0">
-            {CATEGORY_LABEL[icon.category].toLowerCase()}
-          </span>
+          <span className="shrink-0">{CATEGORY_LABEL[icon.category]}</span>
           <span aria-hidden="true">›</span>
           <span className="text-foreground truncate">{icon.name}</span>
         </nav>
 
-        <Preview key={icon.name} name={icon.name} style={previewStyle} />
+        <Preview name={icon.name} style={previewStyle} />
 
         <div>
           <Heading className="font-sans text-xl">

@@ -17,7 +17,8 @@ import {
   SwatchIcon,
   UserGroupIcon,
 } from "@heroicons/react/24/outline";
-import { useState } from "react";
+import NumberFlow from "@number-flow/react";
+import { useEffect, useRef, useState } from "react";
 import type { ComponentType, ReactNode } from "react";
 
 import { Badge } from "@/components/ui/badge";
@@ -34,6 +35,51 @@ import { cn } from "@/lib/utils";
 
 const formatPrice = (value: number) =>
   `$${Number.isInteger(value) ? value : value.toFixed(2)}`;
+
+/**
+ * A plan's price in NumberFlow: it counts up from $0 the first time it
+ * scrolls into view, then rolls to every new price (the Team seats).
+ */
+const PlanPrice = ({ value }: { value: number }) => {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [seen, setSeen] = useState(false);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) {
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setSeen(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    // A block of its own, so the observer has a box to see.
+    <span className="inline-block" ref={ref}>
+      <NumberFlow
+        className="font-mono text-[40px] leading-none tracking-[-0.04em] tabular-nums"
+        format={{
+          currency: "USD",
+          maximumFractionDigits: 2,
+          minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
+          style: "currency",
+        }}
+        // "$34.99" in every browser locale, not "US$ 34.99".
+        locales="en-US"
+        value={seen ? value : 0}
+      />
+    </span>
+  );
+};
 
 type Feature = {
   icon: ComponentType<{ className?: string }>;
@@ -82,6 +128,7 @@ const TEAM: Feature[] = [
 const OPTION_ROW =
   "bg-secondary/60 flex h-11 items-center justify-between gap-2 rounded-xl p-1 pl-4 font-sans text-sm";
 
+/** A plan card: name, price, an optional option row and a button, its features in the tray below. */
 const Plan = ({
   name,
   description,
@@ -89,20 +136,21 @@ const Plan = ({
   priceNote,
   lead,
   features,
-  featured = false,
+  badge,
   action,
   option,
 }: {
   name: string;
   description: string;
-  price: string;
+  price: number;
   priceNote: string;
   lead: string;
   features: Feature[];
-  featured?: boolean;
+  /** Set on the plan to point out: a label over it, and a ring. */
+  badge?: string;
   action: ReactNode;
   /** The row above the button, one line tall. */
-  option: ReactNode;
+  option?: ReactNode;
 }) => (
   <Raised
     caption={
@@ -122,16 +170,16 @@ const Plan = ({
       </>
     }
     captionClassName="text-foreground block px-6 pt-6 pb-5 font-sans text-sm"
-    className={cn(featured && "bg-primary/15")}
+    className={cn(badge && "bg-primary/15")}
     panelClassName={cn(
       "flex-none gap-0 px-7 py-7",
-      featured &&
+      badge &&
         "ring-primary shadow-[0_24px_48px_-24px_color-mix(in_oklab,var(--color-primary),transparent_40%)] ring-2"
     )}
   >
-    {featured && (
+    {badge && (
       <Badge className="absolute -top-3 left-1/2 h-6 -translate-x-1/2 px-3">
-        Most popular
+        {badge}
       </Badge>
     )}
     <CardHeader className="px-0">
@@ -142,9 +190,7 @@ const Plan = ({
     </CardHeader>
     <CardContent className="px-0">
       <p className="mt-6 flex items-baseline gap-2">
-        <span className="font-sans text-[44px] leading-none tracking-[-0.03em] tabular-nums">
-          {price}
-        </span>
+        <PlanPrice value={price} />
         <span className="text-muted-foreground font-mono text-xs">
           {priceNote}
         </span>
@@ -158,6 +204,25 @@ const Plan = ({
 );
 
 const BUY = "h-11 w-full";
+
+/** The line of terms under a row of plans. */
+const PlanFootnote = ({ children }: { children: ReactNode }) => (
+  <p className="text-muted-foreground text-center font-mono text-xs">
+    {children}
+  </p>
+);
+
+const FootnoteLink = ({
+  href,
+  children,
+}: {
+  href: string;
+  children: ReactNode;
+}) => (
+  <a className="hover:text-foreground underline underline-offset-4" href={href}>
+    {children}
+  </a>
+);
 
 const PricingTable = () => {
   const [seats, setSeats] = useState<number>(PRICING.TEAM_SEATS);
@@ -191,7 +256,7 @@ const PricingTable = () => {
               </span>
             </p>
           }
-          price="$0"
+          price={0}
           priceNote="forever"
         />
         <Plan
@@ -204,7 +269,7 @@ const PricingTable = () => {
             </a>
           }
           description="One person, freelancers included."
-          featured
+          badge="Most popular"
           features={PERSONAL}
           lead="Everything in Free, plus:"
           name="Personal"
@@ -216,7 +281,7 @@ const PricingTable = () => {
               </span>
             </p>
           }
-          price={formatPrice(PRICING.PERSONAL)}
+          price={PRICING.PERSONAL}
           priceNote="one-time"
         />
         <Plan
@@ -231,9 +296,10 @@ const PricingTable = () => {
           description={`Up to ${seats} people at one company.`}
           option={
             <div className={OPTION_ROW}>
-              <span>
-                {seats} seats
-                <span className="text-muted-foreground ml-2 font-mono text-xs">
+              <span className="flex items-baseline">
+                <NumberFlow className="font-mono tabular-nums" value={seats} />
+                &nbsp;seats
+                <span className="text-muted-foreground ml-2 font-mono text-xs tabular-nums">
                   +{formatPrice(PRICING.EXTRA_SEAT)} each
                 </span>
               </span>
@@ -263,26 +329,15 @@ const PricingTable = () => {
           features={TEAM}
           lead="Everything in Personal, plus:"
           name="Team"
-          price={formatPrice(teamPrice)}
+          price={teamPrice}
           priceNote="one-time"
         />
       </div>
-      <p className="text-muted-foreground text-center font-mono text-xs">
-        one payment, no subscription · plus tax where it applies ·{" "}
-        <a
-          className="hover:text-foreground underline underline-offset-4"
-          href="/terms"
-        >
-          terms
-        </a>{" "}
-        ·{" "}
-        <a
-          className="hover:text-foreground underline underline-offset-4"
-          href="/refunds"
-        >
-          refund policy
-        </a>
-      </p>
+      <PlanFootnote>
+        plus tax where it applies ·{" "}
+        <FootnoteLink href="/terms">terms</FootnoteLink> ·{" "}
+        <FootnoteLink href="/refunds">refunds</FootnoteLink>
+      </PlanFootnote>
     </div>
   );
 };
@@ -290,22 +345,16 @@ const PricingTable = () => {
 const PricingSection = () => (
   <section className="view-container py-24" id="pricing">
     <div className="mb-10 max-w-[600px]">
-      <p className="text-primary font-mono text-xs tracking-wider uppercase">
-        Pricing
-      </p>
-      <h2 className="mt-3 font-sans text-[32px] leading-tight font-semibold tracking-[-0.035em] sm:text-[40px]">
+      <h2 className="font-sans text-[32px] leading-tight font-semibold tracking-[-0.035em] sm:text-[40px]">
         Free forever.{" "}
         <span className="text-neutral-400 dark:text-neutral-500">
           Pro, once.
         </span>
       </h2>
-      <p className="text-muted-foreground mt-3 font-sans">
-        The free icons stay free and MIT licensed. Pro is a single payment, and
-        every icon, style and sound added later is yours too.
-      </p>
     </div>
     <PricingTable />
   </section>
 );
 
-export { PricingSection, PricingTable };
+export { BUY, FootnoteLink, Plan, PlanFootnote, PricingSection, PricingTable };
+export type { Feature };
