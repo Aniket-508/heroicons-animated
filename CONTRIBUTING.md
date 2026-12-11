@@ -40,18 +40,28 @@ We welcome contributions to our project! Please follow these steps to contribute
    pnpm lint
    ```
 
-8. Commit your changes:
+8. If you changed a published package (anything under `packages/`), add a changeset saying which packages change and how. CI checks for one:
+
+   ```bash
+   pnpm changeset
+   ```
+
+9. Commit your changes, with the changeset:
 
    ```bash
    git commit -m "Add [animation-type] animation to [icon-name]"
    ```
 
-9. Push your changes to your fork:
+10. Push your changes to your fork:
 
-   ```bash
-   git push origin your-branch-name
-   ```
+    ```bash
+    git push origin your-branch-name
+    ```
 
-10. Open a pull request on the original repository with a clear description of the animation you've implemented.
+11. Open a pull request on the original repository with a clear description of the animation you've implemented.
+
+## Releases
+
+Releases run on [Changesets](https://github.com/changesets/changesets). When a pull request with changesets lands on `main`, the Release workflow opens a "version packages" pull request that bumps versions and writes each package's `CHANGELOG.md`. Merging it publishes to npm, with provenance, and creates the GitHub releases. Notable releases also get an entry on the [site changelog](https://www.heroicons-animated.com/changelog), written in `apps/web/content/changelog/`.
 
 Thank you for contributing to our project!

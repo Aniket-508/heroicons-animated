@@ -1,0 +1,85 @@
+---
+title: SwiftUI
+description: Animated Heroicons as a SwiftUI view, drawn as shapes and animated with SwiftUI's keyframe animator.
+---
+
+:::warning[Source only]
+The SwiftUI package lives in [`packages/swiftui`](https://github.com/Aniket-508/heroicons-animated/tree/main/packages/swiftui) and isn't published as a versioned Swift package yet: its `Package.swift` isn't at the repository root and there are no release tags, so adding the repository URL in Xcode doesn't work. Add it as a local package until it's released.
+:::
+
+`HeroiconsAnimated` draws each icon as a stroked SwiftUI `Shape` and animates it with `keyframeAnimator`. Icons play when tapped, and on macOS when the pointer enters them.
+
+## Install
+
+Requires iOS 17, macOS 14, watchOS 10 or tvOS 17, and Swift 5.9.
+
+<Steps>
+  <Step title="Get the source">
+
+Clone the repository, or add it to your project as a Git submodule:
+
+```bash
+git clone https://github.com/Aniket-508/heroicons-animated.git
+```
+
+  </Step>
+  <Step title="Add the local package">
+
+In Xcode, choose **File → Add Package Dependencies…**, press **Add Local…**, and select the `packages/swiftui` folder. Then add the `HeroiconsAnimated` library to your target.
+
+  </Step>
+</Steps>
+
+## Usage
+
+```swift ContentView.swift
+import SwiftUI
+import HeroiconsAnimated
+
+struct ContentView: View {
+  var body: some View {
+    Heroicon(Heroicons.beaker, color: .orange, size: 32, strokeWidth: 2.5)
+  }
+}
+```
+
+Icons are static properties on `Heroicons`, with the kebab-case name written in snake_case: `Heroicons.arrow_path`, `Heroicons.cog_6_tooth`. `Heroicons.all` maps every kebab-case name to its icon, which suits galleries and dynamic names:
+
+```swift
+if let icon = Heroicons.all["arrow-path"] {
+  Heroicon(icon)
+}
+```
+
+## Parameters
+
+<TypeTable
+  type={{
+    data: {
+      type: "HeroiconData",
+      required: true,
+      description: "The icon, such as Heroicons.beaker. Passed without a label.",
+    },
+    color: {
+      type: "Color",
+      default: ".primary",
+      description: "Stroke colour.",
+    },
+    size: {
+      type: "CGFloat",
+      default: "28",
+      description: "Width and height of the frame, in points.",
+    },
+    strokeWidth: {
+      type: "CGFloat",
+      default: "1.5",
+      description: "Line width, in points.",
+    },
+  }}
+/>
+
+## Animation
+
+Each tap plays the icon's animation once. On macOS the animation also plays when the pointer enters the icon. The view has no API to start the animation from code yet.
+
+The animation is a single keyframe track (rotation, scale, horizontal or vertical offset, or opacity), taken from the same data as the CSS packages. The view doesn't read the Reduce Motion accessibility setting yet.

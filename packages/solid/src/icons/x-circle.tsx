@@ -89,11 +89,13 @@ const XCircleIcon = (rawProps: XCircleIconProps) => {
       >
         <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
         <Motion.path
+          pathLength="1"
           animate={resolveValues(PATH_VARIANTS, variant())}
           d="m9.75 9.75 4.5 4.5"
           transition={resolveTransition(PATH_VARIANTS, variant())}
         />
         <Motion.path
+          pathLength="1"
           animate={resolveValues(PATH_VARIANTS, variant())}
           d="m14.25 9.75-4.5 4.5"
           transition={resolveTransition(PATH_VARIANTS, variant(), undefined, {

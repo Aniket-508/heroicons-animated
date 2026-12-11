@@ -1,26 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
+
+  const PROP = "rotate";
+  const KEYFRAMES = [0,10,0,0];
+  const DURATION = 0.5;
+  const NEUTRAL = 0;
 
   let svgElement: SVGSVGElement;
 
-  function handleMouseEnter() {
-    isHovered = true;
-  }
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
 
-  function handleMouseLeave() {
+  const handleMouseEnter = () => {
+    isHovered = true;
+    run("animate");
+  };
+
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -43,11 +66,11 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
-    class:animate={shouldAnimate}
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      d="M21 16.811c0 .864-.933 1.406-1.683.977l-7.108-4.061a1.125 1.125 0 0 1 0-1.954l7.108-4.061A1.125 1.125 0 0 1 21 8.689v8.122ZM11.25 16.811c0 .864-.933 1.406-1.683.977l-7.108-4.061a1.125 1.125 0 0 1 0-1.954l7.108-4.061a1.125 1.125 0 0 1 1.683.977v8.122Z"
-    />
+    <path d="M21 16.811c0 .864-.933 1.406-1.683.977l-7.108-4.061a1.125 1.125 0 0 1 0-1.954l7.108-4.061A1.125 1.125 0 0 1 21 8.689v8.122ZM11.25 16.811c0 .864-.933 1.406-1.683.977l-7.108-4.061a1.125 1.125 0 0 1 0-1.954l7.108-4.061a1.125 1.125 0 0 1 1.683.977v8.122Z" />
   </svg>
 </div>
 
@@ -59,25 +82,13 @@
   .icon-svg {
     transform-box: fill-box;
     transform-origin: center;
-    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  .icon-svg.animate {
-    animation: svg-move-rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-  }
-
-  @keyframes svg-move-rotate {
-    0% {
-      transform: translateX(0) rotate(0deg);
-    }
-    20% {
-      transform: translateX(1px) rotate(10deg);
-    }
-    50% {
-      transform: translateX(-2px) rotate(0deg);
-    }
-    100% {
-      transform: translateX(0) rotate(0deg);
-    }
+  .icon-svg.animate { animation: heroicon-backward 0.5s ease-in-out; }
+  @keyframes heroicon-backward {
+    0% { transform: rotate(0deg); }
+    33% { transform: rotate(10deg); }
+    67% { transform: rotate(0deg); }
+    100% { transform: rotate(0deg); }
   }
 </style>

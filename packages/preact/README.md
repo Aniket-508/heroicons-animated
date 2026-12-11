@@ -22,12 +22,12 @@ function App() {
 
 ### Props
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| size | number | 28 | Icon size in pixels |
-| color | string | 'currentColor' | Icon stroke color |
-| strokeWidth | number | 1.5 | SVG stroke width |
-| class | string | - | Additional CSS classes |
+| Prop        | Type   | Default        | Description            |
+| ----------- | ------ | -------------- | ---------------------- |
+| size        | number | 28             | Icon size in pixels    |
+| color       | string | 'currentColor' | Icon stroke color      |
+| strokeWidth | number | 1.5            | SVG stroke width       |
+| class       | string | -              | Additional CSS classes |
 
 ### Import Strategy
 
@@ -36,7 +36,6 @@ Both root named imports and deep per-icon imports are supported and tree-shakabl
 ```tsx
 // Root import
 import { BeakerIcon, HeartIcon } from "@heroicons-animated/preact";
-
 // Deep import (better tree-shaking)
 import { BeakerIcon } from "@heroicons-animated/preact/beaker";
 ```

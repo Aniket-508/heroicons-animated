@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "scale";
+  const KEYFRAMES = [1,1.1,1];
+  const DURATION = 0.3;
+  const NEUTRAL = 1;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,18 +66,12 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <g class="nosymbol-circle" class:nosymbol-circle-animate={shouldAnimate}>
-      <path
-        d="M18.364 18.364A9 9 0 0 0 5.636 5.636m12.728 12.728A9 9 0 0 1 5.636 5.636"
-      />
-    </g>
-    <path
-      d="M18.364 18.364L5.636 5.636"
-      pathLength="1"
-      class="nosymbol-line"
-      class:nosymbol-line-animate={shouldAnimate}
-    />
+    <path d="M18.364 18.364A9 9 0 0 0 5.636 5.636m12.728 12.728A9 9 0 0 1 5.636 5.636" />
+    <path d="M18.364 18.364L5.636 5.636" />
   </svg>
 </div>
 
@@ -65,43 +85,10 @@
     transform-origin: center;
   }
 
-  .nosymbol-circle {
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-
-  .nosymbol-circle.nosymbol-circle-animate {
-    animation: nosymbol-circle-pulse 0.4s ease-in-out forwards;
-  }
-
-  @keyframes nosymbol-circle-pulse {
-    0%,
-    100% {
-      transform: scale(1);
-    }
-    50% {
-      transform: scale(1.1);
-    }
-  }
-
-  .nosymbol-line {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-
-  .nosymbol-line.nosymbol-line-animate {
-    animation: nosymbol-line-draw 0.3s ease-out forwards;
-  }
-
-  @keyframes nosymbol-line-draw {
-    0% {
-      stroke-dashoffset: 1;
-      opacity: 0;
-    }
-    100% {
-      stroke-dashoffset: 0;
-      opacity: 1;
-    }
+  .icon-svg.animate { animation: heroicon-no-symbol 0.3s ease-in-out; }
+  @keyframes heroicon-no-symbol {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
   }
 </style>

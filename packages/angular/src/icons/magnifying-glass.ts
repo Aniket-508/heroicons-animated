@@ -5,9 +5,16 @@ import {
   input,
   signal,
 } from "@angular/core";
+import {
+  animate,
+  keyframes,
+  style,
+  transition,
+  trigger,
+} from "@angular/animations";
 
 @Component({
-  selector: "hi-magnifying-glass",
+  selector: "ha-magnifying-glass",
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -16,23 +23,54 @@ import {
     "(mouseenter)": "onMouseEnter()",
     "(mouseleave)": "onMouseLeave()",
   },
-  template: `<svg
+  animations: [
+    trigger("heroicon", [
+      transition("normal => animate", [
+        animate("1000ms ease-in-out", keyframes([
+          style({ transform: "translateX(0px)", offset: 0 }),
+          style({ transform: "translateX(0px)", offset: 0.3333 }),
+          style({ transform: "translateX(-3px)", offset: 0.6667 }),
+          style({ transform: "translateX(0px)", offset: 1 }),
+        ])),
+      ]),
+      transition("animate => normal", [
+        animate("200ms ease-in-out", style({ transform: "translateX(0px)" })),
+      ]),
+    ]),
+  ],
+  template: `@if (mode() === "motion") {
+  <svg
+    [@heroicon]="state()"
     xmlns="http://www.w3.org/2000/svg"
-    [attr.width]="size()"
-    [attr.height]="size()"
-    viewBox="0 0 24 24"
-    fill="none"
-    [attr.stroke]="color()"
-    [attr.stroke-width]="strokeWidth()"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     class="icon-svg"
-    [class.magnifyingglass-bounce]="shouldAnimate()"
   >
-    <path
-      d="M21 21L15.8033 15.8033M15.8033 15.8033C17.1605 14.4461 18 12.5711 18 10.5C18 6.35786 14.6421 3 10.5 3C6.35786 3 3 6.35786 3 10.5C3 14.6421 6.35786 18 10.5 18C12.5711 18 14.4461 17.1605 15.8033 15.8033Z"
-    />
-  </svg>`,
+      <path d="M21 21L15.8033 15.8033M15.8033 15.8033C17.1605 14.4461 18 12.5711 18 10.5C18 6.35786 14.6421 3 10.5 3C6.35786 3 3 6.35786 3 10.5C3 14.6421 6.35786 18 10.5 18C12.5711 18 14.4461 17.1605 15.8033 15.8033Z" />
+  </svg>
+} @else {
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    class="icon-svg"
+    [class.animate]="shouldAnimate()"
+  >
+      <path d="M21 21L15.8033 15.8033M15.8033 15.8033C17.1605 14.4461 18 12.5711 18 10.5C18 6.35786 14.6421 3 10.5 3C6.35786 3 3 6.35786 3 10.5C3 14.6421 6.35786 18 10.5 18C12.5711 18 14.4461 17.1605 15.8033 15.8033Z" />
+  </svg>
+}`,
   styles: [
     `
       :host {
@@ -42,24 +80,17 @@ import {
       .icon-svg {
         transform-box: fill-box;
         transform-origin: center;
-        transition: transform 0.3s ease;
       }
 
-      .icon-svg.magnifyingglass-bounce {
-        animation: magnifyingglass-bounce 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      .icon-svg.animate {
+        animation: heroicon-magnifying-glass 1s ease-in-out;
       }
 
-      @keyframes magnifyingglass-bounce {
-        0%,
-        100% {
-          transform: translate(0, 0);
-        }
-        33% {
-          transform: translate(0, -4px);
-        }
-        66% {
-          transform: translate(-3px, 0);
-        }
+      @keyframes heroicon-magnifying-glass {
+          0% { transform: translateX(0px); }
+          33% { transform: translateX(0px); }
+          67% { transform: translateX(-3px); }
+          100% { transform: translateX(0px); }
       }
     `,
   ],
@@ -69,9 +100,17 @@ export class MagnifyingGlassIcon {
   readonly size = input(28);
   readonly strokeWidth = input(1.5);
   readonly animate = input(false);
+  readonly mode = input<"css" | "motion">("css");
 
   protected isHovered = signal(false);
-  protected shouldAnimate = computed(() => this.animate() || this.isHovered());
+  protected state = computed(() =>
+    this.mode() === "motion" && (this.animate() || this.isHovered())
+      ? "animate"
+      : "normal"
+  );
+  protected shouldAnimate = computed(() =>
+    this.mode() === "css" && (this.animate() || this.isHovered())
+  );
 
   onMouseEnter() {
     this.isHovered.set(true);

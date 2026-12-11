@@ -1,4 +1,5 @@
 import type { JSX } from "preact";
+import { useRef } from "preact/hooks";
 import { cn } from "@/lib/utils";
 
 export interface PauseIconHandle {
@@ -8,15 +9,58 @@ export interface PauseIconHandle {
 
 interface PauseIconProps extends JSX.HTMLAttributes<HTMLDivElement> {
   size?: number;
+  mode?: "css" | "motion";
 }
 
-const PauseIcon = ({ className, size = 28, ...props }: PauseIconProps) => {
+const PROP = "y";
+const KEYFRAMES = [0,0,2,0];
+const DURATION = 0.4;
+const NEUTRAL = 0;
+
+// motion is an optional peer, needed only in motion mode: load it on demand.
+const runMotion = async (svg: SVGSVGElement, state: "animate" | "normal") => {
+  const { animate } = await import("motion");
+  const values =
+    state === "animate" ? { [PROP]: KEYFRAMES } : { [PROP]: NEUTRAL };
+  animate(svg, values, {
+    duration: state === "animate" ? DURATION : 0.2,
+  });
+};
+
+const PauseIcon = ({
+  className,
+  size = 28,
+  mode = "css",
+  onMouseEnter,
+  onMouseLeave,
+  ...props
+}: PauseIconProps) => {
+  const svgRef = useRef<SVGSVGElement>(null);
+
+  const run = (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgRef.current) return;
+    runMotion(svgRef.current, state);
+  };
+
+  const handleMouseEnter = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
+    run("animate");
+    onMouseEnter?.(event);
+  };
+
+  const handleMouseLeave = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
+    run("normal");
+    onMouseLeave?.(event);
+  };
+
   return (
     <div
-      className={cn("heroicon-animated heroicon-animate-scale", className)}
+      className={cn("heroicon", `heroicon-pause`, className)}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
       {...props}
     >
       <svg
+        ref={svgRef}
         fill="none"
         height={size}
         stroke="currentColor"
@@ -27,14 +71,8 @@ const PauseIcon = ({ className, size = 28, ...props }: PauseIconProps) => {
         width={size}
         xmlns="http://www.w3.org/2000/svg"
       >
-        
-          <path
-            d="M15.75 5.25v13.5"
-          />
-          <path
-            d="M8.25 5.25v13.5"
-          />
-        
+        <path d="M15.75 5.25v13.5" />
+        <path d="M8.25 5.25v13.5" />
       </svg>
     </div>
   );

@@ -109,11 +109,13 @@ const UnderlineIcon = (rawProps: UnderlineIconProps) => {
         xmlns="http://www.w3.org/2000/svg"
       >
         <Motion.path
+          pathLength="1"
           animate={resolveValues(U_VARIANTS, variant())}
           d="M17.995 3.744v7.5a6 6 0 1 1-12 0v-7.5"
           transition={resolveTransition(U_VARIANTS, variant())}
         />
         <Motion.path
+          pathLength="1"
           animate={resolveValues(LINE_VARIANTS, variant())}
           d="M3.745 20.246h16.5"
           transition={resolveTransition(LINE_VARIANTS, variant())}

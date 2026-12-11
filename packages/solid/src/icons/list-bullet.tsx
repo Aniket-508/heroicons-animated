@@ -136,6 +136,7 @@ const ListBulletIcon = (rawProps: ListBulletIconProps) => {
           return (
             <g>
               <Motion.path
+          pathLength="1"
                 animate={resolveValues(
                   CREATE_BULLET_VARIANTS(bulletDelay),
                   variant()
@@ -147,6 +148,7 @@ const ListBulletIcon = (rawProps: ListBulletIconProps) => {
                 )}
               />
               <Motion.path
+          pathLength="1"
                 animate={resolveValues(
                   CREATE_LINE_VARIANTS(lineDelay),
                   variant()

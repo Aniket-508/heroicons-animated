@@ -1,0 +1,48 @@
+---
+title: Using with AI agents
+description: Point coding agents and chat assistants at llms.txt and the Markdown copy of every page, or give them a ready-made prompt.
+---
+
+The site publishes machine-readable versions of its content so coding agents (Claude Code, Cursor, Codex, Copilot) and chat assistants can read the docs without scraping HTML.
+
+## llms.txt
+
+[`/llms.txt`](/llms.txt) is a short index for language models: what heroicons-animated is, how to install it, how to add an icon with the shadcn CLI, and links to every page. [`/llms-full.txt`](/llms-full.txt) holds the full text of every docs page in one file.
+
+```text
+https://www.heroicons-animated.com/llms.txt
+https://www.heroicons-animated.com/llms-full.txt
+```
+
+## Markdown copies of every page
+
+Add `.md` to the end of any page's URL to get it as plain Markdown, with components turned into tables, lists and code blocks. This works for docs pages and icon pages alike:
+
+| Page | Markdown |
+| --- | --- |
+| `/docs/frameworks/react` | `/docs/frameworks/react.md` |
+| `/icons` | `/icons.md`, every icon by category |
+| `/icons/beaker` | `/icons/beaker.md`, the icon's names, category, keywords and install commands |
+
+Agents that send an `Accept: text/markdown` header get the Markdown at the normal URL.
+
+Each docs page also has **Copy as Markdown** and **Open in chat** actions, next to the table of contents on wide screens and in the "On this page" menu on narrow ones.
+
+## A prompt to start with
+
+Copy this into your agent to have it add icons the way this documentation describes.
+
+<Prompt description="Add **heroicons-animated** icons to this project." actions={["copy"]}>
+Add animated icons from heroicons-animated (https://www.heroicons-animated.com) to this project.
+
+1. Read https://www.heroicons-animated.com/llms.txt first.
+2. Work out this project's framework, then read that framework's page at `https://www.heroicons-animated.com/docs/frameworks/<framework>.md`, where `<framework>` is one of react, vue, svelte, solid, angular, preact, astro, react-native, hono, vanilla-js, static-svg, swiftui, jetpack-compose or flutter.
+3. Icon names are the Heroicons names in kebab-case (beaker, arrow-path, cog-6-tooth). Check that each icon exists at `https://www.heroicons-animated.com/icons/<name>.md` before using it.
+4. For React projects that already have a components.json, prefer copying icons with `npx shadcn@latest add @heroicons-animated/<name>`. Otherwise install the package for the framework, for example `npm i @heroicons-animated/react motion`. Some packages are not on npm yet; each framework page says so at the top.
+5. Icons animate on hover by default. To play an icon when its parent button is hovered or focused, use the imperative API described in https://www.heroicons-animated.com/docs/guides/animation.md.
+6. Mark decorative icons with aria-hidden="true", and give icon-only buttons an aria-label.
+</Prompt>
+
+## The icon library for agents
+
+The [icon library](/icons) is an interactive page, so agents should use its Markdown copy instead: `/icons.md` lists all 316 icons with their category and keywords, and `/icons/<name>.md` describes one icon.

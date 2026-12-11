@@ -2,23 +2,41 @@
   "name": "@heroicons-animated/solid",
   "version": "1.0.0",
   "description": "Beautifully animated Heroicons for SolidJS",
-  "author": "Aniket-508",
-  "license": "MIT",
+  "keywords": [
+    "animated",
+    "heroicons",
+    "icons",
+    "solid",
+    "solidjs"
+  ],
   "homepage": "https://solid.heroicons-animated.com",
+  "bugs": {
+    "url": "https://github.com/heroicons-animated/heroicons-animated/issues"
+  },
+  "license": "MIT",
+  "author": "Aniket-508",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/heroicons-animated/heroicons-animated.git",
     "directory": "packages/solid"
   },
-  "bugs": {
-    "url": "https://github.com/heroicons-animated/heroicons-animated/issues"
-  },
-  "keywords": ["heroicons", "solid", "solidjs", "icons", "animated"],
-  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "type": "module",
+  "sideEffects": false,
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "*": [
+        "./dist/icons/*.d.ts"
+      ]
+    }
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -31,27 +49,21 @@
       "default": "./dist/icons/*.js"
     }
   },
-  "typesVersions": {
-    "*": {
-      "*": ["./dist/icons/*.d.ts"]
-    }
-  },
-  "files": ["dist", "README.md", "LICENSE"],
   "scripts": {
     "build": "vite build",
     "dev": "vite build --watch",
     "type-check": "tsc --noEmit"
   },
+  "devDependencies": {
+    "solid-js": "^2.0.5",
+    "solid-motionone": "^1.0.4",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vite-plugin-dts": "^5.1.2",
+    "vite-plugin-solid": "^2.11.17"
+  },
   "peerDependencies": {
     "solid-js": "^1.8.0",
     "solid-motionone": "^1.0.0"
-  },
-  "devDependencies": {
-    "solid-js": "^1.9.5",
-    "solid-motionone": "^1.0.4",
-    "typescript": "^5.9.3",
-    "vite": "^6.0.0",
-    "vite-plugin-dts": "^4.0.0",
-    "vite-plugin-solid": "^2.11.6"
   }
 }

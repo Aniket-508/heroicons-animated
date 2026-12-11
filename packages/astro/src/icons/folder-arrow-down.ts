@@ -1,4 +1,4 @@
-import { createIcon } from '../createIcon';
+import { createIcon } from '../create-icon';
 
 const FolderArrowDownIcon = createIcon({
   name: 'folder-arrow-down',

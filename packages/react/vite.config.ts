@@ -1,11 +1,12 @@
 import fs from "node:fs";
-import { resolve } from "node:path";
+import path from "node:path";
+
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import dts from "vite-plugin-dts";
 
-const srcDir = resolve(import.meta.dirname, "src");
-const iconsDir = resolve(srcDir, "icons");
+const srcDir = path.resolve(import.meta.dirname, "src");
+const iconsDir = path.resolve(srcDir, "icons");
 
 const iconFiles = fs
   .readdirSync(iconsDir)
@@ -15,12 +16,13 @@ const iconFiles = fs
   );
 
 const entryPoints: Record<string, string> = {
-  index: resolve(srcDir, "index.ts"),
-  ...iconFiles.reduce<Record<string, string>>((acc, file) => {
-    const name = file.replace(".tsx", "");
-    acc[name] = resolve(iconsDir, file);
-    return acc;
-  }, {}),
+  index: path.resolve(srcDir, "index.ts"),
+  ...Object.fromEntries(
+    iconFiles.map((file) => [
+      file.replace(".tsx", ""),
+      path.resolve(iconsDir, file),
+    ])
+  ),
 };
 
 export default defineConfig({

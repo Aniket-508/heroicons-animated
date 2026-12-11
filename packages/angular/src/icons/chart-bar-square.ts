@@ -5,9 +5,16 @@ import {
   input,
   signal,
 } from "@angular/core";
+import {
+  animate,
+  keyframes,
+  style,
+  transition,
+  trigger,
+} from "@angular/animations";
 
 @Component({
-  selector: "hi-chart-bar-square",
+  selector: "ha-chart-bar-square",
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -16,50 +23,61 @@ import {
     "(mouseenter)": "onMouseEnter()",
     "(mouseleave)": "onMouseLeave()",
   },
-  template: `<svg
+  animations: [
+    trigger("heroicon", [
+      transition("normal => animate", [
+        animate("400ms ease-in-out", keyframes([
+          style({ transform: "scale(1)", offset: 0 }),
+          style({ transform: "scale(1.06)", offset: 0.5 }),
+          style({ transform: "scale(1)", offset: 1 }),
+        ])),
+      ]),
+      transition("animate => normal", [
+        animate("200ms ease-in-out", style({ transform: "scale(1)" })),
+      ]),
+    ]),
+  ],
+  template: `@if (mode() === "motion") {
+  <svg
+    [@heroicon]="state()"
     xmlns="http://www.w3.org/2000/svg"
-    [attr.width]="size()"
-    [attr.height]="size()"
-    viewBox="0 0 24 24"
-    fill="none"
-    [attr.stroke]="color()"
-    [attr.stroke-width]="strokeWidth()"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     class="icon-svg"
   >
-    <path
-      d="M6 20.25h12A2.25 2.25 0 0 0 20.25 18V6A2.25 2.25 0 0 0 18 3.75H6A2.25 2.25 0 0 0 3.75 6v12A2.25 2.25 0 0 0 6 20.25Z"
-    />
-    <path
-      class="chart-bar"
-      [class.chart-bar-animate]="shouldAnimate()"
-      pathLength="1"
-      style="animation-delay: 0s"
-      d="M7.5 16.5v-2.25"
-    />
-    <path
-      class="chart-bar"
-      [class.chart-bar-animate]="shouldAnimate()"
-      pathLength="1"
-      style="animation-delay: 0.15s"
-      d="M10.5 16.5v-4.5"
-    />
-    <path
-      class="chart-bar"
-      [class.chart-bar-animate]="shouldAnimate()"
-      pathLength="1"
-      style="animation-delay: 0.3s"
-      d="M13.5 16.5v-6.75"
-    />
-    <path
-      class="chart-bar"
-      [class.chart-bar-animate]="shouldAnimate()"
-      pathLength="1"
-      style="animation-delay: 0.45s"
-      d="M16.5 16.5v-9"
-    />
-  </svg>`,
+      <path d="M6 20.25h12A2.25 2.25 0 0 0 20.25 18V6A2.25 2.25 0 0 0 18 3.75H6A2.25 2.25 0 0 0 3.75 6v12A2.25 2.25 0 0 0 6 20.25Z" />
+      <path d="M7.5 14.25v2.25" />
+      <path d="M10.5 12v4.5" />
+      <path d="M13.5 9.75v6.75" />
+      <path d="M16.5 7.5v9" />
+  </svg>
+} @else {
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    class="icon-svg"
+    [class.animate]="shouldAnimate()"
+  >
+      <path d="M6 20.25h12A2.25 2.25 0 0 0 20.25 18V6A2.25 2.25 0 0 0 18 3.75H6A2.25 2.25 0 0 0 3.75 6v12A2.25 2.25 0 0 0 6 20.25Z" />
+      <path d="M7.5 14.25v2.25" />
+      <path d="M10.5 12v4.5" />
+      <path d="M13.5 9.75v6.75" />
+      <path d="M16.5 7.5v9" />
+  </svg>
+}`,
   styles: [
     `
       :host {
@@ -71,29 +89,14 @@ import {
         transform-origin: center;
       }
 
-      /* pathLength [0,1] pathOffset [1,0], opacity [0,1], 0.4s easeOut, staggered delay (matches React CREATE_BAR_VARIANTS) */
-      .chart-bar {
-        stroke-dasharray: 1;
-        stroke-dashoffset: 0;
-        opacity: 1;
+      .icon-svg.animate {
+        animation: heroicon-chart-bar-square 0.4s ease-in-out;
       }
 
-      .chart-bar.chart-bar-animate {
-        animation: chart-bar-draw 0.4s ease-out forwards;
-      }
-
-      @keyframes chart-bar-draw {
-        0% {
-          stroke-dashoffset: 1;
-          opacity: 0;
-        }
-        25% {
-          opacity: 1;
-        }
-        100% {
-          stroke-dashoffset: 0;
-          opacity: 1;
-        }
+      @keyframes heroicon-chart-bar-square {
+          0% { transform: scale(1); }
+          50% { transform: scale(1.06); }
+          100% { transform: scale(1); }
       }
     `,
   ],
@@ -103,9 +106,17 @@ export class ChartBarSquareIcon {
   readonly size = input(28);
   readonly strokeWidth = input(1.5);
   readonly animate = input(false);
+  readonly mode = input<"css" | "motion">("css");
 
   protected isHovered = signal(false);
-  protected shouldAnimate = computed(() => this.animate() || this.isHovered());
+  protected state = computed(() =>
+    this.mode() === "motion" && (this.animate() || this.isHovered())
+      ? "animate"
+      : "normal"
+  );
+  protected shouldAnimate = computed(() =>
+    this.mode() === "css" && (this.animate() || this.isHovered())
+  );
 
   onMouseEnter() {
     this.isHovered.set(true);

@@ -5,4 +5,5 @@ export interface IconProps extends HTMLAttributes<HTMLDivElement> {
   size?: number;
   strokeWidth?: number;
   animate?: boolean;
+  mode?: "css" | "motion";
 }

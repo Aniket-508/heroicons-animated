@@ -47,6 +47,13 @@ packages/angular/dist/
 # react native
 packages/react-native/lib/
 
+# generated icon data (recreate with `pnpm generate`)
+scripts/.generated/
+
+# Pro icons pulled at dev/build time by apps/web/scripts/pull-pro.mjs (private; never commit)
+apps/web/pro/
+apps/web/public/pro/
+
 # agents
 AGENTS.md
 .cursor/

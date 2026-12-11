@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "rotate";
+  const KEYFRAMES = [0,-3,3,-3,3,-2,2,0];
+  const DURATION = 0.5;
+  const NEUTRAL = 0;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,11 +66,11 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
-    class:devicetablet-shake={shouldAnimate}
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      d="M10.5 19.5H13.5M6.75 21.75H17.25C18.4926 21.75 19.5 20.7426 19.5 19.5V4.5C19.5 3.25736 18.4926 2.25 17.25 2.25H6.75C5.50736 2.25 4.5 3.25736 4.5 4.5V19.5C4.5 20.7426 5.50736 21.75 6.75 21.75Z"
-    />
+    <path d="M10.5 19.5H13.5M6.75 21.75H17.25C18.4926 21.75 19.5 20.7426 19.5 19.5V4.5C19.5 3.25736 18.4926 2.25 17.25 2.25H6.75C5.50736 2.25 4.5 3.25736 4.5 4.5V19.5C4.5 20.7426 5.50736 21.75 6.75 21.75Z" />
   </svg>
 </div>
 
@@ -55,35 +81,18 @@
 
   .icon-svg {
     transform-box: fill-box;
-    transform-origin: 50% 50%;
+    transform-origin: center;
   }
 
-  .icon-svg.devicetablet-shake {
-    animation: devicetablet-shake 0.5s ease-in-out;
-  }
-
-  @keyframes devicetablet-shake {
-    0%,
-    100% {
-      transform: rotate(0deg);
-    }
-    14% {
-      transform: rotate(-3deg);
-    }
-    28% {
-      transform: rotate(3deg);
-    }
-    42% {
-      transform: rotate(-3deg);
-    }
-    57% {
-      transform: rotate(3deg);
-    }
-    71% {
-      transform: rotate(-2deg);
-    }
-    85% {
-      transform: rotate(2deg);
-    }
+  .icon-svg.animate { animation: heroicon-device-tablet 0.5s ease-in-out; }
+  @keyframes heroicon-device-tablet {
+    0% { transform: rotate(0deg); }
+    14% { transform: rotate(-3deg); }
+    29% { transform: rotate(3deg); }
+    43% { transform: rotate(-3deg); }
+    57% { transform: rotate(3deg); }
+    71% { transform: rotate(-2deg); }
+    86% { transform: rotate(2deg); }
+    100% { transform: rotate(0deg); }
   }
 </style>

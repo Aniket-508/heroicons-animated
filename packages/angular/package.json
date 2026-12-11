@@ -2,18 +2,28 @@
   "name": "@heroicons-animated/angular",
   "version": "0.1.0",
   "description": "Beautifully animated Heroicons for Angular",
-  "author": "Aniket-508",
-  "license": "MIT",
+  "keywords": [
+    "angular",
+    "animated",
+    "heroicons",
+    "icons"
+  ],
   "homepage": "https://angular.heroicons-animated.com",
+  "bugs": {
+    "url": "https://github.com/heroicons-animated/heroicons-animated/issues"
+  },
+  "license": "MIT",
+  "author": "Aniket-508",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/heroicons-animated/heroicons-animated.git",
     "directory": "packages/angular"
   },
-  "bugs": {
-    "url": "https://github.com/heroicons-animated/heroicons-animated/issues"
-  },
-  "keywords": ["heroicons", "angular", "icons", "animated"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -27,25 +37,31 @@
       "default": "./dist/icons/*.js"
     }
   },
-  "files": ["dist", "README.md", "LICENSE"],
   "scripts": {
-    "build": "ng build",
-    "dev": "ng build --watch",
-    "type-check": "ngc -p tsconfig.lib.json"
+    "build": "ngc -p tsconfig.lib.json",
+    "dev": "ngc -p tsconfig.lib.json --watch",
+    "type-check": "ngc -p tsconfig.lib.json --noEmit"
+  },
+  "dependencies": {
+    "tslib": "^2.9.1"
+  },
+  "devDependencies": {
+    "@angular/animations": "^22.3.3",
+    "@angular/common": "^22.3.3",
+    "@angular/compiler": "^22.3.3",
+    "@angular/compiler-cli": "^22.3.3",
+    "@angular/core": "^22.3.3",
+    "ng-packagr": "^22.3.0",
+    "typescript": "~7.0.2"
   },
   "peerDependencies": {
+    "@angular/animations": "^19.0.0",
     "@angular/common": "^19.0.0",
     "@angular/core": "^19.0.0"
   },
-  "dependencies": {
-    "tslib": "^2.3.0"
-  },
-  "devDependencies": {
-    "@angular/common": "^19.2.0",
-    "@angular/compiler": "^19.2.0",
-    "@angular/core": "^19.2.0",
-    "@angular/compiler-cli": "^19.2.0",
-    "ng-packagr": "^19.2.0",
-    "typescript": "~5.7.2"
+  "peerDependenciesMeta": {
+    "@angular/animations": {
+      "optional": true
+    }
   }
 }

@@ -5,9 +5,16 @@ import {
   input,
   signal,
 } from "@angular/core";
+import {
+  animate,
+  keyframes,
+  style,
+  transition,
+  trigger,
+} from "@angular/animations";
 
 @Component({
-  selector: "hi-pause",
+  selector: "ha-pause",
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -16,21 +23,56 @@ import {
     "(mouseenter)": "onMouseEnter()",
     "(mouseleave)": "onMouseLeave()",
   },
-  template: `<svg
+  animations: [
+    trigger("heroicon", [
+      transition("normal => animate", [
+        animate("400ms ease-in-out", keyframes([
+          style({ transform: "translateY(0px)", offset: 0 }),
+          style({ transform: "translateY(0px)", offset: 0.3333 }),
+          style({ transform: "translateY(2px)", offset: 0.6667 }),
+          style({ transform: "translateY(0px)", offset: 1 }),
+        ])),
+      ]),
+      transition("animate => normal", [
+        animate("200ms ease-in-out", style({ transform: "translateY(0px)" })),
+      ]),
+    ]),
+  ],
+  template: `@if (mode() === "motion") {
+  <svg
+    [@heroicon]="state()"
     xmlns="http://www.w3.org/2000/svg"
-    [attr.width]="size()"
-    [attr.height]="size()"
-    viewBox="0 0 24 24"
-    fill="none"
-    [attr.stroke]="color()"
-    [attr.stroke-width]="strokeWidth()"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     class="icon-svg"
   >
-    <path d="M15.75 5.25v13.5" class="pause-left" [class.pause-left-animate]="shouldAnimate()" />
-    <path d="M8.25 5.25v13.5" class="pause-right" [class.pause-right-animate]="shouldAnimate()" />
-  </svg>`,
+      <path d="M15.75 5.25v13.5" />
+      <path d="M8.25 5.25v13.5" />
+  </svg>
+} @else {
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    class="icon-svg"
+    [class.animate]="shouldAnimate()"
+  >
+      <path d="M15.75 5.25v13.5" />
+      <path d="M8.25 5.25v13.5" />
+  </svg>
+}`,
   styles: [
     `
       :host {
@@ -42,44 +84,15 @@ import {
         transform-origin: center;
       }
 
-      .pause-left,
-      .pause-right {
-        transform-box: fill-box;
-        transform-origin: center;
+      .icon-svg.animate {
+        animation: heroicon-pause 0.4s ease-in-out;
       }
 
-      .pause-left.pause-left-animate {
-        animation: pause-left-bounce 0.5s ease-in-out forwards;
-      }
-
-      .pause-right.pause-right-animate {
-        animation: pause-right-bounce 0.5s ease-in-out forwards;
-      }
-
-      @keyframes pause-left-bounce {
-        0%,
-        20% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(2px);
-        }
-        100% {
-          transform: translateY(0);
-        }
-      }
-
-      @keyframes pause-right-bounce {
-        0% {
-          transform: translateY(0);
-        }
-        20% {
-          transform: translateY(2px);
-        }
-        50%,
-        100% {
-          transform: translateY(0);
-        }
+      @keyframes heroicon-pause {
+          0% { transform: translateY(0px); }
+          33% { transform: translateY(0px); }
+          67% { transform: translateY(2px); }
+          100% { transform: translateY(0px); }
       }
     `,
   ],
@@ -89,9 +102,17 @@ export class PauseIcon {
   readonly size = input(28);
   readonly strokeWidth = input(1.5);
   readonly animate = input(false);
+  readonly mode = input<"css" | "motion">("css");
 
   protected isHovered = signal(false);
-  protected shouldAnimate = computed(() => this.animate() || this.isHovered());
+  protected state = computed(() =>
+    this.mode() === "motion" && (this.animate() || this.isHovered())
+      ? "animate"
+      : "normal"
+  );
+  protected shouldAnimate = computed(() =>
+    this.mode() === "css" && (this.animate() || this.isHovered())
+  );
 
   onMouseEnter() {
     this.isHovered.set(true);

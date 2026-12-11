@@ -86,7 +86,7 @@ const StopIcon = (rawProps: StopIconProps) => {
         stroke-linecap="round"
         stroke-linejoin="round"
         stroke-width="1.5"
-        style={{ transformBox: "fill-box", "transform-origin": "center" }}
+        style={{ "transform-box": "fill-box", "transform-origin": "center" }}
         transition={resolveTransition(VARIANTS, variant())}
         viewBox="0 0 24 24"
         width={local.size}

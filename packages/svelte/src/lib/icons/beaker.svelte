@@ -1,26 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
+
+  const PROP = "rotate";
+  const KEYFRAMES = [0,6,-6,3,-3,0];
+  const DURATION = 0.8;
+  const NEUTRAL = 0;
 
   let svgElement: SVGSVGElement;
 
-  function handleMouseEnter() {
-    isHovered = true;
-  }
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
 
-  function handleMouseLeave() {
+  const handleMouseEnter = () => {
+    isHovered = true;
+    run("animate");
+  };
+
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -43,11 +66,11 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
-    class:animate={shouldAnimate}
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"
-    />
+    <path d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
   </svg>
 </div>
 
@@ -59,34 +82,15 @@
   .icon-svg {
     transform-box: fill-box;
     transform-origin: center;
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  .icon-svg.animate {
-    animation: beaker-shake 0.8s ease-in-out forwards;
-  }
-
-  @keyframes beaker-shake {
-    0% {
-      transform: rotate(0deg) scale(1);
-    }
-    12.5% {
-      transform: rotate(6deg) scale(0.9);
-    }
-    25% {
-      transform: rotate(-6deg) scale(0.9);
-    }
-    37.5% {
-      transform: rotate(3deg) scale(0.9);
-    }
-    50% {
-      transform: rotate(-3deg) scale(0.9);
-    }
-    62.5% {
-      transform: rotate(0deg) scale(0.9);
-    }
-    100% {
-      transform: rotate(0deg) scale(1);
-    }
+  .icon-svg.animate { animation: heroicon-beaker 0.8s ease-in-out; }
+  @keyframes heroicon-beaker {
+    0% { transform: rotate(0deg); }
+    20% { transform: rotate(6deg); }
+    40% { transform: rotate(-6deg); }
+    60% { transform: rotate(3deg); }
+    80% { transform: rotate(-3deg); }
+    100% { transform: rotate(0deg); }
   }
 </style>

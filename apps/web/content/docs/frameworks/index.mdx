@@ -1,0 +1,58 @@
+---
+title: Frameworks
+description: What each heroicons-animated package ships, how it animates, how icons are named, and which packages are published.
+sidebar:
+  label: Overview
+---
+
+Every package draws the same 316 icons from the same source. They differ in how the animation runs and how much control they give you.
+
+## Packages
+
+| Platform | Package | Animation engine | Trigger | Status |
+| --- | --- | --- | --- | --- |
+| [React](/docs/frameworks/react) | `@heroicons-animated/react` | Motion | Hover, ref | Published |
+| [Vue](/docs/frameworks/vue) | `@heroicons-animated/vue` | Motion for Vue (`motion-v`) | Hover, template ref | Published |
+| [Svelte](/docs/frameworks/svelte) | `@heroicons-animated/svelte` | CSS keyframes, or Motion | Hover, `animate` prop | Published |
+| [Solid](/docs/frameworks/solid) | `@heroicons-animated/solid` | `solid-motionone` | Hover, ref | Not published yet |
+| [Angular](/docs/frameworks/angular) | `@heroicons-animated/angular` | CSS keyframes, or `@angular/animations` | Hover, `animate` input | Not published yet |
+| [Preact](/docs/frameworks/preact) | `@heroicons-animated/preact` | CSS keyframes, or Motion | Hover | Not published yet |
+| [Astro](/docs/frameworks/astro) | `@heroicons-animated/astro` | CSS keyframes | Hover | Not published yet |
+| [React Native](/docs/frameworks/react-native) | `@heroicons-animated/react-native` | Reanimated | Press, ref | Not published yet |
+| [Hono](/docs/frameworks/hono) | `@heroicons-animated/hono` | CSS keyframes, or Motion on the client | Hover, functions | Not published yet |
+| [Vanilla JS](/docs/frameworks/vanilla-js) | `@heroicons-animated/core` | Motion, or CSS keyframes | Hover, functions | Not published yet |
+| [Static SVG](/docs/frameworks/static-svg) | `@heroicons-animated/static` | CSS inside each SVG | Hover | Not published yet |
+| [SwiftUI](/docs/frameworks/swiftui) | `HeroiconsAnimated` | SwiftUI keyframe animator | Tap, hover on macOS | Source only |
+| [Jetpack Compose](/docs/frameworks/jetpack-compose) | `io.github.heroiconsanimated` | Compose `Animatable` keyframes | Tap | Source only |
+| [Flutter](/docs/frameworks/flutter) | `heroicons_animated` | `AnimationController` | Tap, hover, loop, controller | Not on pub.dev yet |
+
+The React, Vue and Solid packages, and the shadcn registry, carry each icon's full hand-made Motion animation, which can move several parts of the icon at once. React Native and Flutter have their own ports of those animations. Svelte, Angular, Preact, Hono, Vanilla JS, static SVG, SwiftUI and Jetpack Compose use a single-property version of the same animation (a rotation, a scale or a nudge), which is lighter and can run in plain CSS. The Astro package uses a smaller set of shared CSS animations.
+
+## Icon names
+
+Icons are named after their Heroicons names. The [icon library](/icons) shows the kebab-case name of every icon.
+
+| Platform | `arrow-path` | `square-3-stack-3d` |
+| --- | --- | --- |
+| React, Vue, Solid | `ArrowPathIcon` | `Square3Stack3DIcon` |
+| Svelte | `ArrowPath` or `ArrowPathIcon` | `Square3Stack3d` or `Square3Stack3dIcon` |
+| Angular | `ArrowPathIcon` (`<ha-arrow-path>`) | `Square3Stack3dIcon` (`<ha-square-3-stack-3d>`) |
+| Preact, React Native | `ArrowPathIcon` | `Square3Stack3dIcon` |
+| Astro | `@heroicons-animated/astro/icons/arrow-path` | `@heroicons-animated/astro/icons/square-3-stack-3d` |
+| Hono, Vanilla JS | `ArrowPath` | `Square3Stack3d` |
+| Static SVG | `icons/arrow-path.svg` | `icons/square-3-stack-3d.svg` |
+| SwiftUI, Jetpack Compose | `Heroicons.arrow_path` | `Heroicons.square_3_stack_3d` |
+| Flutter | `arrowPath` | `square3Stack3d` |
+
+## Imports
+
+The JavaScript packages export every icon from the package root and each icon from its own entry point (Astro only per icon). Importing from an icon's entry point keeps your bundle to the icons you use even without tree-shaking:
+
+```ts
+import { BeakerIcon } from "@heroicons-animated/react";
+import { BeakerIcon as Beaker } from "@heroicons-animated/react/beaker";
+```
+
+## Shared CSS animations
+
+The Preact, Hono and Vanilla JS packages, and the static SVG package, ship a stylesheet called `heroicons-animated.css`. It animates any element with the class `heroicon-<name>` on hover, so you can animate an SVG from anywhere (a CMS, a template, the website's SVG copy) by adding that class and loading the stylesheet. See [Static SVG](/docs/frameworks/static-svg#shared-stylesheet).

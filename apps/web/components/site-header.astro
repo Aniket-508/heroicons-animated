@@ -1,0 +1,18 @@
+---
+// Replaces Blume's header on every page (`layout.Header` in components.ts and
+// the 404 page). Persisted across client-router navigations so the star count
+// and toaster survive page changes. It gets the path the server rendered, so
+// path-dependent parts are right from the first paint.
+//
+// Sonner injects its stylesheet into <head> once, at import. The client
+// router swaps <head> on navigation and drops it while the persisted toaster
+// lives on, so the stylesheet ships with every page instead.
+import "sonner/dist/styles.css";
+import { Header } from "./header";
+---
+
+<Header
+  client:load
+  pathname={Astro.url.pathname}
+  transition:persist="site-header"
+/>

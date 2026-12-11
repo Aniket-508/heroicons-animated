@@ -1,0 +1,100 @@
+---
+title: Accessibility
+description: Hide decorative icons from screen readers, label meaningful ones, give keyboard users the same feedback, and respect reduced motion.
+---
+
+An animated icon is still an image. Decide what it does on the page, then pick the matching pattern.
+
+## Decorative icons
+
+When an icon sits next to text that says the same thing, hide it from assistive technology. Add `aria-hidden="true"` to the icon; in the web component packages it lands on the wrapper and hides everything inside:
+
+```tsx
+<button type="button">
+  <TrashIcon aria-hidden="true" size={20} />
+  Delete
+</button>
+```
+
+The Svelte and Angular components give their wrapper `role="img"` and an `aria-label` with the icon's name (`trash`). That name rarely helps a reader, so add `aria-hidden="true"` to decorative icons there too.
+
+## Icon-only buttons
+
+Name the button, and hide the icon:
+
+```tsx
+<button aria-label="Delete" type="button">
+  <TrashIcon aria-hidden="true" size={20} />
+</button>
+```
+
+## Icons that carry meaning
+
+When the icon is the only thing that conveys something, such as a status, give it a role and a label:
+
+```tsx
+<CheckCircleIcon aria-label="Saved" role="img" size={20} />
+```
+
+For inline SVG from the [static package](/docs/frameworks/static-svg), put `role="img"` and `aria-label` on the `svg`, or add a `<title>` as its first child.
+
+## Keyboard focus
+
+Hover animations don't run for keyboard users. If the animation is part of the feedback on a button or link, play it on `focus` as well as on hover. [Controlling animation](/docs/guides/animation#play-on-a-parents-hover-and-focus) has examples for each package.
+
+## Reduced motion
+
+None of the web packages read `prefers-reduced-motion` themselves. The animations are short and play only on interaction, but if your product honours the setting, turn them off as follows.
+
+### CSS-animated packages
+
+The static SVGs, the shared stylesheet, Astro, and the CSS mode of Svelte, Angular and Preact all animate with CSS keyframes. A global rule stops them:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+```
+
+### React
+
+Wrap your app in Motion's `MotionConfig`. With `reducedMotion="user"`, Motion skips transform animations (rotation, scale, movement) for people who ask for less motion. Opacity and line-drawing animations, which many icons use for parts of the drawing, still play.
+
+```tsx
+import { MotionConfig } from "motion/react";
+
+export function Providers({ children }: { children: React.ReactNode }) {
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+}
+```
+
+To stop every animation, attach a ref to the icon, which turns off its own hover animation, and only call `startAnimation()` when Motion's `useReducedMotion()` hook returns `false`. The [shadcn registry](/docs/getting-started/shadcn-registry) components work the same way.
+
+### Vue and Solid
+
+Take over the icons and don't play them. In Vue, call `setControlled(true)` on the icon's template ref; in Solid, pass a `ref` callback, which turns off the hover animation. Then skip your own `startAnimation()` calls when `window.matchMedia("(prefers-reduced-motion: reduce)").matches` is true.
+
+### Vanilla JS and Hono
+
+Only attach the Motion hover animations when motion is allowed:
+
+```js
+import { createIcons, icons } from "@heroicons-animated/core";
+
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+createIcons({ icons, mode: reduce ? "css" : "motion" });
+```
+
+In CSS mode nothing animates unless you load the stylesheet, and the global rule above covers it if you do. With Hono, skip `attachAnimations()` the same way.
+
+### Mobile and native
+
+- **React Native**: Reanimated 3.5 and later follow the device setting by default. See [React Native](/docs/frameworks/react-native#reduced-motion).
+- **Flutter**: use `AnimationTrigger.manual` when `MediaQuery.of(context).disableAnimations` is true.
+- **SwiftUI** and **Jetpack Compose**: the views don't check the system setting yet, and have no switch to turn the animation off.

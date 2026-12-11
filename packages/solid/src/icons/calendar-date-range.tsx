@@ -148,12 +148,14 @@ const CalendarDateRangeIcon = (rawProps: CalendarDateRangeIconProps) => {
       >
         <path d="M6.75 2.994v2.25m10.5-2.25v2.25m-14.252 13.5V7.491a2.25 2.25 0 0 1 2.25-2.25h13.5a2.25 2.25 0 0 1 2.25 2.25v11.251m-18 0a2.25 2.25 0 0 0 2.25 2.25h13.5a2.25 2.25 0 0 0 2.25-2.25m-18 0v-7.5a2.25 2.25 0 0 1 2.25-2.25h13.5a2.25 2.25 0 0 1 2.25 2.25v7.5" />
         <Motion.path
+          pathLength="1"
           animate={resolveValues(FIRST_DOT_VARIANTS, variant())}
           d={FIRST_DOT.d}
           transition={resolveTransition(FIRST_DOT_VARIANTS, variant())}
         />
         {RANGE_LINES.map((line) => (
           <Motion.path
+          pathLength="1"
             animate={resolveValues(LINE_VARIANTS, variant(), line.index)}
             d={line.d}
             transition={resolveTransition(LINE_VARIANTS, variant(), line.index)}
@@ -161,6 +163,7 @@ const CalendarDateRangeIcon = (rawProps: CalendarDateRangeIconProps) => {
         ))}
         {DOTS.map((dot) => (
           <Motion.path
+          pathLength="1"
             animate={resolveValues(DOT_VARIANTS, variant(), dot.index)}
             d={dot.d}
             transition={resolveTransition(DOT_VARIANTS, variant(), dot.index)}

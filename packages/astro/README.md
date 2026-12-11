@@ -22,13 +22,13 @@ import { BeakerIcon } from "@heroicons-animated/astro";
 
 ### Props
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| size | number | 24 | Icon size in pixels |
-| color | string | 'currentColor' | Icon stroke color |
-| strokeWidth | number | 1.5 | SVG stroke width |
-| class | string | - | Additional CSS classes |
-| title | string | - | Accessible title for the icon |
+| Prop        | Type   | Default        | Description                   |
+| ----------- | ------ | -------------- | ----------------------------- |
+| size        | number | 24             | Icon size in pixels           |
+| color       | string | 'currentColor' | Icon stroke color             |
+| strokeWidth | number | 1.5            | SVG stroke width              |
+| class       | string | -              | Additional CSS classes        |
+| title       | string | -              | Accessible title for the icon |
 
 ### Import Strategy
 

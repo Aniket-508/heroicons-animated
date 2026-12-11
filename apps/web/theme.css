@@ -1,0 +1,386 @@
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* The Pro library pulled by scripts/pull-pro.mjs is gitignored, which
+   Tailwind's source detection skips: scan it explicitly. */
+@source "./pro";
+
+/* shadcn/ui theme: the standard token set, valued with the site's palette.
+   Dark mode follows Blume's `data-theme` attribute instead of a `.dark` class. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --shadow-edge: var(--elevation-edge);
+  --shadow-raised: var(--elevation-raised);
+  --shadow-floating: var(--elevation-floating);
+  --color-shell-fg-muted: var(--shell-fg-muted);
+  --color-shell-fg-faint: var(--shell-fg-faint);
+}
+
+:root {
+  /* The radius scale; squircle corners (below) grow it where browsers draw them. */
+  --radius: 0.625rem;
+  --background: oklch(97.3% 0 0);
+  --foreground: #000;
+  --card: #fff;
+  --card-foreground: #000;
+  --popover: #fff;
+  --popover-foreground: #000;
+  --primary: #8b5cf6;
+  --primary-foreground: #fff;
+  --secondary: #e5e5e5;
+  --secondary-foreground: #000;
+  --muted: #f0f0f0;
+  --muted-foreground: #3f3f47;
+  --accent: #f0f0f0;
+  --accent-foreground: #000;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #8b5cf6;
+
+  /* Blume's own chrome (docs sidebar, prose) reads these. */
+  --blume-foreground: var(--foreground);
+  --blume-border: var(--border);
+  --blume-muted-foreground: var(--muted-foreground);
+
+  /* Elevation, after the Interfere design system: a half-pixel hairline and
+     soft drops instead of borders. `edge` for controls (buttons, inputs),
+     `raised` for cards and panels, `floating` for popups and the header. */
+  --elevation-edge:
+    0 0 0 0.5px rgb(0 0 0 / 0.08), 0 1px 1px -1px rgb(0 0 0 / 0.1),
+    0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --elevation-raised:
+    0 0 0 0.5px rgb(0 0 0 / 0.08), 0 2px 3px -2px rgb(0 0 0 / 0.06),
+    0 3px 12px -4px rgb(0 0 0 / 0.06), 0 4px 16px -8px rgb(0 0 0 / 0.04);
+  --elevation-floating:
+    0 0 0 0.5px rgb(0 0 0 / 0.08), 0 8px 40px 0 rgb(0 0 0 / 0.05),
+    0 12px 32px -16px rgb(0 0 0 / 0.15);
+
+  --header-height: 64px;
+
+  --shell-fg-muted: #333333;
+
+  --shell-fg-faint: #6d6d6d;
+}
+
+:root[data-theme="dark"] {
+  --background: #171717;
+  --foreground: #fff;
+  --card: #0a0a0a;
+  --card-foreground: #fff;
+  --popover: #0a0a0a;
+  --popover-foreground: #fff;
+  --secondary: #262626;
+  --secondary-foreground: #fff;
+  --muted: #262626;
+  --muted-foreground: #d4d4d4;
+  --accent: #262626;
+  --accent-foreground: #fff;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: #262626;
+  --input: #262626;
+
+  --elevation-edge:
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.08), 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --elevation-raised:
+    0 0 0 1px rgb(255 255 255 / 0.08), 0 3px 8px -2px rgb(0 0 0 / 0.4),
+    0 4px 12px -4px rgb(0 0 0 / 0.5);
+  --elevation-floating:
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.08), 0 8px 40px 0 rgb(0 0 0 / 0.4),
+    0 12px 32px -16px rgb(0 0 0 / 0.6);
+}
+
+/* Blume's chrome reads `accent` as the brand colour (links, active tabs, prop
+   names); shadcn reads it as a neutral hover fill. Inside Blume's docs layout
+   it takes Blume's meaning; shadcn popups render in a portal outside it. */
+[data-blume-doc-grid] {
+  --accent: var(--blume-accent);
+  --accent-foreground: var(--blume-accent-foreground);
+}
+
+/* Squircles everywhere the browser draws them. A squircle corner reads smaller
+   than a round one of the same radius, so the radius scale grows with it.
+   Circles and pills (`rounded-full`) stay round. In the base layer so the
+   page reset below (`revert-layer`) keeps it. */
+@supports (corner-shape: squircle) {
+  :root {
+    --radius: 1.125rem;
+  }
+
+  @layer base {
+    :where(*, ::before, ::after) {
+      corner-shape: squircle;
+    }
+
+    [class*="rounded-full"] {
+      corner-shape: round;
+    }
+  }
+}
+
+@theme {
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-marquee-reverse: marquee var(--marquee-duration, 40s) linear
+    infinite reverse;
+  --animate-wave: wave 1.1s ease-in-out infinite;
+
+  /* Marquee tracks hold their items twice, so half the width loops. */
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes wave {
+    0%,
+    100% {
+      transform: scaleY(0.35);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-neutral-700) transparent;
+  }
+
+  /* Always keep the scrollbar's room, so the page doesn't shift sideways
+     when it starts to scroll, or when a dialog locks scrolling. */
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    overscroll-behavior: none;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html[data-base-ui-scroll-locked] {
+    scroll-behavior: auto;
+  }
+
+  /* Blume tightens heading tracking for its docs typography; this site's
+     headings keep the font's own spacing. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    letter-spacing: normal;
+  }
+
+  ::selection {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  ::-webkit-scrollbar {
+    width: 2px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-neutral-700);
+    border-radius: 6px;
+  }
+
+  .view-container {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-6;
+  }
+}
+
+/* Every page renders full-bleed inside Blume's `custom` page mode, as an
+   island in the content column. The rules below are unlayered so they win over
+   that column's utility classes and Blume's own unlayered `.prose` rules. */
+#blume-content:has([data-site-page]) {
+  padding: 0;
+}
+
+/* Docs pages: the article sits on a raised card, the sidebar and table of
+   contents on the shell. */
+#blume-content:not(:has([data-site-page])) {
+  margin-block: 0.75rem;
+  padding-top: 3.5rem;
+  border-radius: var(--radius-3xl);
+  background: var(--card);
+  box-shadow: var(--elevation-raised);
+}
+
+/* Pages without the docs sidebar (License, Terms, Privacy, Refunds; Blume's
+   `center` mode, whose nav drawer exists only for mobile, `lg:hidden`): the
+   card keeps the docs column's width, between two 17.5rem rails, and the
+   article inside it the docs article's width (center mode widens it). */
+[data-blume-doc-grid]:has(> #blume-nav-drawer[class~="lg:hidden"])
+  > #blume-content:not(:has([data-site-page])) {
+  margin-inline: 0.75rem;
+
+  > article {
+    max-width: var(--container-content);
+  }
+}
+
+@media (min-width: 64rem) {
+  [data-blume-doc-grid]:has(> #blume-nav-drawer[class~="lg:hidden"])
+    > #blume-content:not(:has([data-site-page])) {
+    margin-inline: 17.5rem;
+  }
+}
+
+/* Blume's prose rules ignore `not-prose` and, being unlayered, would beat
+   every Tailwind utility on the page. Roll the page's elements back to the
+   layered styles (preflight and utilities), where the typography plugin's own
+   rules skip the page because its root carries `not-prose`. SVG internals are
+   left alone so icons keep their presentation attributes. */
+.prose [data-site-page],
+.prose [data-site-page] :where(:not(svg, svg *)) {
+  all: revert-layer;
+}
+
+.prose [data-site-page] {
+  color: var(--foreground);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.dark {
+  --shell-fg-muted: #d4d4d4;
+  --shell-fg-faint: #8e8e8e;
+}
+.sound-slash {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.02;
+  --slash-ms: 200ms;
+  transition: stroke-dashoffset var(--slash-ms) var(--ease-out);
+}
+[data-muted="true"] .sound-slash {
+  stroke-dashoffset: 0;
+  --slash-ms: 260ms;
+}
+.sound-wave {
+  transform-box: view-box;
+  transform-origin: 11px 12px;
+  transition:
+    opacity 130ms var(--ease-out) var(--wave-delay),
+    transform 130ms var(--ease-out) var(--wave-delay),
+    filter 130ms var(--ease-out) var(--wave-delay);
+}
+[data-muted="true"] .sound-wave {
+  opacity: 0;
+  transform: scale(0.25);
+  filter: blur(1px);
+}
+.sound-wave-inner {
+  --wave-delay: 45ms;
+}
+.sound-wave-outer {
+  --wave-delay: 20ms;
+}
+[data-muted="true"] .sound-wave-inner {
+  --wave-delay: 50ms;
+}
+[data-muted="true"] .sound-wave-outer {
+  --wave-delay: 75ms;
+}
+.sound-speaker {
+  --speaker-ms: 220ms;
+  --speaker-delay: 0ms;
+  transition: transform var(--speaker-ms) var(--ease-out) var(--speaker-delay);
+}
+[data-muted="true"] .sound-speaker {
+  transform: translateX(5.5px);
+  --speaker-ms: 260ms;
+  --speaker-delay: 80ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sound-slash,
+  .sound-wave,
+  .sound-speaker {
+    transition: none;
+  }
+}
+
+/* Toasts (components/ui/sonner.tsx): one short line, centred on the page,
+   as wide as its message. `translate` and `scale` compose with the transform
+   Sonner animates, so neither fights its enter and stack motion. */
+[data-sonner-toaster][data-x-position="center"]
+  [data-sonner-toast][data-styled="true"] {
+  left: 50%;
+  width: max-content;
+  max-width: var(--width);
+  translate: -50% 0;
+}
+[data-sonner-toast][data-styled="true"] {
+  gap: 10px;
+  padding: 10px 12px 10px 14px;
+  font-size: 14px;
+}
+[data-sonner-toast][data-styled="true"] [data-icon] {
+  width: 20px;
+  height: 20px;
+}
+.toast-bump-a {
+  animation: toast-bump 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.toast-bump-b {
+  animation: toast-bump-again 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes toast-bump {
+  50% {
+    scale: 1.06;
+  }
+}
+@keyframes toast-bump-again {
+  50% {
+    scale: 1.06;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast-bump-a,
+  .toast-bump-b {
+    animation: none;
+  }
+}

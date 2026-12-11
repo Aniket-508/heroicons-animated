@@ -108,11 +108,13 @@ const PlusCircleIcon = (rawProps: PlusCircleIconProps) => {
       >
         <path d="M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18Z" />
         <Motion.path
+          pathLength="1"
           animate={resolveValues(VERTICAL_LINE_VARIANT, variant())}
           d="M12 9v6"
           transition={resolveTransition(VERTICAL_LINE_VARIANT, variant())}
         />
         <Motion.path
+          pathLength="1"
           animate={resolveValues(HORIZONTAL_LINE_VARIANT, variant())}
           d="M9 12h6"
           transition={resolveTransition(HORIZONTAL_LINE_VARIANT, variant())}

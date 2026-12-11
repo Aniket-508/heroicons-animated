@@ -1,4 +1,4 @@
-import { createIcon } from '../createIcon';
+import { createIcon } from '../create-icon';
 
 const Square3Stack3dIcon = createIcon({
   name: 'square-3-stack-3d',

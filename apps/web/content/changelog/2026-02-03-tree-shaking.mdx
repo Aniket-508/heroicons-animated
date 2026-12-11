@@ -1,0 +1,16 @@
+---
+title: Tree-shaking and smaller bundles
+type: changelog
+date: 2026-02-03
+mode: center
+description: Every package becomes tree-shakable with root-level icon imports, and the React package gets smaller with an ESM-only build.
+changelog:
+  version: "1.3.0"
+  category: Packages
+---
+
+A run of releases for React, Vue and Svelte on the same day, from 1.1.0 to 1.3.0 for React.
+
+- **Tree-shaking** for every package: import one icon and only that icon ships.
+- **Root-level imports** such as `@heroicons-animated/react/bell`, with type resolution fixed for each icon entry point.
+- **A smaller React package**: ESM only, without source maps.

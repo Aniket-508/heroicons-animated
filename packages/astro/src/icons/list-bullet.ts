@@ -1,10 +1,10 @@
-import { createIcon } from '../createIcon';
+import { createIcon } from '../create-icon';
 
 const ListBulletIcon = createIcon({
   name: 'list-bullet',
   animation: 'fade',
   node: [
-  ['g', {  }],
+  ['g', {}],
   ],
 });
 

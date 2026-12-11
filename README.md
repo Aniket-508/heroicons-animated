@@ -5,7 +5,7 @@
 
 ## `heroicons-animated` is beautifully animated heroicons.
 
-![preview](./docs/public/og.png)
+![preview](./apps/web/public/og.png)
 
 **Demo** → [heroicons-animated](https://www.heroicons-animated.com)
 
@@ -15,7 +15,7 @@
 
 ```
 heroicons-animated/
-├── docs/                          # Documentation website (Next.js)
+├── apps/web/                      # Website and docs (Blume)
 ├── packages/
 │   ├── react/                     # @heroicons-animated/react
 │   ├── vue/                       # @heroicons-animated/vue
@@ -25,8 +25,40 @@ heroicons-animated/
 │   ├── react-native/              # @heroicons-animated/react-native
 │   ├── preact/                    # @heroicons-animated/preact
 │   ├── astro/                     # @heroicons-animated/astro
+│   ├── hono/                      # @heroicons-animated/hono
+│   ├── core/                      # @heroicons-animated/core (vanilla JS)
+│   ├── static/                    # @heroicons-animated/static (raw SVG)
+│   ├── swiftui/                   # HeroiconsAnimated (Swift Package)
+│   ├── jetpack-compose/           # Jetpack Compose library
 │   └── flutter/                   # heroicons_animated
 ```
+
+## Packages & animation engines
+
+Every web package offers **two animation engines**, selectable per icon:
+
+- **CSS** (`mode="css"`, the zero-dependency default) — pure CSS keyframes.
+- **Motion / JS** (`mode="motion"`) — the Motion library (or the platform's motion-equivalent).
+
+| Package | CSS mode | Motion mode |
+| --- | --- | --- |
+| `@heroicons-animated/react` | shared CSS¹ | [`motion`](https://motion.dev) |
+| `@heroicons-animated/preact` | CSS keyframes (default) | [`motion`](https://motion.dev) |
+| `@heroicons-animated/vue` | shared CSS¹ | [`motion-v`](https://motion.dev) |
+| `@heroicons-animated/svelte` | CSS keyframes (default) | [`motion`](https://motion.dev) |
+| `@heroicons-animated/solid` | shared CSS¹ | [`solid-motionone`](https://motion.dev) |
+| `@heroicons-animated/angular` | CSS keyframes (default) | [`@angular/animations`](https://angular.dev/guide/animations) |
+| `@heroicons-animated/hono` | CSS keyframes | [`motion`](https://motion.dev) (client) |
+| `@heroicons-animated/core` | CSS keyframes | [`motion`](https://motion.dev) (DOM `animate()`) |
+| `@heroicons-animated/static` | CSS keyframes (raw SVG, zero deps) | — |
+| `@heroicons-animated/react-native` | — | [`react-native-reanimated`](https://docs.swmansion.com/react-native-reanimated/) |
+| `HeroiconsAnimated` (SwiftUI) | — | SwiftUI keyframes |
+| Jetpack Compose | — | Compose `Animatable` + `keyframes` |
+| `heroicons_animated` (Flutter) | — | Flutter `AnimationController` |
+
+¹ React, Vue and Solid default to Motion. For a CSS-only animation, import the shared `heroicons-animated.css` (from `@heroicons-animated/static`, `core`, `hono`, or `preact`) and add the `heroicon-<name>` class to the rendered SVG — it works with any framework (or plain HTML).
+
+The shared `heroicons-animated.css` stylesheet lets you animate **any** SVG by adding the `heroicon-<name>` class — no framework required.
 
 ## Installation
 
@@ -103,7 +135,7 @@ import { BeakerIcon } from "@heroicons-animated/angular";
 
 @Component({
   imports: [BeakerIcon],
-  template: `<ha-beaker [size]="32" color="orange" [strokeWidth]="2.5" />`
+  template: `<ha-beaker [size]="32" color="orange" [strokeWidth]="2.5" />`,
 })
 export class AppComponent {}
 ```
@@ -170,6 +202,80 @@ HeroiconAnimatedIcon(
   color: Colors.orange,
   trigger: AnimationTrigger.onTap,
 );
+```
+
+### Hono
+
+```bash
+pnpm add @heroicons-animated/hono motion
+```
+
+```tsx
+import { Beaker } from "@heroicons-animated/hono";
+import { Hono } from "hono";
+
+const app = new Hono();
+
+app.get("/", (c) =>
+  c.html(<Beaker size={32} color="orange" strokeWidth={2} />)
+);
+```
+
+Icons render server-side; call `attachAnimations()` on the client (with `motion`) to wire up hover animations.
+
+### Vanilla JS (core)
+
+```bash
+pnpm add @heroicons-animated/core motion
+```
+
+```html
+<i data-heroicon="beaker"></i>
+```
+
+```js
+import { createIcons, icons } from "@heroicons-animated/core";
+
+createIcons({ icons });
+```
+
+### Static SVG
+
+```bash
+pnpm add @heroicons-animated/static
+```
+
+```html
+<!-- self-contained animated SVG, no JavaScript required -->
+<svg width="24" height="24" …>…copy icons/beaker.svg…</svg>
+```
+
+### SwiftUI
+
+```swift
+// Package.swift
+.package(url: "https://github.com/heroicons-animated/heroicons-animated.git", from: "1.0.0")
+```
+
+```swift
+import SwiftUI
+import HeroiconsAnimated
+
+Heroicon(.beaker, color: .orange, size: 32, strokeWidth: 2.5)
+```
+
+### Jetpack Compose
+
+```kotlin
+import io.github.heroiconsanimated.Heroicon
+import io.github.heroiconsanimated.Heroicons
+
+Heroicon(
+  data = Heroicons.beaker,
+  color = Color(0xFFF97316),
+  size = 32.dp,
+  strokeWidth = 2.5.dp,
+)
 ```
 
 ## Star History

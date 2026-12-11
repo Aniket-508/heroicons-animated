@@ -1,0 +1,111 @@
+---
+title: React Native
+description: Animated Heroicons for React Native and Expo, drawn with react-native-svg and animated with Reanimated.
+---
+
+:::warning[Not published yet]
+`@heroicons-animated/react-native` is in the [repository](https://github.com/Aniket-508/heroicons-animated/tree/main/packages/react-native) but not on npm yet. This page describes the API in the source.
+:::
+
+`@heroicons-animated/react-native` ships all 316 icons as React Native components. They draw with [`react-native-svg`](https://github.com/software-mansion/react-native-svg), animate with [Reanimated](https://docs.swmansion.com/react-native-reanimated/), and play when pressed.
+
+## Install
+
+```package-install
+npm i @heroicons-animated/react-native react-native-svg react-native-reanimated
+```
+
+Requires `react` 18 or later, `react-native` 0.72 or later, `react-native-svg` 13 or later and `react-native-reanimated` 3 or later. Follow [Reanimated's installation guide](https://docs.swmansion.com/react-native-reanimated/docs/fundamentals/getting-started) to finish setting it up (Expo projects include it).
+
+## Usage
+
+```tsx App.tsx
+import { View } from "react-native";
+import { BellIcon, HeartIcon } from "@heroicons-animated/react-native";
+
+export default function App() {
+  return (
+    <View style={{ flexDirection: "row", gap: 16 }}>
+      <HeartIcon color="#ef4444" size={32} />
+      <BellIcon color="#6366f1" size={32} />
+    </View>
+  );
+}
+```
+
+Import from the package root, or from an icon's own entry point (`@heroicons-animated/react-native/heart`). Names are PascalCase plus `Icon`, with `3d` kept lowercase (`Square3Stack3dIcon`).
+
+## Props
+
+<TypeTable
+  type={{
+    size: {
+      type: "number",
+      default: "28",
+      description: "Width and height, in density-independent pixels.",
+    },
+    color: {
+      type: "string",
+      default: '"currentColor"',
+      description:
+        "Stroke colour. React Native has no inherited text colour, so pass a colour explicitly.",
+    },
+    strokeWidth: {
+      type: "number",
+      default: "1.5",
+      description: "SVG stroke width, in the icon's 24-unit grid.",
+    },
+    style: {
+      type: "ViewStyle",
+      description: "Style for the animated view around the SVG.",
+    },
+    controlled: {
+      type: "boolean",
+      default: "false",
+      description:
+        "Removes the built-in Pressable, so the icon only animates when you call the ref handle.",
+    },
+    onPress: {
+      type: "() => void",
+      description: "Called when the icon is pressed (not in controlled mode).",
+    },
+    ref: {
+      type: "Ref<IconHandle>",
+      description: "Gives you startAnimation() and stopAnimation().",
+    },
+  }}
+/>
+
+## Press and ref
+
+By default each icon sits in a `Pressable`: the animation starts on press-in and settles on press-out, and `onPress` fires as usual.
+
+To play an icon from something else, such as a whole row, set `controlled` and use the ref:
+
+```tsx SaveRow.tsx
+import { useRef } from "react";
+import { Pressable, Text } from "react-native";
+import { ArrowDownTrayIcon, type IconHandle } from "@heroicons-animated/react-native";
+
+export function SaveRow({ onSave }: { onSave: () => void }) {
+  const icon = useRef<IconHandle>(null);
+
+  return (
+    <Pressable
+      onPress={onSave}
+      onPressIn={() => icon.current?.startAnimation()}
+      onPressOut={() => icon.current?.stopAnimation()}
+      style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
+    >
+      <ArrowDownTrayIcon color="#111827" controlled ref={icon} size={20} />
+      <Text>Save</Text>
+    </Pressable>
+  );
+}
+```
+
+Each icon also exports a handle type with its own name (`ArrowDownTrayIconHandle`), identical to `IconHandle`.
+
+## Reduced motion
+
+The components use Reanimated's default animation settings. Since Reanimated 3.5 those follow the device's reduce-motion setting: when it's on, the animations jump straight to their end values instead of playing.

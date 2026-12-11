@@ -1,0 +1,68 @@
+---
+title: Installation
+description: Install the heroicons-animated package for your platform, or copy single icons without installing anything.
+---
+
+There are three ways to get the icons into a project:
+
+1. **Install a package** for your framework and import icons from it. Best when you use many icons.
+2. **Copy single React icons** with the [shadcn registry](/docs/getting-started/shadcn-registry). Each icon lands in your project as a source file you own.
+3. **Copy from the [icon library](/icons)** in any supported format, including a self-contained SVG that animates with no JavaScript.
+
+## Packages
+
+:::warning[Not every package is on npm yet]
+Only the React, Vue and Svelte packages are published today. The others are in the [GitHub repository](https://github.com/Aniket-508/heroicons-animated/tree/main/packages) and will be released later; their pages say so at the top.
+:::
+
+| Platform | Package | Install | Status |
+| --- | --- | --- | --- |
+| [React](/docs/frameworks/react) | `@heroicons-animated/react` | `npm i @heroicons-animated/react motion` | Published |
+| [Vue](/docs/frameworks/vue) | `@heroicons-animated/vue` | `npm i @heroicons-animated/vue motion-v` | Published |
+| [Svelte](/docs/frameworks/svelte) | `@heroicons-animated/svelte` | `npm i @heroicons-animated/svelte` | Published |
+| [Solid](/docs/frameworks/solid) | `@heroicons-animated/solid` | `npm i @heroicons-animated/solid solid-motionone` | Not published yet |
+| [Angular](/docs/frameworks/angular) | `@heroicons-animated/angular` | `npm i @heroicons-animated/angular` | Not published yet |
+| [Preact](/docs/frameworks/preact) | `@heroicons-animated/preact` | `npm i @heroicons-animated/preact` | Not published yet |
+| [Astro](/docs/frameworks/astro) | `@heroicons-animated/astro` | `npm i @heroicons-animated/astro` | Not published yet |
+| [React Native](/docs/frameworks/react-native) | `@heroicons-animated/react-native` | `npm i @heroicons-animated/react-native react-native-svg react-native-reanimated` | Not published yet |
+| [Hono](/docs/frameworks/hono) | `@heroicons-animated/hono` | `npm i @heroicons-animated/hono motion` | Not published yet |
+| [Vanilla JS](/docs/frameworks/vanilla-js) | `@heroicons-animated/core` | `npm i @heroicons-animated/core motion` | Not published yet |
+| [Static SVG](/docs/frameworks/static-svg) | `@heroicons-animated/static` | `npm i @heroicons-animated/static` | Not published yet |
+| [SwiftUI](/docs/frameworks/swiftui) | `HeroiconsAnimated` | Local Swift package | Source only |
+| [Jetpack Compose](/docs/frameworks/jetpack-compose) | `io.github.heroiconsanimated` | Gradle module from source | Source only |
+| [Flutter](/docs/frameworks/flutter) | `heroicons_animated` | Git dependency | Not on pub.dev yet |
+
+Every command above works with pnpm, yarn and bun too; each framework page has a tab per package manager.
+
+## Peer dependencies
+
+The web packages keep their animation engine as a peer dependency, so you install it next to the package and control its version.
+
+| Package | Needs |
+| --- | --- |
+| React | `react` 18 or 19, `motion` 11 or 12 |
+| Vue | `vue` 3, `motion-v` 1.10 or later |
+| Svelte | `svelte` 5. `motion` 11 or 12 only for `mode="motion"` |
+| Solid | `solid-js` 1.8 or later, `solid-motionone` 1 |
+| Angular | `@angular/core`, `@angular/common` and `@angular/animations` 19 |
+| Preact | `preact` 10. `motion` 11 or 12 only for `mode="motion"` |
+| Astro | `astro` 4 to 7 |
+| React Native | `react` 18 or later, `react-native` 0.72 or later, `react-native-svg` 13 or later, `react-native-reanimated` 3 or later |
+| Hono | `hono` 4. `motion` 11 or 12 for JavaScript animation |
+| Vanilla JS | `motion` 11 or 12 |
+| Static SVG | Nothing |
+
+## No install: copy from the website
+
+Open any icon in the [icon library](/icons), pick a format, adjust size, colour and stroke, and press **Copy**. The **SVG** format gives you a self-contained file that animates on hover with no JavaScript, and the **React** format gives you the full component source. See [Using the icon library](/docs/guides/icon-library) for every option.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Quick start" href="/docs/getting-started/quick-start" icon="rocket">
+    Render and control your first icon.
+  </Card>
+  <Card title="Frameworks" href="/docs/frameworks" icon="layers">
+    Each package's imports, props and notes.
+  </Card>
+</CardGroup>

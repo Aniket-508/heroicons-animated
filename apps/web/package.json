@@ -1,0 +1,57 @@
+{
+  "name": "@heroicons-animated/web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Website and docs for Heroicons Animated",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/pull-pro.mjs",
+    "dev": "blume dev",
+    "prebuild": "node scripts/pull-pro.mjs && pnpm --filter @heroicons-animated/react build",
+    "build": "blume build",
+    "lint": "ultracite fix",
+    "lint:check": "ultracite check",
+    "type-check": "blume check"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@heroicons-animated/catalog": "workspace:*",
+    "@heroicons-animated/react": "workspace:*",
+    "@heroicons/react": "^2.2.0",
+    "@hookform/resolvers": "^7.0.13",
+    "@number-flow/react": "^0.6.2",
+    "@web-kits/audio": "^0.2.0",
+    "blume": "^2.3.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "fuse.js": "^7.5.0",
+    "goeist": "^0.1.0",
+    "gpu-icons-search": "^0.2.0",
+    "motion": "^15.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.93.0",
+    "react-hotkeys-hook": "^5.4.0",
+    "sketch-svg-match": "^0.1.1",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.1.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.5.1",
+    "shadcn": "^4.24.1",
+    "tsx": "^4.23.15",
+    "tw-animate-css": "^1.4.0",
+    "typescript": "^7.0.2",
+    "ultracite": "8.3.2"
+  },
+  "engines": {
+    "node": ">=22.19.0",
+    "pnpm": ">=10.x"
+  }
+}

@@ -2,20 +2,30 @@
   "name": "@heroicons-animated/astro",
   "version": "1.0.0",
   "description": "Beautifully animated Heroicons for Astro",
-  "author": "Aniket-508",
-  "license": "MIT",
+  "keywords": [
+    "animated",
+    "astro",
+    "heroicons",
+    "icons"
+  ],
   "homepage": "https://astro.heroicons-animated.com",
+  "bugs": {
+    "url": "https://github.com/heroicons-animated/heroicons-animated/issues"
+  },
+  "license": "MIT",
+  "author": "Aniket-508",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/heroicons-animated/heroicons-animated.git",
     "directory": "packages/astro"
   },
-  "bugs": {
-    "url": "https://github.com/heroicons-animated/heroicons-animated/issues"
-  },
-  "keywords": ["heroicons", "astro", "icons", "animated"],
-  "sideEffects": false,
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": {
       "import": "./src/index.ts"
@@ -27,16 +37,15 @@
       "import": "./src/icons/*.ts"
     }
   },
-  "files": ["src", "README.md", "LICENSE"],
   "scripts": {
     "build": "echo 'Astro packages ship source files directly'",
     "type-check": "astro check || true"
   },
+  "devDependencies": {
+    "astro": "^7.5.1",
+    "typescript": "^7.0.2"
+  },
   "peerDependencies": {
     "astro": "^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0"
-  },
-  "devDependencies": {
-    "astro": "^7.3.0",
-    "typescript": "^5.9.3"
   }
 }

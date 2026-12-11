@@ -1,0 +1,124 @@
+---
+title: Flutter
+description: Animated Heroicons as a Flutter widget, with tap, hover, loop and controller triggers.
+---
+
+:::warning[Not on pub.dev yet]
+`heroicons_animated` lives in [`packages/flutter`](https://github.com/Aniket-508/heroicons-animated/tree/main/packages/flutter) and isn't published to pub.dev yet. Depend on it from Git until it is.
+:::
+
+`heroicons_animated` provides `HeroiconAnimatedIcon`, a widget that draws any of the 316 icons with a `CustomPainter` and animates it with an `AnimationController`. It works on iOS, Android, web and desktop.
+
+## Install
+
+Requires Dart 3.7 and Flutter 3.29 or later.
+
+```yaml pubspec.yaml
+dependencies:
+  heroicons_animated:
+    git:
+      url: https://github.com/Aniket-508/heroicons-animated.git
+      path: packages/flutter
+```
+
+Then run `flutter pub get`.
+
+## Usage
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:heroicons_animated/heroicons_animated.dart';
+
+class Example extends StatelessWidget {
+  const Example({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const HeroiconAnimatedIcon(
+      icon: heart,
+      size: 32,
+      color: Colors.red,
+      trigger: AnimationTrigger.onTap,
+    );
+  }
+}
+```
+
+Every icon is a top-level constant named in camelCase: `heart`, `arrowPath`, `cog6Tooth`. `allHeroicons` is a list of all 316, for galleries and search.
+
+## Parameters
+
+<TypeTable
+  type={{
+    icon: {
+      type: "HeroiconAnimatedIconData",
+      required: true,
+      description: "The icon, such as heart.",
+    },
+    size: {
+      type: "double",
+      default: "24",
+      description: "Width and height, in logical pixels.",
+    },
+    color: {
+      type: "Color",
+      default: "Colors.white",
+      description: "Stroke colour. The default is white, so set it on light backgrounds.",
+    },
+    trigger: {
+      type: "AnimationTrigger",
+      default: "AnimationTrigger.onTap",
+      description: "onTap, onHover, loop or manual.",
+    },
+    controller: {
+      type: "HeroiconAnimatedIconController?",
+      description: "Plays the icon from code, with trigger set to manual.",
+    },
+    onTap: {
+      type: "VoidCallback?",
+      description: "Called on tap, in addition to the animation for onTap.",
+    },
+    duration: {
+      type: "Duration?",
+      description: "Overrides the icon's animation length.",
+    },
+    curve: {
+      type: "Curve?",
+      description: "Meant to override the animation curve. The current version accepts it but still uses each icon's own curve.",
+    },
+    strokeWidth: {
+      type: "double?",
+      description: "Overrides the icon's stroke width (1.5 on the 24-unit grid).",
+    },
+  }}
+/>
+
+## Triggers
+
+| Trigger | Behaviour |
+| --- | --- |
+| `AnimationTrigger.onTap` | Each tap plays the animation, alternating forward and back. |
+| `AnimationTrigger.onHover` | Plays when the pointer enters, for web and desktop. |
+| `AnimationTrigger.loop` | Plays continuously. |
+| `AnimationTrigger.manual` | Plays only when you call the controller. |
+
+## Controller
+
+```dart
+final controller = HeroiconAnimatedIconController();
+
+HeroiconAnimatedIcon(
+  icon: arrowPath,
+  color: Colors.black,
+  trigger: AnimationTrigger.manual,
+  controller: controller,
+);
+
+controller.animate(); // play from the start
+controller.reverse(); // play backwards
+controller.reset();   // jump back to rest
+```
+
+## Reduced motion
+
+The widget doesn't check the platform's reduce-motion setting. To respect it, use the `manual` trigger when `MediaQuery.of(context).disableAnimations` is true, and don't call the controller.

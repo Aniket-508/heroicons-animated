@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url";
+
 import { defineConfig } from "vite";
 import dts from "vite-plugin-dts";
 import solid from "vite-plugin-solid";
@@ -12,6 +14,9 @@ export default defineConfig({
       tsconfigPath: "./tsconfig.json",
     }),
   ],
+  resolve: {
+    alias: { "@": fileURLToPath(new URL("src", import.meta.url)) },
+  },
   build: {
     lib: {
       entry: "src/index.ts",

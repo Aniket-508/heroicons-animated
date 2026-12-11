@@ -1,0 +1,29 @@
+---
+title: Animating Heroicons by hand
+type: blog
+date: 2026-12-10
+mode: center
+description: Why every heroicons-animated icon gets its own motion instead of a shared effect, and the rules that keep thousands of animations consistent.
+---
+
+The easy way to animate an icon set is one effect for everything: a bounce, a spin, a fade. heroicons-animated does the opposite. Every icon moves the way its object would.
+
+## One icon, one idea
+
+A bell swings from its top. A beaker tips from side to side. An arrow nudges along its own direction. A lock's shackle lifts and drops. The motion says what the icon means, which a shared bounce never can.
+
+To make that possible, each icon is split into **layers**: the bell and its clapper, the lock's body and its shackle. Each layer can move on its own and pivot around its own point, and a child layer rides on its parent, so the clapper swings with the bell and then a little on its own.
+
+## Rules that keep it consistent
+
+Hand-made does not mean anything goes. Every animation follows the same rules:
+
+- **Short.** A motion lasts between 0.4 and 1.2 seconds, plays once and ends exactly where it started.
+- **Simple channels.** Only translate, rotate, scale and opacity, which every platform can play smoothly.
+- **Accessible.** When someone prefers reduced motion, the icons stay still.
+
+## The drawings stay Heroicons
+
+The art is untouched: the same paths on the same grid with the same 1.5 stroke as [Heroicons](https://heroicons.com) by Tailwind Labs. An animated icon sits next to a regular Heroicon without looking out of place, and the 2,424 new icons in Pro are drawn to the same rules.
+
+Browse them all in the [icon library](/icons).
