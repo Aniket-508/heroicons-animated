@@ -2,11 +2,11 @@ import { ICONS } from "@heroicons-animated/catalog";
 import { SpeakerWaveIcon } from "@heroicons/react/24/outline";
 import type { ReactNode } from "react";
 
-import { FrameworkLogo } from "@/components/framework-logo";
-import type { FrameworkMark } from "@/components/framework-logo";
 import { StyleGlyph } from "@/components/home/glyph";
 import { HoverIcon } from "@/components/home/hover-icon";
 import { CornerPair, StyleStack } from "@/components/home/style-art";
+import { FrameworkLogo } from "@/components/icons";
+import type { FrameworkMark } from "@/components/icons";
 import { Badge } from "@/components/ui/badge";
 import { CardDescription, CardTitle } from "@/components/ui/card";
 import { Digits } from "@/components/ui/digits";
