@@ -8,7 +8,7 @@ import {
 import { useEffect, useState } from "react";
 
 import { GithubStarsButton } from "@/components/github-button";
-import { Logo } from "@/components/logo";
+import { Logo } from "@/components/icons";
 import { SiteMenu } from "@/components/site-menu";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";

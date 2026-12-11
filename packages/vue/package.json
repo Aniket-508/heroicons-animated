@@ -55,12 +55,12 @@
     "type-check": "vue-tsc --noEmit -p tsconfig.lib.json"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^5.2.1",
-    "typescript": "^5.9.3",
-    "vite": "^6.0.5",
-    "vite-plugin-dts": "^4.3.0",
-    "vue": "^3.5.27",
-    "vue-tsc": "^2.1.30"
+    "@vitejs/plugin-vue": "^6.1.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vite-plugin-dts": "^5.1.2",
+    "vue": "^3.5.47",
+    "vue-tsc": "^3.4.1"
   },
   "peerDependencies": {
     "motion-v": "^1.10.2",

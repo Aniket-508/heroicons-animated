@@ -15,6 +15,7 @@ import type { Format } from "@number-flow/react";
 import { useEffect, useState } from "react";
 import type { ComponentType } from "react";
 
+import { VercelLogo } from "@/components/icons";
 import {
   BUY,
   FootnoteLink,
@@ -141,26 +142,6 @@ const SponsorRow = ({ tier, size }: { tier: string; size: string }) => (
       </span>
     </a>
   </div>
-);
-
-/** Vercel's triangle and wordmark. */
-const VercelLogo = ({ className }: { className?: string }) => (
-  <span
-    className={cn(
-      "inline-flex items-center gap-2.5 font-sans font-semibold tracking-[-0.04em]",
-      className
-    )}
-  >
-    <svg
-      aria-hidden="true"
-      className="h-[0.85em] w-auto"
-      fill="currentColor"
-      viewBox="0 0 76 65"
-    >
-      <path d="M37.527 0 75.054 65H0L37.527 0Z" />
-    </svg>
-    Vercel
-  </span>
 );
 
 const SponsorPage = () => {

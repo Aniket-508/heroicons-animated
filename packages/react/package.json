@@ -61,14 +61,14 @@
   },
   "dependencies": {
     "clsx": "^2.1.1",
-    "tailwind-merge": "^2.5.0"
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
-    "@types/react": "^19.2.7",
-    "@vitejs/plugin-react": "^4.3.0",
-    "typescript": "^5.9.3",
-    "vite": "^6.0.0",
-    "vite-plugin-dts": "^4.0.0"
+    "@types/react": "^19.3.3",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vite-plugin-dts": "^5.1.2"
   },
   "peerDependencies": {
     "motion": "^11.0.0 || ^12.0.0",

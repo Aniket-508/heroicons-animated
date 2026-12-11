@@ -140,7 +140,7 @@ const SoundWave = () => (
 );
 
 const CodeChips = () => (
-  <div className="flex w-full flex-col gap-2 overflow-x-auto px-7 py-8 font-mono text-[12px] sm:text-[13px] [&>code]:whitespace-nowrap">
+  <div className="scroll-fade-x no-scrollbar flex w-full flex-col gap-2 overflow-x-auto px-7 py-8 font-mono text-[12px] sm:text-[13px] [&>code]:whitespace-nowrap">
     <code className="bg-muted w-fit rounded-lg px-3.5 py-2">
       <span className="text-muted-foreground">$</span> npx shadcn@latest add{" "}
       {SITE.URL.replace("https://", "")}/r/bell.json

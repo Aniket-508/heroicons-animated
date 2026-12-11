@@ -4,6 +4,7 @@ import {
   ArrowDownTrayIcon,
   ArrowPathIcon,
   ClipboardDocumentIcon,
+  InformationCircleIcon,
   LockClosedIcon,
 } from "@heroicons/react/24/outline";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
@@ -203,7 +204,7 @@ const Preview = ({ name, style }: { name: string; style: CSSProperties }) => {
   const [replay, setReplay] = useState(0);
 
   return (
-    <div className="bg-muted relative flex h-44 items-center justify-center overflow-hidden rounded-2xl">
+    <div className="bg-muted relative flex aspect-square shrink-0 items-center justify-center overflow-hidden rounded-2xl">
       {/* The keyline grid, still while icons swap in over it; each icon
           draws at exactly its square. The size setting is for the grid and
           what's copied, not this preview. */}
@@ -260,10 +261,10 @@ const IconInspector = ({
 
   return (
     <TooltipProvider>
-      <div className="flex flex-col gap-5">
+      <div className="flex h-full flex-col gap-5">
         <nav
           aria-label="Breadcrumb"
-          className="text-muted-foreground flex min-w-0 items-center gap-1.5 font-mono text-xs whitespace-nowrap"
+          className="text-muted-foreground flex min-w-0 shrink-0 items-center gap-1.5 font-mono text-xs whitespace-nowrap"
         >
           <a className="hover:text-primary shrink-0" href="/icons">
             icons
@@ -276,7 +277,7 @@ const IconInspector = ({
 
         <Preview name={icon.name} style={previewStyle} />
 
-        <div>
+        <div className="shrink-0">
           <Heading className="font-sans text-xl">
             {kebabToPascalCase(icon.name)}
           </Heading>
@@ -285,232 +286,241 @@ const IconInspector = ({
           </p>
         </div>
 
-        <div className="flex flex-col gap-2.5">
-          <Field label="Color">
-            <Button
-              aria-label="Icon color"
-              className="font-mono text-xs"
-              disabled={settings.useCurrentColor}
-              onClick={() => colorInput.current?.click()}
-              variant="outline"
-            >
-              <span
-                className="size-3.5 rounded-full border"
-                style={{
-                  background: settings.useCurrentColor
-                    ? "currentColor"
-                    : settings.color,
-                }}
+        {/* Only below the preview scrolls; the fade hints at more. */}
+        <div className="scroll-fade-y no-scrollbar flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto">
+          <div className="flex flex-col gap-2.5">
+            <Field label="Color">
+              <Button
+                aria-label="Icon color"
+                className="font-mono text-xs"
+                disabled={settings.useCurrentColor}
+                onClick={() => colorInput.current?.click()}
+                variant="outline"
+              >
+                <span
+                  className="size-3.5 rounded-full border"
+                  style={{
+                    background: settings.useCurrentColor
+                      ? "currentColor"
+                      : settings.color,
+                  }}
+                />
+                {settings.useCurrentColor
+                  ? "currentColor"
+                  : settings.color.slice(1).toUpperCase()}
+              </Button>
+              <input
+                aria-hidden="true"
+                className="sr-only"
+                onChange={(event) =>
+                  onSettingsChange({ color: event.target.value })
+                }
+                ref={colorInput}
+                tabIndex={-1}
+                type="color"
+                value={settings.color}
               />
-              {settings.useCurrentColor
-                ? "currentColor"
-                : settings.color.slice(1).toUpperCase()}
-            </Button>
-            <input
-              aria-hidden="true"
-              className="sr-only"
-              onChange={(event) =>
-                onSettingsChange({ color: event.target.value })
-              }
-              ref={colorInput}
-              tabIndex={-1}
-              type="color"
-              value={settings.color}
-            />
-          </Field>
+            </Field>
 
-          <Field label="Style">
-            <ToggleGroup aria-label="Style" spacing={1} value={["outline"]}>
-              {ICON_STYLES.map((style) => (
-                <Tooltip key={style}>
-                  <TooltipTrigger
-                    render={
-                      <ToggleGroupItem
-                        aria-label={STYLE_NOTE[style]}
-                        className="data-pressed:bg-primary data-pressed:text-primary-foreground relative size-8 min-w-0 rounded-full p-0"
-                        disabled={style !== "outline"}
-                        value={style}
+            <Field label="Style">
+              <ToggleGroup aria-label="Style" spacing={1} value={["outline"]}>
+                {ICON_STYLES.map((style) => (
+                  <Tooltip key={style}>
+                    <TooltipTrigger
+                      render={
+                        <ToggleGroupItem
+                          aria-label={STYLE_NOTE[style]}
+                          className="data-pressed:bg-primary data-pressed:text-primary-foreground relative size-8 min-w-0 rounded-full p-0"
+                          disabled={style !== "outline"}
+                          value={style}
+                        />
+                      }
+                    >
+                      <span
+                        className={cn(
+                          "size-3.5 rounded-full",
+                          STYLE_SWATCH[style]
+                        )}
                       />
-                    }
-                  >
-                    <span
-                      className={cn(
-                        "size-3.5 rounded-full",
-                        STYLE_SWATCH[style]
+                      {style !== "outline" && style !== "solid" && (
+                        <LockClosedIcon
+                          aria-hidden="true"
+                          className="text-primary absolute -right-0.5 -bottom-0.5 size-3!"
+                        />
                       )}
-                    />
-                    {style !== "outline" && style !== "solid" && (
-                      <LockClosedIcon
-                        aria-hidden="true"
-                        className="text-primary absolute -right-0.5 -bottom-0.5 size-3!"
-                      />
-                    )}
-                  </TooltipTrigger>
-                  <TooltipContent>{STYLE_NOTE[style]}</TooltipContent>
-                </Tooltip>
-              ))}
-            </ToggleGroup>
-          </Field>
-
-          <Field label="Format">
-            <Select
-              items={FORMAT_ITEMS}
-              onValueChange={(value) =>
-                value && onSettingsChange({ format: value as FormatId })
-              }
-              value={settings.format}
-            >
-              <SelectTrigger aria-label="Format" className="min-w-32">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {FORMAT_ITEMS.map((item) => (
-                  <SelectItem
-                    disabled={item.value === "png"}
-                    key={item.value}
-                    value={item.value}
-                  >
-                    {item.label}
-                  </SelectItem>
+                    </TooltipTrigger>
+                    <TooltipContent>{STYLE_NOTE[style]}</TooltipContent>
+                  </Tooltip>
                 ))}
-              </SelectContent>
-            </Select>
-          </Field>
+              </ToggleGroup>
+            </Field>
 
-          <Field label="Size">
-            <Select
-              items={SIZE_ITEMS}
-              onValueChange={(value) =>
-                value !== null && onSettingsChange({ size: Number(value) })
+            <Field label="Format">
+              <Select
+                items={FORMAT_ITEMS}
+                onValueChange={(value) =>
+                  value && onSettingsChange({ format: value as FormatId })
+                }
+                value={settings.format}
+              >
+                <SelectTrigger aria-label="Format" className="min-w-32">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {FORMAT_ITEMS.map((item) => (
+                    <SelectItem
+                      disabled={item.value === "png"}
+                      key={item.value}
+                      value={item.value}
+                    >
+                      {item.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </Field>
+
+            <Field label="Size">
+              <Select
+                items={SIZE_ITEMS}
+                onValueChange={(value) =>
+                  value !== null && onSettingsChange({ size: Number(value) })
+                }
+                value={settings.size}
+              >
+                <SelectTrigger aria-label="Size" className="min-w-32">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {SIZE_ITEMS.map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </Field>
+
+            <Field label="Stroke width">
+              <Select
+                items={STROKE_ITEMS}
+                onValueChange={(value) =>
+                  value !== null &&
+                  onSettingsChange({ strokeWidth: Number(value) })
+                }
+                value={settings.strokeWidth}
+              >
+                <SelectTrigger aria-label="Stroke width" className="min-w-32">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {STROKE_ITEMS.map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </Field>
+
+            <SwitchField
+              checked={settings.scaleStroke}
+              label="Scale stroke with size"
+              onChange={(scaleStroke) => onSettingsChange({ scaleStroke })}
+            />
+            <SwitchField
+              checked={settings.useCurrentColor}
+              label={
+                <span>
+                  Use{" "}
+                  <code className="bg-muted rounded-sm px-1 font-mono text-xs">
+                    currentColor
+                  </code>
+                </span>
               }
-              value={settings.size}
-            >
-              <SelectTrigger aria-label="Size">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {SIZE_ITEMS.map((item) => (
-                  <SelectItem key={item.value} value={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </Field>
-
-          <Field label="Stroke width">
-            <Select
-              items={STROKE_ITEMS}
-              onValueChange={(value) =>
-                value !== null &&
-                onSettingsChange({ strokeWidth: Number(value) })
+              onChange={(useCurrentColor) =>
+                onSettingsChange({ useCurrentColor })
               }
-              value={settings.strokeWidth}
-            >
-              <SelectTrigger aria-label="Stroke width">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {STROKE_ITEMS.map((item) => (
-                  <SelectItem key={item.value} value={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </Field>
+            />
+            <SwitchField
+              checked={settings.copyOnClick}
+              label="Copy on click"
+              onChange={(copyOnClick) => onSettingsChange({ copyOnClick })}
+            />
+          </div>
 
-          <SwitchField
-            checked={settings.scaleStroke}
-            label="Scale stroke with size"
-            onChange={(scaleStroke) => onSettingsChange({ scaleStroke })}
-          />
-          <SwitchField
-            checked={settings.useCurrentColor}
-            label={
-              <span>
-                Use{" "}
-                <code className="bg-muted rounded-sm px-1 font-mono text-xs">
-                  currentColor
-                </code>
-              </span>
-            }
-            onChange={(useCurrentColor) =>
-              onSettingsChange({ useCurrentColor })
-            }
-          />
-          <SwitchField
-            checked={settings.copyOnClick}
-            label="Copy on click"
-            onChange={(copyOnClick) => onSettingsChange({ copyOnClick })}
-          />
-        </div>
-
-        <div className="flex flex-col gap-2">
-          <Button className="w-full" onClick={copy.handleClick} size="lg">
-            <IconState status={copy.status}>
-              <ClipboardDocumentIcon aria-hidden="true" />
-            </IconState>
-            Copy {format?.label}
-          </Button>
-          <div className="flex gap-2">
-            <Button
-              className="flex-1"
-              disabled={!format?.download}
-              onClick={download.handleClick}
-              size="lg"
-              variant="secondary"
-            >
-              <IconState status={download.status}>
-                <ArrowDownTrayIcon aria-hidden="true" />
+          <div className="flex flex-col gap-2">
+            <Button className="w-full" onClick={copy.handleClick} size="lg">
+              <IconState status={copy.status}>
+                <ClipboardDocumentIcon aria-hidden="true" />
               </IconState>
-              {format?.download ? `Download .${format.download}` : "Copy only"}
+              Copy {format?.label}
             </Button>
-            <OpenInV0Action name={icon.name} />
+            <div className="flex gap-2">
+              <Button
+                className="flex-1"
+                disabled={!format?.download}
+                onClick={download.handleClick}
+                size="lg"
+                variant="secondary"
+              >
+                <IconState status={download.status}>
+                  <ArrowDownTrayIcon aria-hidden="true" />
+                </IconState>
+                {format?.download
+                  ? `Download .${format.download}`
+                  : "Copy only"}
+              </Button>
+              <OpenInV0Action name={icon.name} />
+            </div>
+            <p className="text-muted-foreground flex items-start gap-1.5 font-mono text-xs">
+              <InformationCircleIcon
+                aria-hidden="true"
+                className="mt-px size-3.5 shrink-0"
+              />
+              {format?.hint}
+            </p>
           </div>
-          <p className="text-muted-foreground font-mono text-xs">
-            {format?.hint}
-          </p>
-        </div>
 
-        <CliBlock name={icon.name} />
+          <CliBlock name={icon.name} />
 
-        <Separator />
+          <Separator />
 
-        <div>
-          <h3 className="mb-2 font-sans text-sm">Keywords</h3>
-          <div className="flex flex-wrap gap-1.5">
-            {icon.keywords.map((keyword) => (
-              <Badge className="font-mono" key={keyword} variant="secondary">
-                {keyword}
-              </Badge>
-            ))}
-          </div>
-        </div>
-
-        {similar.length > 0 && (
           <div>
-            <h3 className="mb-2 font-sans text-sm">Similar icons</h3>
-            <div className="grid grid-cols-3 gap-1.5">
-              {similar.map((item) => (
-                <Button
-                  className="aspect-square h-auto w-full min-w-0 flex-col gap-1.5 rounded-2xl px-1 [&_svg:not([class*='size-'])]:size-6"
-                  key={item.name}
-                  onClick={() => onSelect(item.name)}
-                  variant="secondary"
-                >
-                  <AnimatedIcon
-                    className="flex items-center justify-center"
-                    name={item.name}
-                  />
-                  <span className="text-muted-foreground w-full truncate text-center font-mono text-[10px] font-normal">
-                    {item.name}
-                  </span>
-                </Button>
+            <h3 className="mb-2 font-sans text-sm">Keywords</h3>
+            <div className="flex flex-wrap gap-1.5">
+              {icon.keywords.map((keyword) => (
+                <Badge className="font-mono" key={keyword} variant="secondary">
+                  {keyword}
+                </Badge>
               ))}
             </div>
           </div>
-        )}
+
+          {similar.length > 0 && (
+            <div>
+              <h3 className="mb-2 font-sans text-sm">Similar icons</h3>
+              <div className="grid grid-cols-3 gap-1.5">
+                {similar.map((item) => (
+                  <Button
+                    className="aspect-square h-auto w-full min-w-0 flex-col gap-1.5 rounded-2xl px-1 [&_svg:not([class*='size-'])]:size-6"
+                    key={item.name}
+                    onClick={() => onSelect(item.name)}
+                    variant="secondary"
+                  >
+                    <AnimatedIcon
+                      className="flex items-center justify-center"
+                      name={item.name}
+                    />
+                    <span className="text-muted-foreground w-full truncate text-center font-mono text-[10px] font-normal">
+                      {item.name}
+                    </span>
+                  </Button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </TooltipProvider>
   );

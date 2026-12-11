@@ -8,17 +8,23 @@ import {
 import { HeartIcon } from "@heroicons/react/24/solid";
 import type { ComponentType } from "react";
 
+import { ThemePicker, useThemePreference } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { Segmented } from "@/components/ui/segmented";
 import { Separator } from "@/components/ui/separator";
 import { setSoundMuted, useSoundMuted } from "@/components/ui/sound";
-import { ThemePicker, useThemePreference } from "@/components/ui/theme-toggle";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
 
 // The licence row, when `pnpm site` in the Pro repo has pulled Pro into
 // `pro/` (see scripts/pull-pro.mjs); the free site has no licences.
@@ -35,6 +41,12 @@ const SETTING = "flex h-10 items-center justify-between gap-3 px-2.5 text-sm";
 
 // The popover's padding, undone, so dividers run edge to edge.
 const DIVIDER = "-mx-1.5 my-1.5 data-horizontal:w-auto";
+
+// The track and options, as the inspector's segmented pickers draw them.
+const TRACK =
+  "bg-card shadow-edge dark:bg-input/30 h-8 gap-0.5 rounded-lg p-0.5";
+const OPTION =
+  "text-muted-foreground hover:text-foreground aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary/90 aria-pressed:hover:text-primary-foreground h-7 min-w-0 rounded-md p-0";
 
 const LINKS = [
   {
@@ -95,21 +107,43 @@ const SiteMenu = () => {
           </div>
           <div className={SETTING}>
             Sound
-            <Segmented
-              label="Interface sounds"
-              name={(option) => `Sound ${option}`}
-              onChange={(option) => setSoundMuted(option === "off")}
-              optionClassName="w-7"
-              options={SOUNDS}
-              render={(option) =>
-                option === "on" ? (
-                  <SpeakerWaveIcon aria-hidden="true" className="size-4" />
-                ) : (
-                  <SpeakerXMarkIcon aria-hidden="true" className="size-4" />
-                )
-              }
-              value={muted ? "off" : "on"}
-            />
+            <ToggleGroup
+              aria-label="Interface sounds"
+              className={TRACK}
+              onValueChange={(next: (typeof SOUNDS)[number][]) => {
+                // Pressing the chosen option again keeps it: one is always chosen.
+                const [chosen] = next;
+                if (chosen) {
+                  setSoundMuted(chosen === "off");
+                }
+              }}
+              spacing={0}
+              value={[muted ? "off" : "on"]}
+            >
+              {SOUNDS.map((option) => (
+                <Tooltip key={option}>
+                  <TooltipTrigger
+                    render={
+                      <ToggleGroupItem
+                        aria-label={option}
+                        className={cn(OPTION, "w-7")}
+                        value={option}
+                      />
+                    }
+                  >
+                    {option === "on" ? (
+                      <SpeakerWaveIcon aria-hidden="true" className="size-4" />
+                    ) : (
+                      <SpeakerXMarkIcon aria-hidden="true" className="size-4" />
+                    )}
+                  </TooltipTrigger>
+                  {/* Moving across options opens each at once, without replaying the fade-in. */}
+                  <TooltipContent className="data-instant:animate-none">
+                    {`Sound ${option}`}
+                  </TooltipContent>
+                </Tooltip>
+              ))}
+            </ToggleGroup>
           </div>
         </TooltipProvider>
       </PopoverContent>

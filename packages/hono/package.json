@@ -52,11 +52,11 @@
     "postpack": "rm -f LICENSE 2>/dev/null || true"
   },
   "devDependencies": {
-    "hono": "^4.0.0",
-    "motion": "^12.0.0",
-    "typescript": "^5.9.3",
-    "vite": "^6.0.0",
-    "vite-plugin-dts": "^4.0.0"
+    "hono": "^5.0.1",
+    "motion": "^15.0.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vite-plugin-dts": "^5.1.2"
   },
   "peerDependencies": {
     "hono": "^4.0.0",

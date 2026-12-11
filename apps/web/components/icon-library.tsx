@@ -132,7 +132,10 @@ const Sidebar = ({
   onCategory: (category: CategoryId | null) => void;
 }) => (
   <div className="flex h-full flex-col">
-    <nav aria-label="Categories" className="flex-1 overflow-y-auto p-3">
+    <nav
+      aria-label="Categories"
+      className="scroll-fade-y no-scrollbar flex-1 overflow-y-auto p-3"
+    >
       <SidebarButton
         active={category === null}
         count={ICONS.length}
@@ -513,7 +516,10 @@ const IconLibrary = ({ initialName }: IconLibraryProps) => {
             </div>
             <Separator />
 
-            <div className="flex-1 overflow-y-auto p-3" ref={gridRef}>
+            <div
+              className="scroll-fade-y no-scrollbar flex-1 overflow-y-auto p-3"
+              ref={gridRef}
+            >
               {results.length === 0 ? (
                 <div className="flex flex-col items-center gap-3 py-16 text-center">
                   <p className="text-muted-foreground font-sans text-sm">
@@ -555,7 +561,7 @@ const IconLibrary = ({ initialName }: IconLibraryProps) => {
           aria-label="Icon details"
           className="hidden w-80 shrink-0 lg:block"
         >
-          <Card className="h-full gap-0 overflow-y-auto rounded-3xl p-5">
+          <Card className="flex h-full flex-col gap-0 overflow-hidden rounded-3xl p-5">
             <IconInspector
               heading={initialName ? "h1" : "h2"}
               {...inspectorProps}
@@ -576,7 +582,7 @@ const IconLibrary = ({ initialName }: IconLibraryProps) => {
 
       <Sheet onOpenChange={setSheetOpen} open={sheetOpen}>
         <SheetContent
-          className="max-h-[85dvh] gap-0 overflow-y-auto rounded-t-3xl p-5 pt-12"
+          className="no-scrollbar max-h-[85dvh] gap-0 overflow-y-auto rounded-t-3xl p-5 pt-12"
           side="bottom"
         >
           <SheetHeader className="sr-only">
