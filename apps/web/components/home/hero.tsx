@@ -1,9 +1,9 @@
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 
 import { StyleMatrix } from "@/components/home/style-art";
+import { ProPrice } from "@/components/pro-price";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { PRICING } from "@/constants";
 import { cn } from "@/lib/utils";
 
 const Hero = () => (
@@ -39,8 +39,8 @@ const Hero = () => (
           href="/pricing"
         >
           Get Pro
-          <Badge className="bg-primary-foreground/15 text-primary-foreground h-8 px-3 font-mono text-sm tabular-nums">
-            ${PRICING.PERSONAL}
+          <Badge className="bg-primary-foreground/15 text-primary-foreground h-8 gap-1.5 px-3 font-mono text-sm tabular-nums">
+            <ProPrice />
           </Badge>
         </a>
         <a

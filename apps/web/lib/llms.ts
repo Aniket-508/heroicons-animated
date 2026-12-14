@@ -1,5 +1,6 @@
 // Agent-facing Markdown: the llms.txt details block and the `.md` mirrors of
-// the home page (`<HomePage />`), the library and icon pages (`<IconPage />`),
+// the home page (`<HomePage />`), the library (`<IconPage />`), the icon and
+// category pages (`<IconDetailPage />`, `<CategoryPage />`, `<CategoriesPage />`),
 // the pricing page (`<PricingPage />`) and the sponsor page
 // (`<SponsorPage />`), wired through `agents.markdownComponents` in
 // blume.config.ts. Imported by the config, so
@@ -10,6 +11,8 @@ import { CATEGORIES, ICONS } from "@heroicons-animated/catalog";
 import {
   checkoutUrl,
   FRAMEWORKS,
+  LAUNCH,
+  launchPrice,
   LINK,
   PRICING,
   PRO,
@@ -18,8 +21,13 @@ import {
 } from "../constants";
 import { CONTACT_TOPICS } from "./contact";
 import { FAQ } from "./faq";
-import { kebabToPascalCase, reactComponentName } from "./kebab-to-pascal";
-import { getSimilarIcons } from "./similar-icons";
+import { reactComponentName } from "./kebab-to-pascal";
+import {
+  categoryDetail,
+  iconDetail,
+  siteCategories,
+  titleOf,
+} from "./site-icons";
 
 const INSTALL = `\`\`\`bash
 npm install @heroicons-animated/react motion
@@ -40,6 +48,8 @@ const PRICING_MARKDOWN = `| Plan | Price | For |
 | Free | $0, MIT | ${ICONS.length} Heroicons animated in outline and solid, each with its sound; ${FRAMEWORKS.length} frameworks and plain SVG |
 | Personal | $${PRICING.PERSONAL} once | One person: ${PRO.ICONS} icons with sound, the Pro styles and sharp corners |
 | Team | $${PRICING.TEAM} once | ${PRICING.TEAM_SEATS} seats, +$${PRICING.EXTRA_SEAT} per extra seat |
+
+Launch offer: ${LAUNCH.PERCENT_OFF}% off either plan for the first ${LAUNCH.LIMIT} licences, applied at checkout ($${launchPrice(PRICING.PERSONAL)} for Personal).
 
 One payment, no subscription.`;
 
@@ -134,34 +144,23 @@ ${icons
 ${sections.join("\n\n")}`;
 };
 
+/** A list item linking an icon's page. */
+const iconLink = ({ name }: { name: string }) =>
+  `- [${titleOf(name)}](${SITE.URL}/icons/${name})`;
+
 const iconMarkdown = (slug: string): string | null => {
-  const icon = ICONS.find((item) => item.name === slug);
+  const icon = iconDetail(slug);
 
   if (!icon) {
     return null;
   }
 
-  const pascalName = kebabToPascalCase(slug);
   const componentName = reactComponentName(slug);
-  const similarIcons = getSimilarIcons(icon, 5);
+  const usage = icon.pro
+    ? `## Use it
 
-  return `# ${pascalName}
-
-> Animated ${icon.name.replaceAll("-", " ")} icon for React
-
-## Overview
-
-- **Name**: ${pascalName}
-- **Slug**: ${icon.name}
-- **Category**: ${CATEGORIES.find((category) => category.id === icon.category)?.label}
-- **Page URL**: ${SITE.URL}/icons/${slug}
-- **License**: MIT
-
-## Keywords
-
-${icon.keywords.map((keyword) => `- ${keyword}`).join("\n")}
-
-## Installation
+A Pro icon: unlock Pro (${SITE.URL}/pricing), then copy it as SVG or code for your framework in the library: ${SITE.URL}/icons?icon=${slug}`
+    : `## Installation
 
 ${INSTALL}
 
@@ -177,18 +176,58 @@ export default function App() {
 
 \`\`\`bash
 npx shadcn@latest add "${SITE.URL}/r/${slug}.json"
-\`\`\`
+\`\`\``;
 
-## Similar Icons
+  return `# ${icon.title} icon
 
-${similarIcons.length > 0 ? similarIcons.map((similar) => `- [${kebabToPascalCase(similar.name)}](${SITE.URL}/icons/${similar.name})`).join("\n") : "No similar icons found."}
+> Animated ${slug.replaceAll("-", " ")} icon${icon.pro ? " in Heroicons' style (Pro)" : " for React, free and MIT licensed"}
+
+## Overview
+
+- **Name**: ${icon.title}
+- **Slug**: ${slug}
+- **Category**: [${icon.category.label}](${SITE.URL}/categories/${icon.category.id})
+- **Page URL**: ${SITE.URL}/icons/${slug}
+- **License**: ${icon.pro ? "Pro licence" : "MIT"}
+
+## Keywords
+
+${icon.keywords.map((keyword) => `- ${keyword}`).join("\n")}
+
+${usage}
+
+## Related icons
+
+${icon.related.length > 0 ? icon.related.map(iconLink).join("\n") : "None."}
 
 ## Links
 
-- [All Icons](${SITE.URL}/icons)
-- [GitHub](${LINK.GITHUB})
+- [All ${icon.category.label} icons](${SITE.URL}/categories/${icon.category.id})
+- [Icon library](${SITE.URL}/icons)
 - [License](${SITE.URL}/license)`;
 };
+
+const categoryMarkdown = (id: string): string | null => {
+  const category = categoryDetail(id);
+  return category
+    ? `# ${category.label} icons
+
+> ${category.count} animated ${category.label.toLowerCase()} icons
+
+${category.icons.map(({ name, pro }) => `- [${titleOf(name)}](${SITE.URL}/icons/${name})${pro ? " (Pro)" : ""}`).join("\n")}
+
+Open them in the library: ${SITE.URL}/icons?category=${id}`
+    : null;
+};
+
+const categoriesMarkdown = (): string => `# Icon categories
+
+${siteCategories()
+  .map(
+    ({ id, label, count }) =>
+      `- [${label}](${SITE.URL}/categories/${id}) (${count} icons)`
+  )
+  .join("\n")}`;
 
 const pricingMarkdown = (): string => `# Pricing
 
@@ -227,6 +266,8 @@ ${CONTACT_TOPICS.map((topic) => `- ${topic.label}: ${SITE.URL}/contact?topic=${t
 Bugs in the open-source packages can also go to GitHub: ${LINK.GITHUB}/issues`;
 
 export {
+  categoriesMarkdown,
+  categoryMarkdown,
   contactMarkdown,
   homeMarkdown,
   iconMarkdown,

@@ -8,6 +8,7 @@ const GROUPS = [
   {
     links: [
       { href: "/icons", label: "Icons" },
+      { href: "/categories", label: "Categories" },
       { href: "/docs", label: "Docs" },
       { href: "/pricing", label: "Pricing" },
       { href: "/contact?topic=request", label: "Request an icon" },

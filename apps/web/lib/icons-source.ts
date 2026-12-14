@@ -1,21 +1,22 @@
-// A Blume content source with the icon library's pages. Each page is a
-// `mode: custom` MDX entry whose body is the `<IconPage />` island, so the
-// icons get Blume's sitemap entries, llms.txt listing, `.md` mirrors, and
-// structured data like any content page. Imported by blume.config.ts, so
+// Blume content sources for the icon and category pages. Each page is a
+// `mode: custom` MDX entry whose body is one island with its data as a prop,
+// so the pages get Blume's sitemap entries, llms.txt listing, `.md` mirrors,
+// and structured data like any content page. Imported by blume.config.ts, so
 // imports stay relative (jiti does not apply the `@/` alias).
 //
-// With the free catalog alone, every icon is at `/icons/<name>`. When the Pro
-// set has been pulled in (scripts/pull-pro.mjs writes public/pro/), pages
-// follow its categories instead: `/icons/<category>` for each category and
-// `/icons/<category>/<name>` for each icon.
+// - `/icons/<name>`: every icon, free and Pro, at the URL the free icons have
+//   always had. The library itself is `/icons` (content/icons/index.mdx).
+// - `/categories` and `/categories/<id>`: the categories, and each one's icons.
 
-import { existsSync, readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-
-import { CATEGORIES, ICONS } from "@heroicons-animated/catalog";
 import type { ContentSource, SourceEntry } from "blume/sources";
 
-import { kebabToPascalCase } from "./kebab-to-pascal";
+import {
+  categoriesOverview,
+  categoryDetail,
+  iconDetail,
+  siteCategories,
+  siteIcons,
+} from "./site-icons";
 
 interface PageSpec {
   slug: string;
@@ -23,8 +24,9 @@ interface PageSpec {
   description: string;
   seoTitle: string;
   seoDescription: string;
-  /** The island's props, written as MDX attributes. */
-  props: Record<string, string>;
+  /** The island, with its data written as a JSX expression. */
+  island: string;
+  props: Record<string, string | object>;
 }
 
 const toEntry = ({
@@ -33,12 +35,19 @@ const toEntry = ({
   description,
   seoTitle,
   seoDescription,
+  island,
   props,
 }: PageSpec): SourceEntry => {
+  // Strings as attributes, objects as expressions: JSON is a valid JS
+  // expression, so MDX hands the island the same object.
   const attributes = Object.entries(props)
-    .map(([name, value]) => ` ${name}="${value}"`)
+    .map(([name, value]) =>
+      typeof value === "string"
+        ? ` ${name}="${value}"`
+        : ` ${name}={${JSON.stringify(value)}}`
+    )
     .join("");
-  const text = `<IconPage${attributes} />\n`;
+  const text = `<${island}${attributes} />\n`;
   // JSON string literals are valid YAML double-quoted scalars.
   const frontmatter = [
     `title: ${JSON.stringify(title)}`,
@@ -63,76 +72,16 @@ const toEntry = ({
   };
 };
 
-const iconPage = (
-  icon: { name: string; keywords: string[] },
-  slug: string,
-  props: Record<string, string>
-): PageSpec => {
-  const pascalName = kebabToPascalCase(icon.name);
-  return {
-    description: `Animated ${icon.name.replaceAll("-", " ")} icon for React`,
-    props,
-    seoDescription: `Animated ${icon.name} icon. Smooth animations, copy-paste ready. Keywords: ${icon.keywords.slice(0, 5).join(", ")}.`,
-    seoTitle: `${pascalName} Icon - Animated Icon for React`,
-    slug,
-    title: pascalName,
-  };
-};
-
-interface ProIndex {
-  icons: { name: string; category: string; keywords: string[] }[];
-  newCategories: { id: string; label: string }[];
-}
-
-/** The Pro index, when it has been pulled into this site. */
-const readProIndex = (): ProIndex | undefined => {
-  const file = fileURLToPath(
-    new URL("../public/pro/icons.json", import.meta.url)
-  );
-  return existsSync(file)
-    ? (JSON.parse(readFileSync(file, "utf-8")) as ProIndex)
-    : undefined;
-};
-
-const proPages = ({ icons, newCategories }: ProIndex): PageSpec[] => {
-  const labels = new Map(
-    [...CATEGORIES, ...newCategories].map(({ id, label }) => [id, label])
-  );
-  const used = [...new Set(icons.map((icon) => icon.category))];
-  const categories = used.map((id): PageSpec => {
-    const label = labels.get(id) ?? id;
-    const count = icons.filter((icon) => icon.category === id).length;
-    return {
-      description: `${count} animated ${label.toLowerCase()} icons`,
-      props: { category: id },
-      seoDescription: `${count} animated ${label.toLowerCase()} icons in six styles, standard or sharp, ready to copy as SVG or code.`,
-      seoTitle: `${label} Icons - Animated Icons`,
-      slug: id,
-      title: `${label} icons`,
-    };
-  });
-  return [
-    ...categories,
-    ...icons.map((icon) =>
-      iconPage(icon, `${icon.category}/${icon.name}`, {
-        category: icon.category,
-        name: icon.name,
-      })
-    ),
-  ];
-};
-
-const iconsSource = (): ContentSource => {
-  const pro = readProIndex();
-  const pages = pro
-    ? proPages(pro)
-    : ICONS.map((icon) => iconPage(icon, icon.name, { name: icon.name }));
+const sourceOf = (
+  name: string,
+  pages: PageSpec[],
+  prefix?: string
+): ContentSource => {
   const entries = pages.map(toEntry);
   const rawByRef = new Map(entries.map((entry) => [entry.ref, entry.raw]));
-
   return {
-    name: "icons",
-    prefix: "icons",
+    name,
+    ...(prefix === undefined ? {} : { prefix }),
     staged: true,
     monolingual: true,
     load: () => Promise.resolve({ entries, diagnostics: [] }),
@@ -140,4 +89,67 @@ const iconsSource = (): ContentSource => {
   };
 };
 
-export { iconsSource };
+/** `/icons/<name>` for every icon. */
+const iconsSource = (): ContentSource =>
+  sourceOf(
+    "icons",
+    siteIcons().flatMap(({ name }): PageSpec[] => {
+      const detail = iconDetail(name);
+      if (!detail) {
+        return [];
+      }
+      const words = name.replaceAll("-", " ");
+      const keywords = detail.keywords.slice(0, 5).join(", ");
+      return [
+        {
+          description: `Animated ${words} icon, with its own motion and sound`,
+          island: "IconDetailPage",
+          props: { data: detail, name },
+          seoDescription: detail.pro
+            ? `Animated ${words} icon in Heroicons' style, in six styles with standard or sharp corners. Copy it as SVG or code. Keywords: ${keywords}.`
+            : `Free animated ${words} icon for React, Vue, Svelte and more. Copy-paste ready, MIT licensed. Keywords: ${keywords}.`,
+          seoTitle: `${detail.title} Icon - Animated Icon for React`,
+          slug: name,
+          title: `${detail.title} icon`,
+        },
+      ];
+    }),
+    "icons"
+  );
+
+/** `/categories`, and `/categories/<id>` for each category. */
+const categoriesSource = (): ContentSource => {
+  const categories = siteCategories();
+  const total = categories.reduce((sum, { count }) => sum + count, 0);
+  return sourceOf("categories", [
+    {
+      description: `${total.toLocaleString("en-US")} animated icons in ${categories.length} categories`,
+      island: "CategoriesPage",
+      props: { data: categoriesOverview() },
+      seoDescription: `Browse ${total.toLocaleString("en-US")} animated icons by category, from interface and arrows to weather, food and finance.`,
+      seoTitle: "Icon Categories - Animated Icons",
+      slug: "categories",
+      title: "Icon categories",
+    },
+    ...categories.flatMap(({ id }): PageSpec[] => {
+      const detail = categoryDetail(id);
+      if (!detail) {
+        return [];
+      }
+      const lower = detail.label.toLowerCase();
+      return [
+        {
+          description: `${detail.count} animated ${lower} icons`,
+          island: "CategoryPage",
+          props: { category: id, data: detail },
+          seoDescription: `${detail.count} animated ${lower} icons with motion and sound, ready to copy as SVG or code for React, Vue, Svelte and more.`,
+          seoTitle: `${detail.label} Icons - Animated Icons`,
+          slug: `categories/${id}`,
+          title: `${detail.label} icons`,
+        },
+      ];
+    }),
+  ]);
+};
+
+export { categoriesSource, iconsSource };

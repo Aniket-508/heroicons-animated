@@ -55,17 +55,40 @@ const PACKAGE_MANAGER = {
   BUN: "bun",
 } as const;
 
-// Placeholder prices until launch pricing is set (plans/website-revamp.md).
+// Regular prices, in USD, one payment. Dodo charges these; the launch code
+// below takes LAUNCH.PERCENT_OFF off them for the first LAUNCH.LIMIT buyers.
 const PRICING = {
-  PERSONAL: 34.99,
-  TEAM: 95.99,
+  PERSONAL: 79,
+  TEAM: 199,
   TEAM_SEATS: 5,
-  EXTRA_SEAT: 12.79,
+  EXTRA_SEAT: 29,
 } as const;
 
-// Dodo Payments static checkout links (brand "heroicons-animated"). Team is
-// pay-what-you-want with $95.99 as its minimum, so the pricing page passes the
-// price for the chosen seats. The sponsor tiers are monthly subscriptions.
+// The launch offer: one Dodo discount code for both Pro plans, limited to the
+// first 50 licences. 37.97% off makes Personal exactly $49. /api/checkout
+// applies it while uses remain; /api/launch reports how many do.
+const LAUNCH = {
+  CODE: "LAUNCH50",
+  DISCOUNT_ID: "dsc_0Nu4YxSCDIzLOOwD9jclB",
+  LIMIT: 50,
+  PERCENT_OFF: 37.97,
+} as const;
+
+/** A regular price with the launch code applied, rounded to the cent as Dodo does. */
+const launchPrice = (regular: number) =>
+  Math.round(regular * (100 - LAUNCH.PERCENT_OFF)) / 100;
+
+/**
+ * Where a Pro purchase starts: /api/checkout opens a Dodo checkout for the
+ * plan (and Team's seats) with the launch code applied while it lasts.
+ */
+const proCheckoutUrl = (plan: "personal" | "team", seats?: number) =>
+  `/api/checkout?plan=${plan}${seats === undefined ? "" : `&seats=${seats}`}`;
+
+// Dodo Payments products (brand "heroicons-animated"). Team is
+// pay-what-you-want with its 5-seat price as the minimum, so checkout passes
+// the price for the chosen seats. The sponsor tiers are monthly subscriptions
+// opened through static links.
 const CHECKOUT = {
   PERSONAL: "pdt_0Ntjakv4Z9Nu6aMuywkyL",
   TEAM: "pdt_0Ntjakx7TivyRbZ4yQzEd",
@@ -173,10 +196,13 @@ export {
   CHECKOUT,
   checkoutUrl,
   FRAMEWORKS,
+  LAUNCH,
+  launchPrice,
   LINK,
   PACKAGE_MANAGER,
   PRICING,
   PRO,
+  proCheckoutUrl,
   SITE,
   SPONSOR,
   VERCEL_PROJECT,

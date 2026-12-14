@@ -8,8 +8,10 @@ import { custom, filesystem } from "blume/sources";
 
 import { LINK, SITE } from "./constants";
 import { heroiconsIntegration } from "./integration";
-import { iconsSource } from "./lib/icons-source";
+import { categoriesSource, iconsSource } from "./lib/icons-source";
 import {
+  categoriesMarkdown,
+  categoryMarkdown,
   homeMarkdown,
   iconMarkdown,
   LLMS_DETAILS,
@@ -20,7 +22,10 @@ import {
 } from "./lib/llms";
 
 // Goeist ships its variable fonts as files only (no package export for them),
-// so locate them beside the installed package's manifest.
+// so locate them beside the installed package's manifest. Weight ranges are
+// space-separated ("100 900", as in CSS): Astro reads "100..900" as weight 100,
+// so Blume's 400/500/600 preload filter would match no file and the page would
+// swap fonts after first paint.
 const goeistAssets = path.join(
   path.dirname(createRequire(import.meta.url).resolve("goeist/package.json")),
   "assets"
@@ -37,12 +42,12 @@ const goeistFamily = (
   variants: [
     {
       src: path.join(goeistAssets, dir, `${file}-Variable.woff2`),
-      weight: "100..900",
+      weight: "100 900",
       style: "normal" as const,
     },
     {
       src: path.join(goeistAssets, dir, `${file}-Italic-Variable.woff2`),
-      weight: "100..900",
+      weight: "100 900",
       style: "italic" as const,
     },
   ],
@@ -66,9 +71,14 @@ export default defineConfig({
     fonts: { display: GOEIST_SANS, body: GOEIST_SANS, mono: GOEIST_MONO },
   },
   content: {
-    // The home page lives in content/; every icon page comes from the icon
-    // manifest through a custom source.
-    sources: [filesystem({ root: "content" }), custom(iconsSource())],
+    // Pages written by hand live in content/ (the library is
+    // content/icons/index.mdx); each icon's page and the category pages are
+    // built from the icon catalog by custom sources.
+    sources: [
+      filesystem({ root: "content" }),
+      custom(iconsSource()),
+      custom(categoriesSource()),
+    ],
   },
   // The site's own icon search (the /icons library) replaces Blume's search.
   search: false,
@@ -100,9 +110,10 @@ export default defineConfig({
     llmsTxt: { details: LLMS_DETAILS },
     markdownComponents: {
       HomePage: homeMarkdown,
-      IconPage: ({ props }) =>
-        (props.name ? iconMarkdown(String(props.name)) : null) ??
-        libraryMarkdown(),
+      IconPage: libraryMarkdown,
+      IconDetailPage: ({ props }) => iconMarkdown(String(props.name)),
+      CategoryPage: ({ props }) => categoryMarkdown(String(props.category)),
+      CategoriesPage: categoriesMarkdown,
       PricingPage: pricingMarkdown,
       SponsorPage: sponsorMarkdown,
       ContactPage: contactMarkdown,
@@ -125,7 +136,9 @@ export default defineConfig({
     },
     x: { handle: SITE.AUTHOR.TWITTER, creator: SITE.AUTHOR.TWITTER },
   },
-  // Server output for the v0 and RSS endpoints; every page stays prerendered.
+  // The old site's feed lived at /rss.xml; the changelog's feed replaces it.
+  redirects: [{ from: "/rss.xml", to: "/changelog/rss.xml" }],
+  // Server output for the v0 and stats endpoints; every page stays prerendered.
   deployment: vercel({ site: SITE.URL }),
   integrations: [heroiconsIntegration()],
 });

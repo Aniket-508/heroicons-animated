@@ -384,3 +384,11 @@
     animation: none;
   }
 }
+
+/* "Was this page helpful?" belongs to the docs. Blume's rating is site-wide,
+   so it is hidden on pages without the docs sidebar: the landing, legal,
+   blog, changelog and comparison pages (`mode: center`), whose nav drawer
+   Blume hides on desktop. */
+html:has(#blume-nav-drawer.lg\:hidden) [data-blume-page-feedback] {
+  display: none !important;
+}

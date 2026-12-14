@@ -236,8 +236,6 @@ type InspectorProps = {
   onSelect: (name: string) => void;
   onCopy: (name: string) => Promise<void>;
   onDownload: (name: string) => Promise<void>;
-  /** The icon's name is the page heading on its own `/icons/<name>` page. */
-  heading: "h1" | "h2";
 };
 
 const IconInspector = ({
@@ -247,7 +245,6 @@ const IconInspector = ({
   onSelect,
   onCopy,
   onDownload,
-  heading: Heading,
 }: InspectorProps) => {
   const format = FORMATS.find((item) => item.id === settings.format);
   const copy = useAction(() => onCopy(icon.name));
@@ -278,9 +275,15 @@ const IconInspector = ({
         <Preview name={icon.name} style={previewStyle} />
 
         <div className="shrink-0">
-          <Heading className="font-sans text-xl">
-            {kebabToPascalCase(icon.name)}
-          </Heading>
+          {/* The icon's own page, from the library. */}
+          <h2 className="font-sans text-xl">
+            <a
+              className="hover:text-primary underline-offset-4 hover:underline"
+              href={`/icons/${icon.name}`}
+            >
+              {kebabToPascalCase(icon.name)}
+            </a>
+          </h2>
           <p className="text-muted-foreground mt-0.5 font-mono text-xs">
             Animated {icon.name.replaceAll("-", " ")} icon
           </p>

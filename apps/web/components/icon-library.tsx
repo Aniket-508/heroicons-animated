@@ -241,17 +241,10 @@ const readSettings = (): InspectorSettings => {
   }
 };
 
-type IconLibraryProps = {
-  /** The icon this page is about (`/icons/<name>`); none on `/icons`. */
-  initialName?: string;
-};
-
-const IconLibrary = ({ initialName }: IconLibraryProps) => {
+const IconLibrary = () => {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<CategoryId | null>(null);
-  const [selectedName, setSelectedName] = useState(
-    initialName ?? ICONS[0].name
-  );
+  const [selectedName, setSelectedName] = useState(ICONS[0].name);
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -269,20 +262,21 @@ const IconLibrary = ({ initialName }: IconLibraryProps) => {
     const fromIcon = params.get("icon");
     if (fromIcon && ICONS.some((icon) => icon.name === fromIcon)) {
       setSelectedName(fromIcon);
+      // An icon in the URL (an icon page's "Open in the library"): its
+      // inspector opens in the bottom sheet below `lg`.
+      if (!window.matchMedia(LG).matches) {
+        setSheetOpen(true);
+      }
     }
   }, []);
 
-  // Show the icon a `/icons/<name>` page is about: scrolled into the grid
-  // beside its inspector from `lg`, in the bottom sheet below it.
+  // Bring the chosen icon into view beside its inspector from `lg`.
   useEffect(() => {
     const wide = window.matchMedia(LG);
     if (wide.matches) {
       gridRef.current
         ?.querySelector<HTMLElement>("[aria-pressed='true']")
         ?.scrollIntoView({ block: "center" });
-    } else if (initialName) {
-      // oxlint-disable-next-line react/set-state-in-effect -- the viewport is only known after hydration
-      setSheetOpen(true);
     }
     // The sheet belongs to narrow layouts; widening hands over to the column.
     const close = (event: MediaQueryListEvent) => {
@@ -290,7 +284,7 @@ const IconLibrary = ({ initialName }: IconLibraryProps) => {
     };
     wide.addEventListener("change", close);
     return () => wide.removeEventListener("change", close);
-  }, [initialName]);
+  }, []);
 
   const selected = ICONS.find((icon) => icon.name === selectedName) ?? ICONS[0];
 
@@ -434,7 +428,7 @@ const IconLibrary = ({ initialName }: IconLibraryProps) => {
   return (
     <TooltipProvider>
       <div className="mx-auto flex w-full max-w-[1600px] gap-3 p-3 lg:h-[calc(100dvh-var(--header-height))]">
-        {!initialName && <h1 className="sr-only">Icons</h1>}
+        <h1 className="sr-only">Icons</h1>
 
         <aside className="hidden w-60 shrink-0 xl:block">
           <Raised className="h-full" panelClassName="overflow-hidden">
@@ -562,10 +556,7 @@ const IconLibrary = ({ initialName }: IconLibraryProps) => {
           className="hidden w-80 shrink-0 lg:block"
         >
           <Card className="flex h-full flex-col gap-0 overflow-hidden rounded-3xl p-5">
-            <IconInspector
-              heading={initialName ? "h1" : "h2"}
-              {...inspectorProps}
-            />
+            <IconInspector {...inspectorProps} />
           </Card>
         </aside>
       </div>
@@ -591,7 +582,7 @@ const IconLibrary = ({ initialName }: IconLibraryProps) => {
               Preview, customise and copy {selected.name}.
             </SheetDescription>
           </SheetHeader>
-          <IconInspector heading="h2" {...inspectorProps} />
+          <IconInspector {...inspectorProps} />
         </SheetContent>
       </Sheet>
     </TooltipProvider>

@@ -95,6 +95,9 @@ importers:
       sketch-svg-match:
         specifier: ^0.1.1
         version: 0.1.1
+      skullet:
+        specifier: ^0.0.3
+        version: 0.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.60.2)(vue@3.5.47(typescript@5.9.3))
       sonner:
         specifier: ^2.0.8
         version: 2.0.8(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -8090,6 +8093,23 @@ packages:
 
   sketch-svg-match@0.1.1:
     resolution: {integrity: sha512-+h/nqzSs90rCJG0lpgM4vQYsNN8vMHZddC4tntdE0BnzZb5r/EEth6f+b41AH8Ksi6/D2EbxqGWALcx8ocJv0w==}
+
+  skullet@0.0.3:
+    resolution: {integrity: sha512-YPKHasYQxuZTQ6Tf6ap61lseIjdAklQlScg48HMKJW/AiGg8HaVdbfzg5XW/j6OdRuJbITpwsG5vJ8LAapmMJA==}
+    peerDependencies:
+      react: '>=18'
+      react-dom: '>=18'
+      svelte: '>=5'
+      vue: '>=3'
+    peerDependenciesMeta:
+      react:
+        optional: true
+      react-dom:
+        optional: true
+      svelte:
+        optional: true
+      vue:
+        optional: true
 
   slash@3.0.0:
     resolution: {integrity: sha512-g9Q1haeby36OSStwb4ntCGGGaKsaVSjQ68fBxoQcutl5fS1vuY18H3wSt3jFyFtrkx+Kz0V1G85A4MyAdDMi2Q==}
@@ -18070,6 +18090,13 @@ snapshots:
   sisteransi@2.0.1: {}
 
   sketch-svg-match@0.1.1: {}
+
+  skullet@0.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.60.2)(vue@3.5.47(typescript@5.9.3)):
+    optionalDependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      svelte: 5.60.2
+      vue: 3.5.47(typescript@5.9.3)
 
   slash@3.0.0: {}
 

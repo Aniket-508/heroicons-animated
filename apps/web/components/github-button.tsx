@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Skeleton } from "skullet/react";
 
 import { GithubIcon, GithubStarIcon } from "@/components/icons";
 import { buttonVariants } from "@/components/ui/button";
@@ -7,12 +8,15 @@ import { cn } from "@/lib/utils";
 
 const GITHUB_API = "https://api.github.com/repos/Aniket-508/heroicons-animated";
 
+/** A count as long as today's, for the skeleton to measure. */
+const STARS_SAMPLE = 212;
+
 interface GitHubRepoResponse {
   stargazers_count?: number;
 }
 
 const GithubStarsButton = () => {
-  // Undefined while the request runs, null if it failed: a dash for both.
+  // Undefined while the request runs (a skeleton), null if it failed (a dash).
   const [stars, setStars] = useState<number | null>();
 
   useEffect(() => {
@@ -48,16 +52,21 @@ const GithubStarsButton = () => {
       target="_blank"
     >
       <GithubIcon aria-hidden="true" className="size-4" />
-      {/* A dash until the count arrives (or if it can't), in a slot sized in
-          rem, not `ch`: `ch` follows the font, so the slot would change
-          width when the web font replaces the fallback. 28px holds three
-          digits. */}
-      <span
-        aria-hidden="true"
+      {/* Skullet measures a sample count of the same length and draws its
+          skeleton until the real one arrives, in a 28px slot (rem, not
+          `ch`, so the web font's arrival doesn't change it). A failed
+          request shows a dash. */}
+      <Skeleton
         className="w-7 text-center font-mono text-sm tracking-[-0.4px] tabular-nums"
+        data={typeof stars === "number" ? stars : undefined}
+        error={stars === null ? <span aria-hidden="true">–</span> : undefined}
+        label="Loading star count"
+        sample={STARS_SAMPLE}
       >
-        {typeof stars === "number" ? stars.toLocaleString("en-US") : "–"}
-      </span>
+        {(count) => (
+          <span aria-hidden="true">{count.toLocaleString("en-US")}</span>
+        )}
+      </Skeleton>
       <GithubStarIcon />
     </a>
   );
