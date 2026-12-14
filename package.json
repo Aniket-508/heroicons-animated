@@ -64,12 +64,15 @@
     "release": "changeset publish",
     "check": "ultracite check",
     "fix": "ultracite fix",
-    "prepare": "lefthook install"
+    "prepare": "lefthook install",
+    "icons:extract": "node --import tsx scripts/extract-motion.mts",
+    "icons:check": "node --import tsx scripts/extract-motion.mts --check"
   },
   "devDependencies": {
     "@astrojs/compiler-rs": "^0.6.0",
     "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.1.0",
+    "esbuild": "^0.28.2",
     "lefthook": "^2.3.2",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
