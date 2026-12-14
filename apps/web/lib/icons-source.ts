@@ -108,7 +108,7 @@ const iconsSource = (): ContentSource =>
           seoDescription: detail.pro
             ? `Animated ${words} icon in Heroicons' style, in six styles with standard or sharp corners. Copy it as SVG or code. Keywords: ${keywords}.`
             : `Free animated ${words} icon for React, Vue, Svelte and more. Copy-paste ready, MIT licensed. Keywords: ${keywords}.`,
-          seoTitle: `${detail.title} Icon - Animated Icon for React`,
+          seoTitle: detail.title,
           slug: name,
           title: `${detail.title} icon`,
         },
@@ -127,7 +127,7 @@ const categoriesSource = (): ContentSource => {
       island: "CategoriesPage",
       props: { data: categoriesOverview() },
       seoDescription: `Browse ${total.toLocaleString("en-US")} animated icons by category, from interface and arrows to weather, food and finance.`,
-      seoTitle: "Icon Categories - Animated Icons",
+      seoTitle: "Categories",
       slug: "categories",
       title: "Icon categories",
     },
@@ -143,7 +143,7 @@ const categoriesSource = (): ContentSource => {
           island: "CategoryPage",
           props: { category: id, data: detail },
           seoDescription: `${detail.count} animated ${lower} icons with motion and sound, ready to copy as SVG or code for React, Vue, Svelte and more.`,
-          seoTitle: `${detail.label} Icons - Animated Icons`,
+          seoTitle: detail.label,
           slug: `categories/${id}`,
           title: `${detail.label} icons`,
         },

@@ -249,23 +249,57 @@
   box-shadow: var(--elevation-raised);
 }
 
-/* Pages without the docs sidebar (License, Terms, Privacy, Refunds; Blume's
-   `center` mode, whose nav drawer exists only for mobile, `lg:hidden`): the
-   card keeps the docs column's width, between two 17.5rem rails, and the
-   article inside it the docs article's width (center mode widens it). */
+/* Pages without the docs sidebar (License, Terms, Privacy, Refunds, About,
+   the blog, changelog and comparisons; Blume's `center` mode, whose nav
+   drawer exists only for mobile, `lg:hidden`) read like the other site pages:
+   on the page itself, in the site's 1200px column, not on the docs card. The
+   article keeps the docs article's measure. */
 [data-blume-doc-grid]:has(> #blume-nav-drawer[class~="lg:hidden"])
   > #blume-content:not(:has([data-site-page])) {
-  margin-inline: 0.75rem;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  background: none;
+  box-shadow: none;
 
   > article {
     max-width: var(--container-content);
   }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 40rem) {
   [data-blume-doc-grid]:has(> #blume-nav-drawer[class~="lg:hidden"])
     > #blume-content:not(:has([data-site-page])) {
-    margin-inline: 17.5rem;
+    padding-inline: 1.5rem;
+  }
+}
+
+/* Below `lg` the docs sidebar is a drawer. It opens like the icon library's
+   category sheet: over the header, the full height of the screen, on the
+   popover surface with its shadow, over a faint blurred backdrop. The close
+   button is the header's (components/header.tsx). */
+@media (max-width: 63.999rem) {
+  #blume-nav-drawer {
+    top: 0;
+    z-index: 50;
+    width: 18rem;
+    max-width: 80vw;
+    height: 100dvh;
+    padding: 0.75rem;
+    border-inline-end: 1px solid var(--border);
+    background: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow:
+      0 10px 15px -3px rgb(0 0 0 / 0.1),
+      0 4px 6px -4px rgb(0 0 0 / 0.1);
+  }
+
+  /* Blume's backdrop: the full-screen button behind the drawer. */
+  button.fixed.inset-0[data-blume-nav-toggle] {
+    z-index: 45;
+    background: rgb(0 0 0 / 0.1);
+    backdrop-filter: blur(4px);
   }
 }
 

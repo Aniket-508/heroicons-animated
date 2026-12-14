@@ -34,7 +34,7 @@ const FinalCta = () => (
           <Digits>{ICONS.length}</Digits> animated icons with sound, free and
           MIT licensed. Pro adds every style and corner.
         </p>
-        <div className="pointer-events-auto mt-8 flex flex-wrap justify-center gap-3">
+        <div className="pointer-events-auto mt-8 flex justify-center gap-3">
           <a
             className={cn(
               buttonVariants({ size: "lg" }),
@@ -51,7 +51,7 @@ const FinalCta = () => (
             )}
             href="/icons"
           >
-            Browse the library
+            Browse
             <ArrowRightIcon
               aria-hidden="true"
               className="transition-transform group-hover:translate-x-0.5"

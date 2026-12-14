@@ -4,8 +4,10 @@ import {
   CurrencyDollarIcon,
   DocumentTextIcon,
   Squares2X2Icon,
+  XMarkIcon,
 } from "@heroicons/react/24/outline";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 import { GithubStarsButton } from "@/components/github-button";
 import { Logo } from "@/components/icons";
@@ -61,6 +63,22 @@ const usePathname = (initial: string) => {
   return pathname;
 };
 
+/** Whether the docs drawer is open: the attribute Blume's script and this header toggle. */
+const useDocsNavOpen = () => {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const observer = new MutationObserver(() =>
+      setOpen(root.hasAttribute(NAV_OPEN))
+    );
+    observer.observe(root, { attributeFilter: [NAV_OPEN] });
+    return () => observer.disconnect();
+  }, []);
+
+  return open;
+};
+
 const useCloseDocsNav = () => {
   // A new page, or the sidebar coming back at `lg`, closes the drawer.
   useEffect(() => {
@@ -77,6 +95,11 @@ const useCloseDocsNav = () => {
 const Header = ({ pathname: initial = "" }: { pathname?: string }) => {
   const pathname = usePathname(initial);
   const inDocs = pathname.startsWith("/docs");
+  const docsNavOpen = useDocsNavOpen();
+  // Rebuilt by every client-router swap, so looked up as it opens.
+  const drawer = docsNavOpen
+    ? document.querySelector<HTMLElement>("[data-blume-nav-drawer]")
+    : null;
   useCloseDocsNav();
 
   return (
@@ -147,6 +170,24 @@ const Header = ({ pathname: initial = "" }: { pathname?: string }) => {
           </div>
         </div>
       </header>
+      {/* The open drawer covers the header and its menu button, so it gets
+          the icon library sheet's close button, in the same corner. It is
+          rendered into the drawer: Blume makes everything else inert while
+          the drawer is open, this island included. */}
+      {docsNavOpen &&
+        drawer &&
+        createPortal(
+          <Button
+            aria-label="Close docs navigation"
+            className="absolute top-3 right-3 lg:hidden"
+            onClick={closeDocsNav}
+            size="icon-sm"
+            variant="ghost"
+          >
+            <XMarkIcon aria-hidden="true" />
+          </Button>,
+          drawer
+        )}
       <Toaster position="bottom-center" />
     </SoundEffects>
   );

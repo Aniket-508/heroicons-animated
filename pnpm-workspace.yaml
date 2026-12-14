@@ -1,3 +1,6 @@
 packages:
-  - "packages/*"
-  - "apps/*"
+  - packages/*
+  - apps/*
+
+patchedDependencies:
+  blume: patches/blume.patch

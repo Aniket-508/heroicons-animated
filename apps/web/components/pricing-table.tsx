@@ -30,13 +30,13 @@ import {
 } from "@/components/ui/card";
 import { NumberFlow } from "@/components/ui/number-flow";
 import { Raised } from "@/components/ui/raised";
-import { useLaunch } from "@/components/use-launch";
 import {
   FRAMEWORKS,
-  launchPrice,
+  percentOff,
   PRICING,
   PRO,
   proCheckoutUrl,
+  REGULAR_PRICING,
 } from "@/constants";
 import { cn } from "@/lib/utils";
 
@@ -158,7 +158,8 @@ const Plan = ({
   price: number;
   /** The regular price, struck through beside `price` while an offer runs. */
   regular?: number;
-  priceNote: string;
+  /** A word after the price; an offer shows its own block instead. */
+  priceNote?: string;
   lead: string;
   features: Feature[];
   /** Set on the plan to point out: a label over it, and a ring. */
@@ -204,16 +205,31 @@ const Plan = ({
       <CardDescription>{description}</CardDescription>
     </CardHeader>
     <CardContent className="px-0">
-      <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
+      {/* One row however wide the card: the price, the regular one struck
+          through, then what the offer is in two small lines. */}
+      <p className="mt-6 flex flex-nowrap items-baseline gap-x-1.5">
         <PlanPrice value={price} />
-        {regular !== undefined && (
-          <s className="text-muted-foreground font-mono text-lg tabular-nums">
-            {formatPrice(regular)}
-          </s>
+        {regular === undefined ? (
+          <span className="text-muted-foreground font-mono text-xs">
+            {priceNote}
+          </span>
+        ) : (
+          <>
+            <s className="text-muted-foreground font-mono text-base tabular-nums">
+              {formatPrice(regular)}
+            </s>
+            {/* "20% off" sits in the row, on the prices' baseline; "launch
+                price" stacks above it, out of flow. */}
+            <span className="relative font-mono text-xs leading-tight">
+              <span className="text-muted-foreground absolute bottom-full left-0 whitespace-nowrap">
+                launch price
+              </span>
+              <span className="text-primary tabular-nums">
+                {percentOff(price, regular)}% off
+              </span>
+            </span>
+          </>
         )}
-        <span className="text-muted-foreground font-mono text-xs">
-          {priceNote}
-        </span>
       </p>
       <div className="mt-6 flex flex-col gap-2">
         {option}
@@ -246,18 +262,9 @@ const FootnoteLink = ({
 
 const PricingTable = () => {
   const [seats, setSeats] = useState<number>(PRICING.TEAM_SEATS);
-  const teamPrice =
-    PRICING.TEAM + (seats - PRICING.TEAM_SEATS) * PRICING.EXTRA_SEAT;
-  const launch = useLaunch();
-  // While the launch code lasts, the Pro plans show its price beside the
-  // regular one, struck through. Paying once goes without saying.
-  const offer = (regular: number) =>
-    launch.active
-      ? { price: launchPrice(regular), priceNote: "launch price", regular }
-      : { price: regular, priceNote: "" };
-  const seatPrice = launch.active
-    ? launchPrice(PRICING.EXTRA_SEAT)
-    : PRICING.EXTRA_SEAT;
+  // Extra seats cost the same at launch and after, so only the base differs.
+  const extraSeats = (seats - PRICING.TEAM_SEATS) * PRICING.EXTRA_SEAT;
+  const teamPrice = PRICING.TEAM + extraSeats;
 
   return (
     <div className="flex flex-col gap-6">
@@ -311,7 +318,8 @@ const PricingTable = () => {
               </span>
             </p>
           }
-          {...offer(PRICING.PERSONAL)}
+          price={PRICING.PERSONAL}
+          regular={REGULAR_PRICING.PERSONAL}
         />
         <Plan
           action={
@@ -329,7 +337,7 @@ const PricingTable = () => {
                 <NumberFlow className="font-mono tabular-nums" value={seats} />
                 &nbsp;seats
                 <span className="text-muted-foreground ml-2 font-mono text-xs tabular-nums">
-                  +{formatPrice(seatPrice)} each
+                  +{formatPrice(PRICING.EXTRA_SEAT)} each
                 </span>
               </span>
               <div className="flex gap-1">
@@ -358,7 +366,8 @@ const PricingTable = () => {
           features={TEAM}
           lead="Everything in Personal, plus:"
           name="Team"
-          {...offer(teamPrice)}
+          price={teamPrice}
+          regular={REGULAR_PRICING.TEAM + extraSeats}
         />
       </div>
       <PlanFootnote>

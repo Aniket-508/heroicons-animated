@@ -55,8 +55,7 @@ const PACKAGE_MANAGER = {
   BUN: "bun",
 } as const;
 
-// Regular prices, in USD, one payment. Dodo charges these; the launch code
-// below takes LAUNCH.PERCENT_OFF off them for the first LAUNCH.LIMIT buyers.
+// Launch prices, in USD, one payment: what Dodo charges.
 const PRICING = {
   PERSONAL: 79,
   TEAM: 199,
@@ -64,23 +63,20 @@ const PRICING = {
   EXTRA_SEAT: 29,
 } as const;
 
-// The launch offer: one Dodo discount code for both Pro plans, limited to the
-// first 50 licences. 37.97% off makes Personal exactly $49. /api/checkout
-// applies it while uses remain; /api/launch reports how many do.
-const LAUNCH = {
-  CODE: "LAUNCH50",
-  DISCOUNT_ID: "dsc_0Nu4YxSCDIzLOOwD9jclB",
-  LIMIT: 50,
-  PERCENT_OFF: 37.97,
+// The prices after launch, shown struck through beside the launch ones.
+// Extra seats cost the same either way.
+const REGULAR_PRICING = {
+  PERSONAL: 99,
+  TEAM: 249,
 } as const;
 
-/** A regular price with the launch code applied, rounded to the cent as Dodo does. */
-const launchPrice = (regular: number) =>
-  Math.round(regular * (100 - LAUNCH.PERCENT_OFF)) / 100;
+/** How much below `regular` `price` is, in whole percent. */
+const percentOff = (price: number, regular: number) =>
+  Math.round((1 - price / regular) * 100);
 
 /**
  * Where a Pro purchase starts: /api/checkout opens a Dodo checkout for the
- * plan (and Team's seats) with the launch code applied while it lasts.
+ * plan, with Team's price for its seats.
  */
 const proCheckoutUrl = (plan: "personal" | "team", seats?: number) =>
   `/api/checkout?plan=${plan}${seats === undefined ? "" : `&seats=${seats}`}`;
@@ -196,13 +192,13 @@ export {
   CHECKOUT,
   checkoutUrl,
   FRAMEWORKS,
-  LAUNCH,
-  launchPrice,
   LINK,
   PACKAGE_MANAGER,
+  percentOff,
   PRICING,
   PRO,
   proCheckoutUrl,
+  REGULAR_PRICING,
   SITE,
   SPONSOR,
   VERCEL_PROJECT,

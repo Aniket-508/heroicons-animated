@@ -1,5 +1,6 @@
 import { createRequire } from "node:module";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { defineConfig } from "blume";
 import { script, vercel as vercelAnalytics } from "blume/analytics";
@@ -21,45 +22,61 @@ import {
   contactMarkdown,
 } from "./lib/llms";
 
-// Goeist ships its variable fonts as files only (no package export for them),
-// so locate them beside the installed package's manifest. Weight ranges are
-// space-separated ("100 900", as in CSS): Astro reads "100..900" as weight 100,
-// so Blume's 400/500/600 preload filter would match no file and the page would
-// swap fonts after first paint.
-const goeistAssets = path.join(
-  path.dirname(createRequire(import.meta.url).resolve("goeist/package.json")),
-  "assets"
+// Allo (allo-font, OFL) for text: one variable file for every upright weight,
+// and a drawn oblique per weight. Blume takes the range as "100..900"; the
+// Blume patch (patches/blume.patch) hands it to Astro as "100 900", which is
+// how Astro reads a range, so the preload matches the file.
+const alloFonts = path.join(
+  path.dirname(
+    createRequire(import.meta.url).resolve("allo-font/package.json")
+  ),
+  "fonts/webfonts"
 );
 
-const goeistFamily = (
-  name: string,
-  dir: string,
-  file: string,
-  fallback: "sans" | "mono"
-) => ({
-  name,
-  fallback,
+const OBLIQUES = [
+  "Thin",
+  "ExtraLight",
+  "Light",
+  "",
+  "Medium",
+  "SemiBold",
+  "Bold",
+  "ExtraBold",
+  "Black",
+];
+
+// Paper Mono (paper.design/mono, OFL) for code and small labels: its variable
+// file, vendored in fonts/paper-mono since it isn't published as a package.
+const PAPER_MONO = {
+  name: "Paper Mono",
+  fallback: "mono" as const,
   variants: [
     {
-      src: path.join(goeistAssets, dir, `${file}-Variable.woff2`),
-      weight: "100 900",
+      src: fileURLToPath(
+        new URL("fonts/paper-mono/PaperMono-Variable.woff2", import.meta.url)
+      ),
+      weight: "100..800",
       style: "normal" as const,
     },
-    {
-      src: path.join(goeistAssets, dir, `${file}-Italic-Variable.woff2`),
-      weight: "100 900",
-      style: "italic" as const,
-    },
   ],
-});
+};
 
-const GOEIST_SANS = goeistFamily("Goeist", "goeist-sans", "Goeist", "sans");
-const GOEIST_MONO = goeistFamily(
-  "Goeist Mono",
-  "goeist-mono",
-  "GoeistMono",
-  "mono"
-);
+const ALLO = {
+  name: "Allo",
+  fallback: "sans" as const,
+  variants: [
+    {
+      src: path.join(alloFonts, "AlloVariable.woff2"),
+      weight: "100..900",
+      style: "normal" as const,
+    },
+    ...OBLIQUES.map((weight, index) => ({
+      src: path.join(alloFonts, `Allo-${weight}Oblique.woff2`),
+      weight: (index + 1) * 100,
+      style: "italic" as const,
+    })),
+  ],
+};
 
 export default defineConfig({
   title: SITE.NAME,
@@ -68,7 +85,7 @@ export default defineConfig({
     accent: "#8b5cf6",
     background: { light: "#f5f5f5", dark: "#171717" },
     mode: "system",
-    fonts: { display: GOEIST_SANS, body: GOEIST_SANS, mono: GOEIST_MONO },
+    fonts: { display: ALLO, body: ALLO, mono: PAPER_MONO },
   },
   content: {
     // Pages written by hand live in content/ (the library is

@@ -11,7 +11,8 @@
     "build": "blume build",
     "lint": "ultracite fix",
     "lint:check": "ultracite check",
-    "type-check": "blume check"
+    "type-check": "blume check",
+    "postbuild": "node scripts/agent-markdown.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -21,11 +22,11 @@
     "@hookform/resolvers": "^7.0.13",
     "@number-flow/react": "^0.6.2",
     "@web-kits/audio": "^0.2.0",
+    "allo-font": "^1.2.5",
     "blume": "^2.3.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "fuse.js": "^7.5.0",
-    "goeist": "^0.1.0",
     "gpu-icons-search": "^0.2.0",
     "motion": "^15.0.2",
     "react": "^19.3.1",

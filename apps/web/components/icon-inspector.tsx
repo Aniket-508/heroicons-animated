@@ -205,14 +205,13 @@ const Preview = ({ name, style }: { name: string; style: CSSProperties }) => {
 
   return (
     <div className="bg-muted relative flex aspect-square shrink-0 items-center justify-center overflow-hidden rounded-2xl">
-      {/* The keyline grid, still while icons swap in over it; each icon
-          draws at exactly its square. The size setting is for the grid and
-          what's copied, not this preview. */}
-      <div className="absolute top-[9%] left-1/2 aspect-square h-[82%] -translate-x-1/2">
-        <IconGuide />
-      </div>
+      {/* The keyline grid edge to edge, still while icons swap in over it;
+          each icon draws at the same full square, so its geometry sits on
+          the keylines. The size setting is for the grid and what's copied,
+          not this preview. */}
+      <IconGuide />
       <IconSwap>
-        <IconSwapItem className="relative aspect-square h-[82%]" key={name}>
+        <IconSwapItem className="relative aspect-square h-full" key={name}>
           <PreviewIcon name={name} replay={replay} style={style} />
         </IconSwapItem>
       </IconSwap>

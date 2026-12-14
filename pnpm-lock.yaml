@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  blume:
+    hash: 1c4640361f18e5d232c108a2ab89f211e502a05a6ab2e861e5a7627411ae5b15
+    path: patches/blume.patch
+
 importers:
 
   .:
@@ -59,9 +64,12 @@ importers:
       '@web-kits/audio':
         specifier: ^0.2.0
         version: 0.2.0(react@19.3.1)
+      allo-font:
+        specifier: ^1.2.5
+        version: 1.2.5
       blume:
         specifier: ^2.3.0
-        version: 2.3.0(@shikijs/themes@4.6.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@vercel/functions@3.13.0)(babel-plugin-react-compiler@1.0.0)(csstype@3.2.4)(esbuild@0.28.2)(less@4.9.1)(next@16.0.10(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(preact@11.3.0)(prettier@3.10.2)(rollup@4.55.1)(sass-embedded@1.109.0)(sass@1.109.0)(svelte@5.60.2)(terser@5.51.4)(tsx@4.23.15)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3))(yaml@2.9.1)
+        version: 2.3.0(patch_hash=1c4640361f18e5d232c108a2ab89f211e502a05a6ab2e861e5a7627411ae5b15)(@shikijs/themes@4.6.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@vercel/functions@3.13.0)(babel-plugin-react-compiler@1.0.0)(csstype@3.2.4)(esbuild@0.28.2)(less@4.9.1)(next@16.0.10(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(preact@11.3.0)(prettier@3.10.2)(rollup@4.55.1)(sass-embedded@1.109.0)(sass@1.109.0)(svelte@5.60.2)(terser@5.51.4)(tsx@4.23.15)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3))(yaml@2.9.1)
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -71,9 +79,6 @@ importers:
       fuse.js:
         specifier: ^7.5.0
         version: 7.5.0
-      goeist:
-        specifier: ^0.1.0
-        version: 0.1.0(next@16.0.10(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))
       gpu-icons-search:
         specifier: ^0.2.0
         version: 0.2.0
@@ -4580,6 +4585,9 @@ packages:
   alien-signals@3.2.1:
     resolution: {integrity: sha512-I8FjmltrfnDFoZedi5CG8DghVYNhzb/Ijluz7tCSJH0xpd0484Kowhbb1XDYOxfJpU1p5wnM2X54dA+IfGyD1g==}
 
+  allo-font@1.2.5:
+    resolution: {integrity: sha512-hoSYcoFJorHiFsGQHN3puTRe6QFKairuTrdNZVggy188wk4CrisJQSzl6NzUqzaxfAFP23361kl/1WcA3kujug==}
+
   am-i-vibing@0.5.0:
     resolution: {integrity: sha512-KLcsDhqf1XRrJmJr+9I/C0EX2K+sGrAGZFgkmd84c8TJO9zJBu+/kFInjazu1KfJWFhWDKdRWkpBzEs7s35DVA==}
     hasBin: true
@@ -5858,14 +5866,6 @@ packages:
   globby@11.1.0:
     resolution: {integrity: sha512-jhIXaOzy1sb8IyocaruWSn1TjmnBVs8Ayhcy83rmxNJ8q2uWKCAj3CnJY+KpGSXCueAPc0i05kVvVKtP1t9S3g==}
     engines: {node: '>=10'}
-
-  goeist@0.1.0:
-    resolution: {integrity: sha512-0evWAu8boaJJK3VPRY1KCllMaRZqNi9pwclaK8rsogTP9TC/5fnWtzPa6TqgiuuNjsF++3utARpXbwxTi11K0g==}
-    peerDependencies:
-      next: '>=13.2.0'
-    peerDependenciesMeta:
-      next:
-        optional: true
 
   gopd@1.2.0:
     resolution: {integrity: sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==}
@@ -13481,6 +13481,8 @@ snapshots:
 
   alien-signals@3.2.1: {}
 
+  allo-font@1.2.5: {}
+
   am-i-vibing@0.5.0:
     dependencies:
       process-ancestry: 0.1.0
@@ -13900,7 +13902,7 @@ snapshots:
       inherits: 2.0.4
       readable-stream: 3.6.2
 
-  blume@2.3.0(@shikijs/themes@4.6.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@vercel/functions@3.13.0)(babel-plugin-react-compiler@1.0.0)(csstype@3.2.4)(esbuild@0.28.2)(less@4.9.1)(next@16.0.10(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(preact@11.3.0)(prettier@3.10.2)(rollup@4.55.1)(sass-embedded@1.109.0)(sass@1.109.0)(svelte@5.60.2)(terser@5.51.4)(tsx@4.23.15)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3))(yaml@2.9.1):
+  blume@2.3.0(patch_hash=1c4640361f18e5d232c108a2ab89f211e502a05a6ab2e861e5a7627411ae5b15)(@shikijs/themes@4.6.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@vercel/functions@3.13.0)(babel-plugin-react-compiler@1.0.0)(csstype@3.2.4)(esbuild@0.28.2)(less@4.9.1)(next@16.0.10(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(preact@11.3.0)(prettier@3.10.2)(rollup@4.55.1)(sass-embedded@1.109.0)(sass@1.109.0)(svelte@5.60.2)(terser@5.51.4)(tsx@4.23.15)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3))(yaml@2.9.1):
     dependencies:
       '@astrojs/check': 0.9.12(prettier@3.10.2)(typescript@6.0.3)
       '@astrojs/markdown-satteri': 0.4.10
@@ -15094,10 +15096,6 @@ snapshots:
       ignore: 5.3.2
       merge2: 1.4.1
       slash: 3.0.0
-
-  goeist@0.1.0(next@16.0.10(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0)):
-    optionalDependencies:
-      next: 16.0.10(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0)
 
   gopd@1.2.0: {}
 

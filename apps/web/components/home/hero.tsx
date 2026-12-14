@@ -1,9 +1,9 @@
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 
 import { StyleMatrix } from "@/components/home/style-art";
-import { ProPrice } from "@/components/pro-price";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import { PRICING } from "@/constants";
 import { cn } from "@/lib/utils";
 
 const Hero = () => (
@@ -30,7 +30,7 @@ const Hero = () => (
         </strong>{" "}
         One command from the shadcn registry, already moving.
       </p>
-      <div className="mt-9 flex flex-wrap items-center gap-3">
+      <div className="mt-9 flex items-center gap-3">
         <a
           className={cn(
             buttonVariants({ size: "lg" }),
@@ -40,7 +40,7 @@ const Hero = () => (
         >
           Get Pro
           <Badge className="bg-primary-foreground/15 text-primary-foreground h-8 gap-1.5 px-3 font-mono text-sm tabular-nums">
-            <ProPrice />
+            ${PRICING.PERSONAL}
           </Badge>
         </a>
         <a
@@ -50,7 +50,7 @@ const Hero = () => (
           )}
           href="/icons"
         >
-          Browse the icons
+          Browse
           <ArrowRightIcon
             aria-hidden="true"
             className="transition-transform group-hover:translate-x-0.5"

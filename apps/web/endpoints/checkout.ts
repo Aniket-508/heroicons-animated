@@ -1,14 +1,15 @@
-// Starts a Pro purchase: creates a Dodo checkout session for the plan, with
-// the launch code applied while licences remain, and redirects to it. Team
+// Starts a Pro purchase: creates a Dodo checkout session for the plan and
+// redirects to it. Team
 // is pay-what-you-want with its 5-seat price as the minimum, so the session
 // carries the price for the chosen seats. Buyers come back to /icons, where
 // the licence key Dodo appends unlocks Pro. Needs DODO_API_KEY.
 import type { APIRoute } from "astro";
 
-import { CHECKOUT, LAUNCH, PRICING, SITE } from "@/constants";
-import { DODO, readLaunch } from "@/endpoints/launch";
+import { CHECKOUT, PRICING, SITE } from "@/constants";
 
 export const prerender = false;
+
+const DODO = "https://live.dodopayments.com";
 
 const MAX_SEATS = 500;
 
@@ -38,13 +39,8 @@ export const GET: APIRoute = async ({ url, redirect }) => {
           product_id: CHECKOUT.TEAM,
           quantity: 1,
         };
-  const launch = await readLaunch();
-
   const response = await fetch(`${DODO}/checkouts`, {
     body: JSON.stringify({
-      // Unknown (Dodo unreachable) still tries the code: Dodo rejects it
-      // itself once it is used up.
-      ...(launch?.remaining === 0 ? {} : { discount_code: LAUNCH.CODE }),
       product_cart: [item],
       return_url: `${SITE.URL}/icons`,
     }),
