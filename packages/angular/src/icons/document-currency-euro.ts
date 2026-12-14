@@ -5,9 +5,16 @@ import {
   input,
   signal,
 } from "@angular/core";
+import {
+  animate,
+  keyframes,
+  style,
+  transition,
+  trigger,
+} from "@angular/animations";
 
 @Component({
-  selector: "hi-document-currency-euro",
+  selector: "ha-document-currency-euro",
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -16,28 +23,54 @@ import {
     "(mouseenter)": "onMouseEnter()",
     "(mouseleave)": "onMouseLeave()",
   },
-  template: `<svg
+  animations: [
+    trigger("heroicon", [
+      transition("normal => animate", [
+        animate("600ms ease-in-out", keyframes([
+          style({ opacity: 0, offset: 0 }),
+          style({ opacity: 1, offset: 1 }),
+        ])),
+      ]),
+      transition("animate => normal", [
+        animate("200ms ease-in-out", style({ opacity: 1 })),
+      ]),
+    ]),
+  ],
+  template: `@if (mode() === "motion") {
+  <svg
+    [@heroicon]="state()"
     xmlns="http://www.w3.org/2000/svg"
-    [attr.width]="size()"
-    [attr.height]="size()"
-    viewBox="0 0 24 24"
-    fill="none"
-    [attr.stroke]="color()"
-    [attr.stroke-width]="strokeWidth()"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     class="icon-svg"
   >
-    <path
-      d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"
-    />
-    <path
-      class="document-currency-path"
-      [class.document-currency-path-animate]="shouldAnimate()"
-      pathLength="1"
-      d="M8.25 13.875h4.5m-4.5 2.25h4.5m2.121 1.527c-1.171 1.464-3.07 1.464-4.242 0-1.172-1.465-1.172-3.84 0-5.304 1.171-1.464 3.07-1.464 4.242 0"
-    />
-  </svg>`,
+      <path d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+      <path d="M8.25 13.875h4.5m-4.5 2.25h4.5m2.121 1.527c-1.171 1.464-3.07 1.464-4.242 0-1.172-1.465-1.172-3.84 0-5.304 1.171-1.464 3.07-1.464 4.242 0" />
+  </svg>
+} @else {
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    class="icon-svg"
+    [class.animate]="shouldAnimate()"
+  >
+      <path d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+      <path d="M8.25 13.875h4.5m-4.5 2.25h4.5m2.121 1.527c-1.171 1.464-3.07 1.464-4.242 0-1.172-1.465-1.172-3.84 0-5.304 1.171-1.464 3.07-1.464 4.242 0" />
+  </svg>
+}`,
   styles: [
     `
       :host {
@@ -49,25 +82,13 @@ import {
         transform-origin: center;
       }
 
-      .document-currency-path {
-        stroke-dasharray: 1;
-        stroke-dashoffset: 0;
-        opacity: 1;
+      .icon-svg.animate {
+        animation: heroicon-document-currency-euro 0.6s ease-in-out;
       }
 
-      .document-currency-path.document-currency-path-animate {
-        animation: document-currency-draw 0.6s linear forwards;
-      }
-
-      @keyframes document-currency-draw {
-        0% {
-          stroke-dashoffset: 1;
-          opacity: 0;
-        }
-        100% {
-          stroke-dashoffset: 0;
-          opacity: 1;
-        }
+      @keyframes heroicon-document-currency-euro {
+          0% { opacity: 0; }
+          100% { opacity: 1; }
       }
     `,
   ],
@@ -77,9 +98,17 @@ export class DocumentCurrencyEuroIcon {
   readonly size = input(28);
   readonly strokeWidth = input(1.5);
   readonly animate = input(false);
+  readonly mode = input<"css" | "motion">("css");
 
   protected isHovered = signal(false);
-  protected shouldAnimate = computed(() => this.animate() || this.isHovered());
+  protected state = computed(() =>
+    this.mode() === "motion" && (this.animate() || this.isHovered())
+      ? "animate"
+      : "normal"
+  );
+  protected shouldAnimate = computed(() =>
+    this.mode() === "css" && (this.animate() || this.isHovered())
+  );
 
   onMouseEnter() {
     this.isHovered.set(true);

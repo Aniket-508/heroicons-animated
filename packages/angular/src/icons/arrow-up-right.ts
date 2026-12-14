@@ -5,9 +5,16 @@ import {
   input,
   signal,
 } from "@angular/core";
+import {
+  animate,
+  keyframes,
+  style,
+  transition,
+  trigger,
+} from "@angular/animations";
 
 @Component({
-  selector: "hi-arrow-up-right",
+  selector: "ha-arrow-up-right",
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -16,25 +23,53 @@ import {
     "(mouseenter)": "onMouseEnter()",
     "(mouseleave)": "onMouseLeave()",
   },
-  template: `<svg
+  animations: [
+    trigger("heroicon", [
+      transition("normal => animate", [
+        animate("500ms ease-in-out", keyframes([
+          style({ transform: "scale(1)", offset: 0 }),
+          style({ transform: "scale(0.85)", offset: 0.5 }),
+          style({ transform: "scale(1)", offset: 1 }),
+        ])),
+      ]),
+      transition("animate => normal", [
+        animate("200ms ease-in-out", style({ transform: "scale(1)" })),
+      ]),
+    ]),
+  ],
+  template: `@if (mode() === "motion") {
+  <svg
+    [@heroicon]="state()"
     xmlns="http://www.w3.org/2000/svg"
-    [attr.width]="size()"
-    [attr.height]="size()"
-    viewBox="0 0 24 24"
-    fill="none"
-    [attr.stroke]="color()"
-    [attr.stroke-width]="strokeWidth()"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     class="icon-svg"
   >
-    <path
-      #arrowPath
-      class="arrow-path"
-      [class.animate]="shouldAnimate()"
-      d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"
-    />
-  </svg>`,
+      <path d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
+  </svg>
+} @else {
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    class="icon-svg"
+    [class.animate]="shouldAnimate()"
+  >
+      <path d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
+  </svg>
+}`,
   styles: [
     `
       :host {
@@ -46,26 +81,14 @@ import {
         transform-origin: center;
       }
 
-      .arrow-path {
-        transform-box: fill-box;
-        transform-origin: 100% 0%;
-        transition: transform 0.5s ease-in-out;
+      .icon-svg.animate {
+        animation: heroicon-arrow-up-right 0.5s ease-in-out;
       }
 
-      .arrow-path.animate {
-        animation: arrow-move 0.5s ease-in-out forwards;
-      }
-
-      @keyframes arrow-move {
-        0% {
-          transform: translate(0, 0) scale(1);
-        }
-        50% {
-          transform: translate(-4px, 4px) scale(0.85);
-        }
-        100% {
-          transform: translate(0, 0) scale(1);
-        }
+      @keyframes heroicon-arrow-up-right {
+          0% { transform: scale(1); }
+          50% { transform: scale(0.85); }
+          100% { transform: scale(1); }
       }
     `,
   ],
@@ -75,9 +98,17 @@ export class ArrowUpRightIcon {
   readonly size = input(28);
   readonly strokeWidth = input(1.5);
   readonly animate = input(false);
+  readonly mode = input<"css" | "motion">("css");
 
   protected isHovered = signal(false);
-  protected shouldAnimate = computed(() => this.animate() || this.isHovered());
+  protected state = computed(() =>
+    this.mode() === "motion" && (this.animate() || this.isHovered())
+      ? "animate"
+      : "normal"
+  );
+  protected shouldAnimate = computed(() =>
+    this.mode() === "css" && (this.animate() || this.isHovered())
+  );
 
   onMouseEnter() {
     this.isHovered.set(true);

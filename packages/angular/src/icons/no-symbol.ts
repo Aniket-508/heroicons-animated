@@ -5,9 +5,16 @@ import {
   input,
   signal,
 } from "@angular/core";
+import {
+  animate,
+  keyframes,
+  style,
+  transition,
+  trigger,
+} from "@angular/animations";
 
 @Component({
-  selector: "hi-no-symbol",
+  selector: "ha-no-symbol",
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -16,28 +23,55 @@ import {
     "(mouseenter)": "onMouseEnter()",
     "(mouseleave)": "onMouseLeave()",
   },
-  template: `<svg
+  animations: [
+    trigger("heroicon", [
+      transition("normal => animate", [
+        animate("300ms ease-in-out", keyframes([
+          style({ transform: "scale(1)", offset: 0 }),
+          style({ transform: "scale(1.1)", offset: 0.5 }),
+          style({ transform: "scale(1)", offset: 1 }),
+        ])),
+      ]),
+      transition("animate => normal", [
+        animate("200ms ease-in-out", style({ transform: "scale(1)" })),
+      ]),
+    ]),
+  ],
+  template: `@if (mode() === "motion") {
+  <svg
+    [@heroicon]="state()"
     xmlns="http://www.w3.org/2000/svg"
-    [attr.width]="size()"
-    [attr.height]="size()"
-    viewBox="0 0 24 24"
-    fill="none"
-    [attr.stroke]="color()"
-    [attr.stroke-width]="strokeWidth()"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     class="icon-svg"
   >
-    <g class="nosymbol-circle" [class.nosymbol-circle-animate]="shouldAnimate()">
       <path d="M18.364 18.364A9 9 0 0 0 5.636 5.636m12.728 12.728A9 9 0 0 1 5.636 5.636" />
-    </g>
-    <path
-      d="M18.364 18.364L5.636 5.636"
-      pathLength="1"
-      class="nosymbol-line"
-      [class.nosymbol-line-animate]="shouldAnimate()"
-    />
-  </svg>`,
+      <path d="M18.364 18.364L5.636 5.636" />
+  </svg>
+} @else {
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    class="icon-svg"
+    [class.animate]="shouldAnimate()"
+  >
+      <path d="M18.364 18.364A9 9 0 0 0 5.636 5.636m12.728 12.728A9 9 0 0 1 5.636 5.636" />
+      <path d="M18.364 18.364L5.636 5.636" />
+  </svg>
+}`,
   styles: [
     `
       :host {
@@ -49,44 +83,14 @@ import {
         transform-origin: center;
       }
 
-      .nosymbol-circle {
-        transform-box: fill-box;
-        transform-origin: center;
+      .icon-svg.animate {
+        animation: heroicon-no-symbol 0.3s ease-in-out;
       }
 
-      .nosymbol-circle.nosymbol-circle-animate {
-        animation: nosymbol-circle-pulse 0.4s ease-in-out forwards;
-      }
-
-      @keyframes nosymbol-circle-pulse {
-        0%,
-        100% {
-          transform: scale(1);
-        }
-        50% {
-          transform: scale(1.1);
-        }
-      }
-
-      .nosymbol-line {
-        stroke-dasharray: 1;
-        stroke-dashoffset: 0;
-        opacity: 1;
-      }
-
-      .nosymbol-line.nosymbol-line-animate {
-        animation: nosymbol-line-draw 0.3s ease-out forwards;
-      }
-
-      @keyframes nosymbol-line-draw {
-        0% {
-          stroke-dashoffset: 1;
-          opacity: 0;
-        }
-        100% {
-          stroke-dashoffset: 0;
-          opacity: 1;
-        }
+      @keyframes heroicon-no-symbol {
+          0% { transform: scale(1); }
+          50% { transform: scale(1.1); }
+          100% { transform: scale(1); }
       }
     `,
   ],
@@ -96,9 +100,17 @@ export class NoSymbolIcon {
   readonly size = input(28);
   readonly strokeWidth = input(1.5);
   readonly animate = input(false);
+  readonly mode = input<"css" | "motion">("css");
 
   protected isHovered = signal(false);
-  protected shouldAnimate = computed(() => this.animate() || this.isHovered());
+  protected state = computed(() =>
+    this.mode() === "motion" && (this.animate() || this.isHovered())
+      ? "animate"
+      : "normal"
+  );
+  protected shouldAnimate = computed(() =>
+    this.mode() === "css" && (this.animate() || this.isHovered())
+  );
 
   onMouseEnter() {
     this.isHovered.set(true);

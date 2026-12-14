@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "opacity";
+  const KEYFRAMES = [0,1];
+  const DURATION = 0.1;
+  const NEUTRAL = 1;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,19 +66,12 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      d="M6.005 3.744v7.5a6 6 0 0 0 12 0v-7.5"
-      pathLength="1"
-      class="underline-u"
-      class:underline-draw={shouldAnimate}
-    />
-    <path
-      d="M3.745 20.246h16.5"
-      pathLength="1"
-      class="underline-line"
-      class:underline-draw={shouldAnimate}
-    />
+    <path d="M17.995 3.744v7.5a6 6 0 1 1-12 0v-7.5" />
+    <path d="M3.745 20.246h16.5" />
   </svg>
 </div>
 
@@ -66,43 +85,9 @@
     transform-origin: center;
   }
 
-  .underline-u,
-  .underline-line {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-
-  .underline-u.underline-draw {
-    animation: underline-u-draw 0.3s linear forwards;
-  }
-
-  .underline-line.underline-draw {
-    animation: underline-line-draw 0.1s linear 0.3s forwards;
-  }
-
-  @keyframes underline-u-draw {
-    0% {
-      stroke-dashoffset: 1;
-      opacity: 0;
-    }
-    33.333% {
-      opacity: 1;
-    }
-    100% {
-      stroke-dashoffset: 0;
-      opacity: 1;
-    }
-  }
-
-  @keyframes underline-line-draw {
-    0% {
-      stroke-dashoffset: 1;
-      opacity: 0;
-    }
-    100% {
-      stroke-dashoffset: 0;
-      opacity: 1;
-    }
+  .icon-svg.animate { animation: heroicon-underline 0.1s ease-in-out; }
+  @keyframes heroicon-underline {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
   }
 </style>

@@ -101,21 +101,25 @@ const ChartBarSquareIcon = (rawProps: ChartBarSquareIconProps) => {
       >
         <path d="M6 20.25h12A2.25 2.25 0 0 0 20.25 18V6A2.25 2.25 0 0 0 18 3.75H6A2.25 2.25 0 0 0 3.75 6v12A2.25 2.25 0 0 0 6 20.25Z" />
         <Motion.path
+          pathLength="1"
           animate={resolveValues(CREATE_BAR_VARIANTS(0), variant())}
           d="M7.5 14.25v2.25"
           transition={resolveTransition(CREATE_BAR_VARIANTS(0), variant())}
         />
         <Motion.path
+          pathLength="1"
           animate={resolveValues(CREATE_BAR_VARIANTS(0.15), variant())}
           d="M10.5 12v4.5"
           transition={resolveTransition(CREATE_BAR_VARIANTS(0.15), variant())}
         />
         <Motion.path
+          pathLength="1"
           animate={resolveValues(CREATE_BAR_VARIANTS(0.3), variant())}
           d="M13.5 9.75v6.75"
           transition={resolveTransition(CREATE_BAR_VARIANTS(0.3), variant())}
         />
         <Motion.path
+          pathLength="1"
           animate={resolveValues(CREATE_BAR_VARIANTS(0.45), variant())}
           d="M16.5 7.5v9"
           transition={resolveTransition(CREATE_BAR_VARIANTS(0.45), variant())}

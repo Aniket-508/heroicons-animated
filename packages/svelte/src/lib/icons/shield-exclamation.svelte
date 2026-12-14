@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "scale";
+  const KEYFRAMES = [1,1.1,1];
+  const DURATION = 0.8;
+  const NEUTRAL = 1;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,17 +66,13 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      d="M12 1.964A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.75c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.75h-.152c-3.196 0-6.1-1.25-8.25-3.286Z"
-    />
-    <g
-      class="shieldexclamation-inner"
-      class:shieldexclamation-pulse={shouldAnimate}
-    >
-      <path d="M12 9v3.75" />
-      <path d="M12 15.75h.008v.008H12v-.008Z" />
-    </g>
+    <path d="M12 1.964A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.75c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.75h-.152c-3.196 0-6.1-1.25-8.25-3.286Z" />
+    <path d="M12 9v3.75" />
+    <path d="M12 15.75h.008v.008H12v-.008Z" />
   </svg>
 </div>
 
@@ -64,23 +86,10 @@
     transform-origin: center;
   }
 
-  .shieldexclamation-inner {
-    transform-origin: 50% 50%;
-  }
-
-  .shieldexclamation-inner.shieldexclamation-pulse {
-    animation: shieldexclamation-pulse 0.8s ease-in-out infinite;
-  }
-
-  @keyframes shieldexclamation-pulse {
-    0%,
-    100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-    50% {
-      opacity: 0.4;
-      transform: scale(1.1);
-    }
+  .icon-svg.animate { animation: heroicon-shield-exclamation 0.8s ease-in-out; }
+  @keyframes heroicon-shield-exclamation {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
   }
 </style>

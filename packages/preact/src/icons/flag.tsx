@@ -1,4 +1,5 @@
 import type { JSX } from "preact";
+import { useRef } from "preact/hooks";
 import { cn } from "@/lib/utils";
 
 export interface FlagIconHandle {
@@ -8,15 +9,58 @@ export interface FlagIconHandle {
 
 interface FlagIconProps extends JSX.HTMLAttributes<HTMLDivElement> {
   size?: number;
+  mode?: "css" | "motion";
 }
 
-const FlagIcon = ({ className, size = 28, ...props }: FlagIconProps) => {
+const PROP = "scale";
+const KEYFRAMES = [1,1.06,1];
+const DURATION = 0.4;
+const NEUTRAL = 1;
+
+// motion is an optional peer, needed only in motion mode: load it on demand.
+const runMotion = async (svg: SVGSVGElement, state: "animate" | "normal") => {
+  const { animate } = await import("motion");
+  const values =
+    state === "animate" ? { [PROP]: KEYFRAMES } : { [PROP]: NEUTRAL };
+  animate(svg, values, {
+    duration: state === "animate" ? DURATION : 0.2,
+  });
+};
+
+const FlagIcon = ({
+  className,
+  size = 28,
+  mode = "css",
+  onMouseEnter,
+  onMouseLeave,
+  ...props
+}: FlagIconProps) => {
+  const svgRef = useRef<SVGSVGElement>(null);
+
+  const run = (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgRef.current) return;
+    runMotion(svgRef.current, state);
+  };
+
+  const handleMouseEnter = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
+    run("animate");
+    onMouseEnter?.(event);
+  };
+
+  const handleMouseLeave = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
+    run("normal");
+    onMouseLeave?.(event);
+  };
+
   return (
     <div
-      className={cn("heroicon-animated heroicon-animate-scale", className)}
+      className={cn("heroicon", `heroicon-flag`, className)}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
       {...props}
     >
       <svg
+        ref={svgRef}
         fill="none"
         height={size}
         stroke="currentColor"
@@ -27,12 +71,8 @@ const FlagIcon = ({ className, size = 28, ...props }: FlagIconProps) => {
         width={size}
         xmlns="http://www.w3.org/2000/svg"
       >
-        
-          <path d="M3 3V4.5M3 21V15M3 15V4.5" />
-          <path
-            d="M3 15L5.77009 14.3075C7.85435 13.7864 10.0562 14.0281 11.9778 14.9889L12.0856 15.0428C13.9687 15.9844 16.1224 16.2359 18.1718 15.7537L21.2861 15.0209C21.097 13.2899 21 11.5313 21 9.75C21 7.98343 21.0954 6.23914 21.2814 4.52202L18.1718 5.25369C16.1224 5.73591 13.9687 5.48435 12.0856 4.54278L11.9778 4.48892C10.0562 3.52812 7.85435 3.28641 5.77009 3.80748L3 4.5"
-          />
-        
+        <path d="M3 3V4.5M3 21V15M3 15V4.5" />
+        <path d="M3 15L5.77009 14.3075C7.85435 13.7864 10.0562 14.0281 11.9778 14.9889L12.0856 15.0428C13.9687 15.9844 16.1224 16.2359 18.1718 15.7537L21.2861 15.0209C21.097 13.2899 21 11.5313 21 9.75C21 7.98343 21.0954 6.23914 21.2814 4.52202L18.1718 5.25369C16.1224 5.73591 13.9687 5.48435 12.0856 4.54278L11.9778 4.48892C10.0562 3.52812 7.85435 3.28641 5.77009 3.80748L3 4.5" />
       </svg>
     </div>
   );

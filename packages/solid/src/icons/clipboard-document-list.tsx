@@ -124,6 +124,7 @@ const ClipboardDocumentListIcon = (
           return (
             <g>
               <Motion.path
+          pathLength="1"
                 animate={resolveValues(
                   CREATE_DOT_VARIANTS(dotDelay),
                   variant()
@@ -135,6 +136,7 @@ const ClipboardDocumentListIcon = (
                 )}
               />
               <Motion.path
+          pathLength="1"
                 animate={resolveValues(
                   CREATE_LINE_VARIANTS(lineDelay),
                   variant()

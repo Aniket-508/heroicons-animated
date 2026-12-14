@@ -1,80 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  let pathElement: SVGPathElement;
-  let pathAnimation: Animation | null = null;
+  const PROP = "scale";
+  const KEYFRAMES = [0.5,1];
+  const DURATION = 0.4;
+  const NEUTRAL = 1;
 
-  // Must match React PATH_VARIANTS exactly: pathLength [0,1], opacity [0,1], scale [0.5,1], duration 0.4s
-  function startAnimation() {
-    if (pathElement) {
-      const len = pathElement.getTotalLength();
-      pathElement.style.strokeDasharray = `${len}`;
-      pathElement.style.strokeDashoffset = `${len}`;
-      pathElement.style.opacity = "0";
-      pathElement.style.transform = "scale(0.5)";
-      pathElement.style.transformOrigin = "center";
+  let svgElement: SVGSVGElement;
 
-      pathAnimation = pathElement.animate(
-        [
-          {
-            strokeDashoffset: len,
-            opacity: 0,
-            transform: "scale(0.5)",
-          },
-          {
-            strokeDashoffset: 0,
-            opacity: 1,
-            transform: "scale(1)",
-          },
-        ],
-        {
-          duration: 400,
-          easing: "ease-out",
-          fill: "forwards",
-        }
-      );
-    }
-  }
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
 
-  function stopAnimation() {
-    if (pathAnimation) {
-      pathAnimation.cancel();
-      pathAnimation = null;
-    }
-
-    if (pathElement) {
-      pathElement.style.strokeDasharray = "";
-      pathElement.style.strokeDashoffset = "";
-      pathElement.style.opacity = "";
-      pathElement.style.transform = "";
-    }
-  }
-  $effect(() => {
-    if (shouldAnimate) {
-      startAnimation();
-    } else {
-      stopAnimation();
-    }
-  });
-
-  function handleMouseEnter() {
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -86,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -96,8 +66,11 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path bind:this={pathElement} d="m4.5 12.75 6 6 9-13.5" />
+    <path d="m4.5 12.75 6 6 9-13.5" />
   </svg>
 </div>
 
@@ -111,8 +84,9 @@
     transform-origin: center;
   }
 
-  .icon-svg path {
-    transform-box: fill-box;
-    transform-origin: center;
+  .icon-svg.animate { animation: heroicon-check 0.4s ease-in-out; }
+  @keyframes heroicon-check {
+    0% { transform: scale(0.5); }
+    100% { transform: scale(1); }
   }
 </style>

@@ -24,27 +24,27 @@ import { BeakerIcon } from "@heroicons-animated/vue";
 
 ### Props
 
-| Prop          | Type              | Default        | Description                     |
-| ------------- | ----------------- | -------------- | ------------------------------- |
-| `size`        | number            | 28             | Icon size in pixels             |
-| `color`       | string            | 'currentColor' | Stroke color (CSS color value)  |
-| `strokeWidth` | number / string   | 1.5            | SVG stroke width                |
-| `class`       | string            | —              | Optional additional CSS classes |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | number | 28 | Icon size in pixels |
+| `color` | string | 'currentColor' | Stroke color (CSS color value) |
+| `strokeWidth` | number / string | 1.5 | SVG stroke width |
+| `class` | string | — | Optional additional CSS classes |
 
 ### Exposed Methods
 
 Each icon component exposes the following methods via template refs:
 
-| Method          | Description                              |
-| --------------- | ---------------------------------------- |
-| `startAnimation`| Start the icon's animation               |
-| `stopAnimation` | Stop the animation and reset to normal   |
-| `setControlled` | Enable/disable mouse hover control       |
+| Method           | Description                            |
+| ---------------- | -------------------------------------- |
+| `startAnimation` | Start the icon's animation             |
+| `stopAnimation`  | Stop the animation and reset to normal |
+| `setControlled`  | Enable/disable mouse hover control     |
 
 ```vue
 <script setup>
-import { ref } from "vue";
 import BeakerIcon from "@heroicons-animated/vue/beaker";
+import { ref } from "vue";
 
 const iconRef = ref();
 

@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "opacity";
+  const KEYFRAMES = [0,1];
+  const DURATION = 0.4;
+  const NEUTRAL = 1;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,13 +66,11 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      d="M4.499 8.248h15m-15 7.501h15"
-      pathLength="1"
-      class="equals-path"
-      class:equals-draw={shouldAnimate}
-    />
+    <path d="M4.499 8.248h15m-15 7.501h15" />
   </svg>
 </div>
 
@@ -60,27 +84,9 @@
     transform-origin: center;
   }
 
-  .equals-path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-
-  .equals-path.equals-draw {
-    animation: equals-draw 0.4s linear forwards;
-  }
-
-  @keyframes equals-draw {
-    0% {
-      stroke-dashoffset: 1;
-      opacity: 0;
-    }
-    25% {
-      opacity: 1;
-    }
-    100% {
-      stroke-dashoffset: 0;
-      opacity: 1;
-    }
+  .icon-svg.animate { animation: heroicon-equals 0.4s ease-in-out; }
+  @keyframes heroicon-equals {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
   }
 </style>

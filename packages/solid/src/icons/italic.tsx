@@ -86,6 +86,7 @@ const ItalicIcon = (rawProps: ItalicIconProps) => {
         xmlns="http://www.w3.org/2000/svg"
       >
         <Motion.path
+          pathLength="1"
           animate={resolveValues(LINE_VARIANTS, variant())}
           d="M5.248 20.246H9.05m0 0h3.696m-3.696 0 5.893-16.502m0 0h-3.697m3.697 0h3.803"
           transition={resolveTransition(LINE_VARIANTS, variant())}

@@ -99,6 +99,7 @@ const SlashIcon = (rawProps: SlashIconProps) => {
         xmlns="http://www.w3.org/2000/svg"
       >
         <Motion.path
+          pathLength="1"
           animate={resolveValues(VARIANTS, variant())}
           d="m9 20.247 6-16.5"
           transition={resolveTransition(VARIANTS, variant())}

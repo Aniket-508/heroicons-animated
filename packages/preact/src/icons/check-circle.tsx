@@ -1,4 +1,5 @@
 import type { JSX } from "preact";
+import { useRef } from "preact/hooks";
 import { cn } from "@/lib/utils";
 
 export interface CheckCircleIconHandle {
@@ -8,15 +9,58 @@ export interface CheckCircleIconHandle {
 
 interface CheckCircleIconProps extends JSX.HTMLAttributes<HTMLDivElement> {
   size?: number;
+  mode?: "css" | "motion";
 }
 
-const CheckCircleIcon = ({ className, size = 28, ...props }: CheckCircleIconProps) => {
+const PROP = "opacity";
+const KEYFRAMES = [0,1];
+const DURATION = 0.4;
+const NEUTRAL = 1;
+
+// motion is an optional peer, needed only in motion mode: load it on demand.
+const runMotion = async (svg: SVGSVGElement, state: "animate" | "normal") => {
+  const { animate } = await import("motion");
+  const values =
+    state === "animate" ? { [PROP]: KEYFRAMES } : { [PROP]: NEUTRAL };
+  animate(svg, values, {
+    duration: state === "animate" ? DURATION : 0.2,
+  });
+};
+
+const CheckCircleIcon = ({
+  className,
+  size = 28,
+  mode = "css",
+  onMouseEnter,
+  onMouseLeave,
+  ...props
+}: CheckCircleIconProps) => {
+  const svgRef = useRef<SVGSVGElement>(null);
+
+  const run = (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgRef.current) return;
+    runMotion(svgRef.current, state);
+  };
+
+  const handleMouseEnter = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
+    run("animate");
+    onMouseEnter?.(event);
+  };
+
+  const handleMouseLeave = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
+    run("normal");
+    onMouseLeave?.(event);
+  };
+
   return (
     <div
-      className={cn("heroicon-animated heroicon-animate-scale", className)}
+      className={cn("heroicon", `heroicon-check-circle`, className)}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
       {...props}
     >
       <svg
+        ref={svgRef}
         fill="none"
         height={size}
         stroke="currentColor"
@@ -27,12 +71,8 @@ const CheckCircleIcon = ({ className, size = 28, ...props }: CheckCircleIconProp
         width={size}
         xmlns="http://www.w3.org/2000/svg"
       >
-        
-          <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-          <path
-            d="M9 12.75 11.25 15 15 9.75"
-          />
-        
+        <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+        <path d="M9 12.75 11.25 15 15 9.75" />
       </svg>
     </div>
   );

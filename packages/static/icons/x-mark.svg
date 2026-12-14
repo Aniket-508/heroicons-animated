@@ -1,0 +1,27 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="heroicon-x-mark"
+>
+  <style>
+  .heroicon-x-mark { display: inline-block; }
+  .heroicon-x-mark {
+  }
+  .heroicon-x-mark:hover {
+    animation: heroicon-x-mark 0.4s ease-in-out;
+  }
+  @keyframes heroicon-x-mark {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  </style>
+    <path d="M6 6l12 12" />
+    <path d="M18 6l-12 12" />
+</svg>

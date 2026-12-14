@@ -35,7 +35,8 @@ const RIPPLE_VARIANTS = {
     opacity: [0, 1],
     transition: {
       duration: 0.3,
-      delay: 1 + custom * 0.3, // Start after cursor animation (1s) + stagger
+      // Start after cursor animation (1s) + stagger
+      delay: 1 + custom * 0.3,
       ease: "easeOut",
     },
   }),

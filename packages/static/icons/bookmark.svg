@@ -1,0 +1,29 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="heroicon-bookmark"
+>
+  <style>
+  .heroicon-bookmark { display: inline-block; }
+  .heroicon-bookmark {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .heroicon-bookmark:hover {
+    animation: heroicon-bookmark 0.4s ease-in-out;
+  }
+  @keyframes heroicon-bookmark {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+  </style>
+    <path d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
+</svg>

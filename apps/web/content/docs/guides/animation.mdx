@@ -1,0 +1,161 @@
+---
+title: Controlling animation
+description: When icons animate by default, how to play them from a parent element or from code, and how each package lets you take control.
+---
+
+Every icon animates on its own by default: on hover on the web, on press or tap on mobile and native. When the icon sits inside a button or a list row, you usually want the whole element to trigger it instead. This page shows how, package by package.
+
+## Defaults
+
+| Package | Plays on | Take control with |
+| --- | --- | --- |
+| React | Pointer entering the icon | `ref` handle |
+| Vue | Pointer entering the icon | Template ref and `setControlled(true)` |
+| Svelte | Pointer entering the icon | `animate` prop |
+| Solid | Pointer entering the icon | `ref` callback |
+| Angular | Pointer entering the icon | `animate` input |
+| Preact | Pointer entering the icon | Not supported |
+| Astro | Pointer entering the icon | Not supported |
+| React Native | Press | `controlled` and `ref` handle |
+| Hono | Pointer entering the icon (CSS or `attachAnimations`) | `animateIcon` / `revertIcon` |
+| Vanilla JS | Pointer entering the icon (Motion or CSS) | `animateIcon` / `revertIcon` |
+| Static SVG | Pointer entering the SVG | Not supported |
+| SwiftUI | Tap; pointer entering on macOS | Not supported |
+| Jetpack Compose | Tap | Not supported |
+| Flutter | Tap (or hover or loop) | `trigger: manual` and a controller |
+
+Hover animations need a pointer. On touch screens, play icons from your own press handlers, or let them sit still.
+
+## Play on a parent's hover and focus
+
+Start the animation when the pointer enters the parent and stop it when it leaves. Do the same for keyboard focus, so keyboard users see the same feedback.
+
+<Tabs syncKey="framework">
+  <Tab title="React">
+
+Attaching a ref turns off the icon's own hover handling, so it plays only when you call it.
+
+```tsx
+import { useRef } from "react";
+import { BellIcon, type BellIconHandle } from "@heroicons-animated/react";
+
+export function NotificationsButton() {
+  const icon = useRef<BellIconHandle>(null);
+
+  return (
+    <button
+      onBlur={() => icon.current?.stopAnimation()}
+      onFocus={() => icon.current?.startAnimation()}
+      onMouseEnter={() => icon.current?.startAnimation()}
+      onMouseLeave={() => icon.current?.stopAnimation()}
+      type="button"
+    >
+      <BellIcon aria-hidden="true" ref={icon} size={20} />
+      Notifications
+    </button>
+  );
+}
+```
+
+  </Tab>
+  <Tab title="Vue">
+
+```vue
+<script setup lang="ts">
+import { onMounted, ref } from "vue";
+import BellIcon from "@heroicons-animated/vue/bell";
+
+const icon = ref<InstanceType<typeof BellIcon> | null>(null);
+
+onMounted(() => icon.value?.setControlled(true));
+</script>
+
+<template>
+  <button
+    type="button"
+    @mouseenter="icon?.startAnimation()"
+    @mouseleave="icon?.stopAnimation()"
+    @focus="icon?.startAnimation()"
+    @blur="icon?.stopAnimation()"
+  >
+    <BellIcon ref="icon" :size="20" aria-hidden="true" />
+    Notifications
+  </button>
+</template>
+```
+
+  </Tab>
+  <Tab title="Svelte">
+
+```svelte
+<script>
+  import { Bell } from "@heroicons-animated/svelte";
+
+  let active = $state(false);
+</script>
+
+<button
+  type="button"
+  onmouseenter={() => (active = true)}
+  onmouseleave={() => (active = false)}
+  onfocus={() => (active = true)}
+  onblur={() => (active = false)}
+>
+  <Bell animate={active} size={20} aria-hidden="true" />
+  Notifications
+</button>
+```
+
+  </Tab>
+  <Tab title="Vanilla JS">
+
+```js
+import { animateIcon, Bell, createElement, revertIcon } from "@heroicons-animated/core";
+
+const button = document.querySelector("#notifications");
+const icon = createElement(Bell, { width: 20, height: 20, "aria-hidden": "true" });
+button.prepend(icon);
+
+for (const type of ["mouseenter", "focus"]) {
+  button.addEventListener(type, () => animateIcon(icon, "bell"));
+}
+for (const type of ["mouseleave", "blur"]) {
+  button.addEventListener(type, () => revertIcon(icon, "bell"));
+}
+```
+
+  </Tab>
+</Tabs>
+
+The [Solid](/docs/frameworks/solid#ref-handle), [Angular](/docs/frameworks/angular#play-from-a-parent), [React Native](/docs/frameworks/react-native#press-and-ref), [Hono](/docs/frameworks/hono#play-from-code) and [Flutter](/docs/frameworks/flutter#controller) pages have the same example for their APIs.
+
+## Play once from code
+
+The same handles work for one-off feedback, such as playing a check mark after a save:
+
+```tsx
+import { useRef } from "react";
+import { CheckIcon, type CheckIconHandle } from "@heroicons-animated/react";
+
+export function SaveStatus({ onSave }: { onSave: () => Promise<void> }) {
+  const icon = useRef<CheckIconHandle>(null);
+
+  const save = async () => {
+    await onSave();
+    icon.current?.startAnimation();
+  };
+
+  return (
+    <button onClick={save} type="button">
+      <CheckIcon aria-hidden="true" ref={icon} size={20} />
+      Save
+    </button>
+  );
+}
+```
+
+`startAnimation` plays the animation to its end, and the icon holds its final pose until `stopAnimation` returns it to rest. Some animations end in a different pose from where they started (the beaker stays slightly smaller), so call `stopAnimation` once the feedback is over, for example after a short timeout.
+
+## Reduced motion
+
+None of the web packages check `prefers-reduced-motion` on their own. [Accessibility](/docs/guides/accessibility#reduced-motion) shows how to respect it in each package.

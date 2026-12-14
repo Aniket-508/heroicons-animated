@@ -91,6 +91,7 @@ const MinusIcon = (rawProps: MinusIconProps) => {
         xmlns="http://www.w3.org/2000/svg"
       >
         <Motion.path
+          pathLength="1"
           animate={resolveValues(VARIANTS, variant())}
           d="M5 12h14"
           transition={resolveTransition(VARIANTS, variant())}

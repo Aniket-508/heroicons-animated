@@ -92,6 +92,7 @@ const EqualsIcon = (rawProps: EqualsIconProps) => {
         xmlns="http://www.w3.org/2000/svg"
       >
         <Motion.path
+          pathLength="1"
           animate={resolveValues(VARIANTS, variant())}
           d="M4.499 8.248h15m-15 7.501h15"
           transition={resolveTransition(VARIANTS, variant())}

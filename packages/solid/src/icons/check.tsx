@@ -98,6 +98,7 @@ const CheckIcon = (rawProps: CheckIconProps) => {
         xmlns="http://www.w3.org/2000/svg"
       >
         <Motion.path
+          pathLength="1"
           animate={resolveValues(PATH_VARIANTS, variant())}
           d="m4.5 12.75 6 6 9-13.5"
           transition={resolveTransition(PATH_VARIANTS, variant())}

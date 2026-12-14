@@ -115,16 +115,19 @@ const Bars3CenterLeftIcon = (rawProps: Bars3CenterLeftIconProps) => {
         xmlns="http://www.w3.org/2000/svg"
       >
         <Motion.path
+          pathLength="1"
           animate={resolveValues(CREATE_SLIDE_VARIANTS(0), variant())}
           d="M3.75 6.75h16.5"
           transition={resolveTransition(CREATE_SLIDE_VARIANTS(0), variant())}
         />
         <Motion.path
+          pathLength="1"
           animate={resolveValues(CENTER_BAR_VARIANTS, variant())}
           d="M3.75 12H12"
           transition={resolveTransition(CENTER_BAR_VARIANTS, variant())}
         />
         <Motion.path
+          pathLength="1"
           animate={resolveValues(CREATE_SLIDE_VARIANTS(0.1), variant())}
           d="M3.75 17.25h16.5"
           transition={resolveTransition(CREATE_SLIDE_VARIANTS(0.1), variant())}

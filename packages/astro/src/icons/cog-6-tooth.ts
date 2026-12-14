@@ -1,4 +1,4 @@
-import { createIcon } from '../createIcon';
+import { createIcon } from '../create-icon';
 
 const Cog6ToothIcon = createIcon({
   name: 'cog-6-tooth',

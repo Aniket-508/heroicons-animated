@@ -113,12 +113,14 @@ const BuildingLibraryIcon = (rawProps: BuildingLibraryIconProps) => {
       >
         <path d="M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18" />
         <Motion.path
+          pathLength="1"
           animate={resolveValues(DOT_VARIANTS, variant())}
           d="M12 6.75h.008v.008H12V6.75Z"
           transition={resolveTransition(DOT_VARIANTS, variant())}
         />
         {PILLARS.map((pillar) => (
           <Motion.path
+          pathLength="1"
             animate={resolveValues(PILLAR_VARIANTS, variant(), pillar.index)}
             d={pillar.d}
             transition={resolveTransition(

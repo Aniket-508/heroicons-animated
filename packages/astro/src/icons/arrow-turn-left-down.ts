@@ -1,4 +1,4 @@
-import { createIcon } from '../createIcon';
+import { createIcon } from '../create-icon';
 
 const ArrowTurnLeftDownIcon = createIcon({
   name: 'arrow-turn-left-down',

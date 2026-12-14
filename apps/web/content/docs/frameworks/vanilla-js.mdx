@@ -1,0 +1,134 @@
+---
+title: Vanilla JS
+description: Framework-free animated Heroicons for any web page, built from placeholders or created as elements, animated with Motion or CSS.
+---
+
+:::warning[Not published yet]
+`@heroicons-animated/core` is in the [repository](https://github.com/Aniket-508/heroicons-animated/tree/main/packages/core) but not on npm yet. This page describes the API in the source. Until it's released, use the [static SVGs](/docs/frameworks/static-svg).
+:::
+
+`@heroicons-animated/core` works on any page with no framework. It turns placeholder elements into icons, or builds SVG elements for you, and animates them on hover with [Motion](https://motion.dev)'s `animate()` or with the shared CSS stylesheet.
+
+## Install
+
+```package-install
+npm i @heroicons-animated/core motion
+```
+
+Requires `motion` 11 or 12, even in CSS mode, because the package imports it.
+
+## Replace placeholders
+
+Put placeholders in your markup, then call `createIcons` once:
+
+```html index.html
+<i data-heroicon="beaker" width="24" height="24"></i>
+<i data-heroicon="arrow-path" class="spinner" width="24" height="24"></i>
+```
+
+```js main.js
+import { createIcons, icons } from "@heroicons-animated/core";
+
+createIcons({ icons });
+```
+
+Each placeholder becomes an `<svg>` with the classes `heroicon heroicon-<name>`, plus every attribute and class from the placeholder. The SVG has no size of its own, so set `width` and `height` on the placeholder, in `attrs`, or with CSS.
+
+`icons` holds every icon. Pass only the ones you use to keep your bundle small; the keys are PascalCase icon names:
+
+```js
+import { ArrowPath, Beaker, createIcons } from "@heroicons-animated/core";
+
+createIcons({ icons: { ArrowPath, Beaker } });
+```
+
+### Options
+
+<TypeTable
+  type={{
+    icons: {
+      type: "Record<string, IconNode>",
+      required: true,
+      description: "The icons to look up, keyed by PascalCase name.",
+    },
+    nameAttr: {
+      type: "string",
+      default: '"data-heroicon"',
+      description: "The attribute that holds the icon name.",
+    },
+    attrs: {
+      type: "Record<string, string | number>",
+      default: "{}",
+      description:
+        "SVG attributes for every icon, such as width, height, stroke or stroke-width. Placeholder attributes win.",
+    },
+    root: {
+      type: "Element | Document",
+      default: "document",
+      description: "Where to look for placeholders.",
+    },
+    mode: {
+      type: '"css" | "motion"',
+      default: '"motion"',
+      description:
+        "motion adds hover animations with Motion. css adds none and relies on heroicons-animated.css.",
+    },
+  }}
+/>
+
+### CSS mode
+
+```js
+import "@heroicons-animated/core/heroicons-animated.css";
+import { createIcons, icons } from "@heroicons-animated/core";
+
+createIcons({ icons, mode: "css" });
+```
+
+## Create a single element
+
+`createElement(node, attrs?)` returns an `SVGElement`. Attributes use their SVG names:
+
+```js
+import { Beaker, createElement } from "@heroicons-animated/core";
+
+const svg = createElement(Beaker, {
+  width: 32,
+  height: 32,
+  stroke: "orange",
+  "stroke-width": 2,
+});
+document.body.append(svg);
+```
+
+An element made this way has no hover animation. Add one with the functions below, or add the class `heroicon-beaker` and load the stylesheet.
+
+## Play from code
+
+`animateIcon(element, name)` plays an icon's animation on any element and `revertIcon(element, name)` returns it to rest. Both return Motion's animation controls.
+
+```js
+import { animateIcon, ArrowDownTray, createElement, revertIcon } from "@heroicons-animated/core";
+
+const button = document.querySelector("#save");
+const svg = createElement(ArrowDownTray, { width: 20, height: 20, "aria-hidden": "true" });
+button.prepend(svg);
+
+button.addEventListener("mouseenter", () => animateIcon(svg, "arrow-down-tray"));
+button.addEventListener("mouseleave", () => revertIcon(svg, "arrow-down-tray"));
+```
+
+## API
+
+| Export | Description |
+| --- | --- |
+| `createIcons(options)` | Replaces placeholders with icons. |
+| `createElement(node, attrs?)` | Builds one SVG element. |
+| `replaceElement(element, options)` | Replaces one placeholder. |
+| `attachAnimations(root?)` | Adds hover animations to every `[data-heroicon]` element under `root`. |
+| `animateIcon(element, name)` | Plays the named icon's animation on an element. |
+| `revertIcon(element, name)` | Returns an element to rest. |
+| `icons` | Every icon node, keyed by PascalCase name. |
+| `animations` | Every animation, keyed by PascalCase name. |
+| `Beaker`, `ArrowPath`, … | Each icon node on its own. `BeakerAnimation` and so on hold the animations. |
+| `toPascalCase(name)` | Converts `arrow-path` to `ArrowPath`. |

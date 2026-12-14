@@ -18,10 +18,10 @@ const BoltSlashIcon = forwardRef<BoltSlashIconHandle, IconProps>(
     const startAnimation = useCallback(() => {
       translateX.value = withSequence(
         withTiming(0, { duration: 100 }),
-        withTiming(-1.680_000_000_000_000_2, { duration: 100 }),
-        withTiming(1.680_000_000_000_000_2, { duration: 100 }),
-        withTiming(-1.680_000_000_000_000_2, { duration: 100 }),
-        withTiming(1.680_000_000_000_000_2, { duration: 100 }),
+        withTiming(-1.6800000000000002, { duration: 100 }),
+        withTiming(1.6800000000000002, { duration: 100 }),
+        withTiming(-1.6800000000000002, { duration: 100 }),
+        withTiming(1.6800000000000002, { duration: 100 }),
         withTiming(0, { duration: 100 })
       );
     }, [translateX]);

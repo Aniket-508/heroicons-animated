@@ -5,9 +5,16 @@ import {
   input,
   signal,
 } from "@angular/core";
+import {
+  animate,
+  keyframes,
+  style,
+  transition,
+  trigger,
+} from "@angular/animations";
 
 @Component({
-  selector: "hi-pause-circle",
+  selector: "ha-pause-circle",
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -16,30 +23,58 @@ import {
     "(mouseenter)": "onMouseEnter()",
     "(mouseleave)": "onMouseLeave()",
   },
-  template: `<svg
+  animations: [
+    trigger("heroicon", [
+      transition("normal => animate", [
+        animate("400ms ease-in-out", keyframes([
+          style({ transform: "translateY(0px)", offset: 0 }),
+          style({ transform: "translateY(2px)", offset: 0.3333 }),
+          style({ transform: "translateY(0px)", offset: 0.6667 }),
+          style({ transform: "translateY(0px)", offset: 1 }),
+        ])),
+      ]),
+      transition("animate => normal", [
+        animate("200ms ease-in-out", style({ transform: "translateY(0px)" })),
+      ]),
+    ]),
+  ],
+  template: `@if (mode() === "motion") {
+  <svg
+    [@heroicon]="state()"
     xmlns="http://www.w3.org/2000/svg"
-    [attr.width]="size()"
-    [attr.height]="size()"
-    viewBox="0 0 24 24"
-    fill="none"
-    [attr.stroke]="color()"
-    [attr.stroke-width]="strokeWidth()"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
     class="icon-svg"
   >
-    <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-    <path
-      d="M9.75 9v6"
-      class="pausecircle-left"
-      [class.pausecircle-left-animate]="shouldAnimate()"
-    />
-    <path
-      d="M14.25 9v6"
-      class="pausecircle-right"
-      [class.pausecircle-right-animate]="shouldAnimate()"
-    />
-  </svg>`,
+      <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+      <path d="M9.75 9v6" />
+      <path d="M14.25 9v6" />
+  </svg>
+} @else {
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    class="icon-svg"
+    [class.animate]="shouldAnimate()"
+  >
+      <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+      <path d="M9.75 9v6" />
+      <path d="M14.25 9v6" />
+  </svg>
+}`,
   styles: [
     `
       :host {
@@ -51,44 +86,15 @@ import {
         transform-origin: center;
       }
 
-      .pausecircle-left,
-      .pausecircle-right {
-        transform-box: fill-box;
-        transform-origin: center;
+      .icon-svg.animate {
+        animation: heroicon-pause-circle 0.4s ease-in-out;
       }
 
-      .pausecircle-left.pausecircle-left-animate {
-        animation: pausecircle-left-bounce 0.5s ease-in-out forwards;
-      }
-
-      .pausecircle-right.pausecircle-right-animate {
-        animation: pausecircle-right-bounce 0.5s ease-in-out forwards;
-      }
-
-      @keyframes pausecircle-left-bounce {
-        0% {
-          transform: translateY(0);
-        }
-        20% {
-          transform: translateY(2px);
-        }
-        50%,
-        100% {
-          transform: translateY(0);
-        }
-      }
-
-      @keyframes pausecircle-right-bounce {
-        0%,
-        20% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(2px);
-        }
-        100% {
-          transform: translateY(0);
-        }
+      @keyframes heroicon-pause-circle {
+          0% { transform: translateY(0px); }
+          33% { transform: translateY(2px); }
+          67% { transform: translateY(0px); }
+          100% { transform: translateY(0px); }
       }
     `,
   ],
@@ -98,9 +104,17 @@ export class PauseCircleIcon {
   readonly size = input(28);
   readonly strokeWidth = input(1.5);
   readonly animate = input(false);
+  readonly mode = input<"css" | "motion">("css");
 
   protected isHovered = signal(false);
-  protected shouldAnimate = computed(() => this.animate() || this.isHovered());
+  protected state = computed(() =>
+    this.mode() === "motion" && (this.animate() || this.isHovered())
+      ? "animate"
+      : "normal"
+  );
+  protected shouldAnimate = computed(() =>
+    this.mode() === "css" && (this.animate() || this.isHovered())
+  );
 
   onMouseEnter() {
     this.isHovered.set(true);

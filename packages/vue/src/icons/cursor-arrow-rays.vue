@@ -1,18 +1,18 @@
 <template>
   <div
-    :class="props.class"
+    :class="className"
     @mouseenter="handleMouseEnter"
     @mouseleave="handleMouseLeave"
     v-bind="$attrs"
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      :width="props.size"
-      :height="props.size"
+      :width="size"
+      :height="size"
       viewBox="0 0 24 24"
       fill="none"
-      :stroke="props.color"
-      :stroke-width="props.strokeWidth"
+      :stroke="color"
+      :stroke-width="strokeWidth"
       stroke-linecap="round"
       stroke-linejoin="round"
     >
@@ -47,11 +47,12 @@
     strokeWidth?: number | string;
   }
 
-  const props = withDefaults(defineProps<Props>(), {
-    size: 28,
-    color: "currentColor",
-    strokeWidth: 1.5,
-  });
+  const {
+    size = 28,
+    class: className,
+    color = "currentColor",
+    strokeWidth = 1.5,
+  } = defineProps<Props>();
 
   const cursorVariants = {
     normal: { x: 0, y: 0 },
@@ -109,14 +110,14 @@
 
   const startAnimation = () => {
     cursorMotion.apply(cursorVariants.animate);
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 6; i += 1) {
       rayMotions[i].apply(raySpread(rayCustoms[i]));
     }
   };
 
   const stopAnimation = () => {
     cursorMotion.apply(cursorVariants.normal);
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 6; i += 1) {
       rayMotions[i].apply(rayNormal);
     }
   };

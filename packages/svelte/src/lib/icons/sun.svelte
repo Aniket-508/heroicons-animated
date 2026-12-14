@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "opacity";
+  const KEYFRAMES = [0,1];
+  const DURATION = 0.3;
+  const NEUTRAL = 1;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,48 +66,19 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
     <circle cx="12" cy="12" r="3.75" />
-    <path
-      class="sun-ray sun-ray-0"
-      class:sun-ray-fade={shouldAnimate}
-      d="M12 3V5.25"
-    />
-    <path
-      class="sun-ray sun-ray-1"
-      class:sun-ray-fade={shouldAnimate}
-      d="M18.364 5.63604L16.773 7.22703"
-    />
-    <path
-      class="sun-ray sun-ray-2"
-      class:sun-ray-fade={shouldAnimate}
-      d="M21 12H18.75"
-    />
-    <path
-      class="sun-ray sun-ray-3"
-      class:sun-ray-fade={shouldAnimate}
-      d="M18.364 18.364L16.773 16.773"
-    />
-    <path
-      class="sun-ray sun-ray-4"
-      class:sun-ray-fade={shouldAnimate}
-      d="M12 18.75V21"
-    />
-    <path
-      class="sun-ray sun-ray-5"
-      class:sun-ray-fade={shouldAnimate}
-      d="M7.22703 16.773L5.63604 18.364"
-    />
-    <path
-      class="sun-ray sun-ray-6"
-      class:sun-ray-fade={shouldAnimate}
-      d="M5.25 12H3"
-    />
-    <path
-      class="sun-ray sun-ray-7"
-      class:sun-ray-fade={shouldAnimate}
-      d="M7.22703 7.22703L5.63604 5.63604"
-    />
+    <path d="M12 3V5.25" />
+    <path d="M18.364 5.63604L16.773 7.22703" />
+    <path d="M21 12H18.75" />
+    <path d="M18.364 18.364L16.773 16.773" />
+    <path d="M12 18.75V21" />
+    <path d="M7.22703 16.773L5.63604 18.364" />
+    <path d="M5.25 12H3" />
+    <path d="M7.22703 7.22703L5.63604 5.63604" />
   </svg>
 </div>
 
@@ -95,45 +92,9 @@
     transform-origin: center;
   }
 
-  .sun-ray {
-    opacity: 1;
-  }
-
-  .sun-ray.sun-ray-fade {
-    animation: sun-ray-fade 0.3s ease-out forwards;
-  }
-
-  .sun-ray-0.sun-ray-fade {
-    animation-delay: 0s;
-  }
-  .sun-ray-1.sun-ray-fade {
-    animation-delay: 0.1s;
-  }
-  .sun-ray-2.sun-ray-fade {
-    animation-delay: 0.2s;
-  }
-  .sun-ray-3.sun-ray-fade {
-    animation-delay: 0.3s;
-  }
-  .sun-ray-4.sun-ray-fade {
-    animation-delay: 0.4s;
-  }
-  .sun-ray-5.sun-ray-fade {
-    animation-delay: 0.5s;
-  }
-  .sun-ray-6.sun-ray-fade {
-    animation-delay: 0.6s;
-  }
-  .sun-ray-7.sun-ray-fade {
-    animation-delay: 0.7s;
-  }
-
-  @keyframes sun-ray-fade {
-    0% {
-      opacity: 0;
-    }
-    100% {
-      opacity: 1;
-    }
+  .icon-svg.animate { animation: heroicon-sun 0.3s ease-in-out; }
+  @keyframes heroicon-sun {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
   }
 </style>

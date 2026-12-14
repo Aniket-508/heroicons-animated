@@ -103,19 +103,17 @@ const BuildingOffice2Icon = (rawProps: BuildingOffice2IconProps) => {
         xmlns="http://www.w3.org/2000/svg"
       >
         <path d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21" />
-        {WINDOWS.map((window) => {
-          return (
-            <Motion.path
-              animate={resolveValues(WINDOW_VARIANTS, variant(), window.index)}
-              d={window.path}
-              transition={resolveTransition(
-                WINDOW_VARIANTS,
-                variant(),
-                window.index
-              )}
-            />
-          );
-        })}
+        {WINDOWS.map((window) => (
+          <Motion.path
+            animate={resolveValues(WINDOW_VARIANTS, variant(), window.index)}
+            d={window.path}
+            transition={resolveTransition(
+              WINDOW_VARIANTS,
+              variant(),
+              window.index
+            )}
+          />
+        ))}
       </svg>
     </div>
   );

@@ -1,4 +1,5 @@
 import type { JSX } from "preact";
+import { useRef } from "preact/hooks";
 import { cn } from "@/lib/utils";
 
 export interface SpeakerXMarkIconHandle {
@@ -8,15 +9,58 @@ export interface SpeakerXMarkIconHandle {
 
 interface SpeakerXMarkIconProps extends JSX.HTMLAttributes<HTMLDivElement> {
   size?: number;
+  mode?: "css" | "motion";
 }
 
-const SpeakerXMarkIcon = ({ className, size = 28, ...props }: SpeakerXMarkIconProps) => {
+const PROP = "opacity";
+const KEYFRAMES = [0,1];
+const DURATION = 0.4;
+const NEUTRAL = 1;
+
+// motion is an optional peer, needed only in motion mode: load it on demand.
+const runMotion = async (svg: SVGSVGElement, state: "animate" | "normal") => {
+  const { animate } = await import("motion");
+  const values =
+    state === "animate" ? { [PROP]: KEYFRAMES } : { [PROP]: NEUTRAL };
+  animate(svg, values, {
+    duration: state === "animate" ? DURATION : 0.2,
+  });
+};
+
+const SpeakerXMarkIcon = ({
+  className,
+  size = 28,
+  mode = "css",
+  onMouseEnter,
+  onMouseLeave,
+  ...props
+}: SpeakerXMarkIconProps) => {
+  const svgRef = useRef<SVGSVGElement>(null);
+
+  const run = (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgRef.current) return;
+    runMotion(svgRef.current, state);
+  };
+
+  const handleMouseEnter = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
+    run("animate");
+    onMouseEnter?.(event);
+  };
+
+  const handleMouseLeave = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
+    run("normal");
+    onMouseLeave?.(event);
+  };
+
   return (
     <div
-      className={cn("heroicon-animated heroicon-animate-scale", className)}
+      className={cn("heroicon", `heroicon-speaker-x-mark`, className)}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
       {...props}
     >
       <svg
+        ref={svgRef}
         fill="none"
         height={size}
         stroke="currentColor"
@@ -27,15 +71,9 @@ const SpeakerXMarkIcon = ({ className, size = 28, ...props }: SpeakerXMarkIconPr
         width={size}
         xmlns="http://www.w3.org/2000/svg"
       >
-        
         <path d="M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.009 9.009 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z" />
-        <path
-          d="M17.25 9.75L21.75 14.25"
-        />
-        <path
-          d="M21.75 9.75L17.25 14.25"
-        />
-      
+        <path d="M17.25 9.75L21.75 14.25" />
+        <path d="M21.75 9.75L17.25 14.25" />
       </svg>
     </div>
   );

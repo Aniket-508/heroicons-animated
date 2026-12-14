@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "x";
+  const KEYFRAMES = [4,0];
+  const DURATION = 0.4;
+  const NEUTRAL = 0;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,16 +66,13 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      d="M19.5 4.75699V21.75L15.75 20.25L12 21.75L8.25 20.25L4.5 21.75V4.75699C4.5 3.649 5.30608 2.70014 6.40668 2.57241C8.24156 2.35947 10.108 2.25 12 2.25C13.892 2.25 15.7584 2.35947 17.5933 2.57241C18.6939 2.70014 19.5 3.649 19.5 4.75699Z"
-    />
-    <g class="receiptrefund-arrow" class:receiptrefund-slide={shouldAnimate}>
-      <path
-        d="M8.25 9.75H13.125C14.5747 9.75 15.75 10.9253 15.75 12.375C15.75 13.8247 14.5747 15 13.125 15H12"
-      />
-      <path d="M8.25 9.75L10.5 7.5M8.25 9.75L10.5 12" />
-    </g>
+    <path d="M19.5 4.75699V21.75L15.75 20.25L12 21.75L8.25 20.25L4.5 21.75V4.75699C4.5 3.649 5.30608 2.70014 6.40668 2.57241C8.24156 2.35947 10.108 2.25 12 2.25C13.892 2.25 15.7584 2.35947 17.5933 2.57241C18.6939 2.70014 19.5 3.649 19.5 4.75699Z" />
+    <path d="M8.25 9.75H13.125C14.5747 9.75 15.75 10.9253 15.75 12.375C15.75 13.8247 14.5747 15 13.125 15H12" />
+    <path d="M8.25 9.75L10.5 7.5M8.25 9.75L10.5 12" />
   </svg>
 </div>
 
@@ -63,23 +86,9 @@
     transform-origin: center;
   }
 
-  .receiptrefund-arrow {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  .receiptrefund-arrow.receiptrefund-slide {
-    animation: receiptrefund-slide 0.4s ease-out forwards;
-  }
-
-  @keyframes receiptrefund-slide {
-    0% {
-      opacity: 0;
-      transform: translateX(4px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateX(0);
-    }
+  .icon-svg.animate { animation: heroicon-receipt-refund 0.4s ease-in-out; }
+  @keyframes heroicon-receipt-refund {
+    0% { transform: translateX(4px); }
+    100% { transform: translateX(0px); }
   }
 </style>

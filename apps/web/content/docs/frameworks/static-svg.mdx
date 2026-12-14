@@ -1,0 +1,85 @@
+---
+title: Static SVG
+description: Self-contained SVG files that animate on hover with CSS only, plus a sprite sheet and a shared stylesheet.
+---
+
+:::warning[Not published yet]
+`@heroicons-animated/static` is in the [repository](https://github.com/Aniket-508/heroicons-animated/tree/main/packages/static) but not on npm yet. You can already get every file from the repository, or copy any icon as SVG from the [icon library](/icons).
+:::
+
+`@heroicons-animated/static` holds plain files, no JavaScript:
+
+<FileTree>
+
+- @heroicons-animated/static/
+  - icons/
+    - academic-cap.svg
+    - beaker.svg
+    - … 316 files
+  - sprite.svg
+  - heroicons-animated.css
+
+</FileTree>
+
+## Install
+
+```package-install
+npm i @heroicons-animated/static
+```
+
+## Individual SVG files
+
+Each file in `icons/` carries its own `<style>` block with the icon's keyframes, so it animates on hover anywhere SVG works:
+
+```html
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+  fill="none" stroke="currentColor" stroke-width="1.5"
+  stroke-linecap="round" stroke-linejoin="round" class="heroicon-beaker">
+  <style>
+    .heroicon-beaker { display: inline-block; transform-box: fill-box; transform-origin: center; }
+    .heroicon-beaker:hover { animation: heroicon-beaker 0.8s ease-in-out; }
+    @keyframes heroicon-beaker { /* … */ }
+  </style>
+  <path d="…" />
+</svg>
+```
+
+Put the SVG **inline** in your HTML. An SVG loaded through `<img src>` or as a CSS background still draws, but it can't receive hover, so it won't animate, and it can't pick up `currentColor` from the page.
+
+With a bundler that supports raw imports (such as Vite), you can import the markup as a string:
+
+```js
+import beaker from "@heroicons-animated/static/icons/beaker.svg?raw";
+
+document.querySelector("#icon").innerHTML = beaker;
+```
+
+The **SVG** format in the [icon library](/icons) copies these same files, with your chosen size, colour and stroke width applied.
+
+## Sprite
+
+`sprite.svg` holds every icon as a `<symbol>` with the id `heroicon-<name>`. Symbols carry only the shapes, so set the stroke on the outer `<svg>`:
+
+```html
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <use href="/sprite.svg#heroicon-beaker" />
+</svg>
+```
+
+Serve `sprite.svg` from your site and adjust the path. Sprite icons don't animate on their own; add the class `heroicon-beaker` to the outer `<svg>` and load the shared stylesheet to animate them.
+
+## Shared stylesheet
+
+`heroicons-animated.css` holds the hover keyframes for every icon. Any element with the class `heroicon-<name>` animates on hover when it's loaded:
+
+```html
+<link rel="stylesheet" href="/heroicons-animated.css" />
+
+<svg class="heroicon heroicon-bell" width="24" height="24" viewBox="0 0 24 24" fill="none"
+  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- the bell's paths -->
+</svg>
+```
+
+The class `heroicon` sets `display: inline-block`. The same stylesheet ships in the Preact, Hono and Vanilla JS packages as `<package>/heroicons-animated.css`.

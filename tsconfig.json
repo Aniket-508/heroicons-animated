@@ -15,5 +15,10 @@
     "incremental": true
   },
   "include": ["**/*.ts", "**/*.tsx"],
-  "exclude": ["node_modules", "packages/*/node_modules", "docs/node_modules", "docs/.next"]
+  "exclude": [
+    "node_modules",
+    "packages/*/node_modules",
+    "apps/*/node_modules",
+    "apps/*/.blume"
+  ]
 }

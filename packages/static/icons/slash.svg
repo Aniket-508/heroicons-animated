@@ -1,0 +1,26 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="heroicon-slash"
+>
+  <style>
+  .heroicon-slash { display: inline-block; }
+  .heroicon-slash {
+  }
+  .heroicon-slash:hover {
+    animation: heroicon-slash 0.6s ease-in-out;
+  }
+  @keyframes heroicon-slash {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  </style>
+    <path d="m9 20.247 6-16.5" />
+</svg>

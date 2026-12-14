@@ -1,0 +1,101 @@
+---
+title: Svelte
+description: Animated Heroicons as Svelte 5 components, animated with CSS keyframes by default or Motion on request.
+---
+
+`@heroicons-animated/svelte` ships all 316 icons as Svelte 5 components. By default they animate with CSS keyframes and need no other dependency; set `mode="motion"` to animate with [Motion](https://motion.dev) instead.
+
+## Install
+
+```package-install
+npm i @heroicons-animated/svelte
+```
+
+Requires `svelte` 5. Install `motion` (11 or 12) as well only if you use `mode="motion"`.
+
+## Usage
+
+```svelte App.svelte
+<script>
+  import { Beaker } from "@heroicons-animated/svelte";
+</script>
+
+<Beaker size={32} color="orange" strokeWidth={2.5} />
+```
+
+Every icon is exported twice, with and without the `Icon` suffix (`Beaker` and `BeakerIcon`). You can also import one icon's entry point as a default export:
+
+```svelte
+<script>
+  import Beaker from "@heroicons-animated/svelte/beaker";
+</script>
+```
+
+## Props
+
+<TypeTable
+  type={{
+    size: {
+      type: "number",
+      default: "28",
+      description: "Width and height of the SVG, in pixels.",
+    },
+    color: {
+      type: "string",
+      default: '"currentColor"',
+      description: "Stroke colour. Any CSS colour.",
+    },
+    strokeWidth: {
+      type: "number",
+      default: "1.5",
+      description: "SVG stroke width, in the icon's 24-unit grid.",
+    },
+    class: {
+      type: "string",
+      description: "Classes for the wrapper div.",
+    },
+    animate: {
+      type: "boolean",
+      default: "false",
+      description:
+        "Plays the animation when it turns true, as hovering does.",
+    },
+    mode: {
+      type: '"css" | "motion"',
+      default: '"css"',
+      description:
+        "css runs CSS keyframes. motion loads Motion on first use and animates with it.",
+    },
+  }}
+/>
+
+Other attributes go on the wrapper `div`, which is `display: inline-block`. The wrapper has `role="img"` and an `aria-label` set to the icon's name (for example `beaker`); see [Accessibility](/docs/guides/accessibility) for decorative icons.
+
+## Play from a parent
+
+Bind `animate` to your own state to play the icon when something else is hovered or focused. Hovering the icon itself still plays it too.
+
+```svelte SaveButton.svelte
+<script>
+  import { ArrowDownTray } from "@heroicons-animated/svelte";
+
+  let active = $state(false);
+</script>
+
+<button
+  type="button"
+  onmouseenter={() => (active = true)}
+  onmouseleave={() => (active = false)}
+  onfocus={() => (active = true)}
+  onblur={() => (active = false)}
+>
+  <ArrowDownTray animate={active} size={20} aria-hidden="true" />
+  Save
+</button>
+```
+
+In CSS mode the animation runs once each time `animate` turns true. To replay it, set it back to `false` first.
+
+## Reduced motion
+
+The components don't check `prefers-reduced-motion`. In CSS mode you can turn the keyframes off with a media query; see [Accessibility](/docs/guides/accessibility#reduced-motion).

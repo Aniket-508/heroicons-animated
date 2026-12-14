@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:heroicons_animated/src/models/animation.dart';
 import 'package:heroicons_animated/src/models/element.dart';
 import 'package:heroicons_animated/src/models/icon_data.dart';
@@ -28,7 +28,7 @@ class HeroiconAnimatedIcon extends StatefulWidget {
     required this.icon,
     super.key,
     this.size = 24,
-    this.color = Colors.white,
+    this.color = const Color(0xFFFFFFFF),
     this.trigger = AnimationTrigger.onTap,
     this.controller,
     this.onTap,

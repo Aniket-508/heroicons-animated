@@ -1,4 +1,5 @@
 import type { JSX } from "preact";
+import { useRef } from "preact/hooks";
 import { cn } from "@/lib/utils";
 
 export interface ArrowUturnDownIconHandle {
@@ -8,15 +9,58 @@ export interface ArrowUturnDownIconHandle {
 
 interface ArrowUturnDownIconProps extends JSX.HTMLAttributes<HTMLDivElement> {
   size?: number;
+  mode?: "css" | "motion";
 }
 
-const ArrowUturnDownIcon = ({ className, size = 28, ...props }: ArrowUturnDownIconProps) => {
+const PROP = "y";
+const KEYFRAMES = [0,1.5,0];
+const DURATION = 0.45;
+const NEUTRAL = 0;
+
+// motion is an optional peer, needed only in motion mode: load it on demand.
+const runMotion = async (svg: SVGSVGElement, state: "animate" | "normal") => {
+  const { animate } = await import("motion");
+  const values =
+    state === "animate" ? { [PROP]: KEYFRAMES } : { [PROP]: NEUTRAL };
+  animate(svg, values, {
+    duration: state === "animate" ? DURATION : 0.2,
+  });
+};
+
+const ArrowUturnDownIcon = ({
+  className,
+  size = 28,
+  mode = "css",
+  onMouseEnter,
+  onMouseLeave,
+  ...props
+}: ArrowUturnDownIconProps) => {
+  const svgRef = useRef<SVGSVGElement>(null);
+
+  const run = (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgRef.current) return;
+    runMotion(svgRef.current, state);
+  };
+
+  const handleMouseEnter = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
+    run("animate");
+    onMouseEnter?.(event);
+  };
+
+  const handleMouseLeave = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
+    run("normal");
+    onMouseLeave?.(event);
+  };
+
   return (
     <div
-      className={cn("heroicon-animated heroicon-animate-scale", className)}
+      className={cn("heroicon", `heroicon-arrow-uturn-down`, className)}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
       {...props}
     >
       <svg
+        ref={svgRef}
         fill="none"
         height={size}
         stroke="currentColor"
@@ -27,12 +71,8 @@ const ArrowUturnDownIcon = ({ className, size = 28, ...props }: ArrowUturnDownIc
         width={size}
         xmlns="http://www.w3.org/2000/svg"
       >
-        
         <path d="M9 21V9a6 6 0 0 1 12 0v3" />
-        <g>
-          <path d="m15 15-6 6m0 0-6-6m6 6" />
-        </g>
-      
+        <path d="m15 15-6 6m0 0-6-6m6 6" />
       </svg>
     </div>
   );

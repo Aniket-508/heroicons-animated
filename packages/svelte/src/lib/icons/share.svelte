@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "scale";
+  const KEYFRAMES = [1,1.3,1];
+  const DURATION = 0.4;
+  const NEUTRAL = 1;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,34 +66,14 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      class="share-line"
-      class:share-line-draw={shouldAnimate}
-      pathLength="1"
-      d="M7.21721 10.9071C7.39737 11.2307 7.5 11.6034 7.5 12C7.5 12.3966 7.39737 12.7693 7.21721 13.0929M7.21721 10.9071L16.7828 5.5929M7.21721 13.0929L16.7828 18.4071"
-    />
-    <circle
-      class="share-node share-node-0"
-      class:share-node-pop={shouldAnimate}
-      cx="5.25"
-      cy="12"
-      r="2.25"
-    />
-    <circle
-      class="share-node share-node-1"
-      class:share-node-pop={shouldAnimate}
-      cx="18.75"
-      cy="4.5"
-      r="2.25"
-    />
-    <circle
-      class="share-node share-node-2"
-      class:share-node-pop={shouldAnimate}
-      cx="18.75"
-      cy="19.5"
-      r="2.25"
-    />
+    <path d="M7.21721 10.9071C7.39737 11.2307 7.5 11.6034 7.5 12C7.5 12.3966 7.39737 12.7693 7.21721 13.0929M7.21721 10.9071L16.7828 5.5929M7.21721 13.0929L16.7828 18.4071" />
+    <circle cx="5.25" cy="12" r="2.25" />
+    <circle cx="18.75" cy="4.5" r="2.25" />
+    <circle cx="18.75" cy="19.5" r="2.25" />
   </svg>
 </div>
 
@@ -81,55 +87,10 @@
     transform-origin: center;
   }
 
-  .share-line {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-
-  .share-line.share-line-draw {
-    animation: share-line-draw 0.4s ease-out forwards;
-  }
-
-  @keyframes share-line-draw {
-    0% {
-      stroke-dashoffset: 1;
-      opacity: 0;
-    }
-    100% {
-      stroke-dashoffset: 0;
-      opacity: 1;
-    }
-  }
-
-  .share-node {
-    transform-origin: center;
-    transform-box: fill-box;
-  }
-
-  .share-node.share-node-pop {
-    animation: share-node-pop 0.3s ease-out forwards;
-  }
-
-  .share-node-0.share-node-pop {
-    animation-delay: 0s;
-  }
-  .share-node-1.share-node-pop {
-    animation-delay: 0.15s;
-  }
-  .share-node-2.share-node-pop {
-    animation-delay: 0.3s;
-  }
-
-  @keyframes share-node-pop {
-    0% {
-      transform: scale(1);
-    }
-    50% {
-      transform: scale(1.3);
-    }
-    100% {
-      transform: scale(1);
-    }
+  .icon-svg.animate { animation: heroicon-share 0.4s ease-in-out; }
+  @keyframes heroicon-share {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
   }
 </style>

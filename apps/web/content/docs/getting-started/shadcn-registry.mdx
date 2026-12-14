@@ -1,0 +1,90 @@
+---
+title: shadcn registry
+description: Copy single animated icons into a React project as source files with the shadcn CLI.
+---
+
+Every icon is published as an item in a [shadcn registry](https://ui.shadcn.com/docs/registry). The shadcn CLI copies the icon's React component into your project and installs `motion` for you. You own the file afterwards and can change the animation however you like.
+
+## Add an icon
+
+The `@heroicons-animated` namespace is listed in shadcn's registry index, so the CLI resolves it with no setup:
+
+<CodeGroup>
+
+```bash npm
+npx shadcn@latest add @heroicons-animated/beaker
+```
+
+```bash pnpm
+pnpm dlx shadcn@latest add @heroicons-animated/beaker
+```
+
+```bash bun
+bunx --bun shadcn@latest add @heroicons-animated/beaker
+```
+
+</CodeGroup>
+
+Replace `beaker` with any icon name in kebab-case. Add several at once by listing them:
+
+```bash
+npx shadcn@latest add @heroicons-animated/beaker @heroicons-animated/bell
+```
+
+You can also point the CLI straight at an item's URL:
+
+```bash
+npx shadcn@latest add https://www.heroicons-animated.com/r/beaker.json
+```
+
+The [icon library](/icons) shows the command for the selected icon, with a tab for each package manager.
+
+## What gets installed
+
+Each item contains one file, `<name>.tsx`, of type `registry:ui`, so the CLI writes it to your `ui` alias (usually `components/ui/`). It is the same component the [React package](/docs/frameworks/react) ships: a `"use client"` component with a `size` prop and a `startAnimation`/`stopAnimation` ref handle.
+
+```tsx
+import { BeakerIcon } from "@/components/ui/beaker";
+
+export function Example() {
+  return <BeakerIcon size={24} />;
+}
+```
+
+The item lists `motion` as a dependency, which the CLI installs. The component imports `cn` from `@/lib/utils`, which `shadcn init` creates. If your project doesn't have it, add the standard helper (it needs `clsx` and `tailwind-merge`):
+
+```ts lib/utils.ts
+import { type ClassValue, clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+```
+
+## Configure the registry yourself
+
+To pin the registry in your project, or if your CLI version doesn't read the public index, add it to `components.json`:
+
+```json components.json
+{
+  "registries": {
+    "@heroicons-animated": "https://www.heroicons-animated.com/r/{name}.json"
+  }
+}
+```
+
+The full list of items is at `https://www.heroicons-animated.com/r/registry.json`.
+
+## Open in v0
+
+Each icon in the [icon library](/icons) has an **Open in v0** button that starts a [v0](https://v0.dev) project with that icon's component already added.
+
+## Registry or package?
+
+| | shadcn registry | npm package |
+| --- | --- | --- |
+| What you get | A source file per icon | All icons as imports |
+| Updates | You re-run `add` to pull changes | `npm update` |
+| Changing an animation | Edit the file | Not possible without copying it |
+| Frameworks | React | [Every platform](/docs/frameworks) |

@@ -119,6 +119,7 @@ const AtSymbolIcon = (rawProps: AtSymbolIconProps) => {
         xmlns="http://www.w3.org/2000/svg"
       >
         <Motion.circle
+          pathLength="1"
           animate={resolveValues(CIRCLE_VARIANTS, variant())}
           cx="12"
           cy="12"
@@ -126,6 +127,7 @@ const AtSymbolIcon = (rawProps: AtSymbolIconProps) => {
           transition={resolveTransition(CIRCLE_VARIANTS, variant())}
         />
         <Motion.path
+          pathLength="1"
           animate={resolveValues(PATH_VARIANTS, variant())}
           d="M16.5 12c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 1 0-2.636 6.364M16.5 12V8.25"
           transition={resolveTransition(PATH_VARIANTS, variant())}

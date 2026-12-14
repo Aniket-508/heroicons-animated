@@ -1,4 +1,4 @@
-import { createIcon } from '../createIcon';
+import { createIcon } from '../create-icon';
 
 const EllipsisHorizontalCircleIcon = createIcon({
   name: 'ellipsis-horizontal-circle',

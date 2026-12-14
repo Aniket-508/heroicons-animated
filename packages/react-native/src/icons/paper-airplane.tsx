@@ -26,7 +26,7 @@ const PaperAirplaneIcon = forwardRef<PaperAirplaneIconHandle, IconProps>(
       );
       translateX.value = withSequence(
         withTiming(0, { duration: 240 }),
-        withTiming(-2.400_000_000_000_000_4, { duration: 240 }),
+        withTiming(-2.4000000000000004, { duration: 240 }),
         withTiming(30, { duration: 240 }),
         withTiming(-36, { duration: 240 }),
         withTiming(0, { duration: 240 })

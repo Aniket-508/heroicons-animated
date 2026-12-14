@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "x";
+  const KEYFRAMES = [0,0,-3,0];
+  const DURATION = 1;
+  const NEUTRAL = 0;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,22 +66,13 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      d="M15.0423 21.6718L13.6835 16.6007M13.6835 16.6007L11.1741 18.826L11.7425 9.35623L16.9697 17.2731L13.6835 16.6007Z"
-      class="cursor-arrow-ripple-cursor"
-      class:cursor-move={shouldAnimate}
-    />
-    <path
-      d="M6.16637 16.3336C2.94454 13.1118 2.94454 7.88819 6.16637 4.66637C9.38819 1.44454 14.6118 1.44454 17.8336 4.66637C19.4445 6.27724 20.25 8.38854 20.25 10.4999"
-      class="cursor-arrow-ripple-r1"
-      class:ripple-fade={shouldAnimate}
-    />
-    <path
-      d="M8.28769 14.2123C6.23744 12.1621 6.23744 8.83794 8.28769 6.78769C10.3379 4.73744 13.6621 4.73744 15.7123 6.78769C16.7374 7.8128 17.25 9.15637 17.25 10.4999"
-      class="cursor-arrow-ripple-r0"
-      class:ripple-fade={shouldAnimate}
-    />
+    <path d="M15.0423 21.6718L13.6835 16.6007M13.6835 16.6007L11.1741 18.826L11.7425 9.35623L16.9697 17.2731L13.6835 16.6007Z" />
+    <path d="M6.16637 16.3336C2.94454 13.1118 2.94454 7.88819 6.16637 4.66637C9.38819 1.44454 14.6118 1.44454 17.8336 4.66637C19.4445 6.27724 20.25 8.38854 20.25 10.4999" />
+    <path d="M8.28769 14.2123C6.23744 12.1621 6.23744 8.83794 8.28769 6.78769C10.3379 4.73744 13.6621 4.73744 15.7123 6.78769C16.7374 7.8128 17.25 9.15637 17.25 10.4999" />
   </svg>
 </div>
 
@@ -69,46 +86,11 @@
     transform-origin: center;
   }
 
-  /* Cursor: x [0,0,-3,0] y [0,-4,0,0] 1s bounce 0.3 (approx cubic-bezier) */
-  .cursor-arrow-ripple-cursor {
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-
-  .cursor-arrow-ripple-cursor.cursor-move {
-    animation: cursor-ripple-move 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-  }
-
-  @keyframes cursor-ripple-move {
-    0% {
-      transform: translate(0, 0);
-    }
-    33% {
-      transform: translate(0, -4px);
-    }
-    66% {
-      transform: translate(-3px, 0);
-    }
-    100% {
-      transform: translate(0, 0);
-    }
-  }
-
-  /* Ripple 0 (inner): opacity [0,1] delay 1s duration 0.3s */
-  .cursor-arrow-ripple-r0.ripple-fade {
-    animation: ripple-fade-in 0.3s ease-out 1s forwards;
-    opacity: 0;
-  }
-
-  /* Ripple 1 (outer): opacity [0,1] delay 1.3s duration 0.3s */
-  .cursor-arrow-ripple-r1.ripple-fade {
-    animation: ripple-fade-in 0.3s ease-out 1.3s forwards;
-    opacity: 0;
-  }
-
-  @keyframes ripple-fade-in {
-    to {
-      opacity: 1;
-    }
+  .icon-svg.animate { animation: heroicon-cursor-arrow-ripple 1s ease-in-out; }
+  @keyframes heroicon-cursor-arrow-ripple {
+    0% { transform: translateX(0px); }
+    33% { transform: translateX(0px); }
+    67% { transform: translateX(-3px); }
+    100% { transform: translateX(0px); }
   }
 </style>

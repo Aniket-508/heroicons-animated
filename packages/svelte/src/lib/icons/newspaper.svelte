@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "opacity";
+  const KEYFRAMES = [0,1];
+  const DURATION = 0.3;
+  const NEUTRAL = 1;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,39 +66,16 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      d="M16.5 7.5h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 0 1-2.25 2.25M16.5 7.5V18a2.25 2.25 0 0 0 2.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 0 0 2.25 2.25h13.5"
-    />
-    <path
-      d="M6 7.5h3v3H6v-3Z"
-      class="newspaper-square"
-      class:newspaper-square-animate={shouldAnimate}
-    />
-    <path
-      d="M12 7.5h1.5"
-      pathLength="1"
-      class="newspaper-line"
-      class:newspaper-line1-animate={shouldAnimate}
-    />
-    <path
-      d="M12 10.5h1.5"
-      pathLength="1"
-      class="newspaper-line"
-      class:newspaper-line2-animate={shouldAnimate}
-    />
-    <path
-      d="M6 13.5h7.5"
-      pathLength="1"
-      class="newspaper-line"
-      class:newspaper-line3-animate={shouldAnimate}
-    />
-    <path
-      d="M6 16.5h7.5"
-      pathLength="1"
-      class="newspaper-line"
-      class:newspaper-line4-animate={shouldAnimate}
-    />
+    <path d="M16.5 7.5h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 0 1-2.25 2.25M16.5 7.5V18a2.25 2.25 0 0 0 2.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 0 0 2.25 2.25h13.5" />
+    <path d="M6 7.5h3v3H6v-3Z" />
+    <path d="M12 7.5h1.5" />
+    <path d="M12 10.5h1.5" />
+    <path d="M6 13.5h7.5" />
+    <path d="M6 16.5h7.5" />
   </svg>
 </div>
 
@@ -86,56 +89,9 @@
     transform-origin: center;
   }
 
-  .newspaper-square {
-    opacity: 1;
-  }
-
-  .newspaper-square.newspaper-square-animate {
-    animation: newspaper-square-fade 0.3s ease-out forwards;
-  }
-
-  @keyframes newspaper-square-fade {
-    0% {
-      opacity: 0;
-    }
-    100% {
-      opacity: 1;
-    }
-  }
-
-  .newspaper-line {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-
-  .newspaper-line.newspaper-line1-animate {
-    animation: newspaper-line-draw 0.2s ease-out 0.2s forwards;
-  }
-
-  .newspaper-line.newspaper-line2-animate {
-    animation: newspaper-line-draw 0.2s ease-out 0.3s forwards;
-  }
-
-  .newspaper-line.newspaper-line3-animate {
-    animation: newspaper-line-draw 0.2s ease-out 0.4s forwards;
-  }
-
-  .newspaper-line.newspaper-line4-animate {
-    animation: newspaper-line-draw 0.2s ease-out 0.5s forwards;
-  }
-
-  @keyframes newspaper-line-draw {
-    0% {
-      stroke-dashoffset: 1;
-      opacity: 0;
-    }
-    50% {
-      opacity: 1;
-    }
-    100% {
-      stroke-dashoffset: 0;
-      opacity: 1;
-    }
+  .icon-svg.animate { animation: heroicon-newspaper 0.3s ease-in-out; }
+  @keyframes heroicon-newspaper {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
   }
 </style>

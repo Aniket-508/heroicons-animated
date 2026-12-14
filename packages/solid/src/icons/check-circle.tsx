@@ -96,6 +96,7 @@ const CheckCircleIcon = (rawProps: CheckCircleIconProps) => {
       >
         <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
         <Motion.path
+          pathLength="1"
           animate={resolveValues(PATH_VARIANTS, variant())}
           d="M9 12.75 11.25 15 15 9.75"
           transition={resolveTransition(PATH_VARIANTS, variant())}

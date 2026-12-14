@@ -1,0 +1,43 @@
+diff --git a/dist/cli/chunk-m607mt1v.js b/dist/cli/chunk-m607mt1v.js
+index 6d5531477472e4ed9758b52422883c1dae59cff5..26e9a33fe63f84185b1e9cc97f4ead683506ade4 100644
+--- a/dist/cli/chunk-m607mt1v.js
++++ b/dist/cli/chunk-m607mt1v.js
+@@ -521,7 +521,7 @@ var astroConfigTemplate = (options) => {
+   fonts: [${fontEntries.map((font) => font.kind === "local" ? `{ provider: fontProviders.local(), name: ${JSON.stringify(font.name)}, cssVariable: ${JSON.stringify(font.cssVariable)}, fallbacks: ${JSON.stringify(font.fallbacks)}, options: { variants: ${JSON.stringify(font.variants.map((variant) => {
+     const face = {};
+     if (variant.weight !== undefined) {
+-      face.weight = variant.weight;
++      face.weight = typeof variant.weight === "string" ? variant.weight.replace("..", " ") : variant.weight;
+     }
+     if (variant.style !== undefined) {
+       face.style = variant.style;
+diff --git a/src/astro/templates.ts b/src/astro/templates.ts
+index 0db496b6edeb623e3ba9e7826098d9427e5b3974..b6fcc4dcdf8e0e3a9d272a9e8bd5403e2ac7ba5f 100644
+--- a/src/astro/templates.ts
++++ b/src/astro/templates.ts
+@@ -811,7 +811,11 @@ export const astroConfigTemplate = (options: {
+                   const face: Pick<typeof variant, "style" | "weight"> = {};
+ 
+                   if (variant.weight !== undefined) {
+-                    face.weight = variant.weight;
++                    // Astro reads a range as "100 900"; Blume's config takes "100..900".
++                    face.weight =
++                      typeof variant.weight === "string"
++                        ? variant.weight.replace("..", " ")
++                        : variant.weight;
+                   }
+ 
+                   if (variant.style !== undefined) {
+diff --git a/src/components/layout/RootLayout.astro b/src/components/layout/RootLayout.astro
+index 0f0d4a22d0626895c03f839e6be4d95e4b876619..6877a903b467909bc5253bdbd431eeb461cf4ce4 100644
+--- a/src/components/layout/RootLayout.astro
++++ b/src/components/layout/RootLayout.astro
+@@ -447,7 +447,7 @@ if (isBare || modeLayout.width === "center") {
+ // rather than repeating it ("Acme Docs - Acme Docs").
+ const pageTitle =
+   page.title && page.title !== site.title
+-    ? `${page.title} - ${site.title}`
++    ? `${page.title} | ${site.title}`
+     : site.title;
+ // The article's own language, when a fallback page renders another locale's
+ // content under this one.

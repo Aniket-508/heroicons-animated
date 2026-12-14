@@ -1,0 +1,142 @@
+---
+title: Hono
+description: Animated Heroicons as server-rendered Hono JSX, animated in the browser with CSS or a small Motion helper.
+---
+
+:::warning[Not published yet]
+`@heroicons-animated/hono` is in the [repository](https://github.com/Aniket-508/heroicons-animated/tree/main/packages/hono) but not on npm yet. This page describes the API in the source.
+:::
+
+`@heroicons-animated/hono` renders icons as SVG with [Hono's JSX](https://hono.dev/docs/guides/jsx) on the server. The animation runs in the browser, either from the shared CSS stylesheet or from a small [Motion](https://motion.dev) helper.
+
+## Install
+
+```package-install
+npm i @heroicons-animated/hono motion
+```
+
+Requires `hono` 4. `motion` (11 or 12) is optional: you need it only for the JavaScript animation.
+
+Hono JSX needs the usual compiler options in `tsconfig.json`:
+
+```json tsconfig.json
+{
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "hono/jsx"
+  }
+}
+```
+
+## Usage
+
+```tsx index.tsx
+import { Hono } from "hono";
+import { Beaker } from "@heroicons-animated/hono";
+
+const app = new Hono();
+
+app.get("/", (c) => c.html(<Beaker size={32} color="orange" strokeWidth={2} />));
+
+export default app;
+```
+
+Icons are named in PascalCase without a suffix (`Beaker`, `ArrowPath`). Each is also the default export of its own entry point, `@heroicons-animated/hono/beaker`.
+
+## Props
+
+<TypeTable
+  type={{
+    size: {
+      type: "number | string",
+      default: "24",
+      description: "Width and height of the SVG.",
+    },
+    width: {
+      type: "number | string",
+      description: "Overrides size for the width.",
+    },
+    height: {
+      type: "number | string",
+      description: "Overrides size for the height.",
+    },
+    color: {
+      type: "string",
+      default: '"currentColor"',
+      description: "Stroke colour. Any CSS colour.",
+    },
+    strokeWidth: {
+      type: "number | string",
+      default: "1.5",
+      description: "SVG stroke width, in the icon's 24-unit grid.",
+    },
+    class: {
+      type: "string",
+      description: "Extra classes for the svg. className works too.",
+    },
+    children: {
+      type: "Child",
+      description: "Extra elements inside the svg, such as a title.",
+    },
+  }}
+/>
+
+Other attributes go on the `svg`. Every icon renders with the classes `heroicon heroicon-<name>`, a `data-heroicon="<name>"` attribute and a `data-heroicon-animation` attribute holding its animation as JSON.
+
+## Animate in the browser
+
+The server sends static SVG. Pick one way to animate it.
+
+<Tabs>
+  <Tab title="CSS">
+
+Load `heroicons-animated.css` from the package on the page, for example by importing it in your client bundle:
+
+```ts client.ts
+import "@heroicons-animated/hono/heroicons-animated.css";
+```
+
+Icons then animate on hover with no JavaScript.
+
+  </Tab>
+  <Tab title="Motion">
+
+Call `attachAnimations()` in a client script once the page has loaded. It finds every `[data-heroicon]` element and animates it on hover:
+
+```ts client.ts
+import { attachAnimations } from "@heroicons-animated/hono";
+
+attachAnimations();
+```
+
+Pass an element as `root` to limit it to one part of the page.
+
+  </Tab>
+</Tabs>
+
+## Play from code
+
+`animateIcon` and `revertIcon` read the animation from the element's `data-heroicon-animation` attribute and run it with Motion. Both return Motion's animation controls.
+
+```ts client.ts
+import { animateIcon, revertIcon } from "@heroicons-animated/hono";
+
+const button = document.querySelector("#save");
+const icon = button?.querySelector("[data-heroicon]");
+
+if (button && icon) {
+  button.addEventListener("mouseenter", () => animateIcon(icon));
+  button.addEventListener("mouseleave", () => revertIcon(icon));
+}
+```
+
+## API
+
+| Export | Description |
+| --- | --- |
+| `Beaker`, `ArrowPath`, … | One component per icon. |
+| `Icon` | Low-level renderer. Takes the same props plus `icon: HeroiconData`. |
+| `createHeroicon(data)` | Creates an icon component from `{ name, node, animation }`. |
+| `attachAnimations(root?)` | Adds hover animations to every `[data-heroicon]` under `root` (default `document`). |
+| `animateIcon(element)` | Plays an icon's animation. |
+| `revertIcon(element)` | Returns an icon to rest. |

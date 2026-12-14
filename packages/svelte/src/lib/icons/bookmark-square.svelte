@@ -1,26 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  let pathElement: SVGPathElement;
+  const PROP = "scale";
+  const KEYFRAMES = [1,1.06,1];
+  const DURATION = 0.4;
+  const NEUTRAL = 1;
 
-  function handleMouseEnter() {
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -32,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -42,13 +66,11 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      bind:this={pathElement}
-      class="bookmark-path"
-      class:animate={shouldAnimate}
-      d="M16.5 3.75V16.5L12 14.25 7.5 16.5V3.75m9 0H18A2.25 2.25 0 0 1 20.25 6v12A2.25 2.25 0 0 1 18 20.25H6A2.25 2.25 0 0 1 3.75 18V6A2.25 2.25 0 0 1 6 3.75h1.5m9 0h-9"
-    />
+    <path d="M16.5 3.75V16.5L12 14.25 7.5 16.5V3.75m9 0H18A2.25 2.25 0 0 1 20.25 6v12A2.25 2.25 0 0 1 18 20.25H6A2.25 2.25 0 0 1 3.75 18V6A2.25 2.25 0 0 1 6 3.75h1.5m9 0h-9" />
   </svg>
 </div>
 
@@ -62,31 +84,10 @@
     transform-origin: center;
   }
 
-  .bookmark-path {
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: transform 0.6s ease-out;
-  }
-
-  .bookmark-path.animate {
-    animation: bookmark-bounce 0.6s ease-out forwards;
-  }
-
-  @keyframes bookmark-bounce {
-    0% {
-      transform: scaleY(1) scaleX(1);
-    }
-    20% {
-      transform: scaleY(1.3) scaleX(0.9);
-    }
-    40% {
-      transform: scaleY(0.9) scaleX(1.1);
-    }
-    60% {
-      transform: scaleY(1.05) scaleX(0.95);
-    }
-    100% {
-      transform: scaleY(1) scaleX(1);
-    }
+  .icon-svg.animate { animation: heroicon-bookmark-square 0.4s ease-in-out; }
+  @keyframes heroicon-bookmark-square {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
   }
 </style>

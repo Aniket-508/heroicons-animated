@@ -1,4 +1,4 @@
-import { createIcon } from '../createIcon';
+import { createIcon } from '../create-icon';
 
 const UserMinusIcon = createIcon({
   name: 'user-minus',

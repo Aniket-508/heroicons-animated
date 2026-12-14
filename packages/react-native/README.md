@@ -4,8 +4,7 @@
 
 A React Native port of [heroicons-animated](https://heroicons-animated.com).
 
-[![npm version](https://img.shields.io/npm/v/@heroicons-animated/react-native.svg)](https://www.npmjs.com/package/@heroicons-animated/react-native)
-[![license](https://img.shields.io/npm/l/@heroicons-animated/react-native.svg)](./LICENSE)
+[![npm version](https://img.shields.io/npm/v/@heroicons-animated/react-native.svg)](https://www.npmjs.com/package/@heroicons-animated/react-native) [![license](https://img.shields.io/npm/l/@heroicons-animated/react-native.svg)](./LICENSE)
 
 ---
 
@@ -31,7 +30,11 @@ pnpm add @heroicons-animated/react-native
 ### Use in your app
 
 ```tsx
-import { HeartIcon, BellIcon, StarIcon } from "@heroicons-animated/react-native";
+import {
+  HeartIcon,
+  BellIcon,
+  StarIcon,
+} from "@heroicons-animated/react-native";
 
 export default function App() {
   return (

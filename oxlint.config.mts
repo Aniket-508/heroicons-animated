@@ -1,0 +1,72 @@
+import { defineConfig } from "oxlint";
+import angular from "ultracite/oxlint/angular";
+import astro from "ultracite/oxlint/astro";
+import core from "ultracite/oxlint/core";
+import react from "ultracite/oxlint/react";
+import reactNative from "ultracite/oxlint/react-native";
+import solid from "ultracite/oxlint/solid";
+import svelte from "ultracite/oxlint/svelte";
+import vue from "ultracite/oxlint/vue";
+
+export default defineConfig({
+  env: core.env,
+  extends: [core, react, solid, vue, svelte, angular, astro, reactNative],
+  ignorePatterns: core.ignorePatterns,
+  // The project's exceptions to Ultracite, carried over from its Biome config.
+  rules: {
+    curly: "off",
+    "no-nested-ternary": "off",
+    "no-unused-vars": "off",
+    "unicorn/no-nested-ternary": "off",
+    "unicorn/no-array-for-each": "off",
+    "typescript/consistent-type-definitions": "off",
+    "typescript/no-explicit-any": "off",
+    "import/no-namespace": "off",
+    "oxc/no-barrel-file": "off",
+    "react/no-array-index-key": "off",
+    "react-hooks/rules-of-hooks": "off",
+    "jsx-a11y/no-noninteractive-element-interactions": "off",
+    "jsx-a11y/no-static-element-interactions": "off",
+  },
+  overrides: [
+    {
+      // Blume names each island's MDX tag after its file: PascalCase.
+      files: ["apps/web/islands/**"],
+      rules: { "unicorn/filename-case": "off" },
+    },
+    {
+      // Astro components are PascalCase by convention.
+      files: ["packages/astro/**/*.astro"],
+      rules: { "unicorn/filename-case": "off" },
+    },
+    {
+      // solid-motionone names its components `<Motion.path>`, and Solid lists
+      // need no `key`: React's JSX rules don't apply.
+      files: ["packages/solid/**"],
+      rules: { "react/jsx-pascal-case": "off", "react/jsx-key": "off" },
+    },
+    {
+      // `Animated.createAnimatedComponent` is the only spelling every
+      // supported Reanimated (>=3) exports.
+      files: ["packages/react-native/**"],
+      rules: { "import/no-named-as-default-member": "off" },
+    },
+    {
+      // `class` is optional with no default: a default would render an empty
+      // `class=""` where there is no attribute today.
+      files: ["packages/vue/src/icons/**"],
+      rules: { "vue/require-default-prop": "off" },
+    },
+    {
+      // shadcn/ui components, kept as the CLI generates them.
+      files: ["apps/web/components/ui/**"],
+      rules: {
+        "func-style": "off",
+        "no-use-before-define": "off",
+        "jsx-a11y/prefer-tag-over-role": "off",
+        "jsx-a11y/click-events-have-key-events": "off",
+        "react/jsx-no-constructed-context-values": "off",
+      },
+    },
+  ],
+});

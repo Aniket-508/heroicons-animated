@@ -1,0 +1,99 @@
+---
+title: Solid
+description: Animated Heroicons as SolidJS components, animated with solid-motionone, with a ref handle to play them from code.
+---
+
+:::warning[Not published yet]
+`@heroicons-animated/solid` is in the [repository](https://github.com/Aniket-508/heroicons-animated/tree/main/packages/solid) but not on npm yet. This page describes the API in the source. Until it's released, use the [static SVGs](/docs/frameworks/static-svg) or copy icons from the [icon library](/icons).
+:::
+
+`@heroicons-animated/solid` ships all 316 icons as SolidJS components, animated with [`solid-motionone`](https://github.com/solidjs-community/solid-motionone). Icons animate on hover and hand you a `startAnimation`/`stopAnimation` handle through `ref`.
+
+## Install
+
+```package-install
+npm i @heroicons-animated/solid solid-motionone
+```
+
+Requires `solid-js` 1.8 or later and `solid-motionone` 1.
+
+## Usage
+
+```tsx App.tsx
+import { BeakerIcon } from "@heroicons-animated/solid";
+
+export default function App() {
+  return <BeakerIcon size={32} class="text-orange-500" />;
+}
+```
+
+Import from the package root, or from an icon's own entry point:
+
+```tsx
+import { BeakerIcon } from "@heroicons-animated/solid/beaker";
+```
+
+Names follow the React package: PascalCase plus `Icon`, with `3d` and `2x2` written as `3D` and `2X2`.
+
+## Props
+
+<TypeTable
+  type={{
+    size: {
+      type: "number",
+      default: "28",
+      description: "Width and height of the SVG, in pixels.",
+    },
+    class: {
+      type: "string",
+      description: "Classes for the wrapper div. Merged with tailwind-merge.",
+    },
+    ref: {
+      type: "(handle: {Name}IconHandle) => void",
+      description:
+        "Receives startAnimation() and stopAnimation(). Passing a ref turns off the built-in hover animation.",
+    },
+    onMouseEnter: {
+      type: "JSX.EventHandler<HTMLDivElement, MouseEvent>",
+      description: "Called only when a ref is passed.",
+    },
+    onMouseLeave: {
+      type: "JSX.EventHandler<HTMLDivElement, MouseEvent>",
+      description: "Called only when a ref is passed.",
+    },
+    "...rest": {
+      type: "JSX.HTMLAttributes<HTMLDivElement>",
+      description: "Any other div attribute goes on the wrapper div.",
+    },
+  }}
+/>
+
+The SVG strokes with `currentColor` at a width of 1.5. There are no `color` or `strokeWidth` props: set the text colour on the icon or its parent, and change the stroke with CSS on the inner `svg` (see [Styling](/docs/guides/styling)).
+
+## Ref handle
+
+```tsx SaveButton.tsx
+import {
+  ArrowDownTrayIcon,
+  type ArrowDownTrayIconHandle,
+} from "@heroicons-animated/solid";
+
+export function SaveButton() {
+  let icon: ArrowDownTrayIconHandle | undefined;
+
+  return (
+    <button
+      type="button"
+      onMouseEnter={() => icon?.startAnimation()}
+      onMouseLeave={() => icon?.stopAnimation()}
+      onFocus={() => icon?.startAnimation()}
+      onBlur={() => icon?.stopAnimation()}
+    >
+      <ArrowDownTrayIcon aria-hidden="true" ref={(handle) => (icon = handle)} size={20} />
+      Save
+    </button>
+  );
+}
+```
+
+The handle arrives when the component is created. From then on the icon ignores its own hover and calls your `onMouseEnter` and `onMouseLeave` instead.

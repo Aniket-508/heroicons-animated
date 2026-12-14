@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "rotate";
+  const KEYFRAMES = [0,-5,5,-5,5,-3,3,0];
+  const DURATION = 0.5;
+  const NEUTRAL = 0;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,11 +66,11 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
-    class:devicephonemobile-shake={shouldAnimate}
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      d="M10.5 1.5H8.25C7.00736 1.5 6 2.50736 6 3.75V20.25C6 21.4926 7.00736 22.5 8.25 22.5H15.75C16.9926 22.5 18 21.4926 18 20.25V3.75C18 2.50736 16.9926 1.5 15.75 1.5H13.5M10.5 1.5V3H13.5V1.5M10.5 1.5H13.5M10.5 20.25H13.5"
-    />
+    <path d="M10.5 1.5H8.25C7.00736 1.5 6 2.50736 6 3.75V20.25C6 21.4926 7.00736 22.5 8.25 22.5H15.75C16.9926 22.5 18 21.4926 18 20.25V3.75C18 2.50736 16.9926 1.5 15.75 1.5H13.5M10.5 1.5V3H13.5V1.5M10.5 1.5H13.5M10.5 20.25H13.5" />
   </svg>
 </div>
 
@@ -55,35 +81,18 @@
 
   .icon-svg {
     transform-box: fill-box;
-    transform-origin: 50% 50%;
+    transform-origin: center;
   }
 
-  .icon-svg.devicephonemobile-shake {
-    animation: devicephonemobile-shake 0.5s ease-in-out;
-  }
-
-  @keyframes devicephonemobile-shake {
-    0%,
-    100% {
-      transform: rotate(0deg);
-    }
-    14% {
-      transform: rotate(-5deg);
-    }
-    28% {
-      transform: rotate(5deg);
-    }
-    42% {
-      transform: rotate(-5deg);
-    }
-    57% {
-      transform: rotate(5deg);
-    }
-    71% {
-      transform: rotate(-3deg);
-    }
-    85% {
-      transform: rotate(3deg);
-    }
+  .icon-svg.animate { animation: heroicon-device-phone-mobile 0.5s ease-in-out; }
+  @keyframes heroicon-device-phone-mobile {
+    0% { transform: rotate(0deg); }
+    14% { transform: rotate(-5deg); }
+    29% { transform: rotate(5deg); }
+    43% { transform: rotate(-5deg); }
+    57% { transform: rotate(5deg); }
+    71% { transform: rotate(-3deg); }
+    86% { transform: rotate(3deg); }
+    100% { transform: rotate(0deg); }
   }
 </style>

@@ -1,0 +1,30 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="heroicon-arrow-long-down"
+>
+  <style>
+  .heroicon-arrow-long-down { display: inline-block; }
+  .heroicon-arrow-long-down {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .heroicon-arrow-long-down:hover {
+    animation: heroicon-arrow-long-down 0.4s ease-in-out;
+  }
+  @keyframes heroicon-arrow-long-down {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-3px); }
+    100% { transform: translateY(0px); }
+  }
+  </style>
+    <path d="M15.75 17.25 12 21m0 0-3.75-3.75" />
+    <path d="M12 21V3" />
+</svg>

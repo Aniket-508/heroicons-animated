@@ -1,0 +1,86 @@
+---
+title: Quick start
+description: Add an animated icon to a React app, size and colour it, and play it from a button.
+---
+
+This page uses React, the most complete package. The other platforms work the same way: install, import an icon by name, render it. Their pages are under [Frameworks](/docs/frameworks).
+
+<Steps>
+  <Step title="Install the package and Motion">
+
+```package-install
+npm i @heroicons-animated/react motion
+```
+
+  </Step>
+  <Step title="Render an icon">
+
+Every icon is a component named after its Heroicons name in PascalCase with an `Icon` suffix: `beaker` is `BeakerIcon`, `arrow-path` is `ArrowPathIcon`.
+
+```tsx app.tsx
+import { BeakerIcon } from "@heroicons-animated/react";
+
+export default function App() {
+  return <BeakerIcon size={24} />;
+}
+```
+
+Hover the icon and it animates; move away and it settles back.
+
+  </Step>
+  <Step title="Style it">
+
+The icon draws with `currentColor`, so it takes the text colour around it. `className` and `style` go on the wrapper `div`.
+
+```tsx
+<BeakerIcon className="text-violet-500" size={32} />
+```
+
+  </Step>
+  <Step title="Play it from a parent">
+
+Pass a ref to drive the animation yourself. With a ref attached, the icon stops reacting to its own hover, so you decide when it plays.
+
+```tsx run-button.tsx
+import { useRef } from "react";
+import { BeakerIcon, type BeakerIconHandle } from "@heroicons-animated/react";
+
+export function RunButton() {
+  const iconRef = useRef<BeakerIconHandle>(null);
+
+  return (
+    <button
+      onMouseEnter={() => iconRef.current?.startAnimation()}
+      onMouseLeave={() => iconRef.current?.stopAnimation()}
+      type="button"
+    >
+      <BeakerIcon aria-hidden="true" ref={iconRef} size={20} />
+      Run tests
+    </button>
+  );
+}
+```
+
+  </Step>
+</Steps>
+
+## Find icon names
+
+Browse or search all 316 icons at [/icons](/icons). The icon names are the Heroicons names in kebab-case, so if you already know Heroicons, you know the names.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="React reference" href="/docs/frameworks/react" icon="atom">
+    Every prop, imports per icon, and Next.js notes.
+  </Card>
+  <Card title="Controlling animation" href="/docs/guides/animation" icon="play">
+    Hover, parent hover, focus and reduced motion.
+  </Card>
+  <Card title="Styling" href="/docs/guides/styling" icon="palette">
+    Size, colour and stroke width.
+  </Card>
+  <Card title="shadcn registry" href="/docs/getting-started/shadcn-registry" icon="terminal">
+    Copy single icons into your project instead.
+  </Card>
+</CardGroup>

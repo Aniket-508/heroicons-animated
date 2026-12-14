@@ -11,6 +11,29 @@ import type { IconHandle, IconProps } from "../types";
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 
+const pulse = (custom: number) => {
+  const t0 = 0;
+  const t1 = 0.1;
+  const t2 = 0.1 + custom * 0.1;
+  const t3 = 0.2 + custom * 0.1;
+  const t4 = 0.5;
+  const t5 = 0.6;
+  const t6 = 0.6 + custom * 0.1;
+  const t7 = 0.7 + custom * 0.1;
+  const t8 = 1;
+
+  return withSequence(
+    withTiming(0, { duration: (t1 - t0) * 1500 }),
+    withTiming(0, { duration: (t2 - t1) * 1500 }),
+    withTiming(1, { duration: (t3 - t2) * 1500 }),
+    withTiming(1, { duration: (t4 - t3) * 1500 }),
+    withTiming(0, { duration: (t5 - t4) * 1500 }),
+    withTiming(0, { duration: (t6 - t5) * 1500 }),
+    withTiming(1, { duration: (t7 - t6) * 1500 }),
+    withTiming(1, { duration: (t8 - t7) * 1500 })
+  );
+};
+
 export type ChatBubbleOvalLeftEllipsisIconHandle = IconHandle;
 
 const ChatBubbleOvalLeftEllipsisIcon = forwardRef<ChatBubbleOvalLeftEllipsisIconHandle, IconProps>(
@@ -19,28 +42,6 @@ const ChatBubbleOvalLeftEllipsisIcon = forwardRef<ChatBubbleOvalLeftEllipsisIcon
     const o1 = useSharedValue(1);
     const o2 = useSharedValue(1);
 
-    const pulse = (custom: number) => {
-      const t0 = 0;
-      const t1 = 0.1;
-      const t2 = 0.1 + custom * 0.1;
-      const t3 = 0.2 + custom * 0.1;
-      const t4 = 0.5;
-      const t5 = 0.6;
-      const t6 = 0.6 + custom * 0.1;
-      const t7 = 0.7 + custom * 0.1;
-      const t8 = 1;
-
-      return withSequence(
-        withTiming(0, { duration: (t1 - t0) * 1500 }),
-        withTiming(0, { duration: (t2 - t1) * 1500 }),
-        withTiming(1, { duration: (t3 - t2) * 1500 }),
-        withTiming(1, { duration: (t4 - t3) * 1500 }),
-        withTiming(0, { duration: (t5 - t4) * 1500 }),
-        withTiming(0, { duration: (t6 - t5) * 1500 }),
-        withTiming(1, { duration: (t7 - t6) * 1500 }),
-        withTiming(1, { duration: (t8 - t7) * 1500 })
-      );
-    };
 
     const startAnimation = useCallback(() => {
       o0.value = pulse(0);

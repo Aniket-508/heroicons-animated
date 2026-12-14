@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "opacity";
+  const KEYFRAMES = [0,1];
+  const DURATION = 0.2;
+  const NEUTRAL = 1;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,22 +66,13 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
-    />
-    <path
-      class="magnifyingglassplus-vertical"
-      class:magnifyingglassplus-draw={shouldAnimate}
-      pathLength="1"
-      d="M10.5 7.5v6"
-    />
-    <path
-      class="magnifyingglassplus-horizontal"
-      class:magnifyingglassplus-draw={shouldAnimate}
-      pathLength="1"
-      d="M7.5 10.5h6"
-    />
+    <path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+    <path d="M10.5 7.5v6" />
+    <path d="M7.5 10.5h6" />
   </svg>
 </div>
 
@@ -67,32 +84,11 @@
   .icon-svg {
     transform-box: fill-box;
     transform-origin: center;
-    transition: transform 0.3s ease;
   }
 
-  .magnifyingglassplus-vertical,
-  .magnifyingglassplus-horizontal {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-
-  .magnifyingglassplus-vertical.magnifyingglassplus-draw {
-    animation: magnifyingglassplus-draw 0.2s ease-in-out 0.3s both;
-  }
-
-  .magnifyingglassplus-horizontal.magnifyingglassplus-draw {
-    animation: magnifyingglassplus-draw 0.2s ease-in-out 0.6s both;
-  }
-
-  @keyframes magnifyingglassplus-draw {
-    0% {
-      stroke-dashoffset: 1;
-      opacity: 0;
-    }
-    100% {
-      stroke-dashoffset: 0;
-      opacity: 1;
-    }
+  .icon-svg.animate { animation: heroicon-magnifying-glass-plus 0.2s ease-in-out; }
+  @keyframes heroicon-magnifying-glass-plus {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
   }
 </style>

@@ -1,21 +1,43 @@
-# Heroicons Animated Angular Demo (Analog)
+# @heroicons-animated/angular
 
-This demo website runs on [Analog](https://analogjs.org/) with Angular and file-based routing.
+Animated [Heroicons](https://heroicons.com) for Angular with two animation engines:
 
-## Scripts
+- `mode="css"` (default) — pure CSS keyframes, no extra setup.
+- `mode="motion"` — `@angular/animations` (requires `provideAnimations()`).
 
-- `pnpm dev`: Start local development server.
-- `pnpm build`: Build client + SSR bundles.
-- `pnpm serve:ssr`: Run the built SSR server from `dist/analog/server/index.mjs`.
-- `pnpm build:lib`: Build the Angular icon library package.
+## Installation
 
-## SSR Notes
+```bash
+pnpm add @heroicons-animated/angular
+```
 
-- Server entry is `src/main.server.ts`.
-- Page routes live under `src/app/pages/**/*.page.ts`.
-- The site uses Analog file router via `provideFileRouter(...)`.
+For `mode="motion"`, enable the animation provider once in your app:
 
-## Code Quality
+```ts
+import { provideAnimations } from "@angular/platform-browser/animations";
 
-- Check: `pnpm dlx ultracite check`
-- Fix: `pnpm dlx ultracite fix`
+bootstrapApplication(App, { providers: [provideAnimations()] });
+```
+
+## Usage
+
+```ts
+import { Component } from "@angular/core";
+import { BeakerIcon } from "@heroicons-animated/angular";
+
+@Component({
+  imports: [BeakerIcon],
+  template: `
+    <ha-beaker [size]="32" color="orange" [strokeWidth]="2.5" />
+    <!-- or, JS-driven animation -->
+    <ha-beaker [size]="32" mode="motion" />
+  `,
+})
+export class AppComponent {}
+```
+
+Icons animate on hover by default. Pass `[animate]="true"` to run the animation on its own.
+
+## License
+
+MIT

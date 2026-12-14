@@ -1,6 +1,6 @@
 <template>
   <div
-    :class="props.class"
+    :class="className"
     @mouseenter="handleMouseEnter"
     @mouseleave="handleMouseLeave"
     v-bind="$attrs"
@@ -8,12 +8,12 @@
     <svg
       ref="svgRef"
       xmlns="http://www.w3.org/2000/svg"
-      :width="props.size"
-      :height="props.size"
+      :width="size"
+      :height="size"
       viewBox="0 0 24 24"
       fill="none"
-      :stroke="props.color"
-      :stroke-width="props.strokeWidth"
+      :stroke="color"
+      :stroke-width="strokeWidth"
       stroke-linecap="round"
       stroke-linejoin="round"
     >
@@ -45,11 +45,12 @@
     strokeWidth?: number | string;
   }
 
-  const props = withDefaults(defineProps<Props>(), {
-    size: 28,
-    color: "currentColor",
-    strokeWidth: 1.5,
-  });
+  const {
+    size = 28,
+    class: className,
+    color = "currentColor",
+    strokeWidth = 1.5,
+  } = defineProps<Props>();
 
   const FIRE_PATHS = [
     "M4.81191 16.6408C3.71213 17.4612 3 18.7724 3 20.25C3 20.4869 3.0183 20.7195 3.05356 20.9464C3.28054 20.9817 3.51313 21 3.75 21C5.22758 21 6.53883 20.2879 7.35925 19.1881",

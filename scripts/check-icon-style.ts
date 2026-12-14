@@ -1,44 +1,44 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import path from "node:path";
 
-const ICONS_DIR = join(process.cwd(), "packages/react/src/icons");
+const ICONS_DIR = path.join(process.cwd(), "packages/react/src/icons");
 const FIX_MODE = process.argv.includes("--fix");
 
 const REQUIRED_PATTERNS = [
-  { pattern: /"use client";/, message: 'Missing "use client" directive' },
+  { pattern: /"use client";/u, message: 'Missing "use client" directive' },
   {
-    pattern: /from\s+["']motion\/react["']/,
+    pattern: /from\s+["']motion\/react["']/u,
     message: "Missing motion/react import",
   },
-  { pattern: /from\s+["']react["']/, message: "Missing react import" },
-  { pattern: /forwardRef/, message: "Missing forwardRef import" },
-  { pattern: /useCallback/, message: "Missing useCallback import" },
+  { pattern: /from\s+["']react["']/u, message: "Missing react import" },
+  { pattern: /forwardRef/u, message: "Missing forwardRef import" },
+  { pattern: /useCallback/u, message: "Missing useCallback import" },
   {
-    pattern: /useImperativeHandle/,
+    pattern: /useImperativeHandle/u,
     message: "Missing useImperativeHandle import",
   },
-  { pattern: /useRef/, message: "Missing useRef import" },
+  { pattern: /useRef/u, message: "Missing useRef import" },
   {
-    pattern: /export\s+interface\s+\w+IconHandle/,
+    pattern: /export\s+interface\s+\w+IconHandle/u,
     message: "Missing IconHandle interface",
   },
   {
-    pattern: /interface\s+\w+IconProps/,
+    pattern: /interface\s+\w+IconProps/u,
     message: "Missing IconProps interface",
   },
   {
-    pattern: /const\s+\w+Icon\s*=/,
+    pattern: /const\s+\w+Icon\s*=/u,
     message: "Missing Icon component definition",
   },
-  { pattern: /forwardRef/, message: "Missing forwardRef usage" },
+  { pattern: /forwardRef/u, message: "Missing forwardRef usage" },
   {
-    pattern: /useImperativeHandle/,
+    pattern: /useImperativeHandle/u,
     message: "Missing useImperativeHandle usage",
   },
-  { pattern: /useCallback/, message: "Missing useCallback usage" },
+  { pattern: /useCallback/u, message: "Missing useCallback usage" },
 ];
 
-function checkIconStyle() {
+const checkIconStyle = () => {
   console.log(`${FIX_MODE ? "Fixing" : "Checking"} icon styles...`);
 
   if (!existsSync(ICONS_DIR)) {
@@ -50,7 +50,7 @@ function checkIconStyle() {
   const errors: string[] = [];
 
   for (const file of files) {
-    const filePath = join(ICONS_DIR, file);
+    const filePath = path.join(ICONS_DIR, file);
     const content = readFileSync(filePath, "utf-8");
 
     for (const { pattern, message } of REQUIRED_PATTERNS) {
@@ -70,6 +70,6 @@ function checkIconStyle() {
   }
 
   console.log(`Checked ${files.length} files. All OK.\n`);
-}
+};
 
 checkIconStyle();

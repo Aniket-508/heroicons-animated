@@ -1,0 +1,28 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="heroicon-check"
+>
+  <style>
+  .heroicon-check { display: inline-block; }
+  .heroicon-check {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .heroicon-check:hover {
+    animation: heroicon-check 0.4s ease-in-out;
+  }
+  @keyframes heroicon-check {
+    0% { transform: scale(0.5); }
+    100% { transform: scale(1); }
+  }
+  </style>
+    <path d="m4.5 12.75 6 6 9-13.5" />
+</svg>

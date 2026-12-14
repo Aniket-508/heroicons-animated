@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "rotate";
+  const KEYFRAMES = [0,-5,0];
+  const DURATION = 0.5;
+  const NEUTRAL = 0;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,13 +66,11 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      class="link-path"
-      class:link-squeeze={shouldAnimate}
-      pathLength="100"
-      d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"
-    />
+    <path d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
   </svg>
 </div>
 
@@ -60,42 +84,10 @@
     transform-origin: center;
   }
 
-  .link-path {
-    stroke-dasharray: 100 100;
-    stroke-dashoffset: 0;
-    transform-origin: center;
-  }
-
-  .link-path.link-squeeze {
-    animation: link-squeeze 1s ease-in-out forwards;
-  }
-
-  @keyframes link-squeeze {
-    0% {
-      stroke-dasharray: 100 100;
-      stroke-dashoffset: 0;
-      transform: rotate(0deg);
-    }
-    20% {
-      stroke-dasharray: 97 100;
-      stroke-dashoffset: -5;
-      transform: rotate(-2.5deg);
-    }
-    40% {
-      stroke-dasharray: 100 100;
-      stroke-dashoffset: 0;
-      transform: rotate(-5deg);
-    }
-    50% {
-      transform: rotate(0deg);
-    }
-    60% {
-      stroke-dasharray: 97 100;
-      stroke-dashoffset: -5;
-    }
-    100% {
-      stroke-dasharray: 100 100;
-      stroke-dashoffset: 0;
-    }
+  .icon-svg.animate { animation: heroicon-link 0.5s ease-in-out; }
+  @keyframes heroicon-link {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(-5deg); }
+    100% { transform: rotate(0deg); }
   }
 </style>

@@ -1,4 +1,4 @@
-import { createIcon } from '../createIcon';
+import { createIcon } from '../create-icon';
 
 const ArrowLeftStartOnRectangleIcon = createIcon({
   name: 'arrow-left-start-on-rectangle',

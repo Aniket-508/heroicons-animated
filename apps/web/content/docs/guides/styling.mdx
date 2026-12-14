@@ -1,0 +1,78 @@
+---
+title: Styling
+description: Set the size, colour and stroke width of animated icons in every package, with props or with CSS.
+---
+
+All icons are drawn on Heroicons' 24 × 24 grid with round line caps and joins and a stroke width of 1.5. Size, colour and stroke width are the three things you can change.
+
+## Size
+
+| Package | Prop | Default |
+| --- | --- | --- |
+| React, Vue, Svelte, Solid, Angular, Preact | `size` (pixels) | 28 |
+| React Native | `size` (dp) | 28 |
+| Astro, Hono | `size` | 24 |
+| Vanilla JS | `width` and `height` attributes | None: the SVG fills its container |
+| Static SVG | `width` and `height` attributes | 24 |
+| SwiftUI | `size` (points) | 28 |
+| Jetpack Compose | `size` (`Dp`), plus `Modifier.size` | 28.dp |
+| Flutter | `size` (logical pixels) | 24 |
+
+On the web you can also size the inner `svg` with CSS. In the component packages the `className` or `class` goes on a wrapper `div`, so target the `svg` inside it:
+
+```tsx
+<BeakerIcon className="[&_svg]:size-5" />
+```
+
+```css
+.toolbar-icon svg {
+  width: 20px;
+  height: 20px;
+}
+```
+
+## Colour
+
+Every web package strokes with `currentColor` by default, so icons take the text colour of their surroundings. Set `color` (or a text colour class) on the icon or any parent:
+
+```tsx
+<span className="text-violet-500">
+  <BeakerIcon size={24} />
+</span>
+```
+
+Vue, Svelte, Angular, Astro and Hono also take a `color` prop; React, Solid and Preact don't, so use CSS there. In React Native, SwiftUI, Jetpack Compose and Flutter pass a colour explicitly: React Native has no inherited text colour, Compose defaults to `Color.Unspecified`, and Flutter defaults to white. SwiftUI defaults to `.primary`.
+
+## Stroke width
+
+The stroke width is measured in the icon's 24-unit grid, so it grows with the icon: a stroke of 1.5 is 1.5 px at 24 px but 3 px at 48 px.
+
+| Package | How to change it |
+| --- | --- |
+| Vue, Svelte, Angular, Astro, Hono, React Native | `strokeWidth` prop |
+| SwiftUI, Jetpack Compose | `strokeWidth` parameter (points or `Dp`, not grid units) |
+| Flutter | `strokeWidth` parameter |
+| Vanilla JS | `stroke-width` attribute |
+| React, Solid, Preact | CSS on the inner `svg` |
+
+A CSS `stroke-width` rule on the `svg` element overrides its `stroke-width` attribute:
+
+```tsx
+<BeakerIcon className="[&_svg]:[stroke-width:2]" />
+```
+
+```css
+.bold-icons svg {
+  stroke-width: 2;
+}
+```
+
+The rule must match the `svg` itself. A value set on the wrapper and inherited doesn't override the attribute.
+
+### Keep the same line weight at every size
+
+To get the same visual stroke at any size, scale the value by `24 / size`. For a 1.5 px line at 48 px, use `1.5 × 24 / 48 = 0.75`. In the [icon library](/icons), pick a fixed width under **Stroke** and it does this for you; **Scale with size** keeps the drawn width instead.
+
+## Pro styles
+
+The duostroke, duosolid, contrast and glass styles, and sharp corners, come with [Pro](/pricing). Pick them in the [icon library](/icons) and copy the icon as a self-contained SVG or component; the packages ship the outline style.

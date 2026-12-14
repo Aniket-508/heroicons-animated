@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "translateY";
+  const KEYFRAMES = [0,-2,0];
+  const DURATION = 0.5;
+  const NEUTRAL = 0;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,13 +66,12 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <g class="up-arrow-group" class:animate={shouldAnimate}>
-      <path d="M3 7.5 7.5 3m0 0L12 7.5M7.5 3v13.5" />
-    </g>
-    <g class="down-arrow-group" class:animate={shouldAnimate}>
-      <path d="M21 16.5L16.5 21m0 0L12 16.5m4.5 4.5V7.5" />
-    </g>
+    <path d="M3 7.5 7.5 3m0 0L12 7.5M7.5 3v13.5" />
+    <path d="M21 16.5L16.5 21m0 0L12 16.5m4.5 4.5V7.5" />
   </svg>
 </div>
 
@@ -60,42 +85,10 @@
     transform-origin: center;
   }
 
-  .up-arrow-group,
-  .down-arrow-group {
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: transform 0.5s ease-in-out;
-  }
-
-  .up-arrow-group.animate {
-    animation: up-arrow-translate 0.5s ease-in-out forwards;
-  }
-
-  .down-arrow-group.animate {
-    animation: down-arrow-translate 0.5s ease-in-out forwards;
-  }
-
-  @keyframes up-arrow-translate {
-    0% {
-      transform: translateY(0);
-    }
-    40% {
-      transform: translateY(-2px);
-    }
-    100% {
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes down-arrow-translate {
-    0% {
-      transform: translateY(0);
-    }
-    40% {
-      transform: translateY(2px);
-    }
-    100% {
-      transform: translateY(0);
-    }
+  .icon-svg.animate { animation: heroicon-arrows-up-down 0.5s ease-in-out; }
+  @keyframes heroicon-arrows-up-down {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-2px); }
+    100% { transform: translateY(0px); }
   }
 </style>

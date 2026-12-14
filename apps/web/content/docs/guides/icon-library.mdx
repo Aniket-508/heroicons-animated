@@ -1,0 +1,61 @@
+---
+title: Using the icon library
+description: Search, preview, customise and copy icons from the website's icon library, free or with Pro.
+---
+
+The [icon library](/icons) lists all 2,740 icons. Pick one to open it in the inspector on the right, adjust it, and copy or download it in the format you need.
+
+## Free and Pro
+
+The 316 Heroicons in outline and solid, with standard corners, are free to copy. Every other icon, style and corner is Pro: you can preview it, and its cell shows a lock until you unlock Pro.
+
+To unlock, buy Pro on the [pricing page](/pricing); checkout brings you back to the library with your licence key filled in. You can also paste the key from your receipt email with **Enter key** at the foot of the sidebar, or **Enter licence key** in the inspector. The library remembers the key in your browser and checks it once a day; **Remove key** forgets it.
+
+## Find an icon
+
+- **Search** matches names and keywords. Press <kbd>⌘</kbd> <kbd>K</kbd> (<kbd>Ctrl</kbd> <kbd>K</kbd> on Windows and Linux) to jump to the search box, and <kbd>Esc</kbd> to clear it.
+- **Categories** in the sidebar narrow the grid to one group. The open category shows as a pill in the search box, and typing searches inside it; remove the pill, or press <kbd>Backspace</kbd> in an empty box, to search everything. When nothing in the category matches, the library shows the matches from other categories and offers **Clear filter**.
+- The grid is split into **Free icons** and **Pro icons**.
+
+Hover a cell to see the icon animate. Click it to select it and copy it in the chosen format; with the keyboard, the arrow keys move the selection.
+
+Everything you see is in the URL, so you can bookmark or share it: the category and icon as the path (`/icons/arrows/arrow-right`), and the search and settings as query parameters.
+
+## Inspector
+
+The inspector shows the selected icon's category and name, previews it, and replays its animation with the play button. Below the preview:
+
+| Option | What it does |
+| --- | --- |
+| **Variant** | Standard (Heroicons' rounded corners) or sharp. |
+| **Style** | Outline, solid, duostroke, duosolid, contrast or glass. |
+| **Color** | `currentColor` until you pick a colour, with opacity, in hex, RGB or HSL, or from the screen with the eyedropper where your browser has one. |
+| **Format** | What **Copy** and **Download** produce. See [Formats](#formats). |
+| **Size** | 12 to 64 px, or any custom size from 8 to 256 px. The grid's icons follow it, up to 64 px. |
+| **Stroke** | **Scale with size** keeps the drawn width, which grows with the icon. A fixed width (1 to 3 px, or custom) keeps that many pixels at every size. |
+
+Then come **Copy** and **Download**.
+
+## Formats
+
+Every format is self-contained: the SVG carries its motion as CSS and plays on hover, so nothing needs installing.
+
+| Format | What you get | Download |
+| --- | --- | --- |
+| SVG | The SVG with your size, colour and stroke applied. | `.svg` |
+| Vanilla JS | A function that returns the icon as an element. | `.js` |
+| React, React TS | A component that renders the SVG. | `.jsx`, `.tsx` |
+| React Native, React Native TS | A component for `react-native-svg`. Native views draw it still. | `.jsx`, `.tsx` |
+| Solid, Solid TS | A component that renders the SVG. | `.jsx`, `.tsx` |
+| Preact, Preact TS | A component that renders the SVG. | `.jsx`, `.tsx` |
+| Vue | A single-file component. | `.vue` |
+| Svelte | A component. | `.svelte` |
+| Angular | A standalone component, `ha-<name>`. | `.ts` |
+| Astro | A component. | `.astro` |
+| Hono | A JSX component. | `.tsx` |
+
+To use the free icons through a package instead, see [Installation](/docs/getting-started/installation) and the [shadcn registry](/docs/getting-started/shadcn-registry).
+
+## Markdown copies
+
+Every free icon page has a Markdown version for AI tools, and `/icons.md` lists every free icon by category. See [Using with AI agents](/docs/getting-started/ai-agents).

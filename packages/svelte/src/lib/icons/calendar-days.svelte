@@ -1,39 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  const DOTS = [
-    { d: "M12 12.75h.008v.008H12v-.008Z", index: 0 },
-    { d: "M14.25 12.75h.008v.008h-.008v-.008Z", index: 1 },
-    { d: "M16.5 12.75h.008v.008H16.5v-.008Z", index: 2 },
-    { d: "M7.5 15h.008v.008H7.5V15Z", index: 3 },
-    { d: "M9.75 15h.008v.008H9.75V15Z", index: 4 },
-    { d: "M12 15h.008v.008H12V15Z", index: 5 },
-    { d: "M14.25 15h.008v.008h-.008V15Z", index: 6 },
-    { d: "M16.5 15h.008v.008H16.5V15Z", index: 7 },
-    { d: "M7.5 17.25h.008v.008H7.5v-.008Z", index: 8 },
-    { d: "M9.75 17.25h.008v.008H9.75v-.008Z", index: 9 },
-    { d: "M12 17.25h.008v.008H12v-.008Z", index: 10 },
-    { d: "M14.25 17.25h.008v.008h-.008v-.008Z", index: 11 },
-  ];
+  const PROP = "opacity";
+  const KEYFRAMES = [1,0.3,1];
+  const DURATION = 0.4;
+  const NEUTRAL = 1;
 
-  function handleMouseEnter() {
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -45,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -55,18 +66,12 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"
-    />
-    {#each DOTS as dot}
-      <path
-        class="calendar-dot"
-        class:animate={shouldAnimate}
-        style="animation-delay: {dot.index * 0.1}s"
-        d={dot.d}
-      />
-    {/each}
+    <path d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+    <path  />
   </svg>
 </div>
 
@@ -80,24 +85,10 @@
     transform-origin: center;
   }
 
-  .calendar-dot {
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-
-  .calendar-dot.animate {
-    animation: dot-pulse 0.4s ease-out forwards;
-  }
-
-  @keyframes dot-pulse {
-    0% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.3;
-    }
-    100% {
-      opacity: 1;
-    }
+  .icon-svg.animate { animation: heroicon-calendar-days 0.4s ease-in-out; }
+  @keyframes heroicon-calendar-days {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
   }
 </style>

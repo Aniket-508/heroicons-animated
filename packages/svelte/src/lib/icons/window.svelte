@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "scale";
+  const KEYFRAMES = [0,1.3,1];
+  const DURATION = 0.3;
+  const NEUTRAL = 1;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,25 +66,14 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      d="M3 8.25V18C3 19.2426 4.00736 20.25 5.25 20.25H18.75C19.9926 20.25 21 19.2426 21 18V8.25M3 8.25V6C3 4.75736 4.00736 3.75 5.25 3.75H18.75C19.9926 3.75 21 4.75736 21 6V8.25M3 8.25H21"
-    />
-    <path
-      class="window-btn window-btn-0"
-      class:window-btn-pop={shouldAnimate}
-      d="M5.25 6H5.2575V6.0075H5.25V6Z"
-    />
-    <path
-      class="window-btn window-btn-1"
-      class:window-btn-pop={shouldAnimate}
-      d="M7.5 6H7.5075V6.0075H7.5V6Z"
-    />
-    <path
-      class="window-btn window-btn-2"
-      class:window-btn-pop={shouldAnimate}
-      d="M9.75 6H9.7575V6.0075H9.75V6Z"
-    />
+    <path d="M3 8.25V18C3 19.2426 4.00736 20.25 5.25 20.25H18.75C19.9926 20.25 21 19.2426 21 18V8.25M3 8.25V6C3 4.75736 4.00736 3.75 5.25 3.75H18.75C19.9926 3.75 21 4.75736 21 6V8.25M3 8.25H21" />
+    <path d="M5.25 6H5.2575V6.0075H5.25V6Z" />
+    <path d="M7.5 6H7.5075V6.0075H7.5V6Z" />
+    <path d="M9.75 6H9.7575V6.0075H9.75V6Z" />
   </svg>
 </div>
 
@@ -72,39 +87,10 @@
     transform-origin: center;
   }
 
-  .window-btn {
-    transform-box: fill-box;
-    transform-origin: center;
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  .window-btn.window-btn-pop {
-    animation: window-btn-pop 0.3s ease-out forwards;
-  }
-
-  .window-btn-0.window-btn-pop {
-    animation-delay: 0s;
-  }
-  .window-btn-1.window-btn-pop {
-    animation-delay: 0.1s;
-  }
-  .window-btn-2.window-btn-pop {
-    animation-delay: 0.2s;
-  }
-
-  @keyframes window-btn-pop {
-    0% {
-      transform: scale(0);
-      opacity: 0;
-    }
-    50% {
-      transform: scale(1.3);
-      opacity: 1;
-    }
-    100% {
-      transform: scale(1);
-      opacity: 1;
-    }
+  .icon-svg.animate { animation: heroicon-window 0.3s ease-in-out; }
+  @keyframes heroicon-window {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
   }
 </style>

@@ -79,6 +79,7 @@ const BuildingOffice2Icon = forwardRef<
     [controls, onMouseLeave]
   );
 
+  /* oxlint-disable arrow-body-style -- scripts/extract-icons.ts copies the svg children verbatim into icon-data.json; the block-bodied map must stay as written */
   return (
     <div
       className={cn(className)}
@@ -113,6 +114,7 @@ const BuildingOffice2Icon = forwardRef<
       </svg>
     </div>
   );
+  /* oxlint-enable arrow-body-style */
 });
 
 BuildingOffice2Icon.displayName = "BuildingOffice2Icon";

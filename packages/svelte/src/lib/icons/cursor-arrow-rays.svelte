@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "x";
+  const KEYFRAMES = [0,0,-3,0];
+  const DURATION = 1;
+  const NEUTRAL = 0;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,34 +66,17 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      d="M15.0423 21.6718L13.6835 16.6007M13.6835 16.6007L11.1741 18.826L11.7425 9.35623L16.9697 17.2731L13.6835 16.6007Z"
-      class="cursor-rays-cursor"
-      class:cursor-move={shouldAnimate}
-    />
-    <path d="M12 2.25V4.5" class="ray ray0" class:ray-spread={shouldAnimate} />
-    <path
-      d="M17.8336 4.66637L16.2426 6.25736"
-      class="ray ray1"
-      class:ray-spread={shouldAnimate}
-    />
-    <path
-      d="M20.25 10.5H18"
-      class="ray ray2"
-      class:ray-spread={shouldAnimate}
-    />
-    <path
-      d="M7.75736 14.7426L6.16637 16.3336"
-      class="ray ray3"
-      class:ray-spread={shouldAnimate}
-    />
-    <path d="M6 10.5H3.75" class="ray ray4" class:ray-spread={shouldAnimate} />
-    <path
-      d="M7.75736 6.25736L6.16637 4.66637"
-      class="ray ray5"
-      class:ray-spread={shouldAnimate}
-    />
+    <path d="M15.0423 21.6718L13.6835 16.6007M13.6835 16.6007L11.1741 18.826L11.7425 9.35623L16.9697 17.2731L13.6835 16.6007Z" />
+    <path d="M12 2.25V4.5" />
+    <path d="M17.8336 4.66637L16.2426 6.25736" />
+    <path d="M20.25 10.5H18" />
+    <path d="M7.75736 14.7426L6.16637 16.3336" />
+    <path d="M6 10.5H3.75" />
+    <path d="M7.75736 6.25736L6.16637 4.66637" />
   </svg>
 </div>
 
@@ -81,90 +90,11 @@
     transform-origin: center;
   }
 
-  .cursor-rays-cursor.cursor-move {
-    animation: cursor-rays-move 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-  }
-
-  @keyframes cursor-rays-move {
-    0% {
-      transform: translate(0, 0);
-    }
-    33% {
-      transform: translate(0, -4px);
-    }
-    66% {
-      transform: translate(-3px, 0);
-    }
-    100% {
-      transform: translate(0, 0);
-    }
-  }
-
-  .ray {
-    opacity: 1;
-    transform: translate(0, 0);
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-
-  .ray.ray-spread {
-    animation: ray-spread 0.5s ease-out 1.3s forwards;
-    animation-fill-mode: both;
-    opacity: 0;
-  }
-
-  @keyframes ray-spread {
-    0% {
-      opacity: 0;
-      transform: translate(0, 0);
-    }
-    16.67% {
-      opacity: 1;
-    }
-    33.33% {
-      opacity: 0;
-      transform: translate(var(--ray-x, 0), var(--ray-y, 0));
-    }
-    50% {
-      opacity: 0;
-      transform: translate(0, 0);
-    }
-    66.67% {
-      opacity: 0;
-      transform: translate(0, 0);
-    }
-    83.33% {
-      opacity: 0;
-      transform: translate(0, 0);
-    }
-    100% {
-      opacity: 1;
-      transform: translate(0, 0);
-    }
-  }
-
-  .ray0.ray-spread {
-    --ray-x: 0;
-    --ray-y: -2px;
-  }
-  .ray1.ray-spread {
-    --ray-x: 2px;
-    --ray-y: -2px;
-  }
-  .ray2.ray-spread {
-    --ray-x: 2px;
-    --ray-y: 0;
-  }
-  .ray3.ray-spread {
-    --ray-x: -2px;
-    --ray-y: 2px;
-  }
-  .ray4.ray-spread {
-    --ray-x: -2px;
-    --ray-y: 0;
-  }
-  .ray5.ray-spread {
-    --ray-x: -2px;
-    --ray-y: -2px;
+  .icon-svg.animate { animation: heroicon-cursor-arrow-rays 1s ease-in-out; }
+  @keyframes heroicon-cursor-arrow-rays {
+    0% { transform: translateX(0px); }
+    33% { transform: translateX(0px); }
+    67% { transform: translateX(-3px); }
+    100% { transform: translateX(0px); }
   }
 </style>

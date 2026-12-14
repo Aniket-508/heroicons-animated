@@ -1,0 +1,18 @@
+{
+  "name": "@heroicons-animated/catalog",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Icon catalog shared by the site and tooling: names, categories, keywords, styles and the free/Pro access rule.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

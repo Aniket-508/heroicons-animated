@@ -1,0 +1,30 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="heroicon-play"
+>
+  <style>
+  .heroicon-play { display: inline-block; }
+  .heroicon-play {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .heroicon-play:hover {
+    animation: heroicon-play 0.5s ease-in-out;
+  }
+  @keyframes heroicon-play {
+    0% { transform: rotate(0deg); }
+    33% { transform: rotate(-10deg); }
+    67% { transform: rotate(0deg); }
+    100% { transform: rotate(0deg); }
+  }
+  </style>
+    <path d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z" />
+</svg>

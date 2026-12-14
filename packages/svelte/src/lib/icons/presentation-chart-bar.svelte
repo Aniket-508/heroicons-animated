@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "scale";
+  const KEYFRAMES = [1,1.06,1];
+  const DURATION = 0.4;
+  const NEUTRAL = 1;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,28 +66,14 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5"
-    />
-    <path
-      d="M9 12.75v-1.5"
-      pathLength="1"
-      class="presentationchartbar-bar"
-      class:presentationchartbar-bar1-animate={shouldAnimate}
-    />
-    <path
-      d="M12 12.75v-3.75"
-      pathLength="1"
-      class="presentationchartbar-bar"
-      class:presentationchartbar-bar2-animate={shouldAnimate}
-    />
-    <path
-      d="M15 12.75v-6"
-      pathLength="1"
-      class="presentationchartbar-bar"
-      class:presentationchartbar-bar3-animate={shouldAnimate}
-    />
+    <path d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5" />
+    <path d="M9 11.25v1.5" />
+    <path d="M12 9v3.75" />
+    <path d="M15 6.75v6" />
   </svg>
 </div>
 
@@ -75,35 +87,10 @@
     transform-origin: center;
   }
 
-  .presentationchartbar-bar {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-
-  .presentationchartbar-bar.presentationchartbar-bar1-animate {
-    animation: presentationchartbar-bar-draw 0.4s ease-out 0s forwards;
-  }
-
-  .presentationchartbar-bar.presentationchartbar-bar2-animate {
-    animation: presentationchartbar-bar-draw 0.4s ease-out 0.15s forwards;
-  }
-
-  .presentationchartbar-bar.presentationchartbar-bar3-animate {
-    animation: presentationchartbar-bar-draw 0.4s ease-out 0.3s forwards;
-  }
-
-  @keyframes presentationchartbar-bar-draw {
-    0% {
-      stroke-dashoffset: 1;
-      opacity: 0;
-    }
-    25% {
-      opacity: 1;
-    }
-    100% {
-      stroke-dashoffset: 0;
-      opacity: 1;
-    }
+  .icon-svg.animate { animation: heroicon-presentation-chart-bar 0.4s ease-in-out; }
+  @keyframes heroicon-presentation-chart-bar {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
   }
 </style>

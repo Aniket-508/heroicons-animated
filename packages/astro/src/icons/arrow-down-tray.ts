@@ -1,4 +1,4 @@
-import { createIcon } from '../createIcon';
+import { createIcon } from '../create-icon';
 
 const ArrowDownTrayIcon = createIcon({
   name: 'arrow-down-tray',

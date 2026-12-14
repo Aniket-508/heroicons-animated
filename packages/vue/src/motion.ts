@@ -1,5 +1,6 @@
 import { animate } from "motion-v";
-import { isRef, watch, type Ref } from "vue";
+import { isRef, watch } from "vue";
+import type { Ref } from "vue";
 
 type MotionElement = Element | SVGElement;
 type MotionTarget =
@@ -49,7 +50,7 @@ const takeTransformOrigin = (value: unknown): string | null => {
     return value;
   }
   if (Array.isArray(value) && value.length > 0) {
-    // biome-ignore lint/style/useAtIndex: ES2020 lib target for package type-check does not include Array.prototype.at.
+    // oxlint-disable-next-line unicorn/prefer-at -- ES2020 lib target for package type-check does not include Array.prototype.at.
     const lastValue = value[value.length - 1];
     if (typeof lastValue === "string") {
       return lastValue;

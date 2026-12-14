@@ -1,0 +1,30 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="heroicon-power"
+>
+  <style>
+  .heroicon-power { display: inline-block; }
+  .heroicon-power {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .heroicon-power:hover {
+    animation: heroicon-power 0.3s ease-in-out;
+  }
+  @keyframes heroicon-power {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+  </style>
+    <path d="M5.636 5.636a9 9 0 1 0 12.728 0" />
+    <path d="M12 3v9" />
+</svg>

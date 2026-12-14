@@ -1,24 +1,49 @@
 <script lang="ts">
   import type { IconProps } from "./types.js";
+
   let {
     color = "currentColor",
     size = 28,
     strokeWidth = 1.5,
-    animate = false,
+    animate: animateProp = false,
+    mode = "css",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
   let isHovered = $state(false);
-  let shouldAnimate = $derived(animate || isHovered);
+  let shouldAnimate = $derived(animateProp || isHovered);
 
-  function handleMouseEnter() {
+  const PROP = "translateY";
+  const KEYFRAMES = [0,2,-2,0];
+  const DURATION = 0.4;
+  const NEUTRAL = 0;
+
+  let svgElement: SVGSVGElement;
+
+  const run = async (state: "animate" | "normal") => {
+    if (mode !== "motion" || !svgElement) return;
+    const { animate } = await import("motion");
+    const values =
+      state === "animate"
+        ? { [PROP]: KEYFRAMES }
+        : { [PROP]: NEUTRAL };
+    animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
+  };
+
+  const handleMouseEnter = () => {
     isHovered = true;
-  }
+    run("animate");
+  };
 
-  function handleMouseLeave() {
+  const handleMouseLeave = () => {
     isHovered = false;
-  }
+    run("normal");
+  };
+
+  $effect(() => {
+    if (animateProp) run("animate");
+  });
 </script>
 
 <div
@@ -30,6 +55,7 @@
   role="img"
 >
   <svg
+    bind:this={svgElement}
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}
@@ -40,15 +66,12 @@
     stroke-linecap="round"
     stroke-linejoin="round"
     class="icon-svg"
+    class:animate={mode === "css" && shouldAnimate}
+    style:transform-box="fill-box"
+    style:transform-origin="center"
   >
-    <path
-      d="M9 8.25H7.5a2.25 2.25 0 0 0-2.25 2.25v9a2.25 2.25 0 0 0 2.25 2.25h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25H15"
-    />
-    <path
-      class="arrow-path"
-      class:animate={shouldAnimate}
-      d="M15 5.25l-3-3m0 0-3 3m3-3V15"
-    />
+    <path d="M9 8.25H7.5a2.25 2.25 0 0 0-2.25 2.25v9a2.25 2.25 0 0 0 2.25 2.25h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25H15" />
+    <path d="M15 5.25l-3-3m0 0-3 3m3-3V15" />
   </svg>
 </div>
 
@@ -62,27 +85,11 @@
     transform-origin: center;
   }
 
-  .arrow-path {
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-
-  .arrow-path.animate {
-    animation: arrow-up-on-square-shift 0.4s ease-in-out;
-  }
-
-  @keyframes arrow-up-on-square-shift {
-    0% {
-      transform: translateY(0);
-    }
-    33.333% {
-      transform: translateY(2px);
-    }
-    66.666% {
-      transform: translateY(-2px);
-    }
-    100% {
-      transform: translateY(0);
-    }
+  .icon-svg.animate { animation: heroicon-arrow-up-on-square 0.4s ease-in-out; }
+  @keyframes heroicon-arrow-up-on-square {
+    0% { transform: translateY(0px); }
+    33% { transform: translateY(2px); }
+    67% { transform: translateY(-2px); }
+    100% { transform: translateY(0px); }
   }
 </style>
