@@ -54,7 +54,7 @@
     "react-native-builder-bob": "^0.44.1",
     "react-native-reanimated": "~4.8.1",
     "react-native-svg": "15.16.2",
-    "typescript": "^7.0.2"
+    "typescript": "^5.9.3"
   },
   "peerDependencies": {
     "react": ">=18.0.0",

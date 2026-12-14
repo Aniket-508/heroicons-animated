@@ -52,7 +52,7 @@
     "@angular/compiler-cli": "^22.3.3",
     "@angular/core": "^22.3.3",
     "ng-packagr": "^22.3.0",
-    "typescript": "~7.0.2"
+    "typescript": "~5.7.2"
   },
   "peerDependencies": {
     "@angular/animations": "^19.0.0",
