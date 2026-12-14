@@ -11,8 +11,13 @@ import "sonner/dist/styles.css";
 import { Header } from "./header";
 ---
 
-<Header
-  client:load
-  pathname={Astro.url.pathname}
-  transition:persist="site-header"
-/>
+<!-- Marked as Blume's header, so the page Blume makes inert behind the open
+     nav drawer leaves the header, and its menu button, live. `contents`:
+     the header inside stays sticky to the page. -->
+<div data-blume-header style="display: contents">
+  <Header
+    client:load
+    pathname={Astro.url.pathname}
+    transition:persist="site-header"
+  />
+</div>

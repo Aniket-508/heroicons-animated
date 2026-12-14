@@ -275,17 +275,14 @@
   }
 }
 
-/* Below `lg` the docs sidebar is a drawer. It opens like the icon library's
-   category sheet: over the header, the full height of the screen, on the
-   popover surface with its shadow, over a faint blurred backdrop. The close
-   button is the header's (components/header.tsx). */
+/* Below `lg` the docs sidebar is a drawer, under the header as in Blume's
+   docs, on the popover surface with its shadow, over a faint blurred
+   backdrop. The header's menu button opens and closes it; the site's links
+   in it are the header's (components/header.tsx). */
 @media (max-width: 63.999rem) {
   #blume-nav-drawer {
-    top: 0;
-    z-index: 50;
     width: 18rem;
     max-width: 80vw;
-    height: 100dvh;
     padding: 0.75rem;
     border-inline-end: 1px solid var(--border);
     background: var(--popover);
@@ -295,9 +292,29 @@
       0 4px 6px -4px rgb(0 0 0 / 0.1);
   }
 
+  /* The drawer stacks its parts, so the site's links (rendered into it last
+     by the header) come first. Blume's own section tabs give way to them;
+     outside the docs they are all it shows. */
+  #blume-nav-drawer {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #blume-nav-drawer > [data-site-nav] {
+    order: -1;
+  }
+
+  #blume-nav-drawer > nav[aria-label="Sections"],
+  #blume-nav-drawer:has(> [data-site-nav][data-only]) > :not([data-site-nav]) {
+    display: none;
+  }
+
+  #blume-nav-drawer:has(> [data-site-nav][data-only]) > [data-site-nav] {
+    border: 0;
+  }
+
   /* Blume's backdrop: the full-screen button behind the drawer. */
   button.fixed.inset-0[data-blume-nav-toggle] {
-    z-index: 45;
     background: rgb(0 0 0 / 0.1);
     backdrop-filter: blur(4px);
   }

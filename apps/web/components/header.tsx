@@ -21,8 +21,7 @@ const NAV_LINKS = [
   { href: "/icons", label: "Icons", icon: Squares2X2Icon },
   { href: "/docs", label: "Docs", icon: BookOpenIcon },
   { href: "/pricing", label: "Pricing", icon: CurrencyDollarIcon },
-  // In the footer too, so phones drop it for room.
-  { href: "/license", label: "License", icon: DocumentTextIcon, wide: true },
+  { href: "/license", label: "License", icon: DocumentTextIcon },
 ];
 
 const NAV_OPEN = "data-blume-nav-open";
@@ -34,7 +33,7 @@ const LG = "(min-width: 64rem)";
 // this header replaces it.
 const toggleDocsNav = () => {
   const root = document.documentElement;
-  const header = document.querySelector("[data-blume-header]");
+  const header = document.querySelector("header[data-blume-header]");
   if (header) {
     root.style.setProperty(
       "--blume-drawer-top",
@@ -79,15 +78,30 @@ const useDocsNavOpen = () => {
   return open;
 };
 
+/**
+ * A click on Blume's backdrop (its other `data-blume-nav-toggle`, which
+ * Blume's own header would handle) closes the drawer.
+ */
+const closeFromBackdrop = (event: MouseEvent) => {
+  const target = event.target as Element | null;
+  const toggle = target?.closest("[data-blume-nav-toggle]");
+  if (toggle && !toggle.closest("header[data-blume-header]")) {
+    closeDocsNav();
+  }
+};
+
 const useCloseDocsNav = () => {
-  // A new page, or the sidebar coming back at `lg`, closes the drawer.
+  // A new page, the sidebar coming back at `lg`, or the backdrop closes the
+  // drawer.
   useEffect(() => {
     const wide = window.matchMedia(LG);
     wide.addEventListener("change", closeDocsNav);
     document.addEventListener("astro:page-load", closeDocsNav);
+    document.addEventListener("click", closeFromBackdrop);
     return () => {
       wide.removeEventListener("change", closeDocsNav);
       document.removeEventListener("astro:page-load", closeDocsNav);
+      document.removeEventListener("click", closeFromBackdrop);
     };
   }, []);
 };
@@ -111,20 +125,25 @@ const Header = ({ pathname: initial = "" }: { pathname?: string }) => {
         data-blume-header=""
       >
         <div className="mx-auto flex h-full w-full max-w-[1600px] items-center gap-2 px-4 sm:gap-3 sm:px-6">
-          {inDocs && (
-            <Button
-              aria-controls="blume-nav-drawer"
-              aria-expanded="false"
-              aria-label="Toggle docs navigation"
-              className="lg:hidden"
-              data-blume-nav-toggle=""
-              onClick={toggleDocsNav}
-              size="icon-lg"
-              variant="ghost"
-            >
+          {/* The site's navigation below `md`, where the tab bar is hidden,
+              and the docs sidebar too below `lg` on docs pages: Blume's
+              drawer, as its own header opens it. */}
+          <Button
+            aria-controls="blume-nav-drawer"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+            className={inDocs ? "lg:hidden" : "md:hidden"}
+            data-blume-nav-toggle=""
+            onClick={toggleDocsNav}
+            size="icon-lg"
+            variant="outline"
+          >
+            {docsNavOpen ? (
+              <XMarkIcon aria-hidden="true" />
+            ) : (
               <Bars3Icon aria-hidden="true" />
-            </Button>
-          )}
+            )}
+          </Button>
           <a
             aria-label="Heroicons Animated - Home"
             className="focus-visible:outline-primary flex shrink-0 items-center gap-2 font-sans text-lg focus-visible:outline-1 focus-visible:outline-offset-4"
@@ -135,57 +154,69 @@ const Header = ({ pathname: initial = "" }: { pathname?: string }) => {
           </a>
           <nav
             aria-label="Main"
-            className="bg-secondary/60 mx-auto flex items-center gap-0.5 rounded-xl p-1"
+            className="bg-secondary/60 mx-auto hidden items-center gap-0.5 rounded-xl p-1 md:flex"
           >
-            {NAV_LINKS.map(({ href, label, icon: Icon, wide }) => (
+            {NAV_LINKS.map(({ href, label, icon: Icon }) => (
               <a
                 aria-current={pathname.startsWith(href) ? "page" : undefined}
                 className={cn(
                   buttonVariants({ variant: "ghost", size: "lg" }),
-                  "text-muted-foreground aria-[current=page]:bg-card aria-[current=page]:text-foreground rounded-lg px-2.5 aria-[current=page]:shadow-[0_1px_2px_rgb(0_0_0/0.06),0_4px_12px_-4px_rgb(0_0_0/0.1)] sm:px-3.5 dark:aria-[current=page]:shadow-none",
-                  wide && "hidden sm:inline-flex"
+                  "text-muted-foreground aria-[current=page]:bg-card aria-[current=page]:text-foreground rounded-lg px-2.5 aria-[current=page]:shadow-[0_1px_2px_rgb(0_0_0/0.06),0_4px_12px_-4px_rgb(0_0_0/0.1)] sm:px-3.5 dark:aria-[current=page]:shadow-none"
                 )}
                 href={href}
                 key={href}
               >
-                <Icon aria-hidden="true" className="hidden sm:block" />
+                <Icon aria-hidden="true" />
                 {label}
               </a>
             ))}
           </nav>
-          <div className="flex shrink-0 items-center gap-2">
-            <div className="hidden md:block">
-              <GithubStarsButton />
-            </div>
+          <div className="ml-auto flex shrink-0 items-center gap-2 md:ml-0">
+            <GithubStarsButton />
             <a
               className={cn(
                 buttonVariants({ size: "lg" }),
-                "bg-foreground text-background hover:bg-foreground/85 hidden px-4 sm:inline-flex"
+                "bg-foreground text-background hover:bg-foreground/85 px-4"
               )}
               href="/pricing"
             >
-              Get Pro
+              {/* "Pro" where the header is short of room. */}
+              <span className="md:hidden">Pro</span>
+              <span className="hidden md:inline">Get Pro</span>
             </a>
             <SiteMenu />
           </div>
         </div>
       </header>
-      {/* The open drawer covers the header and its menu button, so it gets
-          the icon library sheet's close button, in the same corner. It is
-          rendered into the drawer: Blume makes everything else inert while
-          the drawer is open, this island included. */}
+      {/* The site's links, rendered into Blume's drawer while it is open.
+          They come first, as Blume lists its section tabs; outside the docs
+          they are all the drawer holds. */}
       {docsNavOpen &&
         drawer &&
         createPortal(
-          <Button
-            aria-label="Close docs navigation"
-            className="absolute top-3 right-3 lg:hidden"
-            onClick={closeDocsNav}
-            size="icon-sm"
-            variant="ghost"
+          <nav
+            aria-label="Site"
+            className="border-border mb-4 border-b pb-4 md:hidden"
+            data-only={inDocs ? undefined : ""}
+            data-site-nav=""
           >
-            <XMarkIcon aria-hidden="true" />
-          </Button>,
+            <ul className="m-0 flex list-none flex-col gap-px p-0">
+              {NAV_LINKS.map(({ href, label, icon: Icon }) => (
+                <li key={href}>
+                  <a
+                    aria-current={
+                      pathname.startsWith(href) ? "page" : undefined
+                    }
+                    className="text-muted-foreground hover:bg-muted hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground flex items-center gap-2 rounded-[0.65rem] px-2.5 py-1.5 text-sm transition-colors aria-[current=page]:font-medium"
+                    href={href}
+                  >
+                    <Icon aria-hidden="true" className="size-4 shrink-0" />
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>,
           drawer
         )}
       <Toaster position="bottom-center" />

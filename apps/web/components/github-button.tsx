@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Skeleton } from "skullet/react";
 
-import { GithubIcon, GithubStarIcon } from "@/components/icons";
+import { GithubIcon } from "@/components/icons";
 import { buttonVariants } from "@/components/ui/button";
 import { LINK } from "@/constants";
 import { cn } from "@/lib/utils";
@@ -67,7 +67,6 @@ const GithubStarsButton = () => {
           <span aria-hidden="true">{count.toLocaleString("en-US")}</span>
         )}
       </Skeleton>
-      <GithubStarIcon />
     </a>
   );
 };

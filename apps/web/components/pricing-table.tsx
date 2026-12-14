@@ -32,7 +32,6 @@ import { NumberFlow } from "@/components/ui/number-flow";
 import { Raised } from "@/components/ui/raised";
 import {
   FRAMEWORKS,
-  percentOff,
   PRICING,
   PRO,
   proCheckoutUrl,
@@ -206,7 +205,7 @@ const Plan = ({
     </CardHeader>
     <CardContent className="px-0">
       {/* One row however wide the card: the price, the regular one struck
-          through, then what the offer is in two small lines. */}
+          through, then the offer. */}
       <p className="mt-6 flex flex-nowrap items-baseline gap-x-1.5">
         <PlanPrice value={price} />
         {regular === undefined ? (
@@ -218,15 +217,8 @@ const Plan = ({
             <s className="text-muted-foreground font-mono text-base tabular-nums">
               {formatPrice(regular)}
             </s>
-            {/* "20% off" sits in the row, on the prices' baseline; "launch
-                price" stacks above it, out of flow. */}
-            <span className="relative font-mono text-xs leading-tight">
-              <span className="text-muted-foreground absolute bottom-full left-0 whitespace-nowrap">
-                launch price
-              </span>
-              <span className="text-primary tabular-nums">
-                {percentOff(price, regular)}% off
-              </span>
+            <span className="text-primary font-mono text-xs whitespace-nowrap">
+              launch price
             </span>
           </>
         )}

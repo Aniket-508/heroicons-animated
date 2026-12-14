@@ -18,15 +18,15 @@ import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Digits } from "@/components/ui/digits";
+import {
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer";
 import { Raised } from "@/components/ui/raised";
 import { Separator } from "@/components/ui/separator";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
 import { inPlace } from "@/components/ui/sonner";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
@@ -561,30 +561,33 @@ const IconLibrary = () => {
         </aside>
       </div>
 
-      <Sheet onOpenChange={setDrawerOpen} open={drawerOpen}>
-        <SheetContent className="w-72 gap-0 p-0" side="left">
-          <SheetHeader className="sr-only">
-            <SheetTitle>Categories</SheetTitle>
-            <SheetDescription>Filter the icons by category.</SheetDescription>
-          </SheetHeader>
-          <Sidebar category={category} onCategory={changeCategory} />
-        </SheetContent>
-      </Sheet>
+      {/* The library's own panels rise from the bottom; the left sheet is
+          the site's navigation. */}
+      <Drawer onOpenChange={setDrawerOpen} open={drawerOpen} showSwipeHandle>
+        <DrawerContent>
+          <DrawerHeader className="sr-only">
+            <DrawerTitle>Categories</DrawerTitle>
+            <DrawerDescription>Filter the icons by category.</DrawerDescription>
+          </DrawerHeader>
+          <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto">
+            <Sidebar category={category} onCategory={changeCategory} />
+          </div>
+        </DrawerContent>
+      </Drawer>
 
-      <Sheet onOpenChange={setSheetOpen} open={sheetOpen}>
-        <SheetContent
-          className="no-scrollbar max-h-[85dvh] gap-0 overflow-y-auto rounded-t-3xl p-5 pt-12"
-          side="bottom"
-        >
-          <SheetHeader className="sr-only">
-            <SheetTitle>Icon details</SheetTitle>
-            <SheetDescription>
+      <Drawer onOpenChange={setSheetOpen} open={sheetOpen} showSwipeHandle>
+        <DrawerContent>
+          <DrawerHeader className="sr-only">
+            <DrawerTitle>Icon details</DrawerTitle>
+            <DrawerDescription>
               Preview, customise and copy {selected.name}.
-            </SheetDescription>
-          </SheetHeader>
-          <IconInspector {...inspectorProps} />
-        </SheetContent>
-      </Sheet>
+            </DrawerDescription>
+          </DrawerHeader>
+          <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto p-5 pt-3">
+            <IconInspector {...inspectorProps} />
+          </div>
+        </DrawerContent>
+      </Drawer>
     </TooltipProvider>
   );
 };

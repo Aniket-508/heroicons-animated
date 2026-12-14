@@ -192,12 +192,31 @@ const PreviewIcon = ({
     <AnimatedIcon
       className="text-foreground absolute inset-0 [&_svg]:size-full [&_svg]:[stroke-width:var(--ha-stroke)]"
       name={name}
-      onMouseEnter={play}
       ref={ref}
       style={style}
     />
   );
 };
+
+/** Plays the preview again; the preview itself doesn't play on hover. */
+const ReplayButton = ({ onClick }: { onClick: () => void }) => (
+  <Tooltip>
+    <TooltipTrigger
+      render={
+        <Button
+          aria-label="Replay animation"
+          className="absolute right-3 bottom-3"
+          onClick={onClick}
+          size="icon"
+          variant="outline"
+        />
+      }
+    >
+      <ArrowPathIcon aria-hidden="true" />
+    </TooltipTrigger>
+    <TooltipContent>Replay</TooltipContent>
+  </Tooltip>
+);
 
 /** The large preview: a new icon swaps in for the last. */
 const Preview = ({ name, style }: { name: string; style: CSSProperties }) => {
@@ -215,15 +234,7 @@ const Preview = ({ name, style }: { name: string; style: CSSProperties }) => {
           <PreviewIcon name={name} replay={replay} style={style} />
         </IconSwapItem>
       </IconSwap>
-      <Button
-        aria-label="Play animation"
-        className="absolute right-3 bottom-3"
-        onClick={() => setReplay((count) => count + 1)}
-        size="icon"
-        variant="outline"
-      >
-        <ArrowPathIcon aria-hidden="true" />
-      </Button>
+      <ReplayButton onClick={() => setReplay((count) => count + 1)} />
     </div>
   );
 };
@@ -528,4 +539,4 @@ const IconInspector = ({
   );
 };
 
-export { IconInspector };
+export { IconInspector, PreviewIcon, ReplayButton };

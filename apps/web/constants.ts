@@ -70,10 +70,6 @@ const REGULAR_PRICING = {
   TEAM: 249,
 } as const;
 
-/** How much below `regular` `price` is, in whole percent. */
-const percentOff = (price: number, regular: number) =>
-  Math.round((1 - price / regular) * 100);
-
 /**
  * Where a Pro purchase starts: /api/checkout opens a Dodo checkout for the
  * plan, with Team's price for its seats.
@@ -194,7 +190,6 @@ export {
   FRAMEWORKS,
   LINK,
   PACKAGE_MANAGER,
-  percentOff,
   PRICING,
   PRO,
   proCheckoutUrl,

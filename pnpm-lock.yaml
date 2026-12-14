@@ -6,7 +6,7 @@ settings:
 
 patchedDependencies:
   blume:
-    hash: 1c4640361f18e5d232c108a2ab89f211e502a05a6ab2e861e5a7627411ae5b15
+    hash: ce8fe4ea60c52989ea2beb038b260ae87c78d51e43b127f87eb67877bdcb421b
     path: patches/blume.patch
 
 importers:
@@ -69,13 +69,16 @@ importers:
         version: 1.2.5
       blume:
         specifier: ^2.3.0
-        version: 2.3.0(patch_hash=1c4640361f18e5d232c108a2ab89f211e502a05a6ab2e861e5a7627411ae5b15)(@shikijs/themes@4.6.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@vercel/functions@3.13.0)(babel-plugin-react-compiler@1.0.0)(csstype@3.2.4)(esbuild@0.28.2)(less@4.9.1)(next@16.0.10(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(preact@11.3.0)(prettier@3.10.2)(rollup@4.55.1)(sass-embedded@1.109.0)(sass@1.109.0)(svelte@5.60.2)(terser@5.51.4)(tsx@4.23.15)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3))(yaml@2.9.1)
+        version: 2.3.0(patch_hash=ce8fe4ea60c52989ea2beb038b260ae87c78d51e43b127f87eb67877bdcb421b)(@shikijs/themes@4.6.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@vercel/functions@3.13.0)(babel-plugin-react-compiler@1.0.0)(csstype@3.2.4)(esbuild@0.28.2)(less@4.9.1)(next@16.0.10(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(preact@11.3.0)(prettier@3.10.2)(rollup@4.55.1)(sass-embedded@1.109.0)(sass@1.109.0)(svelte@5.60.2)(terser@5.51.4)(tsx@4.23.15)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3))(yaml@2.9.1)
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
+      cn:
+        specifier: ^0.5.2
+        version: 0.5.2
       fuse.js:
         specifier: ^7.5.0
         version: 7.5.0
@@ -5032,6 +5035,11 @@ packages:
   cn@0.2.6:
     resolution: {integrity: sha512-+i4L0zUGgRcEnhsxueVrP7iBGxBx5iD0WOTYg1MwFEu2ZyCmH5Ov2V1cul2Ht5UchRQQgftCf4be/RxspuW6QQ==}
     engines: {node: '>=20'}
+    hasBin: true
+
+  cn@0.5.2:
+    resolution: {integrity: sha512-wm10E6iuJ37rALOw3D+3cfaXXZSLNMh2uxpQn3dNICqfJM59yXqgbA9/9Iiz155j5kYNLdK6WreNdW3NQtx3OQ==}
+    engines: {node: '>=22'}
     hasBin: true
 
   code-block-writer@13.0.3:
@@ -13902,7 +13910,7 @@ snapshots:
       inherits: 2.0.4
       readable-stream: 3.6.2
 
-  blume@2.3.0(patch_hash=1c4640361f18e5d232c108a2ab89f211e502a05a6ab2e861e5a7627411ae5b15)(@shikijs/themes@4.6.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@vercel/functions@3.13.0)(babel-plugin-react-compiler@1.0.0)(csstype@3.2.4)(esbuild@0.28.2)(less@4.9.1)(next@16.0.10(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(preact@11.3.0)(prettier@3.10.2)(rollup@4.55.1)(sass-embedded@1.109.0)(sass@1.109.0)(svelte@5.60.2)(terser@5.51.4)(tsx@4.23.15)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3))(yaml@2.9.1):
+  blume@2.3.0(patch_hash=ce8fe4ea60c52989ea2beb038b260ae87c78d51e43b127f87eb67877bdcb421b)(@shikijs/themes@4.6.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@vercel/functions@3.13.0)(babel-plugin-react-compiler@1.0.0)(csstype@3.2.4)(esbuild@0.28.2)(less@4.9.1)(next@16.0.10(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(preact@11.3.0)(prettier@3.10.2)(rollup@4.55.1)(sass-embedded@1.109.0)(sass@1.109.0)(svelte@5.60.2)(terser@5.51.4)(tsx@4.23.15)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3))(yaml@2.9.1):
     dependencies:
       '@astrojs/check': 0.9.12(prettier@3.10.2)(typescript@6.0.3)
       '@astrojs/markdown-satteri': 0.4.10
@@ -14222,6 +14230,8 @@ snapshots:
   clsx@2.1.1: {}
 
   cn@0.2.6: {}
+
+  cn@0.5.2: {}
 
   code-block-writer@13.0.3: {}
 

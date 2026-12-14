@@ -1,3 +1,16 @@
+diff --git a/dist/cli/chunk-m607mt1v.js b/dist/cli/chunk-m607mt1v.js
+index 6d5531477472e4ed9758b52422883c1dae59cff5..26e9a33fe63f84185b1e9cc97f4ead683506ade4 100644
+--- a/dist/cli/chunk-m607mt1v.js
++++ b/dist/cli/chunk-m607mt1v.js
+@@ -521,7 +521,7 @@ var astroConfigTemplate = (options) => {
+   fonts: [${fontEntries.map((font) => font.kind === "local" ? `{ provider: fontProviders.local(), name: ${JSON.stringify(font.name)}, cssVariable: ${JSON.stringify(font.cssVariable)}, fallbacks: ${JSON.stringify(font.fallbacks)}, options: { variants: ${JSON.stringify(font.variants.map((variant) => {
+     const face = {};
+     if (variant.weight !== undefined) {
+-      face.weight = variant.weight;
++      face.weight = typeof variant.weight === "string" ? variant.weight.replace("..", " ") : variant.weight;
+     }
+     if (variant.style !== undefined) {
+       face.style = variant.style;
 diff --git a/src/astro/templates.ts b/src/astro/templates.ts
 index 0db496b6edeb623e3ba9e7826098d9427e5b3974..b6fcc4dcdf8e0e3a9d272a9e8bd5403e2ac7ba5f 100644
 --- a/src/astro/templates.ts
