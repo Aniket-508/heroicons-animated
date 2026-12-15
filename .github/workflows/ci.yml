@@ -100,7 +100,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # packages/react/src/icons is generated from icons/*.json and current.
+      # packages/react/src/icons and the shadcn registry are generated from
+      # icons/*.json and current.
       - name: Check icon specs
         run: pnpm run icons:check
 

@@ -15,22 +15,12 @@ import {
 } from "node:fs";
 import path from "node:path";
 
+import { reactName } from "./lib/gen";
+
 const ROOT = process.cwd();
 const SPECS_DIR = path.join(ROOT, "icons");
 const OUT_DIR = path.join(ROOT, "packages/react/src/icons");
 const CHECK = process.argv.includes("--check");
-
-/**
- * `squares-2x2` → `Squares2X2`: each word capitalized, and a letter after a
- * digit too (`3d` → `3D`), as Heroicons names its React components.
- */
-const pascal = (name: string) =>
-  name
-    .split("-")
-    .map((word) =>
-      word.replaceAll(/(?:^|(?<=\d))[a-z]/gu, (letter) => letter.toUpperCase())
-    )
-    .join("");
 
 const IDENTIFIER = /^[A-Za-z_$][\w$]*$/u;
 
@@ -62,7 +52,7 @@ const literal = (value: unknown, indent = ""): string => {
 };
 
 const iconFile = (name: string, spec: unknown) => {
-  const component = `${pascal(name)}Icon`;
+  const component = `${reactName(name)}Icon`;
   return `"use client";
 
 // Generated from icons/${name}.json by scripts/gen-react.ts; edit the spec.

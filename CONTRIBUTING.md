@@ -62,12 +62,18 @@ We welcome contributions to our project! Please follow these steps to contribute
 
 ## Icons
 
-Each icon is one spec, `icons/<name>.json`: its drawing and its animation as Motion values (see `packages/shared/src/spec.ts`). The React icons are generated from the specs and played by the shared player (`packages/shared`):
+Each icon is one spec, `icons/<name>.json`: its drawing and its animation as Motion values (see `packages/shared/src/spec.ts`). Two React outputs are generated from the specs:
+
+- the npm package's icons, played by the shared player (`packages/shared`);
+- the shadcn registry's items (`apps/web/public/r`), each one standalone Motion for React component that installs as a single file.
 
 ```bash
-pnpm icons:react     # regenerate packages/react/src/icons after editing a spec
-pnpm icons:compare   # check, in Chrome, that each plays as Motion for React would
-pnpm icons:bench     # time mounting every React icon
+pnpm icons:react                # regenerate packages/react/src/icons after editing a spec
+pnpm build-registry             # regenerate the shadcn registry
+pnpm icons:check                # both are current
+pnpm icons:compare              # check, in Chrome, that each plays as Motion for React would
+pnpm icons:compare --registry   # the same for the registry's components
+pnpm icons:bench                # time mounting every React icon
 ```
 
 ## Releases

@@ -6,12 +6,16 @@
  * computed presentation is compared frame by frame (to two decimals, ids
  * aside, within one frame).
  *
- *   pnpm icons:compare [names…]
+ *   pnpm icons:compare [--registry] [names…]
+ *
+ * `--registry` checks the shadcn registry's standalone components
+ * (apps/web/public/r) instead of the React package's.
  *
  * Needs Google Chrome installed (playwright-core drives it, nothing is
  * downloaded).
  */
 import {
+  mkdirSync,
   mkdtempSync,
   readdirSync,
   readFileSync,
@@ -24,6 +28,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 import { build } from "esbuild";
+import type { Plugin } from "esbuild";
 import { chromium } from "playwright-core";
 
 const ROOT = process.cwd();
@@ -31,8 +36,10 @@ const START_MS = 1800;
 const STOP_MS = 1000;
 const TABS = 6;
 
-const names = process.argv.slice(2).length
-  ? process.argv.slice(2)
+const REGISTRY = process.argv.includes("--registry");
+const picked = process.argv.slice(2).filter((arg) => arg !== "--registry");
+const names = picked.length
+  ? picked
   : readdirSync(path.join(ROOT, "icons"))
       .filter((file) => file.endsWith(".json"))
       .map((file) => file.replace(/\.json$/u, ""))
@@ -49,6 +56,41 @@ const pascal = (name: string) =>
 const motion = realpathSync(
   path.join(ROOT, "packages/react/node_modules/motion")
 );
+const dir = mkdtempSync(path.join(tmpdir(), "compare-motion-"));
+
+// The registry's components, written out as the shadcn CLI would install
+// them, stand in for the package's icon index.
+const registry: Plugin = {
+  name: "registry-icons",
+  setup: (builder) => {
+    builder.onResolve(
+      // oxlint-disable-next-line require-unicode-regexp
+      { filter: /packages\/react\/src\/icons\/index$/ },
+      () => {
+        const icons = path.join(dir, "registry");
+        mkdirSync(icons);
+        for (const name of names) {
+          const item = JSON.parse(
+            readFileSync(
+              path.join(ROOT, "apps/web/public/r", `${name}.json`),
+              "utf-8"
+            )
+          ) as { files: { content: string }[] };
+          writeFileSync(
+            path.join(icons, `${name}.tsx`),
+            item.files[0]?.content ?? ""
+          );
+        }
+        writeFileSync(
+          path.join(icons, "index.ts"),
+          names.map((name) => `export * from "./${name}";`).join("\n")
+        );
+        return { path: path.join(icons, "index.ts") };
+      }
+    );
+  },
+};
+
 const bundle = await build({
   alias: {
     "@/lib/create-icon": path.join(
@@ -68,9 +110,9 @@ const bundle = await build({
     path.join(ROOT, "apps/web/node_modules"),
     path.join(ROOT, "packages/react/node_modules"),
   ],
+  plugins: REGISTRY ? [registry] : [],
   write: false,
 });
-const dir = mkdtempSync(path.join(tmpdir(), "compare-motion-"));
 writeFileSync(
   path.join(dir, "index.html"),
   `<!doctype html><meta charset="utf-8"><body><script>${bundle.outputFiles[0]?.text ?? ""}</script></body>`
