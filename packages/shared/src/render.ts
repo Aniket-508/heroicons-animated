@@ -14,6 +14,12 @@ export interface DrawOptions {
   strokeWidth?: number | string;
   /** Extra attributes on the `<svg>` (a class, an `aria-label`...). */
   attrs?: Record<string, string>;
+  /**
+   * Prefix for the ids the drawing needs unique (a clip path's), for
+   * renderers that must give the same ids on server and client (React's
+   * `useId`); a fresh one per drawing when left out.
+   */
+  ids?: string;
 }
 
 let drawings = 0;
@@ -46,11 +52,18 @@ const attrsOf = (node: SpecNode) => {
  * The `<svg>`'s own attributes for these options, and the function that
  * turns `:id0:` placeholders into ids unique to this drawing.
  */
-const prepare = (spec: IconSpec, options: DrawOptions) => {
-  drawings += 1;
-  const prefix = `ha${drawings}-`;
-  const unique = (value: string) =>
+const uniqueIds = (options: DrawOptions) => {
+  let prefix = options.ids;
+  if (prefix === undefined) {
+    drawings += 1;
+    prefix = `ha${drawings}-`;
+  }
+  return (value: string) =>
     value.replaceAll(/:id(?<n>\d+):/gu, `${prefix}$<n>`);
+};
+
+const prepare = (spec: IconSpec, options: DrawOptions) => {
+  const unique = uniqueIds(options);
   const size = String(options.size ?? spec.size);
   const root: Record<string, string> = {
     ...attrsOf(spec.svg),
@@ -89,17 +102,33 @@ const escape = (value: string) =>
     .replaceAll('"', "&quot;")
     .replaceAll("<", "&lt;");
 
+const write = (
+  node: SpecNode,
+  attrs: Record<string, string>,
+  unique: (value: string) => string
+): string => {
+  const written = Object.entries(attrs)
+    .map(([name, value]) => ` ${name}="${escape(unique(value))}"`)
+    .join("");
+  return `<${node.tag}${written}>${childMarkup(node, unique)}</${node.tag}>`;
+};
+
+const childMarkup = (node: SpecNode, unique: (value: string) => string) =>
+  (node.children ?? [])
+    .map((child) => write(child, attrsOf(child), unique))
+    .join("");
+
 /** The icon as `<svg>` markup. */
 export const svgMarkup = (spec: IconSpec, options: DrawOptions = {}) => {
   const { root, unique } = prepare(spec, options);
-  const write = (node: SpecNode, attrs: Record<string, string>): string => {
-    const written = Object.entries(attrs)
-      .map(([name, value]) => ` ${name}="${escape(unique(value))}"`)
-      .join("");
-    const children = (node.children ?? [])
-      .map((child) => write(child, attrsOf(child)))
-      .join("");
-    return `<${node.tag}${written}>${children}</${node.tag}>`;
-  };
-  return write(spec.svg, root);
+  return write(spec.svg, root, unique);
 };
+
+/**
+ * The markup inside the `<svg>`, for renderers that draw the `<svg>` element
+ * themselves; only `ids` applies.
+ */
+export const innerMarkup = (
+  spec: IconSpec,
+  options: Pick<DrawOptions, "ids"> = {}
+) => childMarkup(spec.svg, uniqueIds(options));

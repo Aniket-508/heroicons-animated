@@ -1,13 +1,18 @@
 /**
- * An icon drawn and animated from its spec alone, written as the React
- * components are. Recording it must give back the spec it was made from: the
- * round trip that shows a spec holds everything the component hands Motion.
+ * An icon drawn and animated from its spec by Motion for React, as the
+ * hand-written React components it was recorded from did: the reference
+ * `pnpm icons:compare` holds the shared player to.
  */
 import { motion, useAnimation } from "motion/react";
-import { forwardRef, useImperativeHandle } from "react";
+import { forwardRef, useId, useImperativeHandle } from "react";
 import type { ReactNode } from "react";
 
-import type { IconSpec, SpecNode, Step } from "../../packages/shared/src/spec";
+import type {
+  IconSpec,
+  SpecNode,
+  StartCall,
+  Step,
+} from "../../packages/shared/src/spec";
 
 interface SpecIconHandle {
   startAnimation: () => Promise<void>;
@@ -22,30 +27,37 @@ const SpecIcon = forwardRef<SpecIconHandle, { spec: IconSpec }>(
       // oxlint-disable-next-line react/hooks
       spec.controls.map((id) => [id, useAnimation()])
     );
+    const ids = useId();
 
-    // A step's calls run together; the next waits for all of them.
+    const start = (call: StartCall) => {
+      const used = controls[call.controls];
+      if (!used) {
+        throw new Error(`unknown controls ${call.controls}`);
+      }
+      if ("label" in call) {
+        return used.start(call.label, call.transition);
+      }
+      if ("target" in call) {
+        return used.start(call.target, call.transition);
+      }
+      // Each node is its own `custom`, so it gets its own target.
+      return used.start(
+        (id: string) => call.targets[id] ?? {},
+        call.transition
+      );
+    };
+
+    // A step's calls run together; the next waits for all of them. A lone
+    // call is awaited as the components wrote it (`await controls.start(…)`),
+    // so the next step starts on the same tick as theirs did.
     const play = async (steps: Step[]) => {
-      for (const step of steps) {
-        // oxlint-disable-next-line no-await-in-loop
-        await Promise.all(
-          step.map((call) => {
-            const used = controls[call.controls];
-            if (!used) {
-              throw new Error(`unknown controls ${call.controls}`);
-            }
-            if ("label" in call) {
-              return used.start(call.label, call.transition);
-            }
-            if ("target" in call) {
-              return used.start(call.target, call.transition);
-            }
-            // Each node is its own `custom`, so it gets its own target.
-            return used.start(
-              (id: string) => call.targets[id] ?? {},
-              call.transition
-            );
-          })
-        );
+      for (const [only, ...more] of steps) {
+        if (only) {
+          // oxlint-disable-next-line no-await-in-loop
+          await (more.length === 0
+            ? start(only)
+            : Promise.all([only, ...more].map(start)));
+        }
       }
     };
 
@@ -60,10 +72,16 @@ const SpecIcon = forwardRef<SpecIconHandle, { spec: IconSpec }>(
     ): ReactNode => {
       const children = node.children?.map((child) => draw(child));
       const { motion: animated } = node;
+      const attrs = Object.fromEntries(
+        Object.entries(node.attrs).map(([name, value]) => [
+          name,
+          value.replaceAll(/:id(?<n>\d+):/gu, `${ids}$<n>`),
+        ])
+      );
       if (!animated) {
         const Tag = node.tag;
         return (
-          <Tag key={node.id} {...node.attrs} {...extra}>
+          <Tag key={node.id} {...attrs} {...extra}>
             {children}
           </Tag>
         );
@@ -72,7 +90,7 @@ const SpecIcon = forwardRef<SpecIconHandle, { spec: IconSpec }>(
       return (
         <Tag
           key={node.id}
-          {...node.attrs}
+          {...attrs}
           {...extra}
           animate={
             animated.controls === undefined

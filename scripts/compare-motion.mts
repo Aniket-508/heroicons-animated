@@ -1,8 +1,10 @@
 /**
- * Checks, in Chrome, that the shared player animates every icon exactly as
- * its React component does: both are drawn on one page, started and stopped
- * on the same frame, and every node's geometry and computed presentation is
- * compared frame by frame (to two decimals, ids aside, within one frame).
+ * Checks, in Chrome, that the React package's icons (the shared player)
+ * animate every spec exactly as Motion for React does (the hand-written
+ * components the specs were recorded from): both are drawn on one page,
+ * started and stopped on the same frame, and every node's geometry and
+ * computed presentation is compared frame by frame (to two decimals, ids
+ * aside, within one frame).
  *
  *   pnpm icons:compare [names…]
  *
@@ -49,6 +51,11 @@ const motion = realpathSync(
 );
 const bundle = await build({
   alias: {
+    "@/lib/create-icon": path.join(
+      ROOT,
+      "packages/react/src/lib/create-icon.tsx"
+    ),
+    "@/lib/types": path.join(ROOT, "packages/react/src/lib/types.ts"),
     "@/lib/utils": path.join(ROOT, "packages/react/src/lib/utils.ts"),
     motion,
   },
@@ -76,6 +83,42 @@ let checked = 0;
 const queue = [...names];
 const worker = async () => {
   const page = await browser.newPage();
+  await page.exposeBinding("drawnAlike", async ({ page: tab }) => {
+    const shots = await Promise.all(
+      ["reference", "tested"].map(async (role) => {
+        const png = await tab
+          .locator(`[data-compare="${role}"] > svg`)
+          .screenshot();
+        return png.toString("base64");
+      })
+    );
+    // Chrome decodes the screenshots; the largest channel difference decides.
+    const largest = await tab.evaluate(async (pngs) => {
+      const pixels = await Promise.all(
+        pngs.map(async (png) => {
+          const response = await fetch(`data:image/png;base64,${png}`);
+          const bitmap = await createImageBitmap(await response.blob());
+          const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+          const context = canvas.getContext("2d");
+          context?.drawImage(bitmap, 0, 0);
+          return context?.getImageData(0, 0, bitmap.width, bitmap.height).data;
+        })
+      );
+      const [a, b] = pixels;
+      if (!(a && b)) {
+        return 255;
+      }
+      let max = 0;
+      for (const [index, value] of a.entries()) {
+        max = Math.max(max, Math.abs(value - (b[index] ?? 0)));
+      }
+      return max;
+    }, shots);
+    // Edges antialias a little differently when Motion has set a resting
+    // transform or a whole-path dash (up to ~65 of 255); a shape shown or
+    // hidden, filled or moved differs by far more.
+    return largest <= 128;
+  });
   await page.goto(pathToFileURL(path.join(dir, "index.html")).href);
   for (let name = queue.shift(); name; name = queue.shift()) {
     const spec = readFileSync(

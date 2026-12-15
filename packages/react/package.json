@@ -64,6 +64,7 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
+    "@heroicons-animated/shared": "workspace:*",
     "@types/react": "^19.3.3",
     "@vitejs/plugin-react": "^6.3.1",
     "typescript": "^5.9.3",

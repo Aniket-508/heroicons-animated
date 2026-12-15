@@ -22,7 +22,6 @@ export interface IconData {
   set: CatalogIcon["set"];
   category: CatalogIcon["category"];
   keywords: readonly string[];
-  children: string;
   node: Node[];
   animation: SimpleAnimation;
 }

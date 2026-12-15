@@ -100,8 +100,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # icons/*.json match the React components, lose nothing on a round
-      # trip, and describe what hovering plays.
+      # packages/react/src/icons is generated from icons/*.json and current.
       - name: Check icon specs
         run: pnpm run icons:check
 

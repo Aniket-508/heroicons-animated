@@ -1,137 +1,130 @@
 "use client";
 
-import type { Variants } from "motion/react";
-import { motion, useAnimation } from "motion/react";
-import type { HTMLAttributes } from "react";
-import { forwardRef, useCallback, useImperativeHandle, useRef } from "react";
-import { cn } from "@/lib/utils";
+// Generated from icons/bars-3-bottom-left.json by scripts/gen-react.ts; edit the spec.
+import { createIcon } from "@/lib/create-icon";
+import type { AnimatedIconHandle } from "@/lib/types";
 
-export interface Bars3BottomLeftIconHandle {
-  startAnimation: () => void;
-  stopAnimation: () => void;
-}
+export type Bars3BottomLeftIconHandle = AnimatedIconHandle;
 
-interface Bars3BottomLeftIconProps extends HTMLAttributes<HTMLDivElement> {
-  size?: number;
-}
-
-const CREATE_SLIDE_VARIANTS = (delay: number): Variants => ({
-  normal: {
-    translateX: 0,
-    transition: {
-      duration: 0.3,
-      ease: "easeOut",
+export const Bars3BottomLeftIcon = createIcon("Bars3BottomLeftIcon", {
+  controls: ["c0"],
+  name: "bars-3-bottom-left",
+  size: 28,
+  start: [
+    [
+      {
+        controls: "c0",
+        label: "animate",
+      },
+    ],
+  ],
+  stop: [
+    [
+      {
+        controls: "c0",
+        label: "normal",
+      },
+    ],
+  ],
+  svg: {
+    attrs: {
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "stroke-width": "1.5",
+      viewBox: "0 0 24 24",
+      xmlns: "http://www.w3.org/2000/svg",
     },
-  },
-  animate: {
-    translateX: [0, -3, 0],
-    transition: {
-      duration: 0.4,
-      ease: "easeInOut",
-      delay,
-    },
+    id: "n0",
+    tag: "svg",
+    children: [
+      {
+        attrs: {
+          d: "M3.75 6.75h16.5",
+        },
+        id: "n1",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              translateX: 0,
+              transition: {
+                duration: 0.3,
+                ease: "easeOut",
+              },
+            },
+            animate: {
+              translateX: [0, -3, 0],
+              transition: {
+                duration: 0.4,
+                ease: "easeInOut",
+                delay: 0,
+              },
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M3.75 12h16.5",
+        },
+        id: "n2",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              translateX: 0,
+              transition: {
+                duration: 0.3,
+                ease: "easeOut",
+              },
+            },
+            animate: {
+              translateX: [0, -3, 0],
+              transition: {
+                duration: 0.4,
+                ease: "easeInOut",
+                delay: 0.05,
+              },
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M3.75 17.25H12",
+        },
+        id: "n3",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              translateX: 0,
+              pathLength: 1,
+              transition: {
+                duration: 0.3,
+                ease: "easeOut",
+              },
+            },
+            animate: {
+              translateX: [0, -2, 0],
+              pathLength: [1, 0.5, 1],
+              transition: {
+                duration: 0.5,
+                ease: "easeInOut",
+                delay: 0.15,
+              },
+            },
+          },
+        },
+      },
+    ],
   },
 });
-
-const BOTTOM_BAR_VARIANTS: Variants = {
-  normal: {
-    translateX: 0,
-    pathLength: 1,
-    transition: {
-      duration: 0.3,
-      ease: "easeOut",
-    },
-  },
-  animate: {
-    translateX: [0, -2, 0],
-    pathLength: [1, 0.5, 1],
-    transition: {
-      duration: 0.5,
-      ease: "easeInOut",
-      delay: 0.15,
-    },
-  },
-};
-
-const Bars3BottomLeftIcon = forwardRef<
-  Bars3BottomLeftIconHandle,
-  Bars3BottomLeftIconProps
->(({ onMouseEnter, onMouseLeave, className, size = 28, ...props }, ref) => {
-  const controls = useAnimation();
-  const isControlledRef = useRef(false);
-
-  useImperativeHandle(ref, () => {
-    isControlledRef.current = true;
-
-    return {
-      startAnimation: () => controls.start("animate"),
-      stopAnimation: () => controls.start("normal"),
-    };
-  });
-
-  const handleMouseEnter = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (isControlledRef.current) {
-        onMouseEnter?.(e);
-      } else {
-        controls.start("animate");
-      }
-    },
-    [controls, onMouseEnter]
-  );
-
-  const handleMouseLeave = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (isControlledRef.current) {
-        onMouseLeave?.(e);
-      } else {
-        controls.start("normal");
-      }
-    },
-    [controls, onMouseLeave]
-  );
-
-  return (
-    <div
-      className={cn(className)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      {...props}
-    >
-      <svg
-        fill="none"
-        height={size}
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
-        viewBox="0 0 24 24"
-        width={size}
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <motion.path
-          animate={controls}
-          d="M3.75 6.75h16.5"
-          initial="normal"
-          variants={CREATE_SLIDE_VARIANTS(0)}
-        />
-        <motion.path
-          animate={controls}
-          d="M3.75 12h16.5"
-          initial="normal"
-          variants={CREATE_SLIDE_VARIANTS(0.05)}
-        />
-        <motion.path
-          animate={controls}
-          d="M3.75 17.25H12"
-          initial="normal"
-          variants={BOTTOM_BAR_VARIANTS}
-        />
-      </svg>
-    </div>
-  );
-});
-
-Bars3BottomLeftIcon.displayName = "Bars3BottomLeftIcon";
-
-export { Bars3BottomLeftIcon };
