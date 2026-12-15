@@ -7,7 +7,7 @@ import { motion, useAnimation } from "motion/react";
 import { forwardRef, useImperativeHandle } from "react";
 import type { ReactNode } from "react";
 
-import type { IconSpec, SpecNode, Step } from "./types";
+import type { IconSpec, SpecNode, Step } from "../../packages/shared/src/spec";
 
 interface SpecIconHandle {
   startAnimation: () => Promise<void>;

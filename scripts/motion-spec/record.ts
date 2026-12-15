@@ -6,10 +6,6 @@
  */
 import { setImmediate } from "node:timers/promises";
 
-import type { Element } from "./mock/jsx-runtime";
-import { resetIds } from "./mock/react";
-import { state } from "./mock/state";
-import type { Controls } from "./mock/state";
 import type {
   IconSpec,
   MotionTarget,
@@ -18,7 +14,11 @@ import type {
   SpecNode,
   StartCall,
   Step,
-} from "./types";
+} from "../../packages/shared/src/spec";
+import type { Element } from "./mock/jsx-runtime";
+import { resetIds } from "./mock/react";
+import { state } from "./mock/state";
+import type { Controls } from "./mock/state";
 
 /** A component as the mocked `forwardRef` returns it. */
 export interface Recordable {

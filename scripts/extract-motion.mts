@@ -23,9 +23,9 @@ import path from "node:path";
 import { build } from "esbuild";
 import type { Plugin } from "esbuild";
 
+import type { IconSpec } from "../packages/shared/src/spec";
 import type { Recordable } from "./motion-spec/record";
 import type * as Record from "./motion-spec/record";
-import type { IconSpec } from "./motion-spec/types";
 
 const ROOT = process.cwd();
 const ICONS_SRC = path.join(ROOT, "packages/react/src/icons");

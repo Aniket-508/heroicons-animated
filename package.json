@@ -66,7 +66,8 @@
     "fix": "ultracite fix",
     "prepare": "lefthook install",
     "icons:extract": "node --import tsx scripts/extract-motion.mts",
-    "icons:check": "node --import tsx scripts/extract-motion.mts --check"
+    "icons:check": "node --import tsx scripts/extract-motion.mts --check",
+    "icons:compare": "node --import tsx scripts/compare-motion.mts"
   },
   "devDependencies": {
     "@astrojs/compiler-rs": "^0.6.0",
@@ -76,6 +77,7 @@
     "lefthook": "^2.3.2",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
+    "playwright-core": "^1.66.0",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "ultracite": "8.3.2"
