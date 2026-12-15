@@ -4,6 +4,7 @@ import { ICONS } from "@heroicons-animated/catalog";
 import type { APIRoute } from "astro";
 
 import { SITE } from "@/constants";
+import { reactComponentName } from "@/lib/kebab-to-pascal";
 
 export const prerender = false;
 
@@ -19,12 +20,8 @@ const getIconForV0 = async (name: string) => {
   }
   const iconData = (await response.json()) as RegistryItem;
 
-  const componentName = name
-    .split("-")
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join("");
-
-  const iconName = `${componentName}Icon`;
+  // The registry component's export (`Squares2X2Icon`, not `Squares2x2Icon`).
+  const iconName = reactComponentName(name);
 
   return {
     name,
