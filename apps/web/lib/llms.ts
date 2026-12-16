@@ -52,15 +52,15 @@ One payment, no subscription.`;
 
 // The llms.txt spec reserves headings for the link sections that follow, so
 // the details block is paragraphs, lists, and code only.
-const LLMS_DETAILS = `${SITE.NAME} is an open-source (MIT License) collection of ${ICONS.length} smooth animated icons for React projects, built with Motion and Heroicons.
+const LLMS_DETAILS = `${SITE.NAME} is an open-source (MIT License) collection of ${ICONS.length} smooth animated Heroicons, each with its sound, for ${FRAMEWORKS.length} frameworks and plain SVG.
 
 - Website: ${SITE.URL}
 - Icon library: ${SITE.URL}/icons
 - GitHub: ${LINK.GITHUB}
 - Author: ${SITE.AUTHOR.TWITTER} (${LINK.TWITTER})
-- Package: \`@heroicons-animated/react\` (React 18/19, animated with Motion)
+- Packages: one per framework, \`@heroicons-animated/<framework>\` (react, vue, svelte, solid, angular, preact, astro, hono, core, static and more): ${SITE.URL}/docs/frameworks
 
-Install the package:
+Install the package for your framework, for example React:
 
 ${INSTALL}
 
@@ -80,7 +80,7 @@ Each icon has a dedicated page at ${SITE.URL}/icons/{icon-name}. MIT licensed, f
 
 const homeMarkdown = (): string => `# ${SITE.NAME}
 
-> Beautifully animated Heroicons for React and ${FRAMEWORKS.length - 1} other platforms
+> Beautifully animated Heroicons for ${FRAMEWORKS.length} frameworks and plain SVG
 
 ${SITE.NAME} is an open-source (MIT License) collection of ${ICONS.length} animated icons built with Motion and Heroicons.
 
@@ -177,7 +177,7 @@ npx shadcn@latest add "${SITE.URL}/r/${slug}.json"
 
   return `# ${icon.title} icon
 
-> Animated ${slug.replaceAll("-", " ")} icon${icon.pro ? " in Heroicons' style (Pro)" : " for React, free and MIT licensed"}
+> Animated ${slug.replaceAll("-", " ")} icon${icon.pro ? " in Heroicons' style (Pro)" : ", free and MIT licensed"}
 
 ## Overview
 

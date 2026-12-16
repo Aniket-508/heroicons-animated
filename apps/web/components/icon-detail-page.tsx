@@ -63,7 +63,7 @@ const IconDetailPage = ({ data }: { data: IconDetail }) => {
             "@context": "https://schema.org",
             "@type": "SoftwareSourceCode",
             codeRepository: LINK.GITHUB,
-            description: `Animated ${words} icon component for React`,
+            description: `Animated ${words} icon, free for every major framework`,
             isPartOf: {
               "@type": "SoftwareSourceCode",
               name: SITE.NAME,
@@ -72,7 +72,7 @@ const IconDetailPage = ({ data }: { data: IconDetail }) => {
             keywords: keywords.join(", "),
             license: LINK.LICENSE,
             name: component,
-            programmingLanguage: ["TypeScript", "React"],
+            programmingLanguage: ["TypeScript", "JavaScript"],
           }}
         />
       )}
