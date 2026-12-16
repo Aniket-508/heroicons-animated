@@ -9,9 +9,10 @@ import {
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
+import { CommandMenu } from "@/components/command-menu";
 import { GithubStarsButton } from "@/components/github-button";
 import { Logo } from "@/components/icons";
-import { SiteMenu } from "@/components/site-menu";
+import { AccountMenuItem, Preferences, SiteMenu } from "@/components/site-menu";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Toaster } from "@/components/ui/sonner";
 import { SoundEffects } from "@/components/ui/sound";
@@ -125,53 +126,36 @@ const Header = ({ pathname: initial = "" }: { pathname?: string }) => {
         data-blume-header=""
       >
         <div className="mx-auto flex h-full w-full max-w-[1600px] items-center gap-2 px-4 sm:gap-3 sm:px-6">
-          {/* The site's navigation below `md`, where the tab bar is hidden,
-              and the docs sidebar too below `lg` on docs pages: Blume's
-              drawer, as its own header opens it. */}
-          <Button
-            aria-controls="blume-nav-drawer"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-            className={inDocs ? "lg:hidden" : "md:hidden"}
-            data-blume-nav-toggle=""
-            onClick={toggleDocsNav}
-            size="icon-lg"
-            variant="outline"
-          >
-            {docsNavOpen ? (
-              <XMarkIcon aria-hidden="true" />
-            ) : (
-              <Bars3Icon aria-hidden="true" />
-            )}
-          </Button>
           <a
             aria-label="Heroicons Animated - Home"
-            className="focus-visible:outline-primary flex shrink-0 items-center gap-2 font-sans text-lg focus-visible:outline-1 focus-visible:outline-offset-4"
+            className="focus-visible:outline-primary flex shrink-0 items-center gap-2 font-sans text-base font-medium focus-visible:outline-1 focus-visible:outline-offset-4"
             href="/"
           >
-            <Logo className="text-primary w-8" />
+            {/* The mark alone, until the wordmark joins it at `lg`, matches
+                the header's buttons. */}
+            <Logo className="text-primary w-8 lg:w-[18px]" />
             <span className="hidden lg:inline">heroicons-animated</span>
           </a>
           <nav
             aria-label="Main"
-            className="bg-secondary/60 mx-auto hidden items-center gap-0.5 rounded-xl p-1 md:flex"
+            className="ml-2 hidden items-center gap-0.5 md:flex lg:ml-4"
           >
-            {NAV_LINKS.map(({ href, label, icon: Icon }) => (
+            {NAV_LINKS.map(({ href, label }) => (
               <a
                 aria-current={pathname.startsWith(href) ? "page" : undefined}
                 className={cn(
                   buttonVariants({ variant: "ghost", size: "lg" }),
-                  "text-muted-foreground aria-[current=page]:bg-card aria-[current=page]:text-foreground rounded-lg px-2.5 aria-[current=page]:shadow-[0_1px_2px_rgb(0_0_0/0.06),0_4px_12px_-4px_rgb(0_0_0/0.1)] sm:px-3.5 dark:aria-[current=page]:shadow-none"
+                  "text-muted-foreground aria-[current=page]:text-foreground px-2.5 font-normal"
                 )}
                 href={href}
                 key={href}
               >
-                <Icon aria-hidden="true" />
                 {label}
               </a>
             ))}
           </nav>
-          <div className="ml-auto flex shrink-0 items-center gap-2 md:ml-0">
+          <div className="ml-auto flex shrink-0 items-center gap-2">
+            <CommandMenu />
             <GithubStarsButton />
             <a
               className={cn(
@@ -184,13 +168,47 @@ const Header = ({ pathname: initial = "" }: { pathname?: string }) => {
               <span className="md:hidden">Pro</span>
               <span className="hidden md:inline">Get Pro</span>
             </a>
-            <SiteMenu />
+            <SiteMenu className="hidden md:inline-flex" />
+            {/* The site's navigation below `md`, where the tab bar is
+                hidden, and the docs sidebar too below `lg` on docs pages:
+                Blume's drawer, as its own header opens it. */}
+            <Button
+              aria-controls="blume-nav-drawer"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+              className={inDocs ? "lg:hidden" : "md:hidden"}
+              data-blume-nav-toggle=""
+              onClick={toggleDocsNav}
+              size="icon-lg"
+              variant="outline"
+            >
+              {docsNavOpen ? (
+                <XMarkIcon aria-hidden="true" />
+              ) : (
+                <Bars3Icon aria-hidden="true" />
+              )}
+            </Button>
           </div>
         </div>
       </header>
       {/* The site's links, rendered into Blume's drawer while it is open.
           They come first, as Blume lists its section tabs; outside the docs
-          they are all the drawer holds. */}
+          they are all the drawer holds. Below `md`, where the ⋮ menu is
+          hidden, the account and the preferences sit at the drawer's foot. */}
+      {docsNavOpen &&
+        drawer &&
+        createPortal(
+          // Sticky at the drawer's foot; the negative margins undo the
+          // drawer's padding so the border and fill run edge to edge.
+          <div
+            className="border-border bg-popover sticky bottom-0 -mx-3 -mb-3 flex flex-col gap-1 border-t px-3 pt-4 pb-3 md:hidden"
+            data-site-drawer-foot=""
+          >
+            {AccountMenuItem && <AccountMenuItem variant="button" />}
+            <Preferences className="px-2.5" />
+          </div>,
+          drawer
+        )}
       {docsNavOpen &&
         drawer &&
         createPortal(

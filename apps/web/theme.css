@@ -147,6 +147,23 @@
 }
 
 @theme {
+  /* Below Tailwind's `text-xs`: tag-sized labels (the PRO badge on a tile). */
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: calc(1 / 0.625);
+
+  /* The heading sizes carry their own tracking and leading, tighter as they
+     grow, so headings and big figures set only a size. */
+  --text-xl--letter-spacing: -0.02em;
+  --text-2xl--letter-spacing: -0.025em;
+  --text-3xl--letter-spacing: -0.035em;
+  --text-3xl--line-height: 1.2;
+  --text-4xl--letter-spacing: -0.035em;
+  --text-4xl--line-height: 1.1;
+  --text-5xl--letter-spacing: -0.04em;
+  --text-5xl--line-height: 1.05;
+  --text-6xl--letter-spacing: -0.04em;
+  --text-6xl--line-height: 1.05;
+
   --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
   --animate-marquee-reverse: marquee var(--marquee-duration, 40s) linear
     infinite reverse;
@@ -277,14 +294,18 @@
 
 /* Below `lg` the docs sidebar is a drawer, under the header as in Blume's
    docs, on the popover surface with its shadow, over a faint blurred
-   backdrop. The header's menu button opens and closes it; the site's links
-   in it are the header's (components/header.tsx). */
+   backdrop. It slides in from the right, under the header's menu button,
+   which opens and closes it; the site's links in it are the header's
+   (components/header.tsx). Blume's `translate-x-0!` still opens it. */
 @media (max-width: 63.999rem) {
   #blume-nav-drawer {
+    inset-inline: auto 0;
+    --tw-translate-x: 105%;
     width: 18rem;
     max-width: 80vw;
     padding: 0.75rem;
-    border-inline-end: 1px solid var(--border);
+    border-inline-end: 0;
+    border-inline-start: 1px solid var(--border);
     background: var(--popover);
     color: var(--popover-foreground);
     box-shadow:
@@ -304,8 +325,23 @@
     order: -1;
   }
 
+  /* The account and preferences, pinned to the drawer's foot: pushed down
+     when the drawer is short, sticky when it scrolls. */
+  #blume-nav-drawer > [data-site-drawer-foot] {
+    order: 1;
+    margin-top: auto;
+  }
+
+  /* Room above its border for the docs sidebar's last part; the site's
+     links carry their own. */
+  #blume-nav-drawer
+    > :nth-last-child(1 of :not([data-site-drawer-foot], [data-site-nav])) {
+    margin-bottom: 1rem;
+  }
+
   #blume-nav-drawer > nav[aria-label="Sections"],
-  #blume-nav-drawer:has(> [data-site-nav][data-only]) > :not([data-site-nav]) {
+  #blume-nav-drawer:has(> [data-site-nav][data-only])
+    > :not([data-site-nav], [data-site-drawer-foot]) {
     display: none;
   }
 

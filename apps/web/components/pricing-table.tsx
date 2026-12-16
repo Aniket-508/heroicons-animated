@@ -73,7 +73,7 @@ const PlanPrice = ({ value }: { value: number }) => {
     // final price from the start: "/ month" beside it stays put as the
     // digits count up from $0.
     <span
-      className="inline-block font-mono text-[40px] leading-none tracking-[-0.04em] tabular-nums"
+      className="inline-block font-mono text-4xl tabular-nums"
       ref={ref}
       style={{ minWidth: `${formatPrice(value).length}ch` }}
     >
@@ -374,7 +374,7 @@ const PricingTable = () => {
 const PricingSection = () => (
   <section className="view-container py-24" id="pricing">
     <div className="mb-10 max-w-[600px]">
-      <h2 className="font-sans text-[32px] leading-tight font-semibold tracking-[-0.035em] sm:text-[40px]">
+      <h2 className="font-sans text-3xl font-semibold sm:text-4xl">
         Free forever.{" "}
         <span className="text-neutral-400 dark:text-neutral-500">
           Pro, once.

@@ -525,7 +525,7 @@ const IconInspector = ({
                       className="flex items-center justify-center"
                       name={item.name}
                     />
-                    <span className="text-muted-foreground w-full truncate text-center font-mono text-[10px] font-normal">
+                    <span className="text-muted-foreground text-2xs w-full truncate text-center font-mono font-normal">
                       {item.name}
                     </span>
                   </Button>

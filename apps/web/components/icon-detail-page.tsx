@@ -38,9 +38,7 @@ const Section = ({
   children: ReactNode;
 }) => (
   <section className="mt-16">
-    <h2 className="mb-5 font-sans text-xl font-semibold tracking-[-0.02em]">
-      {title}
-    </h2>
+    <h2 className="mb-5 font-sans text-xl font-semibold">{title}</h2>
     {children}
   </section>
 );
@@ -99,7 +97,7 @@ const IconDetailPage = ({ data }: { data: IconDetail }) => {
 
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-16">
           <div className="flex min-w-0 flex-col items-start">
-            <h1 className="flex items-center gap-3 font-sans text-[36px] leading-tight font-semibold tracking-[-0.035em] sm:text-[44px]">
+            <h1 className="flex items-center gap-3 font-sans text-4xl font-semibold sm:text-5xl">
               {title} icon
               {pro && (
                 <Badge className="bg-primary/10 text-primary h-6 px-2.5">
@@ -107,7 +105,7 @@ const IconDetailPage = ({ data }: { data: IconDetail }) => {
                 </Badge>
               )}
             </h1>
-            <p className="text-muted-foreground mt-4 max-w-[560px] font-sans text-[17px] leading-relaxed">
+            <p className="text-muted-foreground mt-4 max-w-[560px] font-sans text-lg text-balance">
               An animated {words} icon
               {pro
                 ? " drawn in Heroicons' style, in six styles with standard or sharp corners."
@@ -215,7 +213,7 @@ const IconDetailPage = ({ data }: { data: IconDetail }) => {
           <Section title="Install">
             <div className="flex max-w-[720px] flex-col gap-3">
               <CliBlock name={name} />
-              <pre className="bg-muted overflow-x-auto rounded-xl px-4 py-3 font-mono text-[13px]">
+              <pre className="bg-muted overflow-x-auto rounded-xl px-4 py-3 font-mono text-sm">
                 <code>
                   {`import { ${component} } from "@heroicons-animated/react";\n\n<${component} size={24} />`}
                 </code>

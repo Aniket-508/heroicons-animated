@@ -143,7 +143,7 @@ const Sidebar = ({
         label="All icons"
         onClick={() => onCategory(null)}
       />
-      <p className="text-muted-foreground mt-4 mb-1 px-3 font-mono text-[11px] tracking-wider uppercase">
+      <p className="text-muted-foreground mt-4 mb-1 px-3 font-mono text-xs tracking-wider uppercase">
         Core
       </p>
       {CATEGORIES.map((item) => (
@@ -155,7 +155,7 @@ const Sidebar = ({
           onClick={() => onCategory(item.id)}
         />
       ))}
-      <p className="text-primary mt-4 mb-1 flex items-center gap-1.5 px-3 font-mono text-[11px] tracking-wider uppercase">
+      <p className="text-primary mt-4 mb-1 flex items-center gap-1.5 px-3 font-mono text-xs tracking-wider uppercase">
         Extended · Pro
       </p>
       {EXTENDED_PREVIEW.map((label) => (
@@ -223,7 +223,7 @@ const GridCell = ({
         name={icon.name}
         ref={animationRef}
       />
-      <span className="text-muted-foreground group-aria-pressed:text-foreground w-full truncate px-1 text-center font-mono text-[11px]">
+      <span className="text-muted-foreground group-aria-pressed:text-foreground w-full truncate px-1 text-center font-mono text-xs">
         {icon.name}
       </span>
     </Button>

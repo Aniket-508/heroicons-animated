@@ -117,7 +117,7 @@ const MotionFrames = () => (
         />
       ))}
     </div>
-    <div className="text-muted-foreground flex w-[232px] justify-between font-mono text-[10px]">
+    <div className="text-muted-foreground text-2xs flex w-[232px] justify-between font-mono">
       <span>0 s</span>
       <span>0.6 s</span>
     </div>
@@ -140,7 +140,7 @@ const SoundWave = () => (
 );
 
 const CodeChips = () => (
-  <div className="scroll-fade-x no-scrollbar flex w-full flex-col gap-2 overflow-x-auto px-7 py-8 font-mono text-[12px] sm:text-[13px] [&>code]:whitespace-nowrap">
+  <div className="scroll-fade-x no-scrollbar flex w-full flex-col gap-2 overflow-x-auto px-7 py-8 font-mono text-xs sm:text-sm [&>code]:whitespace-nowrap">
     <code className="bg-muted w-fit rounded-lg px-3.5 py-2">
       <span className="text-muted-foreground">$</span> npx shadcn@latest add{" "}
       {SITE.URL.replace("https://", "")}/r/bell.json
@@ -186,9 +186,7 @@ const FormatCloud = () => (
         <FrameworkLogo className="size-3.5" mark={FORMAT_MARK[format.id]} />
         {format.label}
         {TYPESCRIPT[format.id] && (
-          <span className="text-muted-foreground font-mono text-[10px]">
-            +TS
-          </span>
+          <span className="text-muted-foreground text-2xs font-mono">+TS</span>
         )}
       </Badge>
     ))}
@@ -198,7 +196,7 @@ const FormatCloud = () => (
 const Bento = () => (
   <section className="view-container py-24">
     <div className="mb-12 max-w-[560px]">
-      <h2 className="font-sans text-[32px] leading-tight font-semibold tracking-[-0.035em] sm:text-[40px]">
+      <h2 className="font-sans text-3xl font-semibold sm:text-4xl">
         Small icons.{" "}
         <span className="text-neutral-400 dark:text-neutral-500">
           Lots of care.

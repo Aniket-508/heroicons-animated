@@ -56,6 +56,8 @@ const toEntry = ({
     "seo:",
     `  title: ${JSON.stringify(seoTitle)}`,
     `  description: ${JSON.stringify(seoDescription)}`,
+    "search:",
+    "  exclude: true",
   ].join("\n");
 
   return {
@@ -66,6 +68,9 @@ const toEntry = ({
       description,
       mode: "custom",
       seo: { title: seoTitle, description: seoDescription },
+      // The ⌘K menu finds icons by name; thousands of icon pages would
+      // swamp the site search index.
+      search: { exclude: true },
     },
     body: { format: "mdx", text },
     raw: `---\n${frontmatter}\n---\n\n${text}`,

@@ -3,11 +3,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { defineConfig } from "blume";
-import { script, vercel as vercelAnalytics } from "blume/analytics";
+import { script } from "blume/analytics";
 import { vercel } from "blume/deploy";
 import { custom, filesystem } from "blume/sources";
 
-import { LINK, SITE } from "./constants";
+import { LINK, SITE, UMAMI_WEBSITE_ID } from "./constants";
 import { heroiconsIntegration } from "./integration";
 import { categoriesSource, iconsSource } from "./lib/icons-source";
 import {
@@ -97,8 +97,11 @@ export default defineConfig({
       custom(categoriesSource()),
     ],
   },
-  // The site's own icon search (the /icons library) replaces Blume's search.
-  search: false,
+  // Blume's index (Orama, the default) powers the header's ⌘K menu
+  // (components/command-menu.tsx) for docs and site pages; its own search
+  // button lives in the header this site replaces. Icon and category pages
+  // stay out of the index: the menu finds icons by name from the catalog.
+
   // Each tab owns its section: `/docs` lists only the docs pages in its
   // sidebar, and changelog entries, posts and comparisons stay out of it.
   navigation: {
@@ -114,14 +117,14 @@ export default defineConfig({
     description:
       "Every heroicons-animated release, newest first, from the packages to the site and Pro.",
   },
+  // Umami: pageviews and the custom events in lib/analytics.ts; also feeds
+  // the sponsor page's live pageviews (/api/stats).
   analytics: [
     script({
       src: "https://cloud.umami.is/script.js",
       strategy: "defer",
-      attributes: { "data-website-id": "44fee883-c580-4bb0-a818-5df02b4b4005" },
+      attributes: { "data-website-id": UMAMI_WEBSITE_ID },
     }),
-    // Also feeds the sponsor page's live pageviews (/api/stats).
-    vercelAnalytics(),
   ],
   agents: {
     llmsTxt: { details: LLMS_DETAILS },

@@ -59,12 +59,12 @@ const IconTile = ({ icon }: { icon: IconRef }) => {
       onMouseLeave={() => setHovered(false)}
     >
       {icon.pro && (
-        <Badge className="bg-primary/10 text-primary absolute top-1.5 right-1.5 h-4 px-1.5 font-mono text-[9px] tracking-wider uppercase">
+        <Badge className="bg-primary/10 text-primary text-2xs absolute top-1.5 right-1.5 h-4 px-1.5 font-mono tracking-wider uppercase">
           pro
         </Badge>
       )}
       <IconGlyph className="size-7" icon={icon} playing={hovered} />
-      <span className="text-muted-foreground w-full truncate text-center font-mono text-[11px]">
+      <span className="text-muted-foreground w-full truncate text-center font-mono text-xs">
         {icon.name}
       </span>
     </a>

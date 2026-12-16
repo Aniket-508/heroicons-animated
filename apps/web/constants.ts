@@ -148,11 +148,9 @@ const SPONSOR = {
   ],
 } as const;
 
-// Vercel Web Analytics, read by /api/stats for the sponsor page.
-const VERCEL_PROJECT = {
-  ID: "prj_ebfPadE2OjgJbLaUKFXeDy5hfIid",
-  TEAM_ID: "team_1Eu3uQveMlBXY6vdEvP3yBvY",
-} as const;
+// The site in Umami Cloud: its tracking script (blume.config.ts) and the
+// sponsor page's pageviews (/api/stats).
+const UMAMI_WEBSITE_ID = "44fee883-c580-4bb0-a818-5df02b4b4005";
 
 // What Pro holds, for the landing and pricing copy. The art itself is never
 // in this repo; these are its counts.
@@ -196,5 +194,5 @@ export {
   REGULAR_PRICING,
   SITE,
   SPONSOR,
-  VERCEL_PROJECT,
+  UMAMI_WEBSITE_ID,
 };

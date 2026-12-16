@@ -151,7 +151,7 @@ const FreeCornerPair = () => (
             shape
           )}
         />
-        <span className="text-muted-foreground font-mono text-[11px] capitalize">
+        <span className="text-muted-foreground font-mono text-xs capitalize">
           {label}
         </span>
       </div>

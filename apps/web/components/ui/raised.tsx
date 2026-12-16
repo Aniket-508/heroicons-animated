@@ -45,7 +45,7 @@ function Raised({
       {caption && (
         <div
           className={cn(
-            "text-muted-foreground flex items-center justify-between gap-4 px-4 pt-2.5 pb-1.5 font-mono text-[11px]",
+            "text-muted-foreground flex items-center justify-between gap-4 px-4 pt-2.5 pb-1.5 font-mono text-xs",
             captionClassName
           )}
           data-slot="raised-caption"
