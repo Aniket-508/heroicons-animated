@@ -1,0 +1,153 @@
+---
+title: MCP server
+description: Give Claude Code, Cursor or VS Code tools to search heroicons-animated and add icons, locally through the CLI or from the hosted server.
+---
+
+The MCP server lets a coding agent search the 2,740 icons, read any icon in any format and style, and (locally) write icons into your project. There are two ways to run it:
+
+| | Local | Hosted |
+| --- | --- | --- |
+| Runs | `npx heroicons-animated mcp` on your machine, over standard input and output | `https://www.heroicons-animated.com/mcp`, over HTTP |
+| Key | The [CLI login](/docs/pro/cli#login), or `HEROICONS_ANIMATED_KEY` | An `Authorization: Bearer` header |
+| Writes files | Yes, with `add_icons` | No: the agent writes the code it gets |
+| Needs Node.js | Yes | No |
+
+Pick the local server when the agent works in your project; it can add icons the same way `npx heroicons-animated add` does. Pick the hosted one for agents without Node.js or a project on disk.
+
+Both serve free icons without a key. Pro icons need one: without it, the tool answers with an error saying so.
+
+## Local server
+
+Log in once so the server finds your key:
+
+```bash
+npx heroicons-animated login
+```
+
+Then add the server to your editor.
+
+<Tabs syncKey="mcp-client">
+  <Tab title="Claude Code">
+
+```bash
+claude mcp add heroicons-animated -- npx -y heroicons-animated mcp
+```
+
+  </Tab>
+  <Tab title="Cursor">
+
+```json .cursor/mcp.json
+{
+  "mcpServers": {
+    "heroicons-animated": {
+      "command": "npx",
+      "args": ["-y", "heroicons-animated", "mcp"]
+    }
+  }
+}
+```
+
+  </Tab>
+  <Tab title="VS Code">
+
+```json .vscode/mcp.json
+{
+  "servers": {
+    "heroicons-animated": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "heroicons-animated", "mcp"]
+    }
+  }
+}
+```
+
+  </Tab>
+</Tabs>
+
+The server runs in the project the editor opened, so `add_icons` writes there, with the project's `heroicons-animated.json` defaults. To use a key other than the saved login, set `HEROICONS_ANIMATED_KEY` in the server's environment (`env` in the JSON configs, `--env` with `claude mcp add`).
+
+## Hosted server
+
+The hosted server needs your key in a header. Keep it out of files you commit.
+
+<Tabs syncKey="mcp-client">
+  <Tab title="Claude Code">
+
+```bash
+claude mcp add --transport http heroicons-animated https://www.heroicons-animated.com/mcp \
+  --header "Authorization: Bearer $HEROICONS_ANIMATED_KEY"
+```
+
+Your shell fills in the key when you run the command, and Claude Code saves it in its own configuration.
+
+  </Tab>
+  <Tab title="Cursor">
+
+```json .cursor/mcp.json
+{
+  "mcpServers": {
+    "heroicons-animated": {
+      "url": "https://www.heroicons-animated.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:HEROICONS_ANIMATED_KEY}"
+      }
+    }
+  }
+}
+```
+
+Cursor reads `HEROICONS_ANIMATED_KEY` from the environment it was started in.
+
+  </Tab>
+  <Tab title="VS Code">
+
+```json .vscode/mcp.json
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "heroicons-animated-key",
+      "description": "heroicons-animated licence key",
+      "password": true
+    }
+  ],
+  "servers": {
+    "heroicons-animated": {
+      "type": "http",
+      "url": "https://www.heroicons-animated.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:heroicons-animated-key}"
+      }
+    }
+  }
+}
+```
+
+VS Code asks for the key the first time the server starts and stores it securely.
+
+  </Tab>
+</Tabs>
+
+## Tools
+
+| Tool | Arguments | What it does |
+| --- | --- | --- |
+| `search_icons` | `query`, `category?`, `limit?` | Searches icons by name and keyword, best matches first. |
+| `list_categories` | | Lists the categories with their ids and icon counts. |
+| `get_icon` | `name`, `format?`, `style?`, `variant?`, `animation?`, `sound?` | Returns an icon's code in a format, with its file name and the packages it needs. |
+| `get_icon_svg` | `name`, `style?`, `variant?` | Returns an icon's plain SVG. |
+| `add_icons` | The options of [`add`](/docs/pro/cli#add) | Writes icons into the project. Local server only. |
+
+The defaults match the CLI: format `svg`, style `outline`, variant `standard`, animation `css`, no sound. Formats, styles and variants take the same values as the [CLI flags](/docs/pro/cli#add).
+
+## A prompt to start with
+
+<Prompt description="Add **heroicons-animated** icons with the MCP server." actions={["copy"]}>
+Use the heroicons-animated MCP server to add icons to this project.
+
+1. Find each icon with `search_icons`; use the exact `name` it returns.
+2. Match the project's framework and the style of the icons it already uses. Ask before choosing a style other than outline.
+3. Add the icons with `add_icons` when it is available; otherwise get the code with `get_icon` and write the files yourself, installing any packages it lists.
+4. Mark decorative icons with aria-hidden="true", and give icon-only buttons an aria-label.
+</Prompt>

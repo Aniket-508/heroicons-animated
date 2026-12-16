@@ -1,0 +1,54 @@
+{
+  "name": "heroicons-animated",
+  "version": "0.1.0",
+  "description": "Add animated Heroicons, free and Pro, to any project from the terminal, and serve them to AI agents over MCP.",
+  "keywords": [
+    "animated",
+    "cli",
+    "heroicons",
+    "icons",
+    "mcp",
+    "motion",
+    "react",
+    "shadcn",
+    "svelte",
+    "svg",
+    "vue"
+  ],
+  "homepage": "https://www.heroicons-animated.com/docs/pro/cli",
+  "bugs": {
+    "url": "https://github.com/heroicons-animated/heroicons-animated/issues"
+  },
+  "license": "MIT",
+  "author": "Aniket-508",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/heroicons-animated/heroicons-animated.git",
+    "directory": "packages/cli"
+  },
+  "bin": {
+    "heroicons-animated": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "type-check": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "prepack": "cp ../../LICENSE . 2>/dev/null || true",
+    "postpack": "rm -f LICENSE 2>/dev/null || true"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18.3"
+  }
+}

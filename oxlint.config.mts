@@ -30,6 +30,28 @@ export default defineConfig({
   },
   overrides: [
     {
+      // React Bits' Lanyard, vendored close to upstream so updates diff
+      // cleanly: its physics loops and colour parsing are written in its own
+      // style (++, bit shifts, `!` on refs set before use). Its image loads
+      // never reject, and it mirrors props into a ref during render on purpose.
+      files: ["apps/web/components/ui/lanyard.tsx"],
+      rules: {
+        complexity: "off",
+        "no-bitwise": "off",
+        "no-plusplus": "off",
+        "no-shadow": "off",
+        "require-unicode-regexp": "off",
+        "promise/always-return": "off",
+        "promise/catch-or-return": "off",
+        "react/refs": "off",
+        "typescript/method-signature-style": "off",
+        "typescript/no-non-null-assertion": "off",
+        "unicorn/consistent-function-scoping": "off",
+        "unicorn/prefer-add-event-listener": "off",
+        "unicorn/prefer-dom-node-remove": "off",
+      },
+    },
+    {
       // Blume names each island's MDX tag after its file: PascalCase.
       files: ["apps/web/islands/**"],
       rules: { "unicorn/filename-case": "off" },

@@ -18,6 +18,24 @@ const ROUTES = [
   { pattern: "/api/pro/badge", entrypoint: "./pro/endpoints/badge.ts" },
   { pattern: "/api/pro/bundle", entrypoint: "./pro/endpoints/bundle.ts" },
   { pattern: "/api/pro/webhook", entrypoint: "./pro/endpoints/webhook.ts" },
+  { pattern: "/api/pro/key", entrypoint: "./pro/endpoints/key.ts" },
+  { pattern: "/api/pro/archive", entrypoint: "./pro/endpoints/archive.ts" },
+  // The machine API for the CLI and agents, the Pro shadcn registry, the
+  // hosted MCP server and the npm registry of the `-pro` packages. Nothing in
+  // public/ sits under /r/pro/, so the registry route can't shadow a file.
+  { pattern: "/api/v1/icons", entrypoint: "./pro/endpoints/icons.ts" },
+  { pattern: "/api/v1/icons/[name]", entrypoint: "./pro/endpoints/icon.ts" },
+  {
+    pattern: "/api/v1/categories",
+    entrypoint: "./pro/endpoints/categories.ts",
+  },
+  { pattern: "/api/v1/whoami", entrypoint: "./pro/endpoints/whoami.ts" },
+  {
+    pattern: "/r/pro/[item].json",
+    entrypoint: "./pro/endpoints/registry-item.ts",
+  },
+  { pattern: "/mcp", entrypoint: "./pro/endpoints/mcp.ts" },
+  { pattern: "/api/npm/[...path]", entrypoint: "./pro/endpoints/npm.ts" },
 ].filter((route) =>
   existsSync(fileURLToPath(new URL(route.entrypoint, import.meta.url)))
 );
