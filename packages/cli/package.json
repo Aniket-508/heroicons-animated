@@ -27,7 +27,7 @@
     "directory": "packages/cli"
   },
   "bin": {
-    "heroicons-animated": "./dist/cli.js"
+    "heroicons-animated": "dist/cli.js"
   },
   "files": [
     "dist",
