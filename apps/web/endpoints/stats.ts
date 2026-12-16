@@ -1,10 +1,13 @@
 // Live numbers for the sponsor page: pageviews from Umami (last 30 days and
 // all time), GitHub stars, and npm downloads of the published packages in the
-// last month. Cached at the edge for an hour. Pageviews need UMAMI_API_KEY,
-// an Umami Cloud API key (Settings → API keys).
+// last month. Cached at the edge for an hour.
+//
+// Pageviews come through the site's public Umami share link, the way its share
+// page reads them, so they need no API key (Umami's API is paid). That route is
+// Umami's own and undocumented: if it changes, the pageviews report null.
 import type { APIRoute } from "astro";
 
-import { LINK, UMAMI_WEBSITE_ID } from "@/constants";
+import { LINK, UMAMI_SHARE_ID } from "@/constants";
 
 export const prerender = false;
 
@@ -17,15 +20,34 @@ const PACKAGES = ["react", "vue", "svelte"].map(
 
 const REPO = new URL(LINK.GITHUB).pathname.slice(1);
 
+const UMAMI_API = "https://cloud.umami.is/analytics/us/api";
+
+/** The share link's website and the short-lived token that reads it. */
+const share = async () => {
+  const response = await fetch(`${UMAMI_API}/share/${UMAMI_SHARE_ID}`);
+  if (!response.ok) {
+    throw new Error(`Umami share: ${response.status}`);
+  }
+  return (await response.json()) as { token: string; websiteId: string };
+};
+
 /** Pageviews from `since` until now; from the epoch, all of them. */
-const pageviews = async (key: string, since = 0) => {
+const pageviews = async (
+  { token, websiteId }: Awaited<ReturnType<typeof share>>,
+  since = 0
+) => {
   const params = new URLSearchParams({
     endAt: String(Date.now()),
     startAt: String(since),
   });
   const response = await fetch(
-    `https://api.umami.is/v1/websites/${UMAMI_WEBSITE_ID}/stats?${params.toString()}`,
-    { headers: { "x-umami-api-key": key } }
+    `${UMAMI_API}/websites/${websiteId}/stats?${params.toString()}`,
+    {
+      headers: {
+        "x-umami-share-context": "1",
+        "x-umami-share-token": token,
+      },
+    }
   );
   if (!response.ok) {
     throw new Error(`Umami: ${response.status}`);
@@ -88,11 +110,11 @@ const settle = async (promise: Promise<number>) => {
 };
 
 export const GET: APIRoute = async () => {
-  const token = process.env.UMAMI_API_KEY;
+  const umami = share();
   const [pageviewsLastMonth, pageviewsTotal, starCount, downloadCount] =
     await Promise.all([
-      token ? settle(pageviews(token, Date.now() - 30 * DAY_MS)) : null,
-      token ? settle(pageviews(token)) : null,
+      settle(umami.then((site) => pageviews(site, Date.now() - 30 * DAY_MS))),
+      settle(umami.then((site) => pageviews(site))),
       settle(stars()),
       settle(downloads()),
     ]);

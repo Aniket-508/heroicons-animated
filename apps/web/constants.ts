@@ -148,9 +148,12 @@ const SPONSOR = {
   ],
 } as const;
 
-// The site in Umami Cloud: its tracking script (blume.config.ts) and the
-// sponsor page's pageviews (/api/stats).
+// The site in Umami Cloud: its tracking script (blume.config.ts), and its
+// public share link, which the sponsor page links to and reads pageviews
+// through (/api/stats).
 const UMAMI_WEBSITE_ID = "44fee883-c580-4bb0-a818-5df02b4b4005";
+const UMAMI_SHARE_ID = "4vyJRb5JUjXBTa18";
+const UMAMI_SHARE_URL = `https://cloud.umami.is/share/${UMAMI_SHARE_ID}`;
 
 // What Pro holds, for the landing and pricing copy. The art itself is never
 // in this repo; these are its counts.
@@ -194,5 +197,7 @@ export {
   REGULAR_PRICING,
   SITE,
   SPONSOR,
+  UMAMI_SHARE_ID,
+  UMAMI_SHARE_URL,
   UMAMI_WEBSITE_ID,
 };

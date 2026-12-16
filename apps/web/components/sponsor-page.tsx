@@ -27,7 +27,14 @@ import { buttonVariants } from "@/components/ui/button";
 import { NumberFlow } from "@/components/ui/number-flow";
 import { Raised } from "@/components/ui/raised";
 import { Skeleton } from "@/components/ui/skeleton";
-import { checkoutUrl, LINK, PRO, SITE, SPONSOR } from "@/constants";
+import {
+  checkoutUrl,
+  LINK,
+  PRO,
+  SITE,
+  SPONSOR,
+  UMAMI_SHARE_URL,
+} from "@/constants";
 import type { Stats } from "@/endpoints/stats";
 import { cn } from "@/lib/utils";
 
@@ -204,7 +211,18 @@ const SponsorPage = () => {
 
         <Raised
           caption={
-            <span>live from Umami, GitHub and npm · updated hourly</span>
+            <span>
+              live from{" "}
+              <a
+                className="hover:text-foreground underline underline-offset-2"
+                href={UMAMI_SHARE_URL}
+                rel="noreferrer"
+                target="_blank"
+              >
+                Umami
+              </a>
+              , GitHub and npm · updated hourly
+            </span>
           }
           captionClassName="justify-center"
           className="mx-auto max-w-[960px]"
