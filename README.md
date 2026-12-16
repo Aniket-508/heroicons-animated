@@ -46,7 +46,7 @@ Every web package offers **two animation engines**, selectable per icon:
 | `@heroicons-animated/preact` | CSS keyframes (default) | [`motion`](https://motion.dev) |
 | `@heroicons-animated/vue` | shared CSS¹ | [`motion-v`](https://motion.dev) |
 | `@heroicons-animated/svelte` | CSS keyframes (default) | [`motion`](https://motion.dev) |
-| `@heroicons-animated/solid` | shared CSS¹ | [`solid-motionone`](https://motion.dev) |
+| `@heroicons-animated/solid` | shared CSS¹ | [`motion`](https://motion.dev) |
 | `@heroicons-animated/angular` | CSS keyframes (default) | [`@angular/animations`](https://angular.dev/guide/animations) |
 | `@heroicons-animated/hono` | CSS keyframes | [`motion`](https://motion.dev) (client) |
 | `@heroicons-animated/core` | CSS keyframes | [`motion`](https://motion.dev) (DOM `animate()`) |
@@ -113,7 +113,7 @@ pnpm add @heroicons-animated/svelte
 ### Solid
 
 ```bash
-pnpm add @heroicons-animated/solid solid-motionone
+pnpm add @heroicons-animated/solid @solidjs/web motion
 ```
 
 ```tsx

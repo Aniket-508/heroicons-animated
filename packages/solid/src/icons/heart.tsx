@@ -1,7 +1,7 @@
-import type { JSX } from "solid-js";
-import { createSignal, mergeProps, splitProps } from "solid-js";
-import { Motion } from "solid-motionone";
-import { resolveTransition, resolveValues } from "@/lib/motion-compat";
+import type { JSX } from "@solidjs/web";
+import { createSignal, merge, omit } from "solid-js";
+import { Motion } from "@/lib/motion";
+import { resolveTransition, resolveValues } from "@/lib/variants";
 import { cn } from "@/lib/utils";
 
 export interface HeartIconHandle {
@@ -20,14 +20,15 @@ const SVG_VARIANTS = {
   animate: { scale: [1, 1.08, 1] },
 };
 const HeartIcon = (rawProps: HeartIconProps) => {
-  const props = mergeProps({ size: 28 }, rawProps);
-  const [local, others] = splitProps(props, [
+  const props = merge({ size: 28 }, rawProps);
+  const local = props;
+  const others = omit(props,
     "onMouseEnter",
     "onMouseLeave",
     "class",
     "size",
     "ref",
-  ]);
+  );
   const [variant, setVariant] = createSignal("normal");
   let isControlled = false;
 

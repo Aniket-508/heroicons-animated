@@ -1,21 +1,21 @@
 ---
 title: Solid
-description: Animated Heroicons as SolidJS components, animated with solid-motionone, with a ref handle to play them from code.
+description: Animated Heroicons as Solid 2 components, animated with Motion, with a ref handle to play them from code.
 ---
 
 :::warning[Not published yet]
 `@heroicons-animated/solid` is in the [repository](https://github.com/Aniket-508/heroicons-animated/tree/main/packages/solid) but not on npm yet. This page describes the API in the source. Until it's released, use the [static SVGs](/docs/frameworks/static-svg) or copy icons from the [icon library](/icons).
 :::
 
-`@heroicons-animated/solid` ships all 316 icons as SolidJS components, animated with [`solid-motionone`](https://github.com/solidjs-community/solid-motionone). Icons animate on hover and hand you a `startAnimation`/`stopAnimation` handle through `ref`.
+`@heroicons-animated/solid` ships all 316 icons as Solid 2 components, animated with [Motion](https://motion.dev)'s `animate`, so springs, keyframes and line drawing play exactly as in the React package. Icons animate on hover and hand you a `startAnimation`/`stopAnimation` handle through `ref`.
 
 ## Install
 
 ```package-install
-npm i @heroicons-animated/solid solid-motionone
+npm i @heroicons-animated/solid @solidjs/web motion
 ```
 
-Requires `solid-js` 1.8 or later and `solid-motionone` 1.
+Requires `solid-js` and `@solidjs/web` 2, and `motion` 12 or later. For Solid 1, stay on `@heroicons-animated/solid` 1.x, which uses `solid-motionone`.
 
 ## Usage
 
