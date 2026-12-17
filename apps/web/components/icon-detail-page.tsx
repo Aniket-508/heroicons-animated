@@ -1,11 +1,10 @@
-import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import type { ReactNode } from "react";
 import { useState } from "react";
 
 import { CliBlock } from "@/components/cli-block";
+import { HoverIcon, useHoverPlay } from "@/components/hover-icon";
 import { IconGlyph, IconTileGrid } from "@/components/icon-glyph";
 import { JsonLd } from "@/components/json-ld";
-import { ProPrice } from "@/components/pro-price";
 import { SiteFooter } from "@/components/site-footer";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -18,7 +17,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { buttonVariants } from "@/components/ui/button";
 import { Raised } from "@/components/ui/raised";
-import { FRAMEWORKS, LINK, SITE } from "@/constants";
+import { FRAMEWORKS, LINK, PRICING, SITE } from "@/constants";
 import { reactComponentName } from "@/lib/kebab-to-pascal";
 import type { IconDetail } from "@/lib/site-icons";
 import { cn } from "@/lib/utils";
@@ -54,6 +53,9 @@ const IconDetailPage = ({ data }: { data: IconDetail }) => {
   const words = name.replaceAll("-", " ");
   const component = reactComponentName(name);
   const aliases = keywords.filter((keyword) => keyword !== words);
+  const getPro = useHoverPlay();
+  const openLibrary = useHoverPlay();
+  const seeAll = useHoverPlay();
 
   return (
     <div className="not-prose" data-site-page>
@@ -78,9 +80,13 @@ const IconDetailPage = ({ data }: { data: IconDetail }) => {
       )}
       <section className="view-container pt-10 pb-16 sm:pt-14">
         <Breadcrumb className="mb-8">
-          <BreadcrumbList className="font-mono text-xs">
+          <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="/categories">All categories</BreadcrumbLink>
+              <BreadcrumbLink href="/icons">Icons</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/categories">Categories</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
@@ -100,7 +106,7 @@ const IconDetailPage = ({ data }: { data: IconDetail }) => {
             <h1 className="flex items-center gap-3 font-sans text-4xl font-semibold sm:text-5xl">
               {title} icon
               {pro && (
-                <Badge className="bg-primary/10 text-primary h-6 px-2.5">
+                <Badge className="h-6 px-2.5" variant="pro">
                   Pro
                 </Badge>
               )}
@@ -162,29 +168,38 @@ const IconDetailPage = ({ data }: { data: IconDetail }) => {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                className={cn(buttonVariants({ size: "lg" }), "h-11 px-5")}
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "gap-2 pr-1.5 pl-4"
+                )}
+                href="/pricing"
+                {...getPro.bind}
+              >
+                <HoverIcon
+                  className="size-4"
+                  name="sparkles"
+                  playing={getPro.playing}
+                />
+                Get Pro
+                <Badge className="bg-primary-foreground/20 text-primary-foreground h-6 rounded-md px-2 font-mono tabular-nums">
+                  ${PRICING.PRO}
+                </Badge>
+              </a>
+              <a
+                className={cn(
+                  buttonVariants({ size: "lg", variant: "outline" }),
+                  "px-4"
+                )}
                 href={`/icons?icon=${name}`}
+                {...openLibrary.bind}
               >
                 Open in the library
-                <ArrowRightIcon aria-hidden="true" />
+                <HoverIcon
+                  className="size-4"
+                  name="arrow-right"
+                  playing={openLibrary.playing}
+                />
               </a>
-              {pro && (
-                <a
-                  className={cn(
-                    buttonVariants({ size: "lg", variant: "outline" }),
-                    "h-11 gap-2.5 pr-1.5 pl-5"
-                  )}
-                  href="/pricing"
-                >
-                  Get Pro
-                  <Badge
-                    className="h-8 gap-1.5 px-3 font-mono text-sm tabular-nums"
-                    variant="secondary"
-                  >
-                    <ProPrice />
-                  </Badge>
-                </a>
-              )}
             </div>
           </div>
 
@@ -234,12 +249,17 @@ const IconDetailPage = ({ data }: { data: IconDetail }) => {
             <a
               className={cn(
                 buttonVariants({ variant: "outline", size: "lg" }),
-                "mt-5 h-11 px-5"
+                "mt-5 px-4"
               )}
               href={`/categories/${category.id}`}
+              {...seeAll.bind}
             >
               See all {category.count} {category.label.toLowerCase()} icons
-              <ArrowRightIcon aria-hidden="true" />
+              <HoverIcon
+                className="size-4"
+                name="arrow-right"
+                playing={seeAll.playing}
+              />
             </a>
           </Section>
         )}

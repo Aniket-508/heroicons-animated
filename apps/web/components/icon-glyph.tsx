@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 import { useState } from "react";
 
-import { HoverIcon } from "@/components/home/hover-icon";
+import { HoverIcon } from "@/components/hover-icon";
 import { Badge } from "@/components/ui/badge";
 import type { IconRef } from "@/lib/site-icons";
 import { cn } from "@/lib/utils";
@@ -59,7 +59,10 @@ const IconTile = ({ icon }: { icon: IconRef }) => {
       onMouseLeave={() => setHovered(false)}
     >
       {icon.pro && (
-        <Badge className="bg-primary/10 text-primary text-2xs absolute top-1.5 right-1.5 h-4 px-1.5 font-mono tracking-wider uppercase">
+        <Badge
+          className="text-2xs absolute top-1.5 right-1.5 h-4 px-1.5 font-mono tracking-wider uppercase"
+          variant="pro"
+        >
           pro
         </Badge>
       )}

@@ -1,6 +1,7 @@
 import { parseArgs } from "node:util";
 
 import { ANIMATIONS, FORMATS, STYLES } from "./project.js";
+import { DEFAULT_SKILL_AGENT, SKILL_AGENTS } from "./skill.js";
 
 type OptionSpec = {
   type: "string" | "boolean";
@@ -137,6 +138,32 @@ export const COMMANDS = {
     summary: "Search icons by name and keyword",
     usage: "search <words...>",
   },
+  skill: {
+    details: `Fetches heroicons-animated-icon-design, the agent skill for drawing custom icons that match heroicons-animated, with motion and sound, and writes it into the project's skills directory for your agent. Run it again to update: the earlier copy is replaced. Needs Pro: uses the key from \`login\` or HEROICONS_ANIMATED_KEY.`,
+    options: {
+      agent: {
+        description: `Which agent's skills directory to use (default ${DEFAULT_SKILL_AGENT}): ${Object.entries(
+          SKILL_AGENTS
+        )
+          .map(([agent, dir]) => `${agent} (${dir})`)
+          .join(", ")}.`,
+        short: "a",
+        type: "string",
+        value: "name",
+      },
+      dir: {
+        description:
+          "The skills directory to write into instead, relative to the project; the skill gets its own folder in it.",
+        short: "d",
+        type: "string",
+        value: "path",
+      },
+      json: JSON_OPTION,
+    },
+    positionals: { max: 0, min: 0 },
+    summary: "Install or update the icon-design agent skill (Pro)",
+    usage: "skill",
+  },
   whoami: {
     options: { json: JSON_OPTION },
     positionals: { max: 0, min: 0 },
@@ -268,6 +295,7 @@ export const helpText = (command?: CommandName) => {
     "categories",
     "init",
     "add",
+    "skill",
     "mcp",
   ];
   const width = Math.max(...names.map((name) => COMMANDS[name].usage.length));

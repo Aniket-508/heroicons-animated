@@ -144,6 +144,7 @@ const ContactPage = () => {
               </a>
             </span>
           }
+          captionClassName="justify-center text-center"
           className="mx-auto max-w-[560px]"
           panelClassName="p-7"
         >
@@ -299,7 +300,7 @@ const ContactPage = () => {
                   </Field>
                 )}
               />
-              <Button className="h-11 w-full" size="lg" type="submit">
+              <Button className="w-full" size="lg" type="submit">
                 <EnvelopeIcon aria-hidden="true" />
                 Send message
               </Button>

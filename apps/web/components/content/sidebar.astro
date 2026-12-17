@@ -1,0 +1,120 @@
+---
+// The sidebar (`layout.Sidebar` in components.ts). The docs keep Blume's
+// navigation tree. The changelog lists every release by date; a blog post or
+// comparison gets a way back to its index and three entries to read next.
+import Icon from "blume/components/Icon.astro";
+import NavTree from "blume/components/layout/NavTree.astro";
+
+import { BackLink } from "./back-link";
+import {
+  contentKind,
+  formatDate,
+  formatShortDate,
+  loadEntries,
+  relatedEntries,
+} from "./entries";
+import type { ContentEntry } from "./entries";
+
+const { currentRoute } = Astro.props;
+const kind = contentKind(currentRoute);
+const entries = kind ? await loadEntries(kind) : [];
+
+const releasesByYear = new Map<string, ContentEntry[]>();
+if (kind === "changelog") {
+  for (const entry of entries) {
+    const year = entry.date?.slice(0, 4) ?? "Undated";
+    releasesByYear.set(year, [...(releasesByYear.get(year) ?? []), entry]);
+  }
+}
+
+const BACK = {
+  blog: { href: "/blog", label: "Back to blog", more: "More from the blog" },
+  compare: {
+    href: "/compare",
+    label: "Back to compare",
+    more: "More comparisons",
+  },
+};
+const back = kind === "blog" || kind === "compare" ? BACK[kind] : null;
+const related = back && kind ? relatedEntries(entries, currentRoute, kind) : [];
+const current = (href: string) => (href === currentRoute ? "page" : undefined);
+---
+
+{kind === null && <NavTree {...Astro.props} />}
+{kind === "changelog" && (
+  <div class="flex flex-col gap-6">
+    <ul class="m-0 list-none space-y-px p-0">
+      <li>
+        <a
+          aria-current={current("/changelog")}
+          class="blume-nav-link"
+          href="/changelog"
+        >
+          <span class="flex items-center gap-2">
+            <Icon
+              class="text-muted-foreground shrink-0"
+              name="history"
+              size={14}
+            />
+            <span class="flex-1 truncate">All releases</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+    {[...releasesByYear].map(([year, releases]) => (
+      <div>
+        <p class="blume-nav-heading">{year}</p>
+        <ul class="m-0 list-none space-y-px p-0">
+          {releases.map((release) => (
+            <li>
+              <a
+                aria-current={current(release.href)}
+                class="blume-nav-link"
+                href={release.href}
+              >
+                <span class="block text-pretty">{release.title}</span>
+                {release.date && (
+                  <span class="text-muted-foreground block text-xs">
+                    <time datetime={release.date}>
+                      {formatShortDate(release.date)}
+                    </time>
+                    {release.category && ` · ${release.category}`}
+                  </span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+)}
+{back && (
+  <div class="flex flex-col gap-6">
+    <BackLink client:idle href={back.href} label={back.label} />
+    {related.length > 0 && (
+      <div>
+        <p class="blume-nav-heading">{back.more}</p>
+        <ul class="m-0 list-none space-y-px p-0">
+          {related.map((entry) => (
+            <li>
+              <a class="blume-nav-link" href={entry.href}>
+                <span class="block text-pretty">
+                  {kind === "compare" ? `vs ${entry.label}` : entry.title}
+                </span>
+                {kind === "blog" && entry.date && (
+                  <time
+                    class="text-muted-foreground block text-xs"
+                    datetime={entry.date}
+                  >
+                    {formatDate(entry.date)}
+                  </time>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </div>
+)}

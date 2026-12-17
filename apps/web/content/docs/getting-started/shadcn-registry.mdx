@@ -1,9 +1,11 @@
 ---
 title: shadcn registry
-description: Copy single animated icons into a React project as source files with the shadcn CLI.
+description: Copy single animated icons into a React project as source files with the shadcn CLI, free icons from the public registry and every Pro icon, style and corner from the Pro registry.
 ---
 
 Every icon is published as an item in a [shadcn registry](https://ui.shadcn.com/docs/registry). The shadcn CLI copies the icon's React component into your project and installs `motion` for you. You own the file afterwards and can change the animation however you like.
+
+There are two registries: the public `@heroicons-animated` registry with the 316 free icons, and the [Pro registry](#pro-icons), `@heroicons-animated-pro`, with all 2,740 icons in every style and corner, unlocked with your licence key.
 
 ## Add an icon
 
@@ -80,6 +82,98 @@ The full list of items is at `https://www.heroicons-animated.com/r/registry.json
 
 Each icon in the [icon library](/icons) has an **Open in v0** button that starts a [v0](https://v0.dev) project with that icon's component already added.
 
+## Pro icons
+
+The Pro registry serves every icon in every style and corner as a shadcn item. The shadcn CLI copies the icon's React component into your project, the same way the free registry does, and sends your [licence key](/docs/pro/licence-keys) so Pro items unlock.
+
+### Set up the Pro registry
+
+Add `@heroicons-animated-pro` to `components.json`:
+
+```json components.json
+{
+  "registries": {
+    "@heroicons-animated-pro": {
+      "url": "https://www.heroicons-animated.com/r/pro/{name}.json",
+      "headers": {
+        "Authorization": "Bearer ${HEROICONS_ANIMATED_KEY}"
+      }
+    }
+  }
+}
+```
+
+Then set `HEROICONS_ANIMATED_KEY` to your licence key in your shell, or in a `.env` file the CLI can read:
+
+```bash .env.local
+HEROICONS_ANIMATED_KEY=<your key>
+```
+
+shadcn fills in `${HEROICONS_ANIMATED_KEY}` when it runs, so `components.json` holds no secret and can be committed. Keep `.env.local` out of git.
+
+### Add Pro icons
+
+<CodeGroup>
+
+```bash npm
+npx shadcn@latest add @heroicons-animated-pro/beaker-duostroke
+```
+
+```bash pnpm
+pnpm dlx shadcn@latest add @heroicons-animated-pro/beaker-duostroke
+```
+
+```bash bun
+bunx --bun shadcn@latest add @heroicons-animated-pro/beaker-duostroke
+```
+
+</CodeGroup>
+
+List several items to add them at once:
+
+```bash
+npx shadcn@latest add @heroicons-animated-pro/beaker @heroicons-animated-pro/bell-sharp-glass
+```
+
+### Item names
+
+A Pro item's name is the icon, then `-sharp` for sharp corners, then the style unless it is outline:
+
+```text
+<icon>[-sharp][-<style>]
+```
+
+| Item | Icon | Corners | Style |
+| --- | --- | --- | --- |
+| `beaker` | beaker | standard | outline |
+| `beaker-solid` | beaker | standard | solid |
+| `beaker-sharp` | beaker | sharp | outline |
+| `beaker-sharp-duostroke` | beaker | sharp | duostroke |
+| `magnifying-glass` | magnifying-glass | standard | outline |
+| `magnifying-glass-glass` | magnifying-glass | standard | glass |
+
+The styles are `solid`, `duostroke`, `duosolid`, `contrast` and `glass`. The [icon library](/icons) shows each icon's kebab-case name.
+
+### What a Pro item installs
+
+Each item is one file, `<item>.tsx`, of type `registry:ui`, written to your `ui` alias. It is a TypeScript React component animated with [Motion](https://motion.dev), without sound, named after the item: `beaker-sharp-duostroke` exports `BeakerSharpDuostrokeIcon`. The CLI installs `motion` for you, and like the free items, the component imports `cn` from `@/lib/utils`.
+
+```tsx
+import { BeakerSharpDuostrokeIcon } from "@/components/ui/beaker-sharp-duostroke";
+
+export function Example() {
+  return <BeakerSharpDuostrokeIcon size={24} />;
+}
+```
+
+### Free items without a key
+
+The 316 Heroicons in outline and solid with standard corners are free, and the Pro registry serves them without a key: `@heroicons-animated-pro/beaker` and `@heroicons-animated-pro/beaker-solid` work before you set `HEROICONS_ANIMATED_KEY`, so you can set the registry up before you buy. Any other item answers `401` until the key is set.
+
+### Other formats
+
+The registries serve React only. For Vue, Svelte, Angular and the other formats, use the [CLI](/docs/pro/cli), which writes the same icons in your framework's format, or the [private npm registry](/docs/pro/npm).
+
 ## Registry or package?
 
 | | shadcn registry | npm package |
@@ -87,4 +181,4 @@ Each icon in the [icon library](/icons) has an **Open in v0** button that starts
 | What you get | A source file per icon | All icons as imports |
 | Updates | You re-run `add` to pull changes | `npm update` |
 | Changing an animation | Edit the file | Not possible without copying it |
-| Frameworks | React | [Every platform](/docs/frameworks) |
+| Frameworks | React | [Every platform](/docs/frameworks); Pro packages on the [private npm registry](/docs/pro/npm) |

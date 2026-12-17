@@ -3,12 +3,12 @@ import type { ComponentType } from "react";
 import { SiteFooter } from "@/components/site-footer";
 import { buttonVariants } from "@/components/ui/button";
 
-// The Pro account (the sign-in form when signed out) and member badge pages,
-// when `pnpm site` in the Pro repo has pulled Pro into `pro/` (see
+// The Pro sign-in, account and member badge pages, when `pnpm site` in the
+// Pro repo has pulled Pro into `pro/` (see
 // scripts/pull-pro.mjs). A free build has no accounts, so these pages point
 // to pricing instead.
 const pulled = import.meta.glob<Record<string, ComponentType>>(
-  ["../pro/account.tsx", "../pro/badge.tsx"],
+  ["../pro/account.tsx", "../pro/badge.tsx", "../pro/sign-in.tsx"],
   { eager: true }
 );
 const proPage = (name: string) =>
@@ -16,6 +16,7 @@ const proPage = (name: string) =>
 
 const ProAccount = proPage("AccountPage");
 const ProBadge = proPage("BadgePage");
+const ProLogin = proPage("LoginPage");
 
 const Unavailable = () => (
   <section className="view-container flex min-h-[60vh] flex-col items-center justify-center gap-4 text-center">
@@ -40,5 +41,6 @@ const page = (Pro: ComponentType | undefined, footer: boolean) => {
 
 const AccountPage = page(ProAccount, true);
 const BadgePage = page(ProBadge, false);
+const LoginPage = page(ProLogin, true);
 
-export { AccountPage, BadgePage };
+export { AccountPage, BadgePage, LoginPage };

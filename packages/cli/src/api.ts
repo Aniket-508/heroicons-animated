@@ -17,7 +17,7 @@ export type Category = { id: string; label: string; count: number };
 
 export type Whoami = {
   pro: true;
-  plan: "personal" | "team";
+  plan: "pro" | "personal" | "team";
   number: number;
   email: string;
 };
@@ -33,6 +33,14 @@ export type IconFile = {
   filename: string;
   code: string;
   dependencies: string[];
+};
+
+/** The icon-design agent skill: every file of its folder, as text. */
+export type SkillBundle = {
+  name: string;
+  /** A hash of the files, so an install can tell whether it is current. */
+  version: string;
+  files: { path: string; content: string }[];
 };
 
 export type SearchQuery = {
@@ -75,6 +83,8 @@ export type Client = {
   categories: () => Promise<{ categories: Category[] }>;
   icon: (name: string, query?: IconQuery) => Promise<IconFile>;
   searchIcons: (query: SearchQuery) => Promise<SearchResult>;
+  /** The icon-design agent skill (Pro). */
+  skill: () => Promise<SkillBundle>;
   whoami: () => Promise<Whoami>;
 };
 
@@ -139,6 +149,7 @@ export const createClient = ({
     icon: (name, query = {}) =>
       request<IconFile>(`api/v1/icons/${encodeURIComponent(name)}`, query),
     searchIcons: (query) => request<SearchResult>("api/v1/icons", query),
+    skill: () => request<SkillBundle>("api/pro/skill"),
     whoami: () => request<Whoami>("api/v1/whoami"),
   };
 };

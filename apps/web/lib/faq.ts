@@ -13,7 +13,7 @@ export const FAQ = [
   {
     question: "Is it free?",
     answer:
-      "Yes. The animated outline icons are free and MIT licensed, for personal and commercial projects. The animated solid style joins them for free too.",
+      "Yes. The animated Heroicons, in outline and solid, are free and MIT licensed, for personal and commercial projects. Pro adds the extra icons, styles and agent tools for one payment.",
   },
   {
     question: "What does Pro add?",
@@ -34,8 +34,8 @@ export const FAQ = [
       "Yes. The free icons are MIT licensed. Pro covers unlimited personal and commercial projects, client work included. The only thing you can't do is resell or redistribute the icons themselves as an icon set.",
   },
   {
-    question: "Which Pro licence do I need?",
-    answer: `Personal covers one person, freelancers included. Team covers ${PRICING.TEAM_SEATS} people at one company, and you can add more seats.`,
+    question: "How much is Pro?",
+    answer: `$${PRICING.PRO}, once. There's one plan: it covers one person, freelancers included, in every project, with every icon, style and sound added later.`,
   },
   {
     question: "How do I get the Pro icons after buying?",
