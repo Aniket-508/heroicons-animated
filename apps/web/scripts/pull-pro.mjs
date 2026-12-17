@@ -10,7 +10,13 @@
 // anyone else's build are unaffected. What it writes (`pro/`, `public/pro/`) is
 // gitignored: never commit it.
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
@@ -29,6 +35,56 @@ const pull = (dir) =>
   execFileSync("pnpm", ["--dir", dir, "site", "--web", web], {
     stdio: "inherit",
   });
+
+const SHOWCASE = [
+  "bell",
+  "heart",
+  "rocket-launch",
+  "envelope",
+  "lock-closed",
+  "camera",
+  "musical-note",
+  "sparkles",
+];
+
+const pick = (source, names) =>
+  Object.fromEntries(
+    names
+      .filter((name) => Object.hasOwn(source, name))
+      .map((name) => [name, source[name]])
+  );
+
+/** Saves just the hero showcase so it can render on the server, before any fetch. */
+const writeHeroArt = () => {
+  const free = JSON.parse(
+    readFileSync(path.join(web, "public/pro/free.json"), "utf-8")
+  );
+  const showcase = JSON.parse(
+    readFileSync(path.join(web, "public/pro/showcase.json"), "utf-8")
+  );
+  const names = SHOWCASE.filter((name) =>
+    Object.hasOwn(free.svgs.outline, name)
+  );
+  const art = {
+    free: {
+      motion: pick(free.motion, names),
+      svgs: {
+        outline: pick(free.svgs.outline, names),
+        solid: pick(free.svgs.solid, names),
+      },
+    },
+    showcase: {
+      sharp: pick(showcase.sharp, names),
+      styles: Object.fromEntries(
+        Object.entries(showcase.styles).map(([style, svgs]) => [
+          style,
+          pick(svgs, names),
+        ])
+      ),
+    },
+  };
+  writeFileSync(path.join(web, "pro/hero-art.json"), JSON.stringify(art));
+};
 
 /** Clones the Pro repo over SSH with the deploy key, pulls, and cleans up. */
 const pullWithDeployKey = () => {
@@ -57,8 +113,10 @@ const pullWithDeployKey = () => {
 
 if (isProRepo(local)) {
   pull(local);
+  writeHeroArt();
 } else if (deployKey) {
   pullWithDeployKey();
+  writeHeroArt();
 } else {
   console.log(
     "Pro repo not found and no HA_PRO_DEPLOY_KEY: building the free library."
