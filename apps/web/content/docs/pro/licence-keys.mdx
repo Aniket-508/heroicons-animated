@@ -1,18 +1,47 @@
 ---
 title: Licence keys
-description: Where your Pro licence key goes, how browsers and tools use it, how to change it, and who may use it.
+description: How your Pro licence key unlocks the icon library, the CLI, the shadcn registry, the MCP server, the skill, the npm registry and the offline archives, and how to sign in, activate, change and share it.
 ---
 
-Your licence key arrives by email after checkout. It is the one secret behind every Pro tool: the icon library, the CLI, the shadcn registry, the MCP server, the npm registry and the archive downloads all accept it.
+Pro is a one-time licence, $49 once, that unlocks the full set: 2,740 animated icons, four more styles, sharp corners and a sound for every icon, plus the icon-design skill. Your licence key arrives by email after checkout. It is the one secret behind every Pro tool.
 
-Lost the email? Sign in on [your account](/account) with a one-time code sent to the address you bought with; the account shows the key.
+## What your key unlocks
+
+An icon is free when it is one of the 316 Heroicons, in the outline or solid style, with standard corners. Everything else needs a key. The free packages on npm, such as `@heroicons-animated/react`, stay MIT licensed and keep working without one, and the Pro tools serve free icons without a key too, so you can set them up before you buy.
+
+| Way | Best for | How the key gets there |
+| --- | --- | --- |
+| [Icon library](/icons) | Browsing, copying one icon, downloading files | Activated in the browser |
+| [CLI](/docs/pro/cli) | Adding icons as files in your framework's format | `npx heroicons-animated login` or `HEROICONS_ANIMATED_KEY` |
+| [shadcn registry](/docs/getting-started/shadcn-registry#pro-icons) | React projects that already use shadcn | `HEROICONS_ANIMATED_KEY`, named in `components.json` |
+| [MCP server](/docs/pro/mcp) | Letting a coding agent search and add icons | The CLI login, or an `Authorization` header |
+| [Icon-design skill](/docs/pro/skill) | Letting an agent draw custom icons that match | The CLI login, when you install it |
+| [Private npm registry](/docs/pro/npm) | Importing every icon from a package, updated through npm | `HEROICONS_ANIMATED_KEY`, named in `.npmrc` |
+| [Offline archives](#offline-archives) | Design tools, other platforms, working without a network | Downloaded from your account |
+
+The CLI, shadcn and MCP copy icons into your project as source files you own. The npm packages keep the icons in `node_modules` and update with `npm update`.
+
+## Unlock Pro in a browser
+
+After checkout you land back in the [icon library](/icons) with your key filled in, and Pro unlocks there. In any other browser, either:
+
+- **sign in with your email**: on the [sign-in page](/login), enter the address you bought with. We email you a six-character code, valid for 10 minutes; enter it and Pro unlocks in that browser. Nothing is sent if the address holds no Pro licence, and the page doesn't say which;
+- **paste the key**: **Enter key** at the foot of the icon library's sidebar, or **Enter licence key** in its inspector.
+
+Either way activates the key in that browser. The browser keeps the key and a signed session in its local storage and re-checks the key once a day. [Your account](/account) then shows the key, so signing in by email is also how to find a key whose email you've lost.
+
+### Browsers
+
+A key unlocks a limited number of browsers. Your account lists them under **Active browsers**, with how many your key allows. **Remove** frees a browser's place, and **Sign out** in a browser frees its own. When the key is full, unlocking a new browser fails with a message saying so: remove a browser you no longer use first.
+
+The CLI, the MCP server, the skill, shadcn and npm never activate the key, so they don't use browser places, however often they run.
 
 ## Where the key lives
 
-| Where | How it gets there | Uses a browser slot |
+| Where | How it gets there | Uses a browser place |
 | --- | --- | --- |
-| A browser | Paste it into the icon library or sign in on [/account](/account) | Yes |
-| The CLI and local MCP server | `npx heroicons-animated login`, saved to `~/.config/heroicons-animated/config.json` | No |
+| A browser | Checkout, signing in by email, or pasting the key | Yes |
+| The CLI, the local MCP server and the skill | `npx heroicons-animated login`, saved to `~/.config/heroicons-animated/config.json` | No |
 | Your shell, CI or editor | The `HEROICONS_ANIMATED_KEY` environment variable | No |
 | `components.json` and `.npmrc` | A reference to `${HEROICONS_ANIMATED_KEY}`, never the key itself | No |
 
@@ -36,35 +65,32 @@ Store the key as a secret named `HEROICONS_ANIMATED_KEY` and expose it to the st
     HEROICONS_ANIMATED_KEY: ${{ secrets.HEROICONS_ANIMATED_KEY }}
 ```
 
-Checking a key from the CLI, npm, shadcn or the MCP server never activates it, so builds don't use up browser slots however often they run.
-
-## Browsers
-
-Unlocking Pro in a browser activates the key there. The browser keeps the key and a signed session in its local storage and re-checks the key once a day.
-
-A key unlocks a limited number of browsers. Your account lists them under **Active browsers**, with how many your key allows; **Remove** frees a browser's place, and **Sign out** in a browser frees its own. When the key is full, remove a browser you no longer use before unlocking a new one.
-
 ## Changing your key
 
-**Change key** on [your account](/account) replaces your key with a new one. Use it when a key has leaked, or when someone it was shared with leaves.
+**Change key** on [your account](/account) replaces your key with a new one. Use it when a key has leaked.
 
 The old key stops working at once:
 
-- every other browser is signed out and needs the new key;
+- every other browser is signed out and needs the new key, or signing in by email again;
 - `npx heroicons-animated login` needs running again on every machine;
 - CI secrets, shell profiles and editor configs that hold `HEROICONS_ANIMATED_KEY` need the new value;
 - npm can't install `-pro` packages with the old key, so update the variable before the next install.
 
-The browser you change it from moves to the new key and stays signed in. Your plan, member number and pass don't change, and no email is sent: copy the new key from your account.
+The browser you change it from moves to the new key and stays signed in. Your member number and pass don't change, and no email is sent: copy the new key from your account.
+
+## Offline archives
+
+[Your account](/account) has two downloads under **Offline archives**, rebuilt with every Pro release. Each needs Pro unlocked in that browser.
+
+| Archive | What's inside |
+| --- | --- |
+| SVG | Every icon as an SVG file at `svg/<variant>/<style>/<name>.svg`, where the variant is `standard` or `sharp`: 2,740 icons × 6 styles × 2 corners, as plain 24 × 24 drawings with no animation. |
+| JSON | One `icons.json`: the version, styles and variants, then for each icon its name, component name, category, keywords, every style's SVG in both corners, and its motion and sound data. |
+
+Both hold a `LICENSE` with the Pro terms. Use the SVG archive in design tools and on platforms without a package; the JSON archive is for building your own tooling around the icons.
 
 ## Who may use a key
 
-The key covers the people your plan covers, and no one else. The [License](/license) has the full terms.
+There is one plan. A key covers one person, freelancers included, on every computer they use and in every project, client work too, and their projects' CI. Everyone else who uses the icons needs their own licence. The [License](/license) has the full terms.
 
-| | Personal | Team |
-| --- | --- | --- |
-| Who | You, on all your computers | Each person with a seat, at one company |
-| Sharing the key | Don't | With the people who have a seat |
-| CI | Your projects' pipelines | The company's pipelines |
-
-Never put the key itself in a repository, a public `.npmrc`, a screenshot or a support message; refer to the variable instead. Open-source projects may commit the Pro icons they use, under the rules on the [License](/license#open-source) page, but not the key. A key that is shared beyond its plan can be revoked.
+Never put the key itself in a repository, a public `.npmrc`, a screenshot or a support message; refer to the variable instead. Open-source projects may commit the Pro icons they use, under the rules on the [License](/license#open-source) page, but not the key. A key that is shared beyond its licence can be revoked.

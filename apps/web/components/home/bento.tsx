@@ -1,19 +1,15 @@
 import { ICONS } from "@heroicons-animated/catalog";
-import { SpeakerWaveIcon } from "@heroicons/react/24/outline";
 import type { ReactNode } from "react";
 
 import { StyleGlyph } from "@/components/home/glyph";
-import { HoverIcon } from "@/components/home/hover-icon";
+import { SectionHeading } from "@/components/home/section-heading";
 import { CornerPair, StyleStack } from "@/components/home/style-art";
-import { FrameworkLogo } from "@/components/icons";
-import type { FrameworkMark } from "@/components/icons";
+import { HoverIcon } from "@/components/hover-icon";
 import { Badge } from "@/components/ui/badge";
 import { CardDescription, CardTitle } from "@/components/ui/card";
 import { Digits } from "@/components/ui/digits";
 import { Raised } from "@/components/ui/raised";
-import { FRAMEWORKS, PRO, SITE } from "@/constants";
-import { FORMATS } from "@/lib/formats";
-import type { FormatId } from "@/lib/formats";
+import { PRO } from "@/constants";
 import { cn } from "@/lib/utils";
 
 /** A feature: its visual centred in the panel, its title and line left-aligned below. */
@@ -21,28 +17,34 @@ const Tile = ({
   title,
   body,
   visual,
+  pro = false,
   className,
 }: {
   title: ReactNode;
   body: ReactNode;
   visual: ReactNode;
+  /** A Pro feature: tagged beside its title. */
+  pro?: boolean;
   className?: string;
 }) => (
   <Raised
     caption={
       <div>
-        <CardTitle className="font-normal">
+        <CardTitle className="flex items-center gap-2 font-normal">
           <h3>{title}</h3>
+          {pro && (
+            <Badge className="text-2xs h-4 px-1.5" variant="secondary">
+              PRO
+            </Badge>
+          )}
         </CardTitle>
-        <CardDescription className="mt-1.5 text-sm/relaxed">
-          {body}
-        </CardDescription>
+        <CardDescription className="mt-1.5 text-sm">{body}</CardDescription>
       </div>
     }
     captionClassName="text-foreground block flex-1 px-5 pt-4 pb-3.5 font-sans text-sm"
     className={className}
     // A fixed height, so every panel in a row matches whatever its caption.
-    panelClassName="h-[220px] flex-none overflow-hidden"
+    panelClassName="h-56 flex-none overflow-hidden"
   >
     <div className="relative flex h-full items-center justify-center overflow-hidden">
       {visual}
@@ -126,7 +128,7 @@ const MotionFrames = () => (
 
 const SoundWave = () => (
   <div className="flex items-center gap-5 text-neutral-900 dark:text-neutral-100">
-    <SpeakerWaveIcon aria-hidden="true" className="size-9" />
+    <HoverIcon className="size-9" name="speaker-wave" playing />
     <div className="flex h-12 items-center gap-1">
       {[0.2, 0.5, 0.8, 0.35, 0.65, 0.1, 0.45, 0.9, 0.3].map((delay) => (
         <span
@@ -139,70 +141,21 @@ const SoundWave = () => (
   </div>
 );
 
-const CodeChips = () => (
-  <div className="scroll-fade-x no-scrollbar flex w-full flex-col gap-2 overflow-x-auto px-7 py-8 font-mono text-xs sm:text-sm [&>code]:whitespace-nowrap">
-    <code className="bg-muted w-fit rounded-lg px-3.5 py-2">
-      <span className="text-muted-foreground">$</span> npx shadcn@latest add{" "}
-      {SITE.URL.replace("https://", "")}/r/bell.json
-    </code>
-    <code className="bg-muted w-fit rounded-lg px-3.5 py-2">
-      <span className="text-primary">import</span> {"{ BellIcon }"}{" "}
-      <span className="text-primary">from</span>{" "}
-      &quot;@heroicons-animated/react&quot;
-    </code>
-    <code className="bg-muted w-fit rounded-lg px-3.5 py-2">
-      {"<BellIcon size={24} />"}
-    </code>
-  </div>
-);
-
-/** Each format's mark, as the library's format picker shows it. */
-const FORMAT_MARK: Record<FormatId, FrameworkMark> = {
-  angular: "angular",
-  astro: "astro",
-  hono: "hono",
-  preact: "preact",
-  react: "react",
-  "react-native": "react",
-  solid: "solid",
-  svelte: "svelte",
-  svg: "svg",
-  vanilla: "javascript",
-  vue: "vue",
-};
-
-/** Formats Pro also copies in TypeScript: with them, the 15 ways. */
-const TYPESCRIPT: Partial<Record<FormatId, true>> = {
-  preact: true,
-  react: true,
-  "react-native": true,
-  solid: true,
-};
-
-const FormatCloud = () => (
-  <div className="flex max-w-[340px] flex-wrap justify-center gap-1.5 px-6">
-    {FORMATS.map((format) => (
-      <Badge className="h-6 gap-1.5 px-2" key={format.id} variant="secondary">
-        <FrameworkLogo className="size-3.5" mark={FORMAT_MARK[format.id]} />
-        {format.label}
-        {TYPESCRIPT[format.id] && (
-          <span className="text-muted-foreground text-2xs font-mono">+TS</span>
-        )}
-      </Badge>
-    ))}
-  </div>
-);
-
 const Bento = () => (
   <section className="view-container py-24">
-    <div className="mb-12 max-w-[560px]">
-      <h2 className="font-sans text-3xl font-semibold sm:text-4xl">
-        Small icons.{" "}
-        <span className="text-neutral-400 dark:text-neutral-500">
-          Lots of care.
-        </span>
-      </h2>
-    </div>
+    <SectionHeading
+      description={
+        <>
+          The free outline and solid Heroicons, and with Pro{" "}
+          <Digits>{PRO.NEW_ICONS.toLocaleString("en-US")}</Digits> more drawn in
+          their style, in every style and corner, each with its own motion and
+          sound.
+        </>
+      }
+      eyebrow="Library"
+      muted="Lots of care."
+      title="Small icons."
+    />
     <div className="grid gap-3 md:grid-cols-3">
       <Tile
         body="Every icon moves its own way, drawn by hand. Hover any of them."
@@ -216,7 +169,8 @@ const Bento = () => (
         visual={<IconWall />}
       />
       <Tile
-        body="Outline, solid, duostroke, duosolid, contrast and glass, all from one drawing."
+        body="Outline and solid, plus duostroke, duosolid, contrast and glass with Pro, all from one drawing."
+        pro
         title={
           <>
             <Digits>{PRO.STYLES.length}</Digits> styles
@@ -231,28 +185,14 @@ const Bento = () => (
       />
       <Tile
         body="Every icon in Heroicons' rounded corners, or redrawn with sharp ones."
+        pro
         title="Standard or sharp"
         visual={<CornerPair />}
       />
       <Tile
-        body="A short, quiet sound for every icon, off until you turn it on."
+        body="A short, quiet sound for every icon, synthesised in the browser and off until you turn it on."
         title="Sound design"
         visual={<SoundWave />}
-      />
-      <Tile
-        body={`Components for ${FRAMEWORKS.slice(0, -1).join(", ")} and ${FRAMEWORKS.at(-1)}, plus plain SVG and a shadcn registry.`}
-        className="md:col-span-2"
-        title="Made for code"
-        visual={<CodeChips />}
-      />
-      <Tile
-        body="Copy the SVG or a component for your framework, in JavaScript or TypeScript, straight from the library."
-        title={
-          <>
-            <Digits>{PRO.FORMATS}</Digits> ways to copy
-          </>
-        }
-        visual={<FormatCloud />}
       />
     </div>
   </section>

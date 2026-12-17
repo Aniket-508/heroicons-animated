@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import type { ComponentType, CSSProperties } from "react";
 
 import { StyleGlyph } from "@/components/home/glyph";
-import { HoverIcon } from "@/components/home/hover-icon";
+import { HoverIcon } from "@/components/hover-icon";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";

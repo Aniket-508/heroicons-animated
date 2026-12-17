@@ -1,14 +1,38 @@
-import { ArrowRightIcon } from "@heroicons/react/24/outline";
+import { ICONS } from "@heroicons-animated/catalog";
 
+import { GetProLink, IconLink, useHovered } from "@/components/home/cta-links";
 import { StyleMatrix } from "@/components/home/style-art";
-import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
-import { PRICING } from "@/constants";
-import { cn } from "@/lib/utils";
+import { HoverIcon } from "@/components/hover-icon";
+import { Digits } from "@/components/ui/digits";
+import { FRAMEWORKS } from "@/constants";
+
+/** The line over the headline: what's new, a link to it. */
+const Announcement = () => {
+  const { hovered, handlers } = useHovered();
+
+  return (
+    <a
+      className="bg-card shadow-edge hover:bg-muted mb-6 flex h-8 items-center gap-2 rounded-full pr-3 pl-1 font-sans text-sm transition-colors"
+      href="/mcp"
+      {...handlers}
+    >
+      <span className="bg-primary text-primary-foreground flex h-6 items-center rounded-full px-2 text-xs font-medium">
+        New
+      </span>
+      An MCP server and icon skill for your agent
+      <HoverIcon
+        className="text-muted-foreground size-3.5"
+        name="arrow-right"
+        playing={hovered}
+      />
+    </a>
+  );
+};
 
 const Hero = () => (
-  <section className="view-container grid items-center gap-12 pt-14 pb-20 lg:grid-cols-[1fr_minmax(0,560px)] lg:gap-16 lg:pt-20 lg:pb-28">
+  <section className="view-container grid items-center gap-12 pt-14 pb-16 lg:grid-cols-[1fr_minmax(0,560px)] lg:gap-16 lg:pt-20 lg:pb-20">
     <div className="flex flex-col items-start">
+      <Announcement />
       <h1 className="font-sans text-4xl font-semibold sm:text-6xl">
         Icons that move
         <span className="text-neutral-400 dark:text-neutral-500">
@@ -16,47 +40,21 @@ const Hero = () => (
           the way they should.
         </span>
       </h1>
-      {/* A bold promise, then what it means for the reader's product. */}
       <p className="text-muted-foreground mt-6 max-w-[520px] font-sans text-lg text-balance">
-        <strong className="text-foreground font-medium">
-          Give every click a little life.
-        </strong>{" "}
-        Every Heroicon is animated by hand to move, and sound, like the thing it
-        shows. Drop them into React, Vue, Svelte or any stack you ship.
+        <Digits>{ICONS.length}</Digits> Heroicons, each animated by hand to
+        move, and sound, like the thing it shows. Free and MIT licensed, for{" "}
+        {FRAMEWORKS.slice(0, 3).join(", ")} and{" "}
+        <Digits>{FRAMEWORKS.length - 3}</Digits> more stacks.
       </p>
-      <p className="text-muted-foreground mt-3 max-w-[520px] font-sans text-lg text-balance">
-        <strong className="text-foreground font-medium">
-          Your coding agent adds them for you.
-        </strong>{" "}
-        One command from the shadcn registry, already moving.
-      </p>
-      <div className="mt-9 flex items-center gap-3">
-        <a
-          className={cn(
-            buttonVariants({ size: "lg" }),
-            "h-12 gap-3 pr-1.5 pl-6 text-base"
-          )}
-          href="/pricing"
-        >
-          Get Pro
-          <Badge className="bg-primary-foreground/15 text-primary-foreground h-8 gap-1.5 px-3 font-mono text-sm tabular-nums">
-            ${PRICING.PERSONAL}
-          </Badge>
-        </a>
-        <a
-          className={cn(
-            buttonVariants({ variant: "outline", size: "lg" }),
-            "group h-12 pr-5 pl-6 text-base"
-          )}
-          href="/icons"
-        >
-          Browse
-          <ArrowRightIcon
-            aria-hidden="true"
-            className="transition-transform group-hover:translate-x-0.5"
-          />
-        </a>
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <GetProLink />
+        <IconLink href="/icons" icon="arrow-right" trailing variant="outline">
+          Browse icons
+        </IconLink>
       </div>
+      <p className="text-muted-foreground mt-4 font-sans text-sm">
+        No sign-up for the free icons. Pro is one payment, yours for life.
+      </p>
     </div>
     <StyleMatrix />
   </section>

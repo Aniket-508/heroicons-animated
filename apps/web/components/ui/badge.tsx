@@ -10,9 +10,13 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
+        // Purple fills always carry white text.
+        default:
+          "bg-primary text-primary-foreground [a]:hover:bg-primary/80 [button]:hover:bg-primary/80",
+        // The light purple pill: Pro marks and suggested words.
+        pro: "bg-primary/10 text-primary dark:bg-primary/15 [a]:hover:bg-primary/15 [button]:hover:bg-primary/15 dark:[a]:hover:bg-primary/20 dark:[button]:hover:bg-primary/20",
         secondary:
-          "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
+          "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80 [button]:hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]",
         destructive:
           "bg-destructive/10 text-destructive focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40 [a]:hover:bg-destructive/20",
         outline:

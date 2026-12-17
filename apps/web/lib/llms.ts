@@ -13,7 +13,6 @@ import {
   FRAMEWORKS,
   LINK,
   PRICING,
-  REGULAR_PRICING,
   PRO,
   SITE,
   SPONSOR,
@@ -45,8 +44,7 @@ const FAQ_MARKDOWN = FAQ.map(
 const PRICING_MARKDOWN = `| Plan | Price | For |
 | --- | --- | --- |
 | Free | $0, MIT | ${ICONS.length} Heroicons animated in outline and solid, each with its sound; ${FRAMEWORKS.length} frameworks and plain SVG |
-| Personal | $${PRICING.PERSONAL} once at launch ($${REGULAR_PRICING.PERSONAL} after) | One person: ${PRO.ICONS} icons with sound, the Pro styles and sharp corners |
-| Team | $${PRICING.TEAM} once at launch ($${REGULAR_PRICING.TEAM} after) | ${PRICING.TEAM_SEATS} seats, +$${PRICING.EXTRA_SEAT} per extra seat |
+| Pro | $${PRICING.PRO} once | One person: ${PRO.ICONS} icons with sound, the Pro styles and sharp corners, the icon-design skill, the MCP server (${SITE.URL}/api/mcp), the CLI and the npm registry |
 
 One payment, no subscription.`;
 

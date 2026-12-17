@@ -23,6 +23,12 @@ import {
   writeProjectConfig,
 } from "./project.js";
 import { promptSecret } from "./prompt.js";
+import {
+  DEFAULT_SKILL_AGENT,
+  installSkill,
+  isSkillAgent,
+  SKILL_AGENTS,
+} from "./skill.js";
 import { VERSION } from "./version.js";
 
 const { env } = process;
@@ -228,6 +234,38 @@ const add: Run = async (names, values) => {
   return result.failed.length > 0 ? 1 : 0;
 };
 
+const skill: Run = async (_, values) => {
+  const agent = string(values, "agent") ?? DEFAULT_SKILL_AGENT;
+  if (!isSkillAgent(agent)) {
+    throw new UsageError(
+      `--agent must be one of ${Object.keys(SKILL_AGENTS).join(", ")}.`
+    );
+  }
+  const api = await client();
+  if (!api.authenticated) {
+    err(
+      "The icon-design skill comes with Pro. Run `npx heroicons-animated login` or set HEROICONS_ANIMATED_KEY first."
+    );
+    return 1;
+  }
+  const cwd = process.cwd();
+  const result = await installSkill(
+    await api.skill(),
+    path.resolve(cwd, string(values, "dir") ?? SKILL_AGENTS[agent])
+  );
+  if (values.json) {
+    json(result);
+    return 0;
+  }
+  out(
+    `${result.updated ? "Updated" : "Installed"} the ${result.name} skill (${result.version}, ${result.files} files) in ${path.relative(cwd, result.dir) || "."}.`
+  );
+  out(
+    "Ask your agent for a custom icon that matches heroicons-animated; run this again to update the skill."
+  );
+  return 0;
+};
+
 const mcp: Run = async () => {
   await serveStdio({
     context: { client: await client(), cwd: process.cwd(), version: VERSION },
@@ -243,6 +281,7 @@ const RUN: Record<CommandName, Run> = {
   logout,
   mcp,
   search,
+  skill,
   whoami,
 };
 

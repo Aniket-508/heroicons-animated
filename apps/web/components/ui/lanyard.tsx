@@ -1267,10 +1267,14 @@ const Lanyard = ({
 
     const repaintStrap = () => {
       const s = settingsRef.current!;
-      tileRatio = paintStrap(
-        strapCanvas,
-        images.strap,
-        parseColor(s.strapColor, [0.07, 0.07, 0.07])
+      const strap = parseColor(s.strapColor, [0.07, 0.07, 0.07]);
+      tileRatio = paintStrap(strapCanvas, images.strap, strap);
+      // The fabric's sheen catches the light in the band's own hue.
+      bandMaterial.sheenColor.setRGB(
+        mix(0.1, strap[0], 0.6),
+        mix(0.1, strap[1], 0.6),
+        mix(0.1, strap[2], 0.6),
+        THREE.SRGBColorSpace
       );
       weave.repeat.set(2, 2 * tileRatio);
       strapTexture.dispose();

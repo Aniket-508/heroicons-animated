@@ -1,17 +1,46 @@
 import { ICONS } from "@heroicons-animated/catalog";
-import { ArrowRightIcon } from "@heroicons/react/24/outline";
+import type { ReactNode } from "react";
 
-import { HoverIcon } from "@/components/home/hover-icon";
-import { buttonVariants } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { GetProLink, IconLink } from "@/components/home/cta-links";
+import { HoverIcon } from "@/components/hover-icon";
 import { Digits } from "@/components/ui/digits";
-import { cn } from "@/lib/utils";
+import { Raised } from "@/components/ui/raised";
 
 const WALL = ICONS.filter((_, index) => index % 4 === 1).slice(0, 72);
 
-const FinalCta = () => (
+const HOME_BODY = (
+  <>
+    <Digits>{ICONS.length}</Digits> animated icons with sound, free and MIT
+    licensed. Pro adds every style, sharp corners, the skill and the MCP server.
+  </>
+);
+const BROWSE = { href: "/icons", icon: "arrow-right", label: "Browse icons" };
+
+/**
+ * The closing call to action: Get Pro, and a second way on. The home page's
+ * words by default; a product page brings its own, and its own second link.
+ */
+const FinalCta = ({
+  title = "Make your interface",
+  accent = "feel alive.",
+  body = HOME_BODY,
+  secondary = BROWSE,
+}: {
+  title?: string;
+  /** The purple second line of the title. */
+  accent?: string;
+  body?: ReactNode;
+  secondary?: { href: string; icon: string; label: string };
+}) => (
   <section className="view-container py-24">
-    <Card className="relative rounded-3xl px-6 py-20 text-center">
+    <Raised
+      caption={
+        <p className="w-full text-center font-sans">
+          One payment, every future icon included · free icons need no sign-up
+        </p>
+      }
+      panelClassName="overflow-hidden px-6 py-20 text-center"
+    >
       <div
         aria-hidden="true"
         className="absolute inset-0 grid grid-cols-[repeat(auto-fill,minmax(56px,1fr))] content-center gap-y-6 [mask-image:radial-gradient(ellipse_at_center,transparent_25%,black_75%)] text-neutral-300 dark:text-neutral-700"
@@ -26,40 +55,26 @@ const FinalCta = () => (
       </div>
       <div className="pointer-events-none relative flex flex-col items-center">
         <h2 className="font-sans text-3xl font-semibold sm:text-5xl">
-          Make your interface
+          {title}
           <br />
-          <span className="text-primary">feel alive.</span>
+          <span className="text-primary">{accent}</span>
         </h2>
-        <p className="text-muted-foreground mt-4 max-w-[420px] font-sans text-base text-balance">
-          <Digits>{ICONS.length}</Digits> animated icons with sound, free and
-          MIT licensed. Pro adds every style and corner.
+        <p className="text-muted-foreground mt-4 max-w-[440px] font-sans text-base text-balance">
+          {body}
         </p>
-        <div className="pointer-events-auto mt-8 flex justify-center gap-3">
-          <a
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "h-12 px-6 text-base"
-            )}
-            href="/pricing"
+        <div className="pointer-events-auto mt-8 flex flex-wrap justify-center gap-3">
+          <GetProLink />
+          <IconLink
+            href={secondary.href}
+            icon={secondary.icon}
+            trailing={secondary.icon === "arrow-right"}
+            variant="outline"
           >
-            Get Pro
-          </a>
-          <a
-            className={cn(
-              buttonVariants({ variant: "outline", size: "lg" }),
-              "group h-12 pr-5 pl-6 text-base"
-            )}
-            href="/icons"
-          >
-            Browse
-            <ArrowRightIcon
-              aria-hidden="true"
-              className="transition-transform group-hover:translate-x-0.5"
-            />
-          </a>
+            {secondary.label}
+          </IconLink>
         </div>
       </div>
-    </Card>
+    </Raised>
   </section>
 );
 

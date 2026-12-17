@@ -1,6 +1,6 @@
 {
   "name": "heroicons-animated",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Add animated Heroicons, free and Pro, to any project from the terminal, and serve them to AI agents over MCP.",
   "keywords": [
     "animated",
@@ -11,6 +11,7 @@
     "motion",
     "react",
     "shadcn",
+    "skill",
     "svelte",
     "svg",
     "vue"

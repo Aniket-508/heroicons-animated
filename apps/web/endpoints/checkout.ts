@@ -1,47 +1,24 @@
-// Starts a Pro purchase: creates a Dodo checkout session for the plan and
-// redirects to it. Team
-// is pay-what-you-want with its 5-seat price as the minimum, so the session
-// carries the price for the chosen seats. Buyers come back to /icons, where
-// the licence key Dodo appends unlocks Pro. Needs DODO_API_KEY.
+// Starts a Pro purchase: creates a Dodo checkout session for the one Pro
+// product and redirects to it; query parameters on old links are ignored.
+// Buyers come back to /icons, where the licence key Dodo
+// appends unlocks Pro. Needs DODO_API_KEY.
 import type { APIRoute } from "astro";
 
-import { CHECKOUT, PRICING, SITE } from "@/constants";
+import { CHECKOUT, SITE } from "@/constants";
 
 export const prerender = false;
 
 const DODO = "https://live.dodopayments.com";
 
-const MAX_SEATS = 500;
-
-export const GET: APIRoute = async ({ url, redirect }) => {
+export const GET: APIRoute = async ({ redirect }) => {
   const key = process.env.DODO_API_KEY;
-  const plan = url.searchParams.get("plan");
-  if (!(key && (plan === "personal" || plan === "team"))) {
+  if (!key) {
     return redirect("/pricing", 302);
   }
 
-  const seats = Math.min(
-    MAX_SEATS,
-    Math.max(
-      PRICING.TEAM_SEATS,
-      Math.trunc(Number(url.searchParams.get("seats")) || PRICING.TEAM_SEATS)
-    )
-  );
-  const item =
-    plan === "personal"
-      ? { product_id: CHECKOUT.PERSONAL, quantity: 1 }
-      : {
-          // In cents: the 5-seat price plus each extra seat.
-          amount: Math.round(
-            (PRICING.TEAM + (seats - PRICING.TEAM_SEATS) * PRICING.EXTRA_SEAT) *
-              100
-          ),
-          product_id: CHECKOUT.TEAM,
-          quantity: 1,
-        };
   const response = await fetch(`${DODO}/checkouts`, {
     body: JSON.stringify({
-      product_cart: [item],
+      product_cart: [{ product_id: CHECKOUT.PRO, quantity: 1 }],
       return_url: `${SITE.URL}/icons`,
     }),
     headers: {

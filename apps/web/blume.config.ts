@@ -7,6 +7,7 @@ import { script } from "blume/analytics";
 import { vercel } from "blume/deploy";
 import { custom, filesystem } from "blume/sources";
 
+import { contentIndexMarkdown } from "./components/content/index-markdown";
 import { LINK, SITE, UMAMI_WEBSITE_ID } from "./constants";
 import { heroiconsIntegration } from "./integration";
 import { categoriesSource, iconsSource } from "./lib/icons-source";
@@ -137,6 +138,12 @@ export default defineConfig({
       PricingPage: pricingMarkdown,
       SponsorPage: sponsorMarkdown,
       ContactPage: contactMarkdown,
+      ContentIndex: ({ props, children }) =>
+        contentIndexMarkdown(
+          fileURLToPath(new URL("content", import.meta.url)),
+          String(props.kind),
+          children
+        ),
     },
   },
   seo: {
@@ -157,7 +164,16 @@ export default defineConfig({
     x: { handle: SITE.AUTHOR.TWITTER, creator: SITE.AUTHOR.TWITTER },
   },
   // The old site's feed lived at /rss.xml; the changelog's feed replaces it.
-  redirects: [{ from: "/rss.xml", to: "/changelog/rss.xml" }],
+  // The Pro docs have no overview page: /docs/pro opens on licence keys. The
+  // Pro shadcn registry is a section of the shadcn registry page.
+  redirects: [
+    { from: "/rss.xml", to: "/changelog/rss.xml" },
+    { from: "/docs/pro", to: "/docs/pro/licence-keys" },
+    {
+      from: "/docs/pro/shadcn",
+      to: "/docs/getting-started/shadcn-registry#pro-icons",
+    },
+  ],
   // Server output for the v0 and stats endpoints; every page stays prerendered.
   deployment: vercel({ site: SITE.URL }),
   integrations: [heroiconsIntegration()],
