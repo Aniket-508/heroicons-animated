@@ -9,12 +9,11 @@
     "strict": true,
     "noEmit": true,
     "jsx": "preserve",
-    "jsxImportSource": "solid-js",
+    "jsxImportSource": "@solidjs/web",
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     "typeRoots": ["./node_modules/@types"],
     "paths": {
-      "solid-js": ["./node_modules/solid-js"],
       "@/*": ["./src/*"]
     }
   },
