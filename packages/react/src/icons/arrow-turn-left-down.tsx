@@ -1,97 +1,70 @@
 "use client";
 
-import type { Variants } from "motion/react";
-import { motion, useAnimation } from "motion/react";
-import type { HTMLAttributes } from "react";
-import { forwardRef, useCallback, useImperativeHandle, useRef } from "react";
-import { cn } from "@/lib/utils";
+// Generated from icons/arrow-turn-left-down.json by scripts/gen-react.ts; edit the spec.
+import { createIcon } from "@/lib/create-icon";
+import type { AnimatedIconHandle } from "@/lib/types";
 
-export interface ArrowTurnLeftDownIconHandle {
-  startAnimation: () => void;
-  stopAnimation: () => void;
-}
+export type ArrowTurnLeftDownIconHandle = AnimatedIconHandle;
 
-interface ArrowTurnLeftDownIconProps extends HTMLAttributes<HTMLDivElement> {
-  size?: number;
-}
-
-const STRETCH_VARIANTS: Variants = {
-  normal: { scaleY: 1, y: 0, opacity: 1 },
-  animate: {
-    scaleY: [1, 1.15, 1],
-    y: [0, 2, 0],
-    transition: {
-      duration: 0.45,
-      ease: "easeInOut",
+export const ArrowTurnLeftDownIcon = createIcon("ArrowTurnLeftDownIcon", {
+  controls: ["c0"],
+  name: "arrow-turn-left-down",
+  size: 28,
+  start: [
+    [
+      {
+        controls: "c0",
+        label: "animate",
+      },
+    ],
+  ],
+  stop: [
+    [
+      {
+        controls: "c0",
+        label: "normal",
+      },
+    ],
+  ],
+  svg: {
+    attrs: {
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "stroke-width": "1.5",
+      viewBox: "0 0 24 24",
+      xmlns: "http://www.w3.org/2000/svg",
     },
+    id: "n0",
+    tag: "svg",
+    motion: {
+      controls: "c0",
+      initial: "normal",
+      variants: {
+        normal: {
+          scaleY: 1,
+          y: 0,
+          opacity: 1,
+        },
+        animate: {
+          scaleY: [1, 1.15, 1],
+          y: [0, 2, 0],
+          transition: {
+            duration: 0.45,
+            ease: "easeInOut",
+          },
+        },
+      },
+    },
+    children: [
+      {
+        attrs: {
+          d: "m11.99 16.5-3.75 3.75m0 0L4.49 16.5m3.75 3.75V3.75h11.25",
+        },
+        id: "n1",
+        tag: "path",
+      },
+    ],
   },
-};
-
-const ArrowTurnLeftDownIcon = forwardRef<
-  ArrowTurnLeftDownIconHandle,
-  ArrowTurnLeftDownIconProps
->(({ onMouseEnter, onMouseLeave, className, size = 28, ...props }, ref) => {
-  const controls = useAnimation();
-  const isControlledRef = useRef(false);
-
-  useImperativeHandle(ref, () => {
-    isControlledRef.current = true;
-
-    return {
-      startAnimation: () => controls.start("animate"),
-      stopAnimation: () => controls.start("normal"),
-    };
-  });
-
-  const handleMouseEnter = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (isControlledRef.current) {
-        onMouseEnter?.(e);
-      } else {
-        controls.start("animate");
-      }
-    },
-    [controls, onMouseEnter]
-  );
-
-  const handleMouseLeave = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (isControlledRef.current) {
-        onMouseLeave?.(e);
-      } else {
-        controls.start("normal");
-      }
-    },
-    [controls, onMouseLeave]
-  );
-
-  return (
-    <div
-      className={cn(className)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      {...props}
-    >
-      <motion.svg
-        animate={controls}
-        fill="none"
-        height={size}
-        initial="normal"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
-        variants={STRETCH_VARIANTS}
-        viewBox="0 0 24 24"
-        width={size}
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path d="m11.99 16.5-3.75 3.75m0 0L4.49 16.5m3.75 3.75V3.75h11.25" />
-      </motion.svg>
-    </div>
-  );
 });
-
-ArrowTurnLeftDownIcon.displayName = "ArrowTurnLeftDownIcon";
-
-export { ArrowTurnLeftDownIcon };

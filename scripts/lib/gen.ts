@@ -22,10 +22,21 @@ export interface IconData {
   set: CatalogIcon["set"];
   category: CatalogIcon["category"];
   keywords: readonly string[];
-  children: string;
   node: Node[];
   animation: SimpleAnimation;
 }
+
+/**
+ * `squares-2x2` → `Squares2X2`: each word capitalized, and a letter after a
+ * digit too (`3d` → `3D`), as the React components are named.
+ */
+export const reactName = (name: string) =>
+  name
+    .split("-")
+    .map((word) =>
+      word.replaceAll(/(?:^|(?<=\d))[a-z]/gu, (letter) => letter.toUpperCase())
+    )
+    .join("");
 
 export const loadIcons = (): IconData[] => {
   const raw = readFileSync(

@@ -60,6 +60,22 @@ We welcome contributions to our project! Please follow these steps to contribute
 
 11. Open a pull request on the original repository with a clear description of the animation you've implemented.
 
+## Icons
+
+Each icon is one spec, `icons/<name>.json`: its drawing and its animation as Motion values (see `packages/shared/src/spec.ts`). Two React outputs are generated from the specs:
+
+- the npm package's icons, played by the shared player (`packages/shared`);
+- the shadcn registry's items (`apps/web/public/r`), each one standalone Motion for React component that installs as a single file.
+
+```bash
+pnpm icons:react                # regenerate packages/react/src/icons after editing a spec
+pnpm build-registry             # regenerate the shadcn registry
+pnpm icons:check                # both are current
+pnpm icons:compare              # check, in Chrome, that each plays as Motion for React would
+pnpm icons:compare --registry   # the same for the registry's components
+pnpm icons:bench                # time mounting every React icon
+```
+
 ## Releases
 
 Releases run on [Changesets](https://github.com/changesets/changesets). When a pull request with changesets lands on `main`, the Release workflow opens a "version packages" pull request that bumps versions and writes each package's `CHANGELOG.md`. Merging it publishes to npm, with provenance, and creates the GitHub releases. Notable releases also get an entry on the [site changelog](https://www.heroicons-animated.com/changelog), written in `apps/web/content/changelog/`.

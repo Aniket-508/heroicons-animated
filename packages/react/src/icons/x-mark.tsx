@@ -1,102 +1,87 @@
 "use client";
 
-import type { Variants } from "motion/react";
-import { motion, useAnimation } from "motion/react";
-import type { HTMLAttributes } from "react";
-import { forwardRef, useCallback, useImperativeHandle, useRef } from "react";
-import { cn } from "@/lib/utils";
+// Generated from icons/x-mark.json by scripts/gen-react.ts; edit the spec.
+import { createIcon } from "@/lib/create-icon";
+import type { AnimatedIconHandle } from "@/lib/types";
 
-export interface XMarkIconHandle {
-  startAnimation: () => void;
-  stopAnimation: () => void;
-}
+export type XMarkIconHandle = AnimatedIconHandle;
 
-interface XMarkIconProps extends HTMLAttributes<HTMLDivElement> {
-  size?: number;
-}
-
-const PATH_VARIANTS: Variants = {
-  normal: {
-    opacity: 1,
-    pathLength: 1,
-  },
-  animate: {
-    opacity: [0, 1],
-    pathLength: [0, 1],
-  },
-};
-
-const XMarkIcon = forwardRef<XMarkIconHandle, XMarkIconProps>(
-  ({ onMouseEnter, onMouseLeave, className, size = 28, ...props }, ref) => {
-    const controls = useAnimation();
-    const isControlledRef = useRef(false);
-
-    useImperativeHandle(ref, () => {
-      isControlledRef.current = true;
-
-      return {
-        startAnimation: () => controls.start("animate"),
-        stopAnimation: () => controls.start("normal"),
-      };
-    });
-
-    const handleMouseEnter = useCallback(
-      (e: React.MouseEvent<HTMLDivElement>) => {
-        if (isControlledRef.current) {
-          onMouseEnter?.(e);
-        } else {
-          controls.start("animate");
-        }
+export const XMarkIcon = createIcon("XMarkIcon", {
+  controls: ["c0"],
+  name: "x-mark",
+  size: 28,
+  start: [
+    [
+      {
+        controls: "c0",
+        label: "animate",
       },
-      [controls, onMouseEnter]
-    );
-
-    const handleMouseLeave = useCallback(
-      (e: React.MouseEvent<HTMLDivElement>) => {
-        if (isControlledRef.current) {
-          onMouseLeave?.(e);
-        } else {
-          controls.start("normal");
-        }
+    ],
+  ],
+  stop: [
+    [
+      {
+        controls: "c0",
+        label: "normal",
       },
-      [controls, onMouseLeave]
-    );
-
-    return (
-      <div
-        className={cn(className)}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        {...props}
-      >
-        <svg
-          fill="none"
-          height={size}
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-          viewBox="0 0 24 24"
-          width={size}
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <motion.path
-            animate={controls}
-            d="M6 6l12 12"
-            variants={PATH_VARIANTS}
-          />
-          <motion.path
-            animate={controls}
-            d="M18 6l-12 12"
-            transition={{ delay: 0.2 }}
-            variants={PATH_VARIANTS}
-          />
-        </svg>
-      </div>
-    );
-  }
-);
-
-XMarkIcon.displayName = "XMarkIcon";
-
-export { XMarkIcon };
+    ],
+  ],
+  svg: {
+    attrs: {
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "stroke-width": "1.5",
+      viewBox: "0 0 24 24",
+      xmlns: "http://www.w3.org/2000/svg",
+    },
+    id: "n0",
+    tag: "svg",
+    children: [
+      {
+        attrs: {
+          d: "M6 6l12 12",
+        },
+        id: "n1",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          variants: {
+            normal: {
+              opacity: 1,
+              pathLength: 1,
+            },
+            animate: {
+              opacity: [0, 1],
+              pathLength: [0, 1],
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M18 6l-12 12",
+        },
+        id: "n2",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          transition: {
+            delay: 0.2,
+          },
+          variants: {
+            normal: {
+              opacity: 1,
+              pathLength: 1,
+            },
+            animate: {
+              opacity: [0, 1],
+              pathLength: [0, 1],
+            },
+          },
+        },
+      },
+    ],
+  },
+});

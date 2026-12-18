@@ -1,105 +1,71 @@
 "use client";
 
-import type { Transition, Variants } from "motion/react";
-import { motion, useAnimation } from "motion/react";
-import type { HTMLAttributes } from "react";
-import { forwardRef, useCallback, useImperativeHandle, useRef } from "react";
-import { cn } from "@/lib/utils";
+// Generated from icons/clock.json by scripts/gen-react.ts; edit the spec.
+import { createIcon } from "@/lib/create-icon";
+import type { AnimatedIconHandle } from "@/lib/types";
 
-export interface ClockIconHandle {
-  startAnimation: () => void;
-  stopAnimation: () => void;
-}
+export type ClockIconHandle = AnimatedIconHandle;
 
-interface ClockIconProps extends HTMLAttributes<HTMLDivElement> {
-  size?: number;
-}
-
-const HAND_TRANSITION: Transition = {
-  duration: 0.6,
-  ease: [0.4, 0, 0.2, 1],
-};
-
-const HAND_VARIANTS: Variants = {
-  normal: {
-    rotate: 0,
-    originX: "50%",
-    originY: "50%",
-  },
-  animate: {
-    rotate: 360,
-    originX: "50%",
-    originY: "50%",
-  },
-};
-
-const ClockIcon = forwardRef<ClockIconHandle, ClockIconProps>(
-  ({ onMouseEnter, onMouseLeave, className, size = 28, ...props }, ref) => {
-    const controls = useAnimation();
-    const isControlledRef = useRef(false);
-
-    useImperativeHandle(ref, () => {
-      isControlledRef.current = true;
-
-      return {
-        startAnimation: () => controls.start("animate"),
-        stopAnimation: () => controls.start("normal"),
-      };
-    });
-
-    const handleMouseEnter = useCallback(
-      (e: React.MouseEvent<HTMLDivElement>) => {
-        if (isControlledRef.current) {
-          onMouseEnter?.(e);
-        } else {
-          controls.start("animate");
-        }
+export const ClockIcon = createIcon("ClockIcon", {
+  controls: ["c0"],
+  name: "clock",
+  size: 28,
+  start: [
+    [
+      {
+        controls: "c0",
+        label: "animate",
       },
-      [controls, onMouseEnter]
-    );
-
-    const handleMouseLeave = useCallback(
-      (e: React.MouseEvent<HTMLDivElement>) => {
-        if (isControlledRef.current) {
-          onMouseLeave?.(e);
-        } else {
-          controls.start("normal");
-        }
+    ],
+  ],
+  stop: [
+    [
+      {
+        controls: "c0",
+        label: "normal",
       },
-      [controls, onMouseLeave]
-    );
-
-    return (
-      <div
-        className={cn(className)}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        {...props}
-      >
-        <svg
-          fill="none"
-          height={size}
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-          viewBox="0 0 24 24"
-          width={size}
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <motion.path
-            animate={controls}
-            d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
-            initial="normal"
-            transition={HAND_TRANSITION}
-            variants={HAND_VARIANTS}
-          />
-        </svg>
-      </div>
-    );
-  }
-);
-
-ClockIcon.displayName = "ClockIcon";
-
-export { ClockIcon };
+    ],
+  ],
+  svg: {
+    attrs: {
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "stroke-width": "1.5",
+      viewBox: "0 0 24 24",
+      xmlns: "http://www.w3.org/2000/svg",
+    },
+    id: "n0",
+    tag: "svg",
+    children: [
+      {
+        attrs: {
+          d: "M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
+        },
+        id: "n1",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          transition: {
+            duration: 0.6,
+            ease: [0.4, 0, 0.2, 1],
+          },
+          variants: {
+            normal: {
+              rotate: 0,
+              originX: "50%",
+              originY: "50%",
+            },
+            animate: {
+              rotate: 360,
+              originX: "50%",
+              originY: "50%",
+            },
+          },
+        },
+      },
+    ],
+  },
+});
