@@ -9,10 +9,15 @@ import { custom, filesystem } from "blume/sources";
 
 import { LINK, SITE, UMAMI_WEBSITE_ID } from "./constants";
 import { heroiconsIntegration } from "./integration";
-import { categoriesSource, iconsSource } from "./lib/icons-source";
+import {
+  categoriesSource,
+  collectionsSource,
+  iconsSource,
+} from "./lib/icons-source";
 import {
   categoriesMarkdown,
   categoryMarkdown,
+  collectionMarkdown,
   homeMarkdown,
   iconMarkdown,
   LLMS_DETAILS,
@@ -89,12 +94,13 @@ export default defineConfig({
   },
   content: {
     // Pages written by hand live in content/ (the library is
-    // content/icons/index.mdx); each icon's page and the category pages are
-    // built from the icon catalog by custom sources.
+    // content/icons/index.mdx); each icon's page, the category pages and the
+    // collection pages are built from the icon catalog by custom sources.
     sources: [
       filesystem({ root: "content" }),
       custom(iconsSource()),
       custom(categoriesSource()),
+      custom(collectionsSource()),
     ],
   },
   // Blume's index (Orama, the default) powers the header's ⌘K menu
@@ -134,6 +140,8 @@ export default defineConfig({
       IconDetailPage: ({ props }) => iconMarkdown(String(props.name)),
       CategoryPage: ({ props }) => categoryMarkdown(String(props.category)),
       CategoriesPage: categoriesMarkdown,
+      CollectionPage: ({ props }) =>
+        collectionMarkdown(String(props.collection)),
       PricingPage: pricingMarkdown,
       SponsorPage: sponsorMarkdown,
       ContactPage: contactMarkdown,
