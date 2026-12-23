@@ -57,3 +57,7 @@ apps/web/public/pro/
 # agents
 AGENTS.md
 .cursor/
+
+# local renders, not published
+/drawings/
+/videos/
