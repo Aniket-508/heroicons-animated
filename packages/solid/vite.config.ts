@@ -1,8 +1,8 @@
 import { fileURLToPath } from "node:url";
 
+import solid from "@solidjs/vite-plugin";
 import { defineConfig } from "vite";
 import dts from "vite-plugin-dts";
-import solid from "vite-plugin-solid";
 
 export default defineConfig({
   plugins: [
@@ -25,10 +25,9 @@ export default defineConfig({
     },
     rollupOptions: {
       external: [
-        "solid-js",
-        "solid-js/web",
-        "solid-js/store",
-        "solid-motionone",
+        /^solid-js(?:\/|$)/u,
+        /^@solidjs\/web(?:\/|$)/u,
+        "motion",
         "clsx",
         "tailwind-merge",
       ],

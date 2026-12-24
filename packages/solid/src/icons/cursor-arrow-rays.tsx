@@ -1,10 +1,9 @@
-import type { JSX } from "solid-js";
-import { createSignal, mergeProps, splitProps } from "solid-js";
-import { Motion } from "solid-motionone";
-import { resolveTransition, resolveValues } from "@/lib/motion-compat";
+import type { JSX } from "@solidjs/web";
+import { createSignal, merge, omit } from "solid-js";
+import { Motion } from "@/lib/motion";
+import { resolveTransition, resolveValues } from "@/lib/variants";
 import type { IconTrigger } from "@/icon-trigger";
 import { useIconTrigger } from "@/lib/use-icon-trigger";
-import { cn } from "@/lib/utils";
 
 export interface CursorArrowRaysIconHandle {
   startAnimation: () => void;
@@ -49,13 +48,14 @@ const RAY_VARIANTS = {
 const RAY_SPREAD_DELAY = 1.3;
 
 const CursorArrowRaysIcon = (rawProps: CursorArrowRaysIconProps) => {
-  const props = mergeProps({ size: 28 }, rawProps);
-  const [local, others] = splitProps(props, [
+  const props = merge({ size: 28 }, rawProps);
+  const local = props;
+  const others = omit(props,
     "class",
     "size",
     "ref",
     "trigger",
-  ]);
+  );
   const [cursorVariant, setCursorVariant] = createSignal("normal");
   const [rayVariant, setRayVariant] = createSignal("normal");
 
@@ -85,7 +85,7 @@ const CursorArrowRaysIcon = (rawProps: CursorArrowRaysIconProps) => {
 
   return (
     <div
-      class={cn(local.class)}
+      class={local.class}
       ref={setRoot}
       {...others}
     >

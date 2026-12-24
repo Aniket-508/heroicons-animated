@@ -1,4 +1,4 @@
-import { createEffect, onCleanup } from "solid-js";
+import { createEffect } from "solid-js";
 
 import { attachTrigger } from "@/icon-trigger";
 import type { IconTrigger } from "@/icon-trigger";
@@ -10,16 +10,15 @@ export const useIconTrigger = (
 ) => {
   let root: HTMLDivElement | undefined;
 
-  createEffect(() => {
-    if (root) {
-      onCleanup(
-        attachTrigger(root, trigger(), {
+  // What the effect returns stops listening, on a new trigger and on removal.
+  createEffect(trigger, (chosen) =>
+    root
+      ? attachTrigger(root, chosen, {
           start: icon.startAnimation,
           stop: icon.stopAnimation,
         })
-      );
-    }
-  });
+      : undefined
+  );
 
   return (element: HTMLDivElement) => {
     root = element;

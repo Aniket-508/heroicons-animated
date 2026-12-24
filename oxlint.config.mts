@@ -62,10 +62,18 @@ export default defineConfig({
       rules: { "unicorn/filename-case": "off" },
     },
     {
-      // solid-motionone names its components `<Motion.path>`, and Solid lists
-      // need no `key`: React's JSX rules don't apply.
+      // The icons name their animated elements `<Motion.path>`, and Solid lists
+      // need no `key`. React's render rules don't apply either: a Solid
+      // component runs once, so a ref callback assigning a local and a
+      // `dynamic()` component made in the body are both fine.
       files: ["packages/solid/**"],
-      rules: { "react/jsx-pascal-case": "off", "react/jsx-key": "off" },
+      rules: {
+        "react/display-name": "off",
+        "react/immutability": "off",
+        "react/jsx-key": "off",
+        "react/jsx-pascal-case": "off",
+        "react/static-components": "off",
+      },
     },
     {
       // `Animated.createAnimatedComponent` is the only spelling every

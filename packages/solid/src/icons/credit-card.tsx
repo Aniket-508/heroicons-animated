@@ -1,10 +1,9 @@
-import type { JSX } from "solid-js";
-import { createEffect, createSignal, mergeProps, Show, splitProps } from "solid-js";
-import { Motion } from "solid-motionone";
-import { resolveTransition, resolveValues } from "@/lib/motion-compat";
+import type { JSX } from "@solidjs/web";
+import { createEffect, createSignal, merge, omit, Show } from "solid-js";
+import { Motion } from "@/lib/motion";
+import { resolveTransition, resolveValues } from "@/lib/variants";
 import type { IconTrigger } from "@/icon-trigger";
 import { useIconTrigger } from "@/lib/use-icon-trigger";
-import { cn } from "@/lib/utils";
 import type { IconState } from "@/icon-state";
 import { states } from "@/states/credit-card";
 
@@ -38,14 +37,15 @@ const LINE_VARIANTS = {
 
 const LINE_ANIMATION_STEP_MS = 400;
 const CreditCardIcon = (rawProps: CreditCardIconProps) => {
-  const props = mergeProps({ size: 28, state: "idle" as IconState }, rawProps);
-  const [local, others] = splitProps(props, [
+  const props = merge({ size: 28, state: "idle" as IconState }, rawProps);
+  const local = props;
+  const others = omit(props,
     "class",
     "size",
     "ref",
     "trigger",
     "state",
-  ]);
+  );
   const [variant, setVariant] = createSignal("visible");
 
   const runLineAnimation = () => {
@@ -66,13 +66,16 @@ const CreditCardIcon = (rawProps: CreditCardIconProps) => {
     () => local.trigger ?? (local.ref ? "none" : "hover"),
     icon
   );
-  createEffect(() => {
-    if (local.state !== "idle") icon.stopAnimation();
-  });
+  createEffect(
+    () => local.state,
+    (state) => {
+      if (state !== "idle") icon.stopAnimation();
+    }
+  );
 
   return (
     <div
-      class={cn(local.class)}
+      class={local.class}
       ref={setRoot}
       {...others}
     >
@@ -102,7 +105,6 @@ const CreditCardIcon = (rawProps: CreditCardIconProps) => {
             pathLength="1"
               animate={resolveValues(LINE_VARIANTS, variant(), line.index)}
               d={line.d}
-              initial="visible"
               transition={resolveTransition(LINE_VARIANTS, variant(), line.index)}
             />
           ))}
