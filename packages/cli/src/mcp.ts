@@ -4,7 +4,7 @@ import type { Readable, Writable } from "node:stream";
 import { addIcons, describeAdd } from "./add.js";
 import type { Client } from "./api.js";
 import { explainError } from "./api.js";
-import { ANIMATIONS, FORMATS, STYLES, VARIANTS } from "./project.js";
+import { ANIMATIONS, FORMATS, STATES, STYLES, VARIANTS } from "./project.js";
 
 export type McpContext = {
   client: Client;
@@ -58,6 +58,12 @@ const ICON_PROPERTIES = {
   sound: {
     description: "Include the icon's sound (Pro).",
     type: "boolean",
+  },
+  state: {
+    description:
+      "For icons with states, such as wrench: any but idle gives an SVG of that state, or a component that takes a state and starts in it.",
+    enum: [...STATES],
+    type: "string",
   },
   style: {
     description:
@@ -116,6 +122,7 @@ export const TOOLS = [
     inputSchema: {
       properties: {
         name: { description: "Icon name, e.g. beaker.", type: "string" },
+        state: ICON_PROPERTIES.state,
         style: ICON_PROPERTIES.style,
         variant: ICON_PROPERTIES.variant,
       },
@@ -223,6 +230,7 @@ const callTool = async (
           animation: optional(args, "animation", "string"),
           format: optional(args, "format", "string"),
           sound: optional(args, "sound", "boolean"),
+          state: optional(args, "state", "string"),
           style,
           variant,
         });
@@ -250,7 +258,12 @@ const callTool = async (
       const style = optional(args, "style", "string");
       const variant = optional(args, "variant", "string");
       try {
-        const file = await client.icon(icon, { format: "svg", style, variant });
+        const file = await client.icon(icon, {
+          format: "svg",
+          state: optional(args, "state", "string"),
+          style,
+          variant,
+        });
         return text(file.code);
       } catch (error) {
         throw new Error(explainError(error, { name: icon, style, variant }), {
@@ -288,6 +301,7 @@ const callTool = async (
           format: optional(args, "format", "string"),
           overwrite: optional(args, "overwrite", "boolean"),
           sound: optional(args, "sound", "boolean"),
+          state: optional(args, "state", "string"),
           style: style as string | string[] | undefined,
           variant: optional(args, "variant", "string"),
         },

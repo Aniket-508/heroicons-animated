@@ -188,7 +188,7 @@ import { BeakerIcon } from "@heroicons-animated/astro";
 dependencies:
   heroicons_animated:
     git:
-      url: https://github.com/heroicons-animated/heroicons-animated.git
+      url: https://github.com/Aniket-508/heroicons-animated.git
       path: packages/flutter
 ```
 
@@ -254,7 +254,7 @@ pnpm add @heroicons-animated/static
 
 ```swift
 // Package.swift
-.package(url: "https://github.com/heroicons-animated/heroicons-animated.git", from: "1.0.0")
+.package(url: "https://github.com/Aniket-508/heroicons-animated.git", from: "1.0.0")
 ```
 
 ```swift
@@ -282,9 +282,9 @@ Heroicon(
 
 <a href="https://www.star-history.com/?repos=heroicons-animated%2Fheroicons-animated&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=heroicons-animated/heroicons-animated&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=heroicons-animated/heroicons-animated&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=heroicons-animated/heroicons-animated&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=Aniket-508/heroicons-animated&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=Aniket-508/heroicons-animated&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=Aniket-508/heroicons-animated&type=date&legend=top-left" />
  </picture>
 </a>
 

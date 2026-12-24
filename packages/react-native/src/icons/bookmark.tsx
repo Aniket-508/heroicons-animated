@@ -12,7 +12,7 @@ import type { IconHandle, IconProps } from "../types";
 export type BookmarkIconHandle = IconHandle;
 
 const BookmarkIcon = forwardRef<BookmarkIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const scaleX = useSharedValue(1);
     const scaleY = useSharedValue(1);
 
@@ -50,6 +50,7 @@ const BookmarkIcon = forwardRef<BookmarkIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

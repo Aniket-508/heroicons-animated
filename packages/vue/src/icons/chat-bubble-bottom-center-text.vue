@@ -1,8 +1,7 @@
 <template>
   <div
+    ref="rootRef"
     :class="className"
-    @mouseenter="handleMouseEnter"
-    @mouseleave="handleMouseLeave"
     v-bind="$attrs"
   >
     <svg
@@ -34,12 +33,16 @@
 <script setup lang="ts">
   import { useMotion } from "../motion";
   import { ref } from "vue";
+  import { useIconTrigger } from "../use-icon-trigger";
+  import type { IconTrigger } from "../icon-trigger";
 
   export interface Props {
     size?: number;
     class?: string;
     color?: string;
     strokeWidth?: number | string;
+    /** What plays the icon by itself. */
+    trigger?: IconTrigger;
   }
 
   const {
@@ -47,7 +50,10 @@
     class: className,
     color = "currentColor",
     strokeWidth = 1.5,
+    trigger = "hover",
   } = defineProps<Props>();
+
+  const rootRef = ref<HTMLDivElement | null>(null);
 
   const visible = {
     pathLength: 1,
@@ -72,7 +78,6 @@
   const motion1 = useMotion(line1Ref, { initial: visible, enter: visible });
   const motion2 = useMotion(line2Ref, { initial: visible, enter: visible });
 
-  let isControlled = false;
   let animationTimeout: number | undefined;
 
   const clearAnimationTimeout = () => {
@@ -102,21 +107,10 @@
     motion2.apply(visible);
   };
 
-  const handleMouseEnter = () => {
-    if (!isControlled) {
-      startAnimation();
-    }
-  };
-
-  const handleMouseLeave = () => {
-    if (!isControlled) {
-      stopAnimation();
-    }
-  };
-
-  const setControlled = (value: boolean) => {
-    isControlled = value;
-  };
+  const { setControlled } = useIconTrigger(rootRef, () => trigger, {
+    start: startAnimation,
+    stop: stopAnimation,
+  });
 
   defineExpose({ startAnimation, stopAnimation, setControlled });
 </script>

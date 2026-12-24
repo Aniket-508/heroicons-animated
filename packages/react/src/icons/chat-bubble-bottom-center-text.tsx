@@ -3,7 +3,9 @@
 import type { Variants } from "motion/react";
 import { motion, useAnimation } from "motion/react";
 import type { HTMLAttributes } from "react";
-import { forwardRef, useCallback, useImperativeHandle, useRef } from "react";
+import { forwardRef } from "react";
+import { useIconTrigger } from "@/hooks/use-icon-trigger";
+import type { IconTrigger } from "@/hooks/use-icon-trigger";
 import { cn } from "@/lib/utils";
 
 export interface ChatBubbleBottomCenterTextIconHandle {
@@ -14,6 +16,7 @@ export interface ChatBubbleBottomCenterTextIconHandle {
 interface ChatBubbleBottomCenterTextIconProps
   extends HTMLAttributes<HTMLDivElement> {
   size?: number;
+  trigger?: IconTrigger;
 }
 
 const LINE_VARIANTS: Variants = {
@@ -24,68 +27,27 @@ const LINE_VARIANTS: Variants = {
 const ChatBubbleBottomCenterTextIcon = forwardRef<
   ChatBubbleBottomCenterTextIconHandle,
   ChatBubbleBottomCenterTextIconProps
->(({ onMouseEnter, onMouseLeave, className, size = 28, ...props }, ref) => {
+>(({ className, size = 28, trigger, ...props }, ref) => {
   const controls = useAnimation();
-  const isControlledRef = useRef(false);
 
-  useImperativeHandle(ref, () => {
-    isControlledRef.current = true;
-
-    return {
-      startAnimation: async () => {
-        await controls.start((i) => ({
-          pathLength: 0,
-          opacity: 0,
-          transition: { delay: i * 0.1, duration: 0.3 },
-        }));
-        await controls.start((i) => ({
-          pathLength: 1,
-          opacity: 1,
-          transition: { delay: i * 0.1, duration: 0.3 },
-        }));
-      },
-      stopAnimation: () => controls.start("visible"),
-    };
+  const rootRef = useIconTrigger(ref, trigger, {
+    startAnimation: async () => {
+      await controls.start((i) => ({
+        pathLength: 0,
+        opacity: 0,
+        transition: { delay: i * 0.1, duration: 0.3 },
+      }));
+      await controls.start((i) => ({
+        pathLength: 1,
+        opacity: 1,
+        transition: { delay: i * 0.1, duration: 0.3 },
+      }));
+    },
+    stopAnimation: () => controls.start("visible"),
   });
 
-  const handleMouseEnter = useCallback(
-    async (e: React.MouseEvent<HTMLDivElement>) => {
-      if (isControlledRef.current) {
-        onMouseEnter?.(e);
-      } else {
-        await controls.start((i) => ({
-          pathLength: 0,
-          opacity: 0,
-          transition: { delay: i * 0.1, duration: 0.3 },
-        }));
-        await controls.start((i) => ({
-          pathLength: 1,
-          opacity: 1,
-          transition: { delay: i * 0.1, duration: 0.3 },
-        }));
-      }
-    },
-    [controls, onMouseEnter]
-  );
-
-  const handleMouseLeave = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (isControlledRef.current) {
-        onMouseLeave?.(e);
-      } else {
-        controls.start("visible");
-      }
-    },
-    [controls, onMouseLeave]
-  );
-
   return (
-    <div
-      className={cn(className)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      {...props}
-    >
+    <div className={cn(className)} ref={rootRef} {...props}>
       <svg
         fill="none"
         height={size}

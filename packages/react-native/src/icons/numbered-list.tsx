@@ -32,7 +32,7 @@ const LIST_ITEMS = [
 ] as const;
 
 const NumberedListIcon = forwardRef<NumberedListIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const n0Opacity = useSharedValue(1);
     const n1Opacity = useSharedValue(1);
     const n2Opacity = useSharedValue(1);
@@ -173,6 +173,7 @@ const NumberedListIcon = forwardRef<NumberedListIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

@@ -1,4 +1,8 @@
 <script lang="ts">
+  import { untrack } from "svelte";
+  import type { IconState } from "../icon-state.js";
+  import { attachTrigger } from "../icon-trigger.js";
+  import { states } from "../states/chat-bubble-left-ellipsis.js";
   import type { IconProps } from "./types.js";
 
   let {
@@ -7,18 +11,21 @@
     strokeWidth = 1.5,
     animate: animateProp = false,
     mode = "css",
+    trigger = "hover",
+    state: iconState = "idle",
     class: className = "",
     ...restProps
-  }: IconProps = $props();
+  }: IconProps & { state?: IconState } = $props();
 
-  let isHovered = $state(false);
-  let shouldAnimate = $derived(animateProp || isHovered);
+  let isPlaying = $state(false);
+  let shouldAnimate = $derived(iconState === "idle" && (animateProp || isPlaying));
 
   const PROP = "opacity";
   const KEYFRAMES = [1,0,0,1,1,0,0,1];
   const DURATION = 1.5;
   const NEUTRAL = 1;
 
+  let root: HTMLDivElement;
   let svgElement: SVGSVGElement;
 
   const run = async (state: "animate" | "normal") => {
@@ -31,26 +38,35 @@
     animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
   };
 
-  const handleMouseEnter = () => {
-    isHovered = true;
-    run("animate");
-  };
-
-  const handleMouseLeave = () => {
-    isHovered = false;
-    run("normal");
+  const icon = {
+    start: () => {
+      isPlaying = true;
+      run("animate");
+    },
+    stop: () => {
+      isPlaying = false;
+      run("normal");
+    },
   };
 
   $effect(() => {
-    if (animateProp) run("animate");
+    const chosen = trigger;
+    return untrack(() => attachTrigger(root, chosen, icon, () => iconState !== "idle"));
+  });
+
+  $effect(() => {
+    if (animateProp && iconState === "idle") run("animate");
+  });
+
+  $effect(() => {
+    if (iconState !== "idle") untrack(icon.stop);
   });
 </script>
 
 <div
   {...restProps}
   class={className}
-  onmouseenter={handleMouseEnter}
-  onmouseleave={handleMouseLeave}
+  bind:this={root}
   aria-label="chat-bubble-left-ellipsis"
   role="img"
 >
@@ -70,8 +86,14 @@
     style:transform-box="fill-box"
     style:transform-origin="center"
   >
-    <path  />
+    {#if iconState === "idle"}
+    <path d="M8.625 9.75a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0" />
+    <path d="M12.75 9.75a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0" />
+    <path d="M16.875 9.75a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0" />
     <path d="M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 0 1 .778-.332 48.294 48.294 0 0 0 5.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" />
+    {:else}
+      <g>{@html states[iconState]}</g>
+    {/if}
   </svg>
 </div>
 

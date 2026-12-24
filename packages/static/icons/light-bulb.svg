@@ -16,7 +16,10 @@
     transform-box: fill-box;
     transform-origin: center;
   }
-  .heroicon-light-bulb:hover {
+  .heroicon-light-bulb[data-playing]:not([data-state]),
+  .heroicon-light-bulb:hover:not([data-trigger], [data-state]),
+  [data-heroicon-trigger]:is(:hover, :focus-visible) .heroicon-light-bulb:not([data-trigger], [data-state]),
+  .heroicon-light-bulb[data-trigger="mount"]:not([data-state]) {
     animation: heroicon-light-bulb 0.4s ease-in-out;
   }
   @keyframes heroicon-light-bulb {
@@ -24,6 +27,7 @@
     50% { transform: scale(1.06); }
     100% { transform: scale(1); }
   }
+  @media (prefers-reduced-motion: reduce) { .heroicon-light-bulb { animation: none !important; } }
   </style>
     <path d="M14.25 18V17.8083C14.25 16.8254 14.9083 15.985 15.7585 15.4917C17.9955 14.1938 19.5 11.7726 19.5 9C19.5 4.85786 16.1421 1.5 12 1.5C7.85786 1.5 4.5 4.85786 4.5 9C4.5 11.7726 6.00446 14.1938 8.24155 15.4917C9.09173 15.985 9.75 16.8254 9.75 17.8083V18" />
     <path d="M12 18V12.75M12 12.75C12.5179 12.75 13.0206 12.6844 13.5 12.561M12 12.75C11.4821 12.75 10.9794 12.6844 10.5 12.561" />

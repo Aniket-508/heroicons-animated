@@ -16,7 +16,10 @@
     transform-box: fill-box;
     transform-origin: center;
   }
-  .heroicon-exclamation-triangle:hover {
+  .heroicon-exclamation-triangle[data-playing]:not([data-state]),
+  .heroicon-exclamation-triangle:hover:not([data-trigger], [data-state]),
+  [data-heroicon-trigger]:is(:hover, :focus-visible) .heroicon-exclamation-triangle:not([data-trigger], [data-state]),
+  .heroicon-exclamation-triangle[data-trigger="mount"]:not([data-state]) {
     animation: heroicon-exclamation-triangle 0.8s ease-in-out;
   }
   @keyframes heroicon-exclamation-triangle {
@@ -24,6 +27,7 @@
     50% { transform: scale(1.1); }
     100% { transform: scale(1); }
   }
+  @media (prefers-reduced-motion: reduce) { .heroicon-exclamation-triangle { animation: none !important; } }
   </style>
     <path d="M2.697 16.126c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126Z" />
     <path d="M12 9v3.75" />

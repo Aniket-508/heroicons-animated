@@ -1,4 +1,8 @@
 <script lang="ts">
+  import { untrack } from "svelte";
+  import type { IconState } from "../icon-state.js";
+  import { attachTrigger } from "../icon-trigger.js";
+  import { states } from "../states/cpu-chip.js";
   import type { IconProps } from "./types.js";
 
   let {
@@ -7,18 +11,21 @@
     strokeWidth = 1.5,
     animate: animateProp = false,
     mode = "css",
+    trigger = "hover",
+    state: iconState = "idle",
     class: className = "",
     ...restProps
-  }: IconProps = $props();
+  }: IconProps & { state?: IconState } = $props();
 
-  let isHovered = $state(false);
-  let shouldAnimate = $derived(animateProp || isHovered);
+  let isPlaying = $state(false);
+  let shouldAnimate = $derived(iconState === "idle" && (animateProp || isPlaying));
 
   const PROP = "opacity";
   const KEYFRAMES = [1,0.8,1];
   const DURATION = 0.4;
   const NEUTRAL = 1;
 
+  let root: HTMLDivElement;
   let svgElement: SVGSVGElement;
 
   const run = async (state: "animate" | "normal") => {
@@ -31,26 +38,35 @@
     animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
   };
 
-  const handleMouseEnter = () => {
-    isHovered = true;
-    run("animate");
-  };
-
-  const handleMouseLeave = () => {
-    isHovered = false;
-    run("normal");
+  const icon = {
+    start: () => {
+      isPlaying = true;
+      run("animate");
+    },
+    stop: () => {
+      isPlaying = false;
+      run("normal");
+    },
   };
 
   $effect(() => {
-    if (animateProp) run("animate");
+    const chosen = trigger;
+    return untrack(() => attachTrigger(root, chosen, icon, () => iconState !== "idle"));
+  });
+
+  $effect(() => {
+    if (animateProp && iconState === "idle") run("animate");
+  });
+
+  $effect(() => {
+    if (iconState !== "idle") untrack(icon.stop);
   });
 </script>
 
 <div
   {...restProps}
   class={className}
-  onmouseenter={handleMouseEnter}
-  onmouseleave={handleMouseLeave}
+  bind:this={root}
   aria-label="cpu-chip"
   role="img"
 >
@@ -70,6 +86,7 @@
     style:transform-box="fill-box"
     style:transform-origin="center"
   >
+    {#if iconState === "idle"}
     <path d="M8.25 3V4.5" />
     <path d="M12 3V4.5" />
     <path d="M15.75 3V4.5" />
@@ -83,6 +100,9 @@
     <path d="M12 19.5V21" />
     <path d="M15.75 19.5V21" />
     <path d="M6.75 19.5H17.25C18.4926 19.5 19.5 18.4926 19.5 17.25V6.75C19.5 5.50736 18.4926 4.5 17.25 4.5H6.75C5.50736 4.5 4.5 5.50736 4.5 6.75V17.25C4.5 18.4926 5.50736 19.5 6.75 19.5ZM7.5 7.5H16.5V16.5H7.5V7.5Z" />
+    {:else}
+      <g>{@html states[iconState]}</g>
+    {/if}
   </svg>
 </div>
 

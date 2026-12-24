@@ -16,7 +16,10 @@
     transform-box: fill-box;
     transform-origin: center;
   }
-  .heroicon-device-phone-mobile:hover {
+  .heroicon-device-phone-mobile[data-playing]:not([data-state]),
+  .heroicon-device-phone-mobile:hover:not([data-trigger], [data-state]),
+  [data-heroicon-trigger]:is(:hover, :focus-visible) .heroicon-device-phone-mobile:not([data-trigger], [data-state]),
+  .heroicon-device-phone-mobile[data-trigger="mount"]:not([data-state]) {
     animation: heroicon-device-phone-mobile 0.5s ease-in-out;
   }
   @keyframes heroicon-device-phone-mobile {
@@ -29,6 +32,7 @@
     86% { transform: rotate(3deg); }
     100% { transform: rotate(0deg); }
   }
+  @media (prefers-reduced-motion: reduce) { .heroicon-device-phone-mobile { animation: none !important; } }
   </style>
     <path d="M10.5 1.5H8.25C7.00736 1.5 6 2.50736 6 3.75V20.25C6 21.4926 7.00736 22.5 8.25 22.5H15.75C16.9926 22.5 18 21.4926 18 20.25V3.75C18 2.50736 16.9926 1.5 15.75 1.5H13.5M10.5 1.5V3H13.5V1.5M10.5 1.5H13.5M10.5 20.25H13.5" />
 </svg>

@@ -3,7 +3,12 @@
 import type { Variants } from "motion/react";
 import { motion, useAnimation } from "motion/react";
 import type { HTMLAttributes } from "react";
-import { forwardRef, useCallback, useImperativeHandle, useRef } from "react";
+import { forwardRef } from "react";
+
+import { useIconTrigger } from "@/hooks/use-icon-trigger";
+import type { IconTrigger } from "@/hooks/use-icon-trigger";
+import { IconStateMark, useIconState } from "@/lib/icon-state";
+import type { IconState } from "@/lib/icon-state";
 import { cn } from "@/lib/utils";
 
 export interface WrenchIconHandle {
@@ -13,6 +18,9 @@ export interface WrenchIconHandle {
 
 interface WrenchIconProps extends HTMLAttributes<HTMLDivElement> {
   size?: number;
+  /** What the icon shows; while it isn't idle, nothing else plays the icon. */
+  state?: IconState;
+  trigger?: IconTrigger;
 }
 
 const WRENCH_VARIANTS: Variants = {
@@ -28,57 +36,48 @@ const WRENCH_VARIANTS: Variants = {
       ease: ["easeInOut", "easeInOut", "easeOut", "easeOut"],
     },
   },
+  waiting: { rotate: 0 },
+  working: {
+    rotate: [0, -32, 0],
+    transition: {
+      duration: 1.1,
+      times: [0, 0.6, 1],
+      ease: "easeInOut",
+      repeat: Number.POSITIVE_INFINITY,
+    },
+  },
+  failed: { rotate: 0 },
+  done: { rotate: 0 },
 };
 
 const WrenchIcon = forwardRef<WrenchIconHandle, WrenchIconProps>(
-  ({ onMouseEnter, onMouseLeave, className, size = 28, ...props }, ref) => {
+  ({ className, size = 28, state = "idle", trigger, ...props }, ref) => {
     const controls = useAnimation();
-    const isControlledRef = useRef(false);
 
-    useImperativeHandle(ref, () => {
-      isControlledRef.current = true;
-
-      return {
+    const rootRef = useIconTrigger(
+      ref,
+      trigger,
+      {
         startAnimation: () => controls.start("animate"),
         stopAnimation: () => controls.start("normal"),
-      };
-    });
-
-    const handleMouseEnter = useCallback(
-      (e: React.MouseEvent<HTMLDivElement>) => {
-        if (isControlledRef.current) {
-          onMouseEnter?.(e);
-        } else {
-          controls.start("animate");
-        }
       },
-      [controls, onMouseEnter]
+      state !== "idle"
     );
-
-    const handleMouseLeave = useCallback(
-      (e: React.MouseEvent<HTMLDivElement>) => {
-        if (isControlledRef.current) {
-          onMouseLeave?.(e);
-        } else {
-          controls.start("normal");
-        }
-      },
-      [controls, onMouseLeave]
+    const { initial, mark, strokeDasharray } = useIconState(
+      rootRef,
+      controls,
+      state
     );
 
     return (
-      <div
-        className={cn(className)}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        {...props}
-      >
+      <div className={cn(className)} ref={rootRef} {...props}>
         <motion.svg
           animate={controls}
           fill="none"
           height={size}
-          initial="normal"
+          initial={initial}
           stroke="currentColor"
+          strokeDasharray={strokeDasharray}
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth="1.5"
@@ -97,6 +96,7 @@ const WrenchIcon = forwardRef<WrenchIconHandle, WrenchIconProps>(
             strokeLinecap="round"
             strokeLinejoin="round"
           />
+          <IconStateMark cx={18} cy={18} mark={mark} />
         </motion.svg>
       </div>
     );

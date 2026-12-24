@@ -1,6 +1,10 @@
 import type { JSX } from "preact";
-import { useRef } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
+import type { IconState } from "@/icon-state";
+import { attachTrigger } from "@/icon-trigger";
+import type { IconTrigger } from "@/icon-trigger";
 import { cn } from "@/lib/utils";
+import { states } from "@/states/document-text";
 
 export interface DocumentTextIconHandle {
   startAnimation: () => void;
@@ -10,6 +14,12 @@ export interface DocumentTextIconHandle {
 interface DocumentTextIconProps extends JSX.HTMLAttributes<HTMLDivElement> {
   size?: number;
   mode?: "css" | "motion";
+  /** Plays the icon while true. */
+  animate?: boolean;
+  /** What plays the icon by itself. */
+  trigger?: IconTrigger;
+  /** What the icon shows; while it isn't idle, nothing else plays the icon. */
+  state?: IconState;
 }
 
 const PROP = "scale";
@@ -31,32 +41,43 @@ const DocumentTextIcon = ({
   className,
   size = 28,
   mode = "css",
-  onMouseEnter,
-  onMouseLeave,
+  animate = false,
+  trigger = "hover",
+  state = "idle",
   ...props
 }: DocumentTextIconProps) => {
+  const rootRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const isActive = state !== "idle";
+  const plays = !isActive && (animate || isPlaying);
 
-  const run = (state: "animate" | "normal") => {
-    if (mode !== "motion" || !svgRef.current) return;
-    runMotion(svgRef.current, state);
-  };
+  // In CSS mode the stylesheet plays hover and mount by itself.
+  const isStyled = mode === "css" && trigger !== "click";
+  useEffect(() => {
+    if (isActive || isStyled || !rootRef.current) return;
+    return attachTrigger(rootRef.current, trigger, {
+      start: () => setIsPlaying(true),
+      stop: () => setIsPlaying(false),
+    });
+  }, [isActive, isStyled, trigger]);
 
-  const handleMouseEnter = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
-    run("animate");
-    onMouseEnter?.(event);
-  };
-
-  const handleMouseLeave = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
-    run("normal");
-    onMouseLeave?.(event);
-  };
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (mode !== "motion" || !plays || !svg) return;
+    runMotion(svg, "animate");
+    return () => {
+      runMotion(svg, "normal");
+    };
+  }, [mode, plays]);
 
   return (
     <div
-      className={cn("heroicon", `heroicon-document-text`, className)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      ref={rootRef}
+      className={cn("heroicon", mode === "css" && "heroicon-document-text", className)}
+      data-playing={plays ? "" : undefined}
+      data-state={isActive ? state : undefined}
+      data-trigger={trigger === "hover" ? undefined : trigger}
       {...props}
     >
       <svg
@@ -71,8 +92,15 @@ const DocumentTextIcon = ({
         width={size}
         xmlns="http://www.w3.org/2000/svg"
       >
+        {state === "idle" ? (
+          <>
         <path d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
-        <path  />
+        <path d="M8.25 12.75h7.5" />
+        <path d="M8.25 15.75H12" />
+          </>
+        ) : (
+          <g dangerouslySetInnerHTML={{ __html: states[state] }} />
+        )}
       </svg>
     </div>
   );

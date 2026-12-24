@@ -1,5 +1,7 @@
 import type { JSX } from "preact";
-import { useRef } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
+import { attachTrigger } from "@/icon-trigger";
+import type { IconTrigger } from "@/icon-trigger";
 import { cn } from "@/lib/utils";
 
 export interface NumberedListIconHandle {
@@ -10,6 +12,10 @@ export interface NumberedListIconHandle {
 interface NumberedListIconProps extends JSX.HTMLAttributes<HTMLDivElement> {
   size?: number;
   mode?: "css" | "motion";
+  /** Plays the icon while true. */
+  animate?: boolean;
+  /** What plays the icon by itself. */
+  trigger?: IconTrigger;
 }
 
 const PROP = "scale";
@@ -31,32 +37,40 @@ const NumberedListIcon = ({
   className,
   size = 28,
   mode = "css",
-  onMouseEnter,
-  onMouseLeave,
+  animate = false,
+  trigger = "hover",
   ...props
 }: NumberedListIconProps) => {
+  const rootRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const plays = animate || isPlaying;
 
-  const run = (state: "animate" | "normal") => {
-    if (mode !== "motion" || !svgRef.current) return;
-    runMotion(svgRef.current, state);
-  };
+  // In CSS mode the stylesheet plays hover and mount by itself.
+  const isStyled = mode === "css" && trigger !== "click";
+  useEffect(() => {
+    if (isStyled || !rootRef.current) return;
+    return attachTrigger(rootRef.current, trigger, {
+      start: () => setIsPlaying(true),
+      stop: () => setIsPlaying(false),
+    });
+  }, [isStyled, trigger]);
 
-  const handleMouseEnter = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
-    run("animate");
-    onMouseEnter?.(event);
-  };
-
-  const handleMouseLeave = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
-    run("normal");
-    onMouseLeave?.(event);
-  };
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (mode !== "motion" || !plays || !svg) return;
+    runMotion(svg, "animate");
+    return () => {
+      runMotion(svg, "normal");
+    };
+  }, [mode, plays]);
 
   return (
     <div
-      className={cn("heroicon", `heroicon-numbered-list`, className)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      ref={rootRef}
+      className={cn("heroicon", mode === "css" && "heroicon-numbered-list", className)}
+      data-playing={plays ? "" : undefined}
+      data-trigger={trigger === "hover" ? undefined : trigger}
       {...props}
     >
       <svg
@@ -71,8 +85,12 @@ const NumberedListIcon = ({
         width={size}
         xmlns="http://www.w3.org/2000/svg"
       >
-        <path  />
-        <path  />
+        <path d="M4.1157 7.49548V3.74512H2.99072M4.1157 7.49548H2.99072M4.1157 7.49548H5.24068" />
+        <path d="M8.24185 5.99179H20.2416" />
+        <path d="M3.32128 10.0715C3.76061 9.63214 4.4729 9.63214 4.91223 10.0715C5.35157 10.5109 5.35157 11.2233 4.91223 11.6627L3.08285 13.4923L5.24182 13.4925" />
+        <path d="M8.24118 11.9945H20.2409" />
+        <path d="M2.99072 15.7446H4.1156C4.73696 15.7446 5.24068 16.2484 5.24068 16.8697C5.24068 17.4911 4.73696 17.9949 4.1156 17.9949H3.74071M3.74071 17.9928H4.1156C4.73696 17.9928 5.24068 18.4966 5.24068 19.1179C5.24068 19.7393 4.73696 20.243 4.1156 20.243H2.99072" />
+        <path d="M8.24185 17.9936H20.2416" />
       </svg>
     </div>
   );

@@ -13,6 +13,9 @@ import {
   trigger,
 } from "@angular/animations";
 
+import { injectIconTrigger } from "../inject-icon-trigger.js";
+import type { IconTrigger } from "../icon-trigger.js";
+
 @Component({
   selector: "ha-view-columns",
   standalone: true,
@@ -20,8 +23,6 @@ import {
   host: {
     "[attr.aria-label]": "'view-columns'",
     role: "img",
-    "(mouseenter)": "onMouseEnter()",
-    "(mouseleave)": "onMouseLeave()",
   },
   animations: [
     trigger("heroicon", [
@@ -38,7 +39,7 @@ import {
   ],
   template: `@if (mode() === "motion") {
   <svg
-    [@heroicon]="state()"
+    [@heroicon]="motionState()"
     xmlns="http://www.w3.org/2000/svg"
       [attr.width]="size()"
       [attr.height]="size()"
@@ -51,7 +52,8 @@ import {
     class="icon-svg"
   >
       <path d="M4.125 19.5h15.75c.621 0 1.125-.504 1.125-1.125V5.625c0-.621-.504-1.125-1.125-1.125H4.125C3.504 4.5 3 5.004 3 5.625v12.75c0 .621.504 1.125 1.125 1.125Z" />
-      <path  />
+      <path d="M9 4.5v15" />
+      <path d="M15 4.5v15" />
   </svg>
 } @else {
   <svg
@@ -68,7 +70,8 @@ import {
     [class.animate]="shouldAnimate()"
   >
       <path d="M4.125 19.5h15.75c.621 0 1.125-.504 1.125-1.125V5.625c0-.621-.504-1.125-1.125-1.125H4.125C3.504 4.5 3 5.004 3 5.625v12.75c0 .621.504 1.125 1.125 1.125Z" />
-      <path  />
+      <path d="M9 4.5v15" />
+      <path d="M15 4.5v15" />
   </svg>
 }`,
   styles: [
@@ -99,22 +102,26 @@ export class ViewColumnsIcon {
   readonly strokeWidth = input(1.5);
   readonly animate = input(false);
   readonly mode = input<"css" | "motion">("css");
+  /** What plays the icon by itself. */
+  readonly trigger = input<IconTrigger>("hover");
 
-  protected isHovered = signal(false);
-  protected state = computed(() =>
-    this.mode() === "motion" && (this.animate() || this.isHovered())
+  protected isPlaying = signal(false);
+  protected motionState = computed(() =>
+    this.mode() === "motion" && (this.animate() || this.isPlaying())
       ? "animate"
       : "normal"
   );
   protected shouldAnimate = computed(() =>
-    this.mode() === "css" && (this.animate() || this.isHovered())
+    this.mode() === "css" && (this.animate() || this.isPlaying())
   );
 
-  onMouseEnter() {
-    this.isHovered.set(true);
-  }
-
-  onMouseLeave() {
-    this.isHovered.set(false);
+  constructor() {
+    injectIconTrigger(
+      this.trigger,
+      {
+        start: () => this.isPlaying.set(true),
+        stop: () => this.isPlaying.set(false),
+      }
+    );
   }
 }

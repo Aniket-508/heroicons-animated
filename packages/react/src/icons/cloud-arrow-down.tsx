@@ -3,7 +3,12 @@
 import type { Variants } from "motion/react";
 import { motion, useAnimation } from "motion/react";
 import type { HTMLAttributes } from "react";
-import { forwardRef, useCallback, useImperativeHandle, useRef } from "react";
+import { forwardRef } from "react";
+
+import { useIconTrigger } from "@/hooks/use-icon-trigger";
+import type { IconTrigger } from "@/hooks/use-icon-trigger";
+import { IconStateMark, useIconState } from "@/lib/icon-state";
+import type { IconState } from "@/lib/icon-state";
 import { cn } from "@/lib/utils";
 
 export interface CloudArrowDownIconHandle {
@@ -13,10 +18,13 @@ export interface CloudArrowDownIconHandle {
 
 interface CloudArrowDownIconProps extends HTMLAttributes<HTMLDivElement> {
   size?: number;
+  /** What the icon shows; while it isn't idle, nothing else plays the icon. */
+  state?: IconState;
+  trigger?: IconTrigger;
 }
 
 const ARROW_VARIANTS: Variants = {
-  normal: { translateY: 0 },
+  normal: { opacity: 1, translateY: 0 },
   animate: {
     translateY: [0, 2, 0],
     transition: {
@@ -24,57 +32,50 @@ const ARROW_VARIANTS: Variants = {
       times: [0, 0.4, 1],
     },
   },
+  waiting: { opacity: 1, translateY: 0 },
+  // The arrow leaves the way it points and comes back in from behind.
+  working: {
+    opacity: [1, 0, 0, 1],
+    translateY: [0, 3, -3, 0],
+    transition: {
+      duration: 1.1,
+      times: [0, 0.45, 0.46, 1],
+      ease: "easeInOut",
+      repeat: Number.POSITIVE_INFINITY,
+    },
+  },
+  failed: { opacity: 0, translateY: 0 },
+  done: { opacity: 0, translateY: 3 },
 };
 
 const CloudArrowDownIcon = forwardRef<
   CloudArrowDownIconHandle,
   CloudArrowDownIconProps
->(({ onMouseEnter, onMouseLeave, className, size = 28, ...props }, ref) => {
+>(({ className, size = 28, state = "idle", trigger, ...props }, ref) => {
   const controls = useAnimation();
-  const isControlledRef = useRef(false);
 
-  useImperativeHandle(ref, () => {
-    isControlledRef.current = true;
-
-    return {
+  const rootRef = useIconTrigger(
+    ref,
+    trigger,
+    {
       startAnimation: () => controls.start("animate"),
       stopAnimation: () => controls.start("normal"),
-    };
-  });
-
-  const handleMouseEnter = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (isControlledRef.current) {
-        onMouseEnter?.(e);
-      } else {
-        controls.start("animate");
-      }
     },
-    [controls, onMouseEnter]
+    state !== "idle"
   );
-
-  const handleMouseLeave = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (isControlledRef.current) {
-        onMouseLeave?.(e);
-      } else {
-        controls.start("normal");
-      }
-    },
-    [controls, onMouseLeave]
+  const { initial, mark, strokeDasharray } = useIconState(
+    rootRef,
+    controls,
+    state
   );
 
   return (
-    <div
-      className={cn(className)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      {...props}
-    >
+    <div className={cn(className)} ref={rootRef} {...props}>
       <svg
         fill="none"
         height={size}
         stroke="currentColor"
+        strokeDasharray={strokeDasharray}
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth="1.5"
@@ -86,9 +87,10 @@ const CloudArrowDownIcon = forwardRef<
         <motion.path
           animate={controls}
           d="M12 9.75v6.75m0 0-3-3m3 3 3-3"
-          initial="normal"
+          initial={initial}
           variants={ARROW_VARIANTS}
         />
+        <IconStateMark cx={12} cy={13.5} mark={mark} />
       </svg>
     </div>
   );

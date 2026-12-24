@@ -7,7 +7,7 @@ Animated [Heroicons](https://heroicons.com) for SwiftUI, powered by SwiftUI keyf
 Add the package via Xcode (File → Add Packages) or `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/heroicons-animated/heroicons-animated.git", from: "1.0.0")
+.package(url: "https://github.com/Aniket-508/heroicons-animated.git", from: "1.0.0")
 ```
 
 ## Usage
@@ -18,7 +18,7 @@ import HeroiconsAnimated
 
 struct ContentView: View {
   var body: some View {
-    Heroicon(.beaker, color: .orange, size: 32, strokeWidth: 2.5)
+    Heroicon(Heroicons.beaker, color: .orange, size: 32, strokeWidth: 2.5)
   }
 }
 ```

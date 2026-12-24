@@ -3,10 +3,6 @@ title: Static SVG
 description: Self-contained SVG files that animate on hover with CSS only, plus a sprite sheet and a shared stylesheet.
 ---
 
-:::warning[Not published yet]
-`@heroicons-animated/static` is in the [repository](https://github.com/Aniket-508/heroicons-animated/tree/main/packages/static) but not on npm yet. You can already get every file from the repository, or copy any icon as SVG from the [icon library](/icons).
-:::
-
 `@heroicons-animated/static` holds plain files, no JavaScript:
 
 <FileTree>
@@ -55,6 +51,20 @@ document.querySelector("#icon").innerHTML = beaker;
 ```
 
 The **SVG** format in the [icon library](/icons) copies these same files, with your chosen size, colour and stroke width applied.
+
+## Triggers
+
+Inline icons play on hover. Add `data-heroicon-trigger` to a button or link to have it play the icon inside, on hover and keyboard focus. On the `<svg>` itself, `data-trigger="mount"` plays it once as it appears, and `data-trigger="none"` keeps it still.
+
+## States
+
+`states/<name>-<state>.svg` shows 24 of the icons as `waiting`, `working`, `failed` or `done`. They play on their own, so they work in an `<img>` too:
+
+```html
+<img src="/icons/states/wrench-working.svg" alt="Working" />
+```
+
+See [Icon states](/docs/guides/states) for the icons.
 
 ## Sprite
 

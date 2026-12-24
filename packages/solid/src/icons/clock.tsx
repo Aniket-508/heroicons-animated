@@ -1,8 +1,11 @@
 import type { JSX } from "@solidjs/web";
-import { createSignal, merge, omit } from "solid-js";
+import { createEffect, createSignal, merge, omit, Show } from "solid-js";
 import { Motion } from "@/lib/motion";
 import { resolveTransition, resolveValues } from "@/lib/variants";
-import { cn } from "@/lib/utils";
+import type { IconTrigger } from "@/icon-trigger";
+import { useIconTrigger } from "@/lib/use-icon-trigger";
+import type { IconState } from "@/icon-state";
+import { states } from "@/states/clock";
 
 export interface ClockIconHandle {
   startAnimation: () => void;
@@ -13,6 +16,10 @@ interface ClockIconProps
   extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "ref"> {
   size?: number;
   ref?: (handle: ClockIconHandle) => void;
+  /** What plays the icon by itself; without it, hover, or only code with a ref. */
+  trigger?: IconTrigger;
+  /** What the icon shows; while it isn't idle, nothing else plays the icon. */
+  state?: IconState;
 }
 
 const HAND_TRANSITION = {
@@ -33,55 +40,39 @@ const HAND_VARIANTS = {
   },
 };
 const ClockIcon = (rawProps: ClockIconProps) => {
-  const props = merge({ size: 28 }, rawProps);
+  const props = merge({ size: 28, state: "idle" as IconState }, rawProps);
   const local = props;
   const others = omit(props,
-    "onMouseEnter",
-    "onMouseLeave",
     "class",
     "size",
     "ref",
+    "trigger",
+    "state",
   );
   const [variant, setVariant] = createSignal("normal");
-  let isControlled = false;
 
-  if (local.ref) {
-    isControlled = true;
-    local.ref({
-      startAnimation: () => setVariant("animate"),
-      stopAnimation: () => setVariant("normal"),
-    });
-  }
-
-  const handleMouseEnter: JSX.EventHandler<HTMLDivElement, MouseEvent> = (
-    e
-  ) => {
-    if (isControlled) {
-      if (typeof local.onMouseEnter === "function") {
-        local.onMouseEnter(e);
-      }
-    } else {
-      setVariant("animate");
-    }
+  const icon = {
+    startAnimation: () => {
+      if (local.state === "idle") setVariant("animate");
+    },
+    stopAnimation: () => setVariant("normal"),
   };
-
-  const handleMouseLeave: JSX.EventHandler<HTMLDivElement, MouseEvent> = (
-    e
-  ) => {
-    if (isControlled) {
-      if (typeof local.onMouseLeave === "function") {
-        local.onMouseLeave(e);
-      }
-    } else {
-      setVariant("normal");
+  local.ref?.(icon);
+  const setRoot = useIconTrigger(
+    () => local.trigger ?? (local.ref ? "none" : "hover"),
+    icon
+  );
+  createEffect(
+    () => local.state,
+    (state) => {
+      if (state !== "idle") icon.stopAnimation();
     }
-  };
+  );
 
   return (
     <div
-      class={cn(local.class)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      class={local.class}
+      ref={setRoot}
       {...others}
     >
       <svg
@@ -95,16 +86,23 @@ const ClockIcon = (rawProps: ClockIconProps) => {
         width={local.size}
         xmlns="http://www.w3.org/2000/svg"
       >
-        <Motion.path
-          animate={resolveValues(HAND_VARIANTS, variant())}
-          d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
-          transition={resolveTransition(
-            HAND_VARIANTS,
-            variant(),
-            undefined,
-            HAND_TRANSITION
-          )}
-        />
+        <Show
+          fallback={
+            <g innerHTML={local.state === "idle" ? "" : states[local.state]} />
+          }
+          when={local.state === "idle"}
+        >
+          <Motion.path
+            animate={resolveValues(HAND_VARIANTS, variant())}
+            d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+            transition={resolveTransition(
+              HAND_VARIANTS,
+              variant(),
+              undefined,
+              HAND_TRANSITION
+            )}
+          />
+        </Show>
       </svg>
     </div>
   );

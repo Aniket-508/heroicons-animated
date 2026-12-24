@@ -16,7 +16,10 @@
     transform-box: fill-box;
     transform-origin: center;
   }
-  .heroicon-bookmark:hover {
+  .heroicon-bookmark[data-playing]:not([data-state]),
+  .heroicon-bookmark:hover:not([data-trigger], [data-state]),
+  [data-heroicon-trigger]:is(:hover, :focus-visible) .heroicon-bookmark:not([data-trigger], [data-state]),
+  .heroicon-bookmark[data-trigger="mount"]:not([data-state]) {
     animation: heroicon-bookmark 0.4s ease-in-out;
   }
   @keyframes heroicon-bookmark {
@@ -24,6 +27,7 @@
     50% { transform: scale(1.06); }
     100% { transform: scale(1); }
   }
+  @media (prefers-reduced-motion: reduce) { .heroicon-bookmark { animation: none !important; } }
   </style>
     <path d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
 </svg>

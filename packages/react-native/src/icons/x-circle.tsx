@@ -14,7 +14,7 @@ const AnimatedPath = Animated.createAnimatedComponent(Path);
 export type XCircleIconHandle = IconHandle;
 
 const XCircleIcon = forwardRef<XCircleIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const x1Opacity = useSharedValue(1);
     const x1Length = useSharedValue(1);
     const x2Opacity = useSharedValue(1);
@@ -57,6 +57,7 @@ const XCircleIcon = forwardRef<XCircleIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

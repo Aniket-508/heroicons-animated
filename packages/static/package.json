@@ -1,6 +1,6 @@
 {
   "name": "@heroicons-animated/static",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Static animated Heroicons (raw SVG files + sprite + CSS).",
   "keywords": [
     "animated",
@@ -12,20 +12,25 @@
   ],
   "homepage": "https://www.heroicons-animated.com",
   "bugs": {
-    "url": "https://github.com/heroicons-animated/heroicons-animated/issues"
+    "url": "https://github.com/Aniket-508/heroicons-animated/issues"
   },
   "license": "MIT",
   "author": "Aniket-508",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/heroicons-animated/heroicons-animated.git",
+    "url": "git+https://github.com/Aniket-508/heroicons-animated.git",
     "directory": "packages/static"
   },
   "files": [
     "icons",
+    "states",
     "sprite.svg",
     "heroicons-animated.css",
     "README.md",
     "LICENSE"
-  ]
+  ],
+  "scripts": {
+    "prepack": "cp ../../LICENSE . 2>/dev/null || true",
+    "postpack": "rm -f LICENSE 2>/dev/null || true"
+  }
 }

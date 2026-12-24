@@ -16,7 +16,7 @@ const AnimatedG = Animated.createAnimatedComponent(G);
 export type ArchiveBoxXMarkIconHandle = IconHandle;
 
 const ArchiveBoxXMarkIcon = forwardRef<ArchiveBoxXMarkIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const lidTranslateY = useSharedValue(0);
     const bodyTranslateY = useSharedValue(0);
     const xMark1Opacity = useSharedValue(1);
@@ -91,6 +91,7 @@ const ArchiveBoxXMarkIcon = forwardRef<ArchiveBoxXMarkIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

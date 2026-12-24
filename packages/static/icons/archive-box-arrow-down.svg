@@ -16,7 +16,10 @@
     transform-box: fill-box;
     transform-origin: center;
   }
-  .heroicon-archive-box-arrow-down:hover {
+  .heroicon-archive-box-arrow-down[data-playing]:not([data-state]),
+  .heroicon-archive-box-arrow-down:hover:not([data-trigger], [data-state]),
+  [data-heroicon-trigger]:is(:hover, :focus-visible) .heroicon-archive-box-arrow-down:not([data-trigger], [data-state]),
+  .heroicon-archive-box-arrow-down[data-trigger="mount"]:not([data-state]) {
     animation: heroicon-archive-box-arrow-down 0.4s ease-in-out;
   }
   @keyframes heroicon-archive-box-arrow-down {
@@ -24,6 +27,7 @@
     50% { transform: scale(1.06); }
     100% { transform: scale(1); }
   }
+  @media (prefers-reduced-motion: reduce) { .heroicon-archive-box-arrow-down { animation: none !important; } }
   </style>
     <path d="M19.6246 18.1321C19.5546 19.3214 18.5698 20.25 17.3785 20.25H6.62154C5.43022 20.25 4.44538 19.3214 4.37542 18.1321" />
     <path d="M20.25 7.5L19.6246 18.1321" />

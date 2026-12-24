@@ -14,7 +14,7 @@ const AnimatedG = Animated.createAnimatedComponent(G);
 export type QrCodeIconHandle = IconHandle;
 
 const QrCodeIcon = forwardRef<QrCodeIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const s0Scale = useSharedValue(1);
     const s0Opacity = useSharedValue(1);
     const ns0Scale = useSharedValue(1);
@@ -208,6 +208,7 @@ const QrCodeIcon = forwardRef<QrCodeIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

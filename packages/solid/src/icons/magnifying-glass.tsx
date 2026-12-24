@@ -1,8 +1,11 @@
 import type { JSX } from "@solidjs/web";
-import { createSignal, merge, omit } from "solid-js";
+import { createEffect, createSignal, merge, omit, Show } from "solid-js";
 import { Motion } from "@/lib/motion";
 import { resolveTransition, resolveValues } from "@/lib/variants";
-import { cn } from "@/lib/utils";
+import type { IconTrigger } from "@/icon-trigger";
+import { useIconTrigger } from "@/lib/use-icon-trigger";
+import type { IconState } from "@/icon-state";
+import { states } from "@/states/magnifying-glass";
 
 export interface MagnifyingGlassIconHandle {
   startAnimation: () => void;
@@ -13,6 +16,10 @@ interface MagnifyingGlassIconProps
   extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "ref"> {
   size?: number;
   ref?: (handle: MagnifyingGlassIconHandle) => void;
+  /** What plays the icon by itself; without it, hover, or only code with a ref. */
+  trigger?: IconTrigger;
+  /** What the icon shows; while it isn't idle, nothing else plays the icon. */
+  state?: IconState;
 }
 
 const VARIANTS = {
@@ -30,55 +37,39 @@ const VARIANTS = {
   },
 };
 const MagnifyingGlassIcon = (rawProps: MagnifyingGlassIconProps) => {
-  const props = merge({ size: 28 }, rawProps);
+  const props = merge({ size: 28, state: "idle" as IconState }, rawProps);
   const local = props;
   const others = omit(props,
-    "onMouseEnter",
-    "onMouseLeave",
     "class",
     "size",
     "ref",
+    "trigger",
+    "state",
   );
   const [variant, setVariant] = createSignal("normal");
-  let isControlled = false;
 
-  if (local.ref) {
-    isControlled = true;
-    local.ref({
-      startAnimation: () => setVariant("animate"),
-      stopAnimation: () => setVariant("normal"),
-    });
-  }
-
-  const handleMouseEnter: JSX.EventHandler<HTMLDivElement, MouseEvent> = (
-    e
-  ) => {
-    if (isControlled) {
-      if (typeof local.onMouseEnter === "function") {
-        local.onMouseEnter(e);
-      }
-    } else {
-      setVariant("animate");
-    }
+  const icon = {
+    startAnimation: () => {
+      if (local.state === "idle") setVariant("animate");
+    },
+    stopAnimation: () => setVariant("normal"),
   };
-
-  const handleMouseLeave: JSX.EventHandler<HTMLDivElement, MouseEvent> = (
-    e
-  ) => {
-    if (isControlled) {
-      if (typeof local.onMouseLeave === "function") {
-        local.onMouseLeave(e);
-      }
-    } else {
-      setVariant("normal");
+  local.ref?.(icon);
+  const setRoot = useIconTrigger(
+    () => local.trigger ?? (local.ref ? "none" : "hover"),
+    icon
+  );
+  createEffect(
+    () => local.state,
+    (state) => {
+      if (state !== "idle") icon.stopAnimation();
     }
-  };
+  );
 
   return (
     <div
-      class={cn(local.class)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      class={local.class}
+      ref={setRoot}
       {...others}
     >
       <Motion.svg
@@ -94,7 +85,14 @@ const MagnifyingGlassIcon = (rawProps: MagnifyingGlassIconProps) => {
         width={local.size}
         xmlns="http://www.w3.org/2000/svg"
       >
-        <path d="M21 21L15.8033 15.8033M15.8033 15.8033C17.1605 14.4461 18 12.5711 18 10.5C18 6.35786 14.6421 3 10.5 3C6.35786 3 3 6.35786 3 10.5C3 14.6421 6.35786 18 10.5 18C12.5711 18 14.4461 17.1605 15.8033 15.8033Z" />
+        <Show
+          fallback={
+            <g innerHTML={local.state === "idle" ? "" : states[local.state]} />
+          }
+          when={local.state === "idle"}
+        >
+          <path d="M21 21L15.8033 15.8033M15.8033 15.8033C17.1605 14.4461 18 12.5711 18 10.5C18 6.35786 14.6421 3 10.5 3C6.35786 3 3 6.35786 3 10.5C3 14.6421 6.35786 18 10.5 18C12.5711 18 14.4461 17.1605 15.8033 15.8033Z" />
+        </Show>
       </Motion.svg>
     </div>
   );

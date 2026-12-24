@@ -13,6 +13,9 @@ import {
   trigger,
 } from "@angular/animations";
 
+import { injectIconTrigger } from "../inject-icon-trigger.js";
+import type { IconTrigger } from "../icon-trigger.js";
+
 @Component({
   selector: "ha-bars-3",
   standalone: true,
@@ -20,8 +23,6 @@ import {
   host: {
     "[attr.aria-label]": "'bars-3'",
     role: "img",
-    "(mouseenter)": "onMouseEnter()",
-    "(mouseleave)": "onMouseLeave()",
   },
   animations: [
     trigger("heroicon", [
@@ -39,7 +40,7 @@ import {
   ],
   template: `@if (mode() === "motion") {
   <svg
-    [@heroicon]="state()"
+    [@heroicon]="motionState()"
     xmlns="http://www.w3.org/2000/svg"
       [attr.width]="size()"
       [attr.height]="size()"
@@ -51,7 +52,9 @@ import {
       stroke-linejoin="round"
     class="icon-svg"
   >
-      <path  />
+      <path d="M3.75 6.75h16.5" />
+      <path d="M3.75 12h16.5" />
+      <path d="M3.75 17.25h16.5" />
   </svg>
 } @else {
   <svg
@@ -67,7 +70,9 @@ import {
     class="icon-svg"
     [class.animate]="shouldAnimate()"
   >
-      <path  />
+      <path d="M3.75 6.75h16.5" />
+      <path d="M3.75 12h16.5" />
+      <path d="M3.75 17.25h16.5" />
   </svg>
 }`,
   styles: [
@@ -99,22 +104,26 @@ export class Bars3Icon {
   readonly strokeWidth = input(1.5);
   readonly animate = input(false);
   readonly mode = input<"css" | "motion">("css");
+  /** What plays the icon by itself. */
+  readonly trigger = input<IconTrigger>("hover");
 
-  protected isHovered = signal(false);
-  protected state = computed(() =>
-    this.mode() === "motion" && (this.animate() || this.isHovered())
+  protected isPlaying = signal(false);
+  protected motionState = computed(() =>
+    this.mode() === "motion" && (this.animate() || this.isPlaying())
       ? "animate"
       : "normal"
   );
   protected shouldAnimate = computed(() =>
-    this.mode() === "css" && (this.animate() || this.isHovered())
+    this.mode() === "css" && (this.animate() || this.isPlaying())
   );
 
-  onMouseEnter() {
-    this.isHovered.set(true);
-  }
-
-  onMouseLeave() {
-    this.isHovered.set(false);
+  constructor() {
+    injectIconTrigger(
+      this.trigger,
+      {
+        start: () => this.isPlaying.set(true),
+        stop: () => this.isPlaying.set(false),
+      }
+    );
   }
 }

@@ -1,8 +1,11 @@
 import type { JSX } from "@solidjs/web";
-import { createSignal, merge, omit } from "solid-js";
+import { createEffect, createSignal, merge, omit, Show } from "solid-js";
 import { Motion } from "@/lib/motion";
 import { resolveTransition, resolveValues } from "@/lib/variants";
-import { cn } from "@/lib/utils";
+import type { IconTrigger } from "@/icon-trigger";
+import { useIconTrigger } from "@/lib/use-icon-trigger";
+import type { IconState } from "@/icon-state";
+import { states } from "@/states/folder";
 
 export interface FolderIconHandle {
   startAnimation: () => void;
@@ -13,6 +16,10 @@ interface FolderIconProps
   extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "ref"> {
   size?: number;
   ref?: (handle: FolderIconHandle) => void;
+  /** What plays the icon by itself; without it, hover, or only code with a ref. */
+  trigger?: IconTrigger;
+  /** What the icon shows; while it isn't idle, nothing else plays the icon. */
+  state?: IconState;
 }
 
 const ARROW_VARIANTS = {
@@ -20,55 +27,39 @@ const ARROW_VARIANTS = {
   animate: { y: [0, -2, 0] },
 };
 const FolderIcon = (rawProps: FolderIconProps) => {
-  const props = merge({ size: 28 }, rawProps);
+  const props = merge({ size: 28, state: "idle" as IconState }, rawProps);
   const local = props;
   const others = omit(props,
-    "onMouseEnter",
-    "onMouseLeave",
     "class",
     "size",
     "ref",
+    "trigger",
+    "state",
   );
   const [variant, setVariant] = createSignal("normal");
-  let isControlled = false;
 
-  if (local.ref) {
-    isControlled = true;
-    local.ref({
-      startAnimation: () => setVariant("animate"),
-      stopAnimation: () => setVariant("normal"),
-    });
-  }
-
-  const handleMouseEnter: JSX.EventHandler<HTMLDivElement, MouseEvent> = (
-    e
-  ) => {
-    if (isControlled) {
-      if (typeof local.onMouseEnter === "function") {
-        local.onMouseEnter(e);
-      }
-    } else {
-      setVariant("animate");
-    }
+  const icon = {
+    startAnimation: () => {
+      if (local.state === "idle") setVariant("animate");
+    },
+    stopAnimation: () => setVariant("normal"),
   };
-
-  const handleMouseLeave: JSX.EventHandler<HTMLDivElement, MouseEvent> = (
-    e
-  ) => {
-    if (isControlled) {
-      if (typeof local.onMouseLeave === "function") {
-        local.onMouseLeave(e);
-      }
-    } else {
-      setVariant("normal");
+  local.ref?.(icon);
+  const setRoot = useIconTrigger(
+    () => local.trigger ?? (local.ref ? "none" : "hover"),
+    icon
+  );
+  createEffect(
+    () => local.state,
+    (state) => {
+      if (state !== "idle") icon.stopAnimation();
     }
-  };
+  );
 
   return (
     <div
-      class={cn(local.class)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      class={local.class}
+      ref={setRoot}
       {...others}
     >
       <svg
@@ -82,11 +73,18 @@ const FolderIcon = (rawProps: FolderIconProps) => {
         width={local.size}
         xmlns="http://www.w3.org/2000/svg"
       >
-        <Motion.path
-          animate={resolveValues(ARROW_VARIANTS, variant())}
-          d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z"
-          transition={resolveTransition(ARROW_VARIANTS, variant())}
-        />
+        <Show
+          fallback={
+            <g innerHTML={local.state === "idle" ? "" : states[local.state]} />
+          }
+          when={local.state === "idle"}
+        >
+          <Motion.path
+            animate={resolveValues(ARROW_VARIANTS, variant())}
+            d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z"
+            transition={resolveTransition(ARROW_VARIANTS, variant())}
+          />
+        </Show>
       </svg>
     </div>
   );

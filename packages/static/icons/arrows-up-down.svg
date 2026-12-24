@@ -16,7 +16,10 @@
     transform-box: fill-box;
     transform-origin: center;
   }
-  .heroicon-arrows-up-down:hover {
+  .heroicon-arrows-up-down[data-playing]:not([data-state]),
+  .heroicon-arrows-up-down:hover:not([data-trigger], [data-state]),
+  [data-heroicon-trigger]:is(:hover, :focus-visible) .heroicon-arrows-up-down:not([data-trigger], [data-state]),
+  .heroicon-arrows-up-down[data-trigger="mount"]:not([data-state]) {
     animation: heroicon-arrows-up-down 0.5s ease-in-out;
   }
   @keyframes heroicon-arrows-up-down {
@@ -24,6 +27,7 @@
     50% { transform: translateY(-2px); }
     100% { transform: translateY(0px); }
   }
+  @media (prefers-reduced-motion: reduce) { .heroicon-arrows-up-down { animation: none !important; } }
   </style>
     <path d="M3 7.5 7.5 3m0 0L12 7.5M7.5 3v13.5" />
     <path d="M21 16.5L16.5 21m0 0L12 16.5m4.5 4.5V7.5" />

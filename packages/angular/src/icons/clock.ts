@@ -4,7 +4,9 @@ import {
   computed,
   input,
   signal,
+  viewChild,
 } from "@angular/core";
+import type { ElementRef } from "@angular/core";
 import {
   animate,
   keyframes,
@@ -13,6 +15,12 @@ import {
   trigger,
 } from "@angular/animations";
 
+import { injectStateDrawing } from "../inject-state-drawing.js";
+import type { IconState } from "../icon-state.js";
+import { injectIconTrigger } from "../inject-icon-trigger.js";
+import type { IconTrigger } from "../icon-trigger.js";
+import { states } from "../states/clock.js";
+
 @Component({
   selector: "ha-clock",
   standalone: true,
@@ -20,8 +28,6 @@ import {
   host: {
     "[attr.aria-label]": "'clock'",
     role: "img",
-    "(mouseenter)": "onMouseEnter()",
-    "(mouseleave)": "onMouseLeave()",
   },
   animations: [
     trigger("heroicon", [
@@ -37,9 +43,23 @@ import {
       ]),
     ]),
   ],
-  template: `@if (mode() === "motion") {
+  template: `@if (state() !== "idle") {
   <svg
-    [@heroicon]="state()"
+    xmlns="http://www.w3.org/2000/svg"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+  >
+    <g #drawing></g>
+  </svg>
+} @else if (mode() === "motion") {
+  <svg
+    [@heroicon]="motionState()"
     xmlns="http://www.w3.org/2000/svg"
       [attr.width]="size()"
       [attr.height]="size()"
@@ -99,22 +119,32 @@ export class ClockIcon {
   readonly strokeWidth = input(1.5);
   readonly animate = input(false);
   readonly mode = input<"css" | "motion">("css");
+  /** What plays the icon by itself. */
+  readonly trigger = input<IconTrigger>("hover");
+  /** What the icon shows; while it isn't idle, nothing else plays the icon. */
+  readonly state = input<IconState>("idle");
 
-  protected isHovered = signal(false);
-  protected state = computed(() =>
-    this.mode() === "motion" && (this.animate() || this.isHovered())
+  private readonly drawing = viewChild<ElementRef<SVGGElement>>("drawing");
+
+  protected isPlaying = signal(false);
+  protected motionState = computed(() =>
+    this.mode() === "motion" && (this.animate() || this.isPlaying())
       ? "animate"
       : "normal"
   );
   protected shouldAnimate = computed(() =>
-    this.mode() === "css" && (this.animate() || this.isHovered())
+    this.mode() === "css" && (this.animate() || this.isPlaying())
   );
 
-  onMouseEnter() {
-    this.isHovered.set(true);
-  }
-
-  onMouseLeave() {
-    this.isHovered.set(false);
+  constructor() {
+    injectIconTrigger(
+      this.trigger,
+      {
+        start: () => this.isPlaying.set(true),
+        stop: () => this.isPlaying.set(false),
+      },
+      () => this.state() !== "idle"
+    );
+    injectStateDrawing(this.drawing, states, this.state);
   }
 }

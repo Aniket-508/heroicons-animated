@@ -1,8 +1,11 @@
 import type { JSX } from "@solidjs/web";
-import { createSignal, merge, omit } from "solid-js";
+import { createEffect, createSignal, merge, omit, Show } from "solid-js";
 import { Motion } from "@/lib/motion";
 import { resolveTransition, resolveValues } from "@/lib/variants";
-import { cn } from "@/lib/utils";
+import type { IconTrigger } from "@/icon-trigger";
+import { useIconTrigger } from "@/lib/use-icon-trigger";
+import type { IconState } from "@/icon-state";
+import { states } from "@/states/wifi";
 
 export interface WifiIconHandle {
   startAnimation: () => void;
@@ -13,6 +16,10 @@ interface WifiIconProps
   extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "ref"> {
   size?: number;
   ref?: (handle: WifiIconHandle) => void;
+  /** What plays the icon by itself; without it, hover, or only code with a ref. */
+  trigger?: IconTrigger;
+  /** What the icon shows; while it isn't idle, nothing else plays the icon. */
+  state?: IconState;
 }
 
 const ARC_VARIANTS = {
@@ -41,55 +48,39 @@ const ARC_VARIANTS = {
   }),
 };
 const WifiIcon = (rawProps: WifiIconProps) => {
-  const props = merge({ size: 28 }, rawProps);
+  const props = merge({ size: 28, state: "idle" as IconState }, rawProps);
   const local = props;
   const others = omit(props,
-    "onMouseEnter",
-    "onMouseLeave",
     "class",
     "size",
     "ref",
+    "trigger",
+    "state",
   );
   const [variant, setVariant] = createSignal("normal");
-  let isControlled = false;
 
-  if (local.ref) {
-    isControlled = true;
-    local.ref({
-      startAnimation: () => setVariant("animate"),
-      stopAnimation: () => setVariant("normal"),
-    });
-  }
-
-  const handleMouseEnter: JSX.EventHandler<HTMLDivElement, MouseEvent> = (
-    e
-  ) => {
-    if (isControlled) {
-      if (typeof local.onMouseEnter === "function") {
-        local.onMouseEnter(e);
-      }
-    } else {
-      setVariant("animate");
-    }
+  const icon = {
+    startAnimation: () => {
+      if (local.state === "idle") setVariant("animate");
+    },
+    stopAnimation: () => setVariant("normal"),
   };
-
-  const handleMouseLeave: JSX.EventHandler<HTMLDivElement, MouseEvent> = (
-    e
-  ) => {
-    if (isControlled) {
-      if (typeof local.onMouseLeave === "function") {
-        local.onMouseLeave(e);
-      }
-    } else {
-      setVariant("normal");
+  local.ref?.(icon);
+  const setRoot = useIconTrigger(
+    () => local.trigger ?? (local.ref ? "none" : "hover"),
+    icon
+  );
+  createEffect(
+    () => local.state,
+    (state) => {
+      if (state !== "idle") icon.stopAnimation();
     }
-  };
+  );
 
   return (
     <div
-      class={cn(local.class)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      class={local.class}
+      ref={setRoot}
       {...others}
     >
       <svg
@@ -103,22 +94,29 @@ const WifiIcon = (rawProps: WifiIconProps) => {
         width={local.size}
         xmlns="http://www.w3.org/2000/svg"
       >
-        <path d="M12.53 18.22l-.53.53-.53-.53a.75.75 0 0 1 1.06 0" />
-        <Motion.path
-          animate={resolveValues(ARC_VARIANTS, variant(), 1)}
-          d="M8.288 15.038a5.25 5.25 0 0 1 7.424 0"
-          transition={resolveTransition(ARC_VARIANTS, variant(), 1)}
-        />
-        <Motion.path
-          animate={resolveValues(ARC_VARIANTS, variant(), 2)}
-          d="M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0"
-          transition={resolveTransition(ARC_VARIANTS, variant(), 2)}
-        />
-        <Motion.path
-          animate={resolveValues(ARC_VARIANTS, variant(), 3)}
-          d="M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0"
-          transition={resolveTransition(ARC_VARIANTS, variant(), 3)}
-        />
+        <Show
+          fallback={
+            <g innerHTML={local.state === "idle" ? "" : states[local.state]} />
+          }
+          when={local.state === "idle"}
+        >
+          <path d="M12.53 18.22l-.53.53-.53-.53a.75.75 0 0 1 1.06 0" />
+          <Motion.path
+            animate={resolveValues(ARC_VARIANTS, variant(), 1)}
+            d="M8.288 15.038a5.25 5.25 0 0 1 7.424 0"
+            transition={resolveTransition(ARC_VARIANTS, variant(), 1)}
+          />
+          <Motion.path
+            animate={resolveValues(ARC_VARIANTS, variant(), 2)}
+            d="M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0"
+            transition={resolveTransition(ARC_VARIANTS, variant(), 2)}
+          />
+          <Motion.path
+            animate={resolveValues(ARC_VARIANTS, variant(), 3)}
+            d="M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0"
+            transition={resolveTransition(ARC_VARIANTS, variant(), 3)}
+          />
+        </Show>
       </svg>
     </div>
   );

@@ -1,4 +1,5 @@
 import createHeroicon from "../create-heroicon";
+import { states } from "../states/arrow-down-tray";
 import type { HeroiconData } from "../types";
 
 export const __iconData: HeroiconData = {
@@ -8,6 +9,7 @@ export const __iconData: HeroiconData = {
     ["path", { "d": "M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" }],
   ],
   animation: {"prop":"translateY","keyframes":[0,2,0],"duration":0.5},
+  states,
 };
 
 /**

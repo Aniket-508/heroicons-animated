@@ -3,7 +3,9 @@
 import type { Variants } from "motion/react";
 import { motion, useAnimation } from "motion/react";
 import type { HTMLAttributes } from "react";
-import { forwardRef, useCallback, useImperativeHandle, useRef } from "react";
+import { forwardRef } from "react";
+import { useIconTrigger } from "@/hooks/use-icon-trigger";
+import type { IconTrigger } from "@/hooks/use-icon-trigger";
 import { cn } from "@/lib/utils";
 
 export interface CursorArrowRippleIconHandle {
@@ -13,6 +15,7 @@ export interface CursorArrowRippleIconHandle {
 
 interface CursorArrowRippleIconProps extends HTMLAttributes<HTMLDivElement> {
   size?: number;
+  trigger?: IconTrigger;
 }
 
 const CURSOR_VARIANTS: Variants = {
@@ -45,57 +48,23 @@ const RIPPLE_VARIANTS: Variants = {
 const CursorArrowRippleIcon = forwardRef<
   CursorArrowRippleIconHandle,
   CursorArrowRippleIconProps
->(({ onMouseEnter, onMouseLeave, className, size = 28, ...props }, ref) => {
+>(({ className, size = 28, trigger, ...props }, ref) => {
   const cursorControls = useAnimation();
   const rippleControls = useAnimation();
-  const isControlledRef = useRef(false);
 
-  useImperativeHandle(ref, () => {
-    isControlledRef.current = true;
-
-    return {
-      startAnimation: () => {
-        cursorControls.start("animate");
-        rippleControls.start("ripple");
-      },
-      stopAnimation: () => {
-        cursorControls.start("normal");
-        rippleControls.start("normal");
-      },
-    };
+  const rootRef = useIconTrigger(ref, trigger, {
+    startAnimation: async () => {
+      cursorControls.start("animate");
+      await rippleControls.start("ripple");
+    },
+    stopAnimation: () => {
+      cursorControls.start("normal");
+      rippleControls.start("normal");
+    },
   });
 
-  const handleMouseEnter = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (isControlledRef.current) {
-        onMouseEnter?.(e);
-      } else {
-        cursorControls.start("animate");
-        rippleControls.start("ripple");
-      }
-    },
-    [cursorControls, rippleControls, onMouseEnter]
-  );
-
-  const handleMouseLeave = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (isControlledRef.current) {
-        onMouseLeave?.(e);
-      } else {
-        cursorControls.start("normal");
-        rippleControls.start("normal");
-      }
-    },
-    [cursorControls, rippleControls, onMouseLeave]
-  );
-
   return (
-    <div
-      className={cn(className)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      {...props}
-    >
+    <div className={cn(className)} ref={rootRef} {...props}>
       <svg
         fill="none"
         height={size}

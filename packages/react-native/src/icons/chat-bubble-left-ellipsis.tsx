@@ -6,7 +6,10 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import Svg, { Path } from "react-native-svg";
+import type { IconState } from "../icon-state";
+import { IconStateDrawing } from "../icon-state-drawing";
 import { IconWrapper } from "../icon-wrapper";
+import { states } from "../states/chat-bubble-left-ellipsis";
 import type { IconHandle, IconProps } from "../types";
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
@@ -36,8 +39,8 @@ const pulse = (custom: number) => {
 
 export type ChatBubbleLeftEllipsisIconHandle = IconHandle;
 
-const ChatBubbleLeftEllipsisIcon = forwardRef<ChatBubbleLeftEllipsisIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+const ChatBubbleLeftEllipsisIcon = forwardRef<ChatBubbleLeftEllipsisIconHandle, IconProps & { state?: IconState }>(
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger, state = "idle" }, ref) => {
     const o0 = useSharedValue(1);
     const o1 = useSharedValue(1);
     const o2 = useSharedValue(1);
@@ -64,9 +67,25 @@ const ChatBubbleLeftEllipsisIcon = forwardRef<ChatBubbleLeftEllipsisIconHandle, 
     const p1 = useAnimatedProps(() => ({ opacity: o1.value }));
     const p2 = useAnimatedProps(() => ({ opacity: o2.value }));
 
+    if (state !== "idle") {
+      return (
+        <IconWrapper onPress={onPress} trigger="none">
+          <IconStateDrawing
+            color={color}
+            drawing={states[state]}
+            key={state}
+            size={size}
+            strokeWidth={strokeWidth}
+            style={style}
+          />
+        </IconWrapper>
+      );
+    }
+
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

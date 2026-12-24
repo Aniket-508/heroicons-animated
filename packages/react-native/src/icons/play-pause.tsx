@@ -12,7 +12,7 @@ import type { IconHandle, IconProps } from "../types";
 export type PlayPauseIconHandle = IconHandle;
 
 const PlayPauseIcon = forwardRef<PlayPauseIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const rotate = useSharedValue(0);
     const translateX = useSharedValue(0);
 
@@ -48,6 +48,7 @@ const PlayPauseIcon = forwardRef<PlayPauseIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

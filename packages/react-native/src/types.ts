@@ -9,6 +9,9 @@ export interface IconHandle {
   stopAnimation: () => void;
 }
 
+/** What plays an icon by itself. */
+export type IconTrigger = "press" | "mount" | "none";
+
 /**
  * Common props shared by all icon components.
  */
@@ -27,6 +30,8 @@ export interface IconProps {
    * and trigger animations via the ref handle.
    */
   controlled?: boolean;
+  /** What plays the icon by itself. Defaults to "press". */
+  trigger?: IconTrigger;
   /** Called when the icon is pressed. */
   onPress?: () => void;
 }

@@ -1,11 +1,11 @@
 {
   "compilerOptions": {
-    "target": "ES2020",
+    "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "preserveSymlinks": true,
     "declaration": true,
     "declarationMap": true,
+    "skipLibCheck": true,
     "strict": true,
     "noEmit": true,
     "jsx": "preserve",

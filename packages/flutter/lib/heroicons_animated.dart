@@ -7,9 +7,11 @@ library;
 
 export 'src/icons/all_heroicons.dart';
 export 'src/icons/all_icons.dart';
+export 'src/icons/icon_states.dart';
 export 'src/models/animation.dart';
 export 'src/models/element.dart';
 export 'src/models/icon_data.dart';
+export 'src/models/icon_state.dart';
 export 'src/painters/animated_path_painter.dart';
 export 'src/painters/path_cache.dart';
 export 'src/widgets/controller.dart';

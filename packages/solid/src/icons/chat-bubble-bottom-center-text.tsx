@@ -2,7 +2,8 @@ import type { JSX } from "@solidjs/web";
 import { createSignal, merge, omit } from "solid-js";
 import { Motion } from "@/lib/motion";
 import { resolveTransition, resolveValues } from "@/lib/variants";
-import { cn } from "@/lib/utils";
+import type { IconTrigger } from "@/icon-trigger";
+import { useIconTrigger } from "@/lib/use-icon-trigger";
 
 export interface ChatBubbleBottomCenterTextIconHandle {
   startAnimation: () => void;
@@ -13,6 +14,8 @@ interface ChatBubbleBottomCenterTextIconProps
   extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "ref"> {
   size?: number;
   ref?: (handle: ChatBubbleBottomCenterTextIconHandle) => void;
+  /** What plays the icon by itself; without it, hover, or only code with a ref. */
+  trigger?: IconTrigger;
 }
 
 const LINE_VARIANTS = {
@@ -35,14 +38,12 @@ const ChatBubbleBottomCenterTextIcon = (
   const props = merge({ size: 28 }, rawProps);
   const local = props;
   const others = omit(props,
-    "onMouseEnter",
-    "onMouseLeave",
     "class",
     "size",
     "ref",
+    "trigger",
   );
   const [variant, setVariant] = createSignal("visible");
-  let isControlled = false;
 
   const runLineAnimation = () => {
     setVariant("hidden");
@@ -51,43 +52,20 @@ const ChatBubbleBottomCenterTextIcon = (
     }, LINE_ANIMATION_STEP_MS);
   };
 
-  if (local.ref) {
-    isControlled = true;
-    local.ref({
-      startAnimation: () => runLineAnimation(),
-      stopAnimation: () => setVariant("visible"),
-    });
-  }
-
-  const handleMouseEnter: JSX.EventHandler<HTMLDivElement, MouseEvent> = (
-    e
-  ) => {
-    if (isControlled) {
-      if (typeof local.onMouseEnter === "function") {
-        local.onMouseEnter(e);
-      }
-    } else {
-      runLineAnimation();
-    }
+  const icon = {
+    startAnimation: () => runLineAnimation(),
+    stopAnimation: () => setVariant("visible"),
   };
-
-  const handleMouseLeave: JSX.EventHandler<HTMLDivElement, MouseEvent> = (
-    e
-  ) => {
-    if (isControlled) {
-      if (typeof local.onMouseLeave === "function") {
-        local.onMouseLeave(e);
-      }
-    } else {
-      setVariant("visible");
-    }
-  };
+  local.ref?.(icon);
+  const setRoot = useIconTrigger(
+    () => local.trigger ?? (local.ref ? "none" : "hover"),
+    icon
+  );
 
   return (
     <div
-      class={cn(local.class)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      class={local.class}
+      ref={setRoot}
       {...others}
     >
       <svg
@@ -109,7 +87,6 @@ const ChatBubbleBottomCenterTextIcon = (
           pathLength="1"
             animate={resolveValues(LINE_VARIANTS, variant(), line.index)}
             d={line.d}
-            initial="visible"
             transition={resolveTransition(LINE_VARIANTS, variant(), line.index)}
           />
         ))}

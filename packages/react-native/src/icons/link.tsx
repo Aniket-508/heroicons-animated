@@ -14,7 +14,7 @@ const AnimatedPath = Animated.createAnimatedComponent(Path);
 export type LinkIconHandle = IconHandle;
 
 const LinkIcon = forwardRef<LinkIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const rotate = useSharedValue(0);
     const drawLength = useSharedValue(1);
     const drawOffset = useSharedValue(0);
@@ -65,6 +65,7 @@ const LinkIcon = forwardRef<LinkIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

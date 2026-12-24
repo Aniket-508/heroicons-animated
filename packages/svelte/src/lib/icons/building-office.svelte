@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { untrack } from "svelte";
+  import { attachTrigger } from "../icon-trigger.js";
   import type { IconProps } from "./types.js";
 
   let {
@@ -7,18 +9,20 @@
     strokeWidth = 1.5,
     animate: animateProp = false,
     mode = "css",
+    trigger = "hover",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
-  let isHovered = $state(false);
-  let shouldAnimate = $derived(animateProp || isHovered);
+  let isPlaying = $state(false);
+  let shouldAnimate = $derived((animateProp || isPlaying));
 
   const PROP = "opacity";
   const KEYFRAMES = [0,1];
   const DURATION = 0.3;
   const NEUTRAL = 1;
 
+  let root: HTMLDivElement;
   let svgElement: SVGSVGElement;
 
   const run = async (state: "animate" | "normal") => {
@@ -31,15 +35,21 @@
     animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
   };
 
-  const handleMouseEnter = () => {
-    isHovered = true;
-    run("animate");
+  const icon = {
+    start: () => {
+      isPlaying = true;
+      run("animate");
+    },
+    stop: () => {
+      isPlaying = false;
+      run("normal");
+    },
   };
 
-  const handleMouseLeave = () => {
-    isHovered = false;
-    run("normal");
-  };
+  $effect(() => {
+    const chosen = trigger;
+    return untrack(() => attachTrigger(root, chosen, icon));
+  });
 
   $effect(() => {
     if (animateProp) run("animate");
@@ -49,8 +59,7 @@
 <div
   {...restProps}
   class={className}
-  onmouseenter={handleMouseEnter}
-  onmouseleave={handleMouseLeave}
+  bind:this={root}
   aria-label="building-office"
   role="img"
 >
@@ -71,7 +80,12 @@
     style:transform-origin="center"
   >
     <path d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
-    <path  />
+    <path d="M9 12.75h1.5" />
+    <path d="M13.5 12.75H15" />
+    <path d="M9 9.75h1.5" />
+    <path d="M13.5 9.75H15" />
+    <path d="M9 6.75h1.5" />
+    <path d="M13.5 6.75H15" />
   </svg>
 </div>
 

@@ -21,7 +21,7 @@ const SPRING_CONFIG = {
 };
 
 const ViewfinderCircleIcon = forwardRef<ViewfinderCircleIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const cornerScale = useSharedValue(1);
     const cornerRotate = useSharedValue(0);
     const cornerOpacity = useSharedValue(1);
@@ -112,6 +112,7 @@ const ViewfinderCircleIcon = forwardRef<ViewfinderCircleIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

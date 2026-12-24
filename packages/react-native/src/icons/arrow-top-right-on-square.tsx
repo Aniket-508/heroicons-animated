@@ -14,7 +14,7 @@ const AnimatedG = Animated.createAnimatedComponent(G);
 export type ArrowTopRightOnSquareIconHandle = IconHandle;
 
 const ArrowTopRightOnSquareIcon = forwardRef<ArrowTopRightOnSquareIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const translateX = useSharedValue(0);
     const translateY = useSharedValue(0);
 
@@ -49,6 +49,7 @@ const ArrowTopRightOnSquareIcon = forwardRef<ArrowTopRightOnSquareIconHandle, Ic
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

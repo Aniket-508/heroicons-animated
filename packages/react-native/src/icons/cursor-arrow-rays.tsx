@@ -15,7 +15,7 @@ const AnimatedG = Animated.createAnimatedComponent(G);
 export type CursorArrowRaysIconHandle = IconHandle;
 
 const CursorArrowRaysIcon = forwardRef<CursorArrowRaysIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const p0TranslateX = useSharedValue(0);
     const p0TranslateY = useSharedValue(0);
     const rayOpacity = useSharedValue(1);
@@ -104,6 +104,7 @@ const CursorArrowRaysIcon = forwardRef<CursorArrowRaysIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

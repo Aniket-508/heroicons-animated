@@ -1,5 +1,7 @@
 import { animate } from "motion";
 
+import { attachTrigger } from "./icon-trigger";
+import type { IconTrigger } from "./icon-trigger";
 import type { HeroiconAnimation } from "./types";
 
 const neutralValue = (prop: string): number =>
@@ -49,12 +51,18 @@ export const revertIcon = (element: Element) => {
 };
 
 /**
- * Attaches hover animations to every `[data-heroicon]` element under `root`.
+ * Attaches the animations of every `[data-heroicon]` element under `root`,
+ * each on its `trigger`.
  * Call this once on the client after hydration.
  */
 export const attachAnimations = (root: Element | Document = document): void => {
   root.querySelectorAll("[data-heroicon]").forEach((element) => {
-    element.addEventListener("mouseenter", () => animateIcon(element));
-    element.addEventListener("mouseleave", () => revertIcon(element));
+    const { state, trigger } = hasDataset(element) ? element.dataset : {};
+    // A state plays on its own, and nothing else plays the icon meanwhile.
+    if (state) return;
+    attachTrigger(element, (trigger as IconTrigger | undefined) ?? "hover", {
+      start: () => animateIcon(element),
+      stop: () => revertIcon(element),
+    });
   });
 };

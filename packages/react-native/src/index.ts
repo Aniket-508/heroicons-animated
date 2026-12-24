@@ -15,4 +15,5 @@ export {
 export { IconWrapper } from "./icon-wrapper";
 // Icon exports
 export * from "./icons";
-export type { IconHandle, IconProps } from "./types";
+export type { IconState } from "./icon-state";
+export type { IconHandle, IconProps, IconTrigger } from "./types";

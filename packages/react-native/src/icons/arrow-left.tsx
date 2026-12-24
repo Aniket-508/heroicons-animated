@@ -15,7 +15,7 @@ const AnimatedPath = Animated.createAnimatedComponent(Path);
 export type ArrowLeftIconHandle = IconHandle;
 
 const ArrowLeftIcon = forwardRef<ArrowLeftIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const p0TranslateX = useSharedValue(0);
     const p1Phase = useSharedValue(0);
 
@@ -53,6 +53,7 @@ const ArrowLeftIcon = forwardRef<ArrowLeftIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

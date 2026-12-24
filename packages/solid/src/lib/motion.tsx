@@ -26,9 +26,20 @@ interface MotionProps {
   animate?: Values;
   /** How to animate there, as a Framer Motion transition. */
   transition?: Values;
+  /** The SVG attribute, which Solid's types leave out. */
+  pathLength?: number | string;
 }
 
-type MotionElement = Component<JSX.SVGAttributes<SVGElement> & MotionProps>;
+type MotionTagName =
+  | "circle"
+  | "ellipse"
+  | "g"
+  | "line"
+  | "path"
+  | "polygon"
+  | "polyline"
+  | "rect"
+  | "svg";
 
 /** A value's last keyframe: where the element rests. */
 const restOf = (values: Values) =>
@@ -62,11 +73,12 @@ const originOf = (style: unknown): Values => {
   return { originX: ORIGIN_WORDS[x] ?? x, originY: ORIGIN_WORDS[y] ?? y };
 };
 
+/** What MotionTag reads; the rest goes on the element as it is. */
+type MotionTagProps = MotionProps & { style?: unknown; tag: MotionTagName };
+
 /** One SVG element, `tag`, that animates with Motion. */
-const MotionTag = (
-  props: JSX.SVGAttributes<SVGElement> & MotionProps & { tag: string }
-) => {
-  const Tag = dynamic(() => props.tag);
+const MotionTag = (props: MotionTagProps) => {
+  const Tag = dynamic(() => props.tag) as Component<Record<string, unknown>>;
   const rest = omit(props, "animate", "transition", "tag");
   let element: SVGElement | undefined;
   let controls: AnimationPlaybackControls | undefined;
@@ -105,28 +117,25 @@ const MotionTag = (
   );
 };
 
+type MotionElement<Tag extends MotionTagName> = Component<
+  JSX.IntrinsicElements[Tag] & MotionProps
+>;
+
+const motionElement =
+  <Tag extends MotionTagName>(tag: Tag): MotionElement<Tag> =>
+  (props) => <MotionTag {...(props as MotionProps)} tag={tag} />;
+
 /** `Motion.svg`, `Motion.path` and the other SVG elements the icons animate. */
-const Motion: Record<
-  | "circle"
-  | "ellipse"
-  | "g"
-  | "line"
-  | "path"
-  | "polygon"
-  | "polyline"
-  | "rect"
-  | "svg",
-  MotionElement
-> = {
-  circle: (props) => <MotionTag {...props} tag="circle" />,
-  ellipse: (props) => <MotionTag {...props} tag="ellipse" />,
-  g: (props) => <MotionTag {...props} tag="g" />,
-  line: (props) => <MotionTag {...props} tag="line" />,
-  path: (props) => <MotionTag {...props} tag="path" />,
-  polygon: (props) => <MotionTag {...props} tag="polygon" />,
-  polyline: (props) => <MotionTag {...props} tag="polyline" />,
-  rect: (props) => <MotionTag {...props} tag="rect" />,
-  svg: (props) => <MotionTag {...props} tag="svg" />,
+const Motion: { [Tag in MotionTagName]: MotionElement<Tag> } = {
+  circle: motionElement("circle"),
+  ellipse: motionElement("ellipse"),
+  g: motionElement("g"),
+  line: motionElement("line"),
+  path: motionElement("path"),
+  polygon: motionElement("polygon"),
+  polyline: motionElement("polyline"),
+  rect: motionElement("rect"),
+  svg: motionElement("svg"),
 };
 
 export { Motion };

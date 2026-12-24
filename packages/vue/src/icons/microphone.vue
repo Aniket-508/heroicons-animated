@@ -1,8 +1,7 @@
 <template>
   <div
+    ref="rootRef"
     :class="className"
-    @mouseenter="handleMouseEnter"
-    @mouseleave="handleMouseLeave"
     v-bind="$attrs"
   >
     <svg
@@ -16,14 +15,17 @@
       stroke-linecap="round"
       stroke-linejoin="round"
     >
-      <path
-        d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5"
-      />
-      <g ref="capsuleRef">
+      <g v-if="state !== 'idle'" v-html="states[state]" />
+      <template v-else>
         <path
-          d="M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z"
+          d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5"
         />
-      </g>
+        <g ref="capsuleRef">
+          <path
+            d="M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z"
+          />
+        </g>
+      </template>
     </svg>
   </div>
 </template>
@@ -36,13 +38,21 @@
 
 <script setup lang="ts">
   import { useMotion } from "../motion";
-  import { ref } from "vue";
+  import { ref, watch } from "vue";
+  import { useIconTrigger } from "../use-icon-trigger";
+  import type { IconTrigger } from "../icon-trigger";
+  import type { IconState } from "../icon-state";
+  import { states } from "../states/microphone";
 
   export interface Props {
     size?: number;
     class?: string;
     color?: string;
     strokeWidth?: number | string;
+    /** What plays the icon by itself. */
+    trigger?: IconTrigger;
+    /** What the icon shows; while it isn't idle, nothing else plays the icon. */
+    state?: IconState;
   }
 
   const {
@@ -50,7 +60,11 @@
     class: className,
     color = "currentColor",
     strokeWidth = 1.5,
+    trigger = "hover",
+    state = "idle",
   } = defineProps<Props>();
+
+  const rootRef = ref<HTMLDivElement | null>(null);
 
   const variants = {
     normal: {
@@ -71,9 +85,9 @@
     enter: variants.normal,
   });
 
-  let isControlled = false;
 
   const startAnimation = () => {
+    if (state !== "idle") return;
     motionInstance.apply(variants.animate);
   };
 
@@ -81,21 +95,17 @@
     motionInstance.apply(variants.normal);
   };
 
-  const handleMouseEnter = () => {
-    if (!isControlled) {
-      startAnimation();
-    }
-  };
+  const { setControlled } = useIconTrigger(rootRef, () => trigger, {
+    start: startAnimation,
+    stop: stopAnimation,
+  });
 
-  const handleMouseLeave = () => {
-    if (!isControlled) {
-      stopAnimation();
+  watch(
+    () => state,
+    (shown) => {
+      if (shown !== "idle") stopAnimation();
     }
-  };
-
-  const setControlled = (value: boolean) => {
-    isControlled = value;
-  };
+  );
 
   defineExpose({
     startAnimation,

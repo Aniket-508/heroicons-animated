@@ -1,6 +1,7 @@
 // Agent-facing Markdown: the llms.txt details block and the `.md` mirrors of
 // the home page (`<HomePage />`), the library (`<IconPage />`), the icon and
 // category pages (`<IconDetailPage />`, `<CategoryPage />`, `<CategoriesPage />`),
+// the collection pages (`<CollectionPage />`),
 // the pricing page (`<PricingPage />`) and the sponsor page
 // (`<SponsorPage />`), wired through `agents.markdownComponents` in
 // blume.config.ts. Imported by the config, so
@@ -18,11 +19,13 @@ import {
   SITE,
   SPONSOR,
 } from "../constants";
+import { COLLECTIONS } from "./collections";
 import { CONTACT_TOPICS } from "./contact";
 import { FAQ } from "./faq";
 import { reactComponentName } from "./kebab-to-pascal";
 import {
   categoryDetail,
+  collectionDetail,
   iconDetail,
   siteCategories,
   titleOf,
@@ -217,6 +220,19 @@ Open them in the library: ${SITE.URL}/icons?category=${id}`
     : null;
 };
 
+const collectionMarkdown = (id: string): string | null => {
+  const collection = COLLECTIONS.find((candidate) => candidate.id === id);
+  if (!collection) {
+    return null;
+  }
+  const { icons } = collectionDetail(collection);
+  return `# ${collection.label} icons
+
+> ${icons.length} animated ${collection.label} icons in Heroicons' style: ${collection.highlights}
+
+${icons.map(({ name, pro }) => `- [${titleOf(name)}](${SITE.URL}/icons/${name})${pro ? " (Pro)" : ""}`).join("\n")}`;
+};
+
 const categoriesMarkdown = (): string => `# Icon categories
 
 ${siteCategories()
@@ -265,6 +281,7 @@ Bugs in the open-source packages can also go to GitHub: ${LINK.GITHUB}/issues`;
 export {
   categoriesMarkdown,
   categoryMarkdown,
+  collectionMarkdown,
   contactMarkdown,
   homeMarkdown,
   iconMarkdown,
