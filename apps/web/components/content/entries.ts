@@ -33,6 +33,13 @@ interface EntryData {
   sidebar?: { label?: string; order?: number };
 }
 
+/** What this file reads of an entry in Blume's `docs` collection. */
+interface DocsEntry {
+  id: string;
+  body?: string;
+  data: EntryData;
+}
+
 const WORDS_PER_MINUTE = 230;
 
 const DATE_FORMAT = new Intl.DateTimeFormat("en", {
@@ -90,13 +97,13 @@ const loadEntries = async (kind: ContentKind): Promise<ContentEntry[]> => {
     prefix: `/${kind}/`,
   });
   const routeByEntry = new Map(routes.map((route) => [route.entryId, route]));
-  const collection = await getCollection("docs");
+  const collection: DocsEntry[] = await getCollection("docs");
   const entries = collection.flatMap((entry) => {
     const route = routeByEntry.get(entry.id);
     if (!route) {
       return [];
     }
-    const fields = entry.data as EntryData;
+    const fields = entry.data;
     const words = entry.body?.split(/\s+/u).length ?? 0;
     return [
       {
