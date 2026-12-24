@@ -45,9 +45,7 @@ The module's `build.gradle.kts` refers to version-catalog aliases (`libs.plugins
 ## Usage
 
 ```kotlin Example.kt
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import io.github.heroiconsanimated.Heroicon
@@ -57,7 +55,6 @@ import io.github.heroiconsanimated.Heroicons
 fun Example() {
   Heroicon(
     data = Heroicons.beaker,
-    modifier = Modifier.size(32.dp),
     color = Color(0xFFF97316),
     size = 32.dp,
     strokeWidth = 2.5.dp,
@@ -65,12 +62,10 @@ fun Example() {
 }
 ```
 
-Give the `modifier` a size that matches `size`. The `size` parameter scales the drawing; the canvas takes its dimensions from the modifier.
-
 Icons are properties on `Heroicons`, with the kebab-case name written in snake_case: `Heroicons.arrow_path`. `Heroicons.all` maps every kebab-case name to its icon:
 
 ```kotlin
-Heroicons.all["arrow-path"]?.let { Heroicon(data = it, modifier = Modifier.size(24.dp), color = Color.Black, size = 24.dp) }
+Heroicons.all["arrow-path"]?.let { Heroicon(data = it, size = 24.dp) }
 ```
 
 ## Parameters
@@ -85,17 +80,17 @@ Heroicons.all["arrow-path"]?.let { Heroicon(data = it, modifier = Modifier.size(
     modifier: {
       type: "Modifier",
       default: "Modifier",
-      description: "Layout modifier. Set its size.",
+      description: "Layout modifier, such as padding. The icon takes its size from size.",
     },
     color: {
       type: "Color",
-      default: "Color.Unspecified",
+      default: "Color.Black",
       description: "Stroke colour. Pass a colour; the default doesn't come from the theme.",
     },
     size: {
       type: "Dp",
       default: "28.dp",
-      description: "The size the 24-unit drawing is scaled to.",
+      description: "The width and height of the icon.",
     },
     strokeWidth: {
       type: "Dp",
@@ -104,6 +99,27 @@ Heroicons.all["arrow-path"]?.let { Heroicon(data = it, modifier = Modifier.size(
     },
   }}
 />
+
+## Triggers
+
+`trigger` sets what plays the icon by itself: `HeroiconTrigger.Tap` (the default), `Mount`, once as it appears, or `None`.
+
+```kotlin
+Heroicon(Heroicons.sparkles, trigger = HeroiconTrigger.Mount)
+```
+
+## States
+
+24 icons, such as `wrench` and `lock-closed`, can show what the thing they stand for is doing. While a state other than idle is set, nothing else plays the icon:
+
+```kotlin
+Heroicon(
+  Heroicons.lock_closed,
+  state = if (isDone) HeroiconState.Done else HeroiconState.Working,
+)
+```
+
+See [Icon states](/docs/guides/states) for the states and the icons.
 
 ## Animation
 

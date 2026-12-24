@@ -14,7 +14,7 @@ const AnimatedPath = Animated.createAnimatedComponent(Path);
 export type FingerPrintIconHandle = IconHandle;
 
 const FingerPrintIcon = forwardRef<FingerPrintIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const drawOpacity = useSharedValue(1);
     const drawLength = useSharedValue(1);
 
@@ -54,6 +54,7 @@ const FingerPrintIcon = forwardRef<FingerPrintIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

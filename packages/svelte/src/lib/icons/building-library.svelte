@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { untrack } from "svelte";
+  import { attachTrigger } from "../icon-trigger.js";
   import type { IconProps } from "./types.js";
 
   let {
@@ -7,18 +9,20 @@
     strokeWidth = 1.5,
     animate: animateProp = false,
     mode = "css",
+    trigger = "hover",
     class: className = "",
     ...restProps
   }: IconProps = $props();
 
-  let isHovered = $state(false);
-  let shouldAnimate = $derived(animateProp || isHovered);
+  let isPlaying = $state(false);
+  let shouldAnimate = $derived((animateProp || isPlaying));
 
   const PROP = "opacity";
   const KEYFRAMES = [0,1];
   const DURATION = 0.3;
   const NEUTRAL = 1;
 
+  let root: HTMLDivElement;
   let svgElement: SVGSVGElement;
 
   const run = async (state: "animate" | "normal") => {
@@ -31,15 +35,21 @@
     animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
   };
 
-  const handleMouseEnter = () => {
-    isHovered = true;
-    run("animate");
+  const icon = {
+    start: () => {
+      isPlaying = true;
+      run("animate");
+    },
+    stop: () => {
+      isPlaying = false;
+      run("normal");
+    },
   };
 
-  const handleMouseLeave = () => {
-    isHovered = false;
-    run("normal");
-  };
+  $effect(() => {
+    const chosen = trigger;
+    return untrack(() => attachTrigger(root, chosen, icon));
+  });
 
   $effect(() => {
     if (animateProp) run("animate");
@@ -49,8 +59,7 @@
 <div
   {...restProps}
   class={className}
-  onmouseenter={handleMouseEnter}
-  onmouseleave={handleMouseLeave}
+  bind:this={root}
   aria-label="building-library"
   role="img"
 >
@@ -72,7 +81,9 @@
   >
     <path d="M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18" />
     <path d="M12 6.75h.008v.008H12V6.75Z" />
-    <path  />
+    <path d="M8.25 12.75v8.25" />
+    <path d="M12 12.75v8.25" />
+    <path d="M15.75 12.75v8.25" />
   </svg>
 </div>
 

@@ -1,4 +1,8 @@
 <script lang="ts">
+  import { untrack } from "svelte";
+  import type { IconState } from "../icon-state.js";
+  import { attachTrigger } from "../icon-trigger.js";
+  import { states } from "../states/command-line.js";
   import type { IconProps } from "./types.js";
 
   let {
@@ -7,18 +11,21 @@
     strokeWidth = 1.5,
     animate: animateProp = false,
     mode = "css",
+    trigger = "hover",
+    state: iconState = "idle",
     class: className = "",
     ...restProps
-  }: IconProps = $props();
+  }: IconProps & { state?: IconState } = $props();
 
-  let isHovered = $state(false);
-  let shouldAnimate = $derived(animateProp || isHovered);
+  let isPlaying = $state(false);
+  let shouldAnimate = $derived(iconState === "idle" && (animateProp || isPlaying));
 
   const PROP = "opacity";
   const KEYFRAMES = [1,0,1];
   const DURATION = 0.8;
   const NEUTRAL = 1;
 
+  let root: HTMLDivElement;
   let svgElement: SVGSVGElement;
 
   const run = async (state: "animate" | "normal") => {
@@ -31,26 +38,35 @@
     animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
   };
 
-  const handleMouseEnter = () => {
-    isHovered = true;
-    run("animate");
-  };
-
-  const handleMouseLeave = () => {
-    isHovered = false;
-    run("normal");
+  const icon = {
+    start: () => {
+      isPlaying = true;
+      run("animate");
+    },
+    stop: () => {
+      isPlaying = false;
+      run("normal");
+    },
   };
 
   $effect(() => {
-    if (animateProp) run("animate");
+    const chosen = trigger;
+    return untrack(() => attachTrigger(root, chosen, icon, () => iconState !== "idle"));
+  });
+
+  $effect(() => {
+    if (animateProp && iconState === "idle") run("animate");
+  });
+
+  $effect(() => {
+    if (iconState !== "idle") untrack(icon.stop);
   });
 </script>
 
 <div
   {...restProps}
   class={className}
-  onmouseenter={handleMouseEnter}
-  onmouseleave={handleMouseLeave}
+  bind:this={root}
   aria-label="command-line"
   role="img"
 >
@@ -70,9 +86,13 @@
     style:transform-box="fill-box"
     style:transform-origin="center"
   >
+    {#if iconState === "idle"}
     <path d="M5.25 20.25H18.75C19.9926 20.25 21 19.2426 21 18V6C21 4.75736 19.9926 3.75 18.75 3.75H5.25C4.00736 3.75 3 4.75736 3 6V18C3 19.2426 4.00736 20.25 5.25 20.25Z" />
     <path d="M6.75 7.5L9.75 9.75L6.75 12" />
     <path d="M11.25 12H14.25" />
+    {:else}
+      <g>{@html states[iconState]}</g>
+    {/if}
   </svg>
 </div>
 

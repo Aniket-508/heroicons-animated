@@ -14,7 +14,7 @@ const springConfig = {
 };
 
 const AdjustmentsHorizontalIcon = forwardRef<AdjustmentsHorizontalIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const progress = useSharedValue(0);
 
     const startAnimation = useCallback(() => {
@@ -63,6 +63,7 @@ const AdjustmentsHorizontalIcon = forwardRef<AdjustmentsHorizontalIconHandle, Ic
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

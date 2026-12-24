@@ -10,7 +10,7 @@ Until the package is published to pub.dev, depend on this monorepo package:
 dependencies:
   heroicons_animated:
     git:
-      url: https://github.com/heroicons-animated/heroicons-animated.git
+      url: https://github.com/Aniket-508/heroicons-animated.git
       path: packages/flutter
 ```
 

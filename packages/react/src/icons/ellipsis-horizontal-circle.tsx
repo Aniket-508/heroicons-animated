@@ -3,7 +3,9 @@
 import type { Variants } from "motion/react";
 import { motion, useAnimation } from "motion/react";
 import type { HTMLAttributes } from "react";
-import { forwardRef, useCallback, useImperativeHandle, useRef } from "react";
+import { forwardRef } from "react";
+import { useIconTrigger } from "@/hooks/use-icon-trigger";
+import type { IconTrigger } from "@/hooks/use-icon-trigger";
 import { cn } from "@/lib/utils";
 
 export interface EllipsisHorizontalCircleIconHandle {
@@ -14,6 +16,7 @@ export interface EllipsisHorizontalCircleIconHandle {
 interface EllipsisHorizontalCircleIconProps
   extends HTMLAttributes<HTMLDivElement> {
   size?: number;
+  trigger?: IconTrigger;
 }
 
 const DOT_VARIANTS: Variants = {
@@ -33,48 +36,16 @@ const DOT_VARIANTS: Variants = {
 const EllipsisHorizontalCircleIcon = forwardRef<
   EllipsisHorizontalCircleIconHandle,
   EllipsisHorizontalCircleIconProps
->(({ onMouseEnter, onMouseLeave, className, size = 28, ...props }, ref) => {
+>(({ className, size = 28, trigger, ...props }, ref) => {
   const controls = useAnimation();
-  const isControlledRef = useRef(false);
 
-  useImperativeHandle(ref, () => {
-    isControlledRef.current = true;
-
-    return {
-      startAnimation: () => controls.start("animate"),
-      stopAnimation: () => controls.start("normal"),
-    };
+  const rootRef = useIconTrigger(ref, trigger, {
+    startAnimation: () => controls.start("animate"),
+    stopAnimation: () => controls.start("normal"),
   });
 
-  const handleMouseEnter = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (isControlledRef.current) {
-        onMouseEnter?.(e);
-      } else {
-        controls.start("animate");
-      }
-    },
-    [controls, onMouseEnter]
-  );
-
-  const handleMouseLeave = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (isControlledRef.current) {
-        onMouseLeave?.(e);
-      } else {
-        controls.start("normal");
-      }
-    },
-    [controls, onMouseLeave]
-  );
-
   return (
-    <div
-      className={cn(className)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      {...props}
-    >
+    <div className={cn(className)} ref={rootRef} {...props}>
       <svg
         fill="none"
         height={size}

@@ -15,7 +15,7 @@ const AnimatedG = Animated.createAnimatedComponent(G);
 export type CalculatorIconHandle = IconHandle;
 
 const CalculatorIcon = forwardRef<CalculatorIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const s0Scale = useSharedValue(1);
     const s0Opacity = useSharedValue(1);
     const s2Scale = useSharedValue(1);
@@ -246,6 +246,7 @@ const CalculatorIcon = forwardRef<CalculatorIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

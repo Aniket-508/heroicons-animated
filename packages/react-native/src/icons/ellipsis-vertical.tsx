@@ -33,7 +33,7 @@ const DOTS = [
 ] as const;
 
 const EllipsisVerticalIcon = forwardRef<EllipsisVerticalIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const s0 = useSharedValue(1);
     const s1 = useSharedValue(1);
     const s2 = useSharedValue(1);
@@ -83,6 +83,7 @@ const EllipsisVerticalIcon = forwardRef<EllipsisVerticalIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

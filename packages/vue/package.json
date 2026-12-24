@@ -1,6 +1,6 @@
 {
   "name": "@heroicons-animated/vue",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Beautifully animated Heroicons for Vue",
   "keywords": [
     "animated",
@@ -11,13 +11,13 @@
   ],
   "homepage": "https://vue.heroicons-animated.com",
   "bugs": {
-    "url": "https://github.com/heroicons-animated/heroicons-animated/issues"
+    "url": "https://github.com/Aniket-508/heroicons-animated/issues"
   },
   "license": "MIT",
   "author": "Aniket-508",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/heroicons-animated/heroicons-animated.git",
+    "url": "git+https://github.com/Aniket-508/heroicons-animated.git",
     "directory": "packages/vue"
   },
   "files": [
@@ -52,7 +52,9 @@
   "scripts": {
     "build": "vite build -c vite.lib.config.ts",
     "dev": "vite build -c vite.lib.config.ts --watch",
-    "type-check": "vue-tsc --noEmit -p tsconfig.lib.json"
+    "type-check": "vue-tsc --noEmit -p tsconfig.lib.json",
+    "prepack": "cp ../../LICENSE . 2>/dev/null || true",
+    "postpack": "rm -f LICENSE 2>/dev/null || true"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.1.1",

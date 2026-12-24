@@ -1,4 +1,5 @@
 import createHeroicon from "../create-heroicon";
+import { states } from "../states/wifi";
 import type { HeroiconData } from "../types";
 
 export const __iconData: HeroiconData = {
@@ -10,6 +11,7 @@ export const __iconData: HeroiconData = {
     ["path", { "d": "M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0" }],
   ],
   animation: {"prop":"scale","keyframes":[1,1.06,1],"duration":0.4},
+  states,
 };
 
 /**

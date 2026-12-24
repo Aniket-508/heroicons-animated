@@ -26,6 +26,8 @@ public struct HeroiconAnimation: Sendable {
 
 public enum HeroiconElement: Sendable {
   case path(String)
+  /// A path painted in, without a stroke.
+  case filled(String)
   case circle(cx: Double, cy: Double, r: Double)
   case line(x1: Double, y1: Double, x2: Double, y2: Double)
   case rect(x: Double, y: Double, width: Double, height: Double)

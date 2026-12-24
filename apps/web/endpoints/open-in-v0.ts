@@ -9,8 +9,30 @@ export const prerender = false;
 
 type RegistryItem = {
   registryDependencies?: string[];
-  files: { content: string }[];
+  files: { path: string; content: string }[];
 };
+
+/** Where v0 puts a shared module, by its registry type. */
+const SHARED_DIR: Record<string, string> = {
+  "registry:hook": "hooks",
+  "registry:lib": "lib",
+};
+
+/** The modules an icon imports, as files of the v0 project. */
+const getSharedFiles = (urls: string[]) =>
+  Promise.all(
+    urls.map(async (url) => {
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`Registry item ${url} not found.`);
+      }
+      const { files, type } = (await response.json()) as RegistryItem & {
+        type: string;
+      };
+      const target = `${SHARED_DIR[type]}/${files[0].path}`;
+      return { path: target, content: files[0].content, type, target };
+    })
+  );
 
 const getIconForV0 = async (name: string) => {
   const response = await fetch(`${SITE.URL}/r/${name}.json`);
@@ -30,7 +52,6 @@ const getIconForV0 = async (name: string) => {
     name,
     type: "registry:component",
     title: name,
-    registryDependencies: iconData.registryDependencies || [],
     dependencies: ["goeist"],
     files: [
       {
@@ -78,6 +99,7 @@ const getIconForV0 = async (name: string) => {
         type: "registry:component",
         target: `components/${name}.tsx`,
       },
+      ...(await getSharedFiles(iconData.registryDependencies ?? [])),
     ],
   };
 };

@@ -3,7 +3,9 @@
 import type { Variants } from "motion/react";
 import { motion, useAnimation } from "motion/react";
 import type { HTMLAttributes } from "react";
-import { forwardRef, useCallback, useImperativeHandle, useRef } from "react";
+import { forwardRef } from "react";
+import { useIconTrigger } from "@/hooks/use-icon-trigger";
+import type { IconTrigger } from "@/hooks/use-icon-trigger";
 import { cn } from "@/lib/utils";
 
 export interface CursorArrowRaysIconHandle {
@@ -13,6 +15,7 @@ export interface CursorArrowRaysIconHandle {
 
 interface CursorArrowRaysIconProps extends HTMLAttributes<HTMLDivElement> {
   size?: number;
+  trigger?: IconTrigger;
 }
 
 const CURSOR_VARIANTS: Variants = {
@@ -45,57 +48,23 @@ const RAY_VARIANTS: Variants = {
 const CursorArrowRaysIcon = forwardRef<
   CursorArrowRaysIconHandle,
   CursorArrowRaysIconProps
->(({ onMouseEnter, onMouseLeave, className, size = 28, ...props }, ref) => {
+>(({ className, size = 28, trigger, ...props }, ref) => {
   const cursorControls = useAnimation();
   const rayControls = useAnimation();
-  const isControlledRef = useRef(false);
 
-  useImperativeHandle(ref, () => {
-    isControlledRef.current = true;
-
-    return {
-      startAnimation: () => {
-        cursorControls.start("animate");
-        rayControls.start("spread", { delay: 1.3 });
-      },
-      stopAnimation: () => {
-        cursorControls.start("normal");
-        rayControls.start("normal");
-      },
-    };
+  const rootRef = useIconTrigger(ref, trigger, {
+    startAnimation: async () => {
+      cursorControls.start("animate");
+      await rayControls.start("spread", { delay: 1.3 });
+    },
+    stopAnimation: () => {
+      cursorControls.start("normal");
+      rayControls.start("normal");
+    },
   });
 
-  const handleMouseEnter = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (isControlledRef.current) {
-        onMouseEnter?.(e);
-      } else {
-        cursorControls.start("animate");
-        rayControls.start("spread", { delay: 1.3 });
-      }
-    },
-    [cursorControls, rayControls, onMouseEnter]
-  );
-
-  const handleMouseLeave = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (isControlledRef.current) {
-        onMouseLeave?.(e);
-      } else {
-        cursorControls.start("normal");
-        rayControls.start("normal");
-      }
-    },
-    [cursorControls, rayControls, onMouseLeave]
-  );
-
   return (
-    <div
-      className={cn(className)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      {...props}
-    >
+    <div className={cn(className)} ref={rootRef} {...props}>
       <svg
         fill="none"
         height={size}

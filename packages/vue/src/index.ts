@@ -314,3 +314,5 @@ export { default as WrenchIcon } from "./icons/wrench.vue";
 export { default as WrenchScrewdriverIcon } from "./icons/wrench-screwdriver.vue";
 export { default as XCircleIcon } from "./icons/x-circle.vue";
 export { default as XMarkIcon } from "./icons/x-mark.vue";
+export type { IconState } from "./icon-state";
+export type { IconTrigger } from "./icon-trigger";

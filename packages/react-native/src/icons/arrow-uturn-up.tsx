@@ -14,7 +14,7 @@ const AnimatedG = Animated.createAnimatedComponent(G);
 export type ArrowUturnUpIconHandle = IconHandle;
 
 const ArrowUturnUpIcon = forwardRef<ArrowUturnUpIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const scaleY = useSharedValue(1);
     const translateY = useSharedValue(0);
 
@@ -49,6 +49,7 @@ const ArrowUturnUpIcon = forwardRef<ArrowUturnUpIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

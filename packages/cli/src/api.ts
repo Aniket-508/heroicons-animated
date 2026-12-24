@@ -56,6 +56,7 @@ export type IconQuery = {
   variant?: string;
   animation?: string;
   sound?: boolean;
+  state?: string;
   size?: number;
 };
 

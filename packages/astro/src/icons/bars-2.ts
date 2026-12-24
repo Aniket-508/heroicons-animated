@@ -4,7 +4,8 @@ const Bars2Icon = createIcon({
   name: 'bars-2',
   animation: 'rubber-band',
   node: [
-  ['path', { d: 'bar.d' }],
+  ['path', { d: 'M3.75 9h16.5' }],
+  ['path', { d: 'M3.75 15.75h16.5' }],
   ],
 });
 

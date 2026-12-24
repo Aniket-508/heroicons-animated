@@ -4,6 +4,8 @@ import { useState } from "react";
 import { CliBlock } from "@/components/cli-block";
 import { HoverIcon, useHoverPlay } from "@/components/hover-icon";
 import { IconGlyph, IconTileGrid } from "@/components/icon-glyph";
+import { useIconPreviewState } from "@/components/icon-inspector";
+import { IconStatePicker } from "@/components/icon-state-picker";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { Badge } from "@/components/ui/badge";
@@ -50,6 +52,7 @@ const Section = ({
 const IconDetailPage = ({ data }: { data: IconDetail }) => {
   const { name, title, pro, keywords, category, related, more } = data;
   const [hovered, setHovered] = useState(false);
+  const [state, setState] = useIconPreviewState(name);
   const words = name.replaceAll("-", " ");
   const component = reactComponentName(name);
   const aliases = keywords.filter((keyword) => keyword !== words);
@@ -203,25 +206,33 @@ const IconDetailPage = ({ data }: { data: IconDetail }) => {
             </div>
           </div>
 
-          <Raised
-            caption={
-              <span>{pro ? "outline, standard corners" : "hover to play"}</span>
-            }
-            captionClassName="justify-center"
-            panelClassName="aspect-square items-center justify-center"
-          >
-            <div
-              className="flex size-full items-center justify-center"
-              onMouseEnter={() => setHovered(true)}
-              onMouseLeave={() => setHovered(false)}
+          <div className="flex min-w-0 flex-col gap-3">
+            <Raised
+              caption={
+                <span>
+                  {pro ? "outline, standard corners" : "hover to play"}
+                </span>
+              }
+              captionClassName="justify-center"
+              panelClassName="aspect-square items-center justify-center"
             >
-              <IconGlyph
-                className="size-32"
-                icon={{ name, pro }}
-                playing={hovered}
-              />
-            </div>
-          </Raised>
+              <div
+                className="flex size-full items-center justify-center"
+                onMouseEnter={() => setHovered(true)}
+                onMouseLeave={() => setHovered(false)}
+              >
+                <IconGlyph
+                  className="size-32"
+                  icon={{ name, pro }}
+                  playing={hovered}
+                  state={state}
+                />
+              </div>
+            </Raised>
+            {state && (
+              <IconStatePicker name={name} onChange={setState} value={state} />
+            )}
+          </div>
         </div>
 
         {!pro && (

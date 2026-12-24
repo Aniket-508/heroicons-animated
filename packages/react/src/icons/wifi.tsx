@@ -3,7 +3,12 @@
 import type { Variants } from "motion/react";
 import { motion, useAnimation } from "motion/react";
 import type { HTMLAttributes } from "react";
-import { forwardRef, useCallback, useImperativeHandle, useRef } from "react";
+import { forwardRef } from "react";
+
+import { useIconTrigger } from "@/hooks/use-icon-trigger";
+import type { IconTrigger } from "@/hooks/use-icon-trigger";
+import { IconStateMark, useIconState } from "@/lib/icon-state";
+import type { IconState } from "@/lib/icon-state";
 import { cn } from "@/lib/utils";
 
 export interface WifiIconHandle {
@@ -13,6 +18,9 @@ export interface WifiIconHandle {
 
 interface WifiIconProps extends HTMLAttributes<HTMLDivElement> {
   size?: number;
+  /** What the icon shows; while it isn't idle, nothing else plays the icon. */
+  state?: IconState;
+  trigger?: IconTrigger;
 }
 
 const ARC_VARIANTS: Variants = {
@@ -39,55 +47,47 @@ const ARC_VARIANTS: Variants = {
       },
     },
   }),
+  waiting: { opacity: 1, scale: 1 },
+  working: (custom: number) => ({
+    opacity: [1, 0.2, 1],
+    scale: 1,
+    transition: {
+      duration: 1.2,
+      ease: "easeInOut",
+      repeat: Number.POSITIVE_INFINITY,
+      delay: custom * 0.2,
+    },
+  }),
+  failed: { opacity: 1, scale: 1 },
+  done: { opacity: 1, scale: 1 },
 };
 
 const WifiIcon = forwardRef<WifiIconHandle, WifiIconProps>(
-  ({ onMouseEnter, onMouseLeave, className, size = 28, ...props }, ref) => {
+  ({ className, size = 28, state = "idle", trigger, ...props }, ref) => {
     const controls = useAnimation();
-    const isControlledRef = useRef(false);
 
-    useImperativeHandle(ref, () => {
-      isControlledRef.current = true;
-
-      return {
+    const rootRef = useIconTrigger(
+      ref,
+      trigger,
+      {
         startAnimation: () => controls.start("animate"),
         stopAnimation: () => controls.start("normal"),
-      };
-    });
-
-    const handleMouseEnter = useCallback(
-      (e: React.MouseEvent<HTMLDivElement>) => {
-        if (isControlledRef.current) {
-          onMouseEnter?.(e);
-        } else {
-          controls.start("animate");
-        }
       },
-      [controls, onMouseEnter]
+      state !== "idle"
     );
-
-    const handleMouseLeave = useCallback(
-      (e: React.MouseEvent<HTMLDivElement>) => {
-        if (isControlledRef.current) {
-          onMouseLeave?.(e);
-        } else {
-          controls.start("normal");
-        }
-      },
-      [controls, onMouseLeave]
+    const { initial, mark, strokeDasharray } = useIconState(
+      rootRef,
+      controls,
+      state
     );
 
     return (
-      <div
-        className={cn(className)}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        {...props}
-      >
+      <div className={cn(className)} ref={rootRef} {...props}>
         <svg
           fill="none"
           height={size}
           stroke="currentColor"
+          strokeDasharray={strokeDasharray}
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth="1.5"
@@ -100,23 +100,24 @@ const WifiIcon = forwardRef<WifiIconHandle, WifiIconProps>(
             animate={controls}
             custom={1}
             d="M8.288 15.038a5.25 5.25 0 0 1 7.424 0"
-            initial="normal"
+            initial={initial}
             variants={ARC_VARIANTS}
           />
           <motion.path
             animate={controls}
             custom={2}
             d="M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0"
-            initial="normal"
+            initial={initial}
             variants={ARC_VARIANTS}
           />
           <motion.path
             animate={controls}
             custom={3}
             d="M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0"
-            initial="normal"
+            initial={initial}
             variants={ARC_VARIANTS}
           />
+          <IconStateMark cx={18.5} cy={18.75} mark={mark} />
         </svg>
       </div>
     );

@@ -1,11 +1,11 @@
 {
   "compilerOptions": {
-    "target": "ES2020",
+    "target": "ES2021",
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "preserveSymlinks": true,
     "declaration": true,
     "declarationMap": true,
+    "skipLibCheck": true,
     "strict": true,
     "noEmit": true,
     "jsx": "preserve",
@@ -14,7 +14,6 @@
     "esModuleInterop": true,
     "typeRoots": ["./node_modules/@types"],
     "paths": {
-      "solid-js": ["./node_modules/solid-js"],
       "@/*": ["./src/*"]
     }
   },

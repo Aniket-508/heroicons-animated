@@ -47,6 +47,7 @@ const iconFlags = (values: Values) => ({
   format: string(values, "format"),
   overwrite: values.overwrite === true,
   sound: values.sound === true,
+  state: string(values, "state"),
   style: string(values, "style"),
   variant: string(values, "variant"),
 });

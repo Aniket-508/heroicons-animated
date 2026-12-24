@@ -15,7 +15,7 @@ const AnimatedG = Animated.createAnimatedComponent(G);
 export type CameraIconHandle = IconHandle;
 
 const CameraIcon = forwardRef<CameraIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const scale = useSharedValue(1);
     const lensOpacity = useSharedValue(1);
     const lensScale = useSharedValue(1);
@@ -63,6 +63,7 @@ const CameraIcon = forwardRef<CameraIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

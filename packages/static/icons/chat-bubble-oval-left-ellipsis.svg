@@ -14,7 +14,10 @@
   .heroicon-chat-bubble-oval-left-ellipsis { display: inline-block; }
   .heroicon-chat-bubble-oval-left-ellipsis {
   }
-  .heroicon-chat-bubble-oval-left-ellipsis:hover {
+  .heroicon-chat-bubble-oval-left-ellipsis[data-playing]:not([data-state]),
+  .heroicon-chat-bubble-oval-left-ellipsis:hover:not([data-trigger], [data-state]),
+  [data-heroicon-trigger]:is(:hover, :focus-visible) .heroicon-chat-bubble-oval-left-ellipsis:not([data-trigger], [data-state]),
+  .heroicon-chat-bubble-oval-left-ellipsis[data-trigger="mount"]:not([data-state]) {
     animation: heroicon-chat-bubble-oval-left-ellipsis 1.5s ease-in-out;
   }
   @keyframes heroicon-chat-bubble-oval-left-ellipsis {
@@ -27,7 +30,10 @@
     86% { opacity: 0; }
     100% { opacity: 1; }
   }
+  @media (prefers-reduced-motion: reduce) { .heroicon-chat-bubble-oval-left-ellipsis { animation: none !important; } }
   </style>
-    <path  />
+    <path d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0" />
+    <path d="M12.75 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0" />
+    <path d="M16.875 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0" />
     <path d="M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z" />
 </svg>

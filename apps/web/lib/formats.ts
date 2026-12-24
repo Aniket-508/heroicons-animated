@@ -1,3 +1,5 @@
+import type { IconState } from "@heroicons-animated/catalog";
+
 import { kebabToPascalCase, reactComponentName } from "./kebab-to-pascal";
 
 export type FormatId =
@@ -60,6 +62,8 @@ export const FORMATS: readonly Format[] = [
 
 export interface ExportOptions {
   name: string;
+  /** What the icon shows. */
+  state: IconState;
   size: number;
   /** Hex color, or null to keep `currentColor`. */
   color: string | null;
@@ -91,22 +95,88 @@ const staticSvgs = import.meta.glob<string>(
   { query: "?raw", import: "default" }
 );
 
-const loadStaticSvg = (name: string) => {
-  const load = staticSvgs[`../../../packages/static/icons/${name}.svg`];
+const stateSvgs = import.meta.glob<string>(
+  "../../../packages/static/states/*.svg",
+  { query: "?raw", import: "default" }
+);
+
+const loadStaticSvg = (name: string, state: IconState) => {
+  const load =
+    state === "idle"
+      ? staticSvgs[`../../../packages/static/icons/${name}.svg`]
+      : stateSvgs[`../../../packages/static/states/${name}-${state}.svg`];
   if (!load) {
     throw new Error(`No static SVG for ${name}`);
   }
   return load();
 };
 
-/** The icon's standalone React component, from its shadcn registry item. */
-const fetchComponentSource = async (name: string) => {
+interface RegistryItem {
+  registryDependencies: string[];
+  files: { content: string }[];
+}
+
+const fetchRegistryItem = async (name: string) => {
   const response = await fetch(`/r/${name}.json`);
   if (!response.ok) {
     throw new Error(`Registry item ${name} not found`);
   }
-  const item = (await response.json()) as { files: { content: string }[] };
-  return item.files[0].content;
+  return (await response.json()) as RegistryItem;
+};
+
+const IMPORT =
+  /^import (?<type>type )?\{(?<names>[^}]*)\} from "(?<from>[^"]+)";\n/gmu;
+const DIRECTIVE = '"use client";\n';
+
+/** Joins modules that import each other into one, with their imports merged. */
+const joinModules = (sources: string[]) => {
+  const values = new Map<string, Set<string>>();
+  const types = new Map<string, Set<string>>();
+  for (const source of sources) {
+    for (const { groups } of source.matchAll(IMPORT)) {
+      const { from, names, type } = groups as Record<string, string>;
+      // The modules being joined; `cn` stays an import.
+      if (from.startsWith("@/") && from !== "@/lib/utils") continue;
+      const imports = type ? types : values;
+      const merged = imports.get(from) ?? new Set();
+      for (const name of names.split(",")) {
+        if (name.trim()) merged.add(name.trim());
+      }
+      imports.set(from, merged);
+    }
+  }
+  const lines = [
+    ...[...types].flatMap(([from, names]) => {
+      // A value import already brings its type.
+      const only = [...names].filter((name) => !values.get(from)?.has(name));
+      return only.length > 0
+        ? [`import type { ${only.join(", ")} } from "${from}";`]
+        : [];
+    }),
+    ...[...values].map(
+      ([from, names]) => `import { ${[...names].join(", ")} } from "${from}";`
+    ),
+  ];
+  const bodies = sources.map((source) =>
+    source.replace(DIRECTIVE, "").replaceAll(IMPORT, "").trim()
+  );
+  return `${DIRECTIVE}\n${lines.join("\n")}\n\n${bodies.join("\n\n")}\n`;
+};
+
+/** The icon's React component as one file, with what it shares with others. */
+const fetchComponentSource = async (name: string) => {
+  const item = await fetchRegistryItem(name);
+  const shared = await Promise.all(
+    item.registryDependencies.map((url) =>
+      fetchRegistryItem(url.slice(url.lastIndexOf("/") + 1, -".json".length))
+    )
+  );
+  return joinModules([
+    ...shared.map(({ files }) =>
+      files[0].content.replaceAll(/^export /gmu, "")
+    ),
+    item.files[0].content,
+  ]);
 };
 
 const ROOT_TAG = /<svg\b[^>]*>/u;
@@ -138,13 +208,14 @@ export const exportIcon = async (
   const { name, size, color } = options;
   const stroke = strokeAttribute(options);
   const customStroke = stroke === DEFAULT_STROKE ? null : stroke;
+  const shown = options.state === "idle" ? null : options.state;
   const pascal = kebabToPascalCase(name);
   const plain = `${pascal}Icon`;
   const capitalized = reactComponentName(name);
 
   switch (format) {
     case "svg": {
-      return customizeSvg(await loadStaticSvg(name), options);
+      return customizeSvg(await loadStaticSvg(name, options.state), options);
     }
     case "react": {
       return fetchComponentSource(name);
@@ -155,7 +226,7 @@ import { ${capitalized} } from "@heroicons-animated/vue";
 </script>
 
 <template>
-  <${capitalized}${prop("size", size, false)}${prop("color", color)}${prop("stroke-width", customStroke, false)} />
+  <${capitalized}${prop("size", size, false)}${prop("state", shown)}${prop("color", color)}${prop("stroke-width", customStroke, false)} />
 </template>
 `;
     }
@@ -164,26 +235,26 @@ import { ${capitalized} } from "@heroicons-animated/vue";
   import { ${pascal} } from "@heroicons-animated/svelte";
 </script>
 
-<${pascal}${prop("size", size)}${prop("color", color)}${prop("strokeWidth", customStroke)} />
+<${pascal}${prop("size", size)}${prop("state", shown)}${prop("color", color)}${prop("strokeWidth", customStroke)} />
 `;
     }
     case "solid": {
       return `import { ${capitalized} } from "@heroicons-animated/solid";
 
-<${capitalized}${prop("size", size)}${prop("color", color)}${prop("strokeWidth", customStroke)} />
+<${capitalized}${prop("size", size)}${prop("state", shown)}${prop("color", color)}${prop("strokeWidth", customStroke)} />
 `;
     }
     case "angular": {
       return `import { ${plain} } from "@heroicons-animated/angular";
 
 // Add ${plain} to your component's imports, then:
-<ha-${name} [size]="${size}"${prop("color", color)}${customStroke === null ? "" : ` [strokeWidth]="${customStroke}"`} />
+<ha-${name} [size]="${size}"${prop("state", shown)}${prop("color", color)}${customStroke === null ? "" : ` [strokeWidth]="${customStroke}"`} />
 `;
     }
     case "preact": {
       return `import { ${plain} } from "@heroicons-animated/preact";
 
-<${plain}${prop("size", size)}${color ? ` style={{ color: "${color}" }}` : ""} />
+<${plain}${prop("size", size)}${prop("state", shown)}${color ? ` style={{ color: "${color}" }}` : ""} />
 `;
     }
     case "astro": {
@@ -191,28 +262,33 @@ import { ${capitalized} } from "@heroicons-animated/vue";
 import { ${plain} } from "@heroicons-animated/astro";
 ---
 
-<${plain}${prop("size", size)}${prop("color", color)}${prop("strokeWidth", customStroke)} />
+<${plain}${prop("size", size)}${prop("state", shown)}${prop("color", color)}${prop("strokeWidth", customStroke)} />
 `;
     }
     case "react-native": {
       return `import { ${plain} } from "@heroicons-animated/react-native";
 
-<${plain}${prop("size", size)}${prop("color", color)} />
+<${plain}${prop("size", size)}${prop("state", shown)}${prop("color", color)} />
 `;
     }
     case "hono": {
       return `import { ${pascal} } from "@heroicons-animated/hono";
 
-c.html(<${pascal}${prop("size", size)}${prop("color", color)}${prop("strokeWidth", customStroke)} />);
+c.html(<${pascal}${prop("size", size)}${prop("state", shown)}${prop("color", color)}${prop("strokeWidth", customStroke)} />);
 `;
     }
     case "vanilla": {
       return `<i data-heroicon="${name}"></i>
 
 <script type="module">
-  import { createIcons, icons } from "@heroicons-animated/core";
+  import { createIcons, icons${shown ? ", setIconState" : ""} } from "@heroicons-animated/core";
 
-  createIcons({ icons });
+  createIcons({ icons });${
+    shown
+      ? `
+  setIconState(document.querySelector('[data-heroicon="${name}"]'), "${shown}");`
+      : ""
+  }
 </script>
 `;
     }

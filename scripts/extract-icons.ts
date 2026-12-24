@@ -8,6 +8,7 @@
  */
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { runInNewContext } from "node:vm";
 
 import { ICONS as CATALOG } from "../packages/catalog/src/index";
 import type { CatalogIcon } from "../packages/catalog/src/index";
@@ -135,6 +136,53 @@ const stripJsxExpressions = (s: string): string => {
   return out;
 };
 
+/** The literal a constant is declared with, or undefined without one. */
+const readConstant = (content: string, name: string): unknown => {
+  const literal = content.match(
+    new RegExp(`const ${name} = (?<text>\\[[\\s\\S]*?\\n\\]|\\{[^{}]*\\})`, "u")
+  )?.groups?.text;
+  return literal && runInNewContext(`(${literal})`);
+};
+
+/**
+ * Writes out a list of paths (`{LINES.map((line) => <path d={line.d} />)}`),
+ * with one path per item for each one in the callback.
+ */
+const expandLists = (markup: string, content: string): string => {
+  let out = "";
+  let from = 0;
+  for (const { index } of markup.matchAll(/\{(?=\[|[A-Z][A-Z_]*\.map\()/gu)) {
+    const close = matchBrace(markup, index);
+    const block = markup.slice(index + 1, close);
+    const list = block.slice(0, block.indexOf(".map("));
+    const items = (
+      list.startsWith("[")
+        ? runInNewContext(`(${list})`)
+        : readConstant(content, list)
+    ) as Record<string, string>[];
+    const keys = [...block.matchAll(/\bd=\{\w+\.(?<key>\w+)\}/gu)].map(
+      (match) => match.groups?.key ?? ""
+    );
+    const paths = items.flatMap((item) =>
+      keys.map((key) => `<path d="${item[key]}" />`)
+    );
+    out += markup.slice(from, index) + paths.join("\n");
+    from = close + 1;
+  }
+  return out + markup.slice(from);
+};
+
+/** Writes out a path kept in a constant (`d={FIRST_DOT.d}`). */
+const inlineConstants = (markup: string, content: string): string =>
+  markup.replaceAll(
+    /\bd=\{(?<name>[A-Z][A-Z_]*)\.(?<key>\w+)\}/gu,
+    (_attribute, name: string, key: string) =>
+      `d="${(readConstant(content, name) as Record<string, string>)[key]}"`
+  );
+
+// Its dot shows only while the icon plays, which a still drawing never does.
+const RECORDING_DOT = /<circle\b[^>]*fill="red"[^>]*\/>/gu;
+
 /** Extract the inner SVG markup (children) and clean motion-specific props. */
 const extractChildren = (content: string): string => {
   const svgStart = content.search(/<(?:motion\.)?svg[\s>]/u);
@@ -155,12 +203,19 @@ const extractChildren = (content: string): string => {
   // motion.* tags -> plain tags
   inner = inner.replaceAll("<motion.", "<").replaceAll("</motion.", "</");
 
+  // geometry kept in constants and lists, before the expressions go
+  inner = inlineConstants(expandLists(inner, content), content);
+
   // strip all JSX expression attributes (animate={...}, variants={...},
   // style={{...}}, custom={...}, id={clipId}, clipPath={`url(#...)`}, key={...})
   inner = stripJsxExpressions(inner);
 
   // strip string-literal motion props
   inner = inner.replaceAll(/\s+initial="[^"]*"/gu, "");
+
+  // drop components (<IconStateMark />): they draw what only React has
+  inner = inner.replaceAll(/<[A-Z]\w*[\w\s]*\/>/gu, "");
+  inner = inner.replaceAll(RECORDING_DOT, "");
 
   // remove <defs>...</defs> blocks (clip-path fill reveals) entirely
   inner = inner.replaceAll(/<\s*defs\s*>[\s\S]*?<\s*\/\s*defs\s*>/gu, "");
@@ -354,6 +409,16 @@ const main = () => {
       node: parseNodes(extractChildren(content)),
       animation: deriveSimpleAnimation(content),
     });
+  }
+
+  // An empty path means geometry this script failed to read.
+  const empty = icons.filter(({ node }) =>
+    node.some(([tag, attrs]) => tag === "path" && !attrs.d)
+  );
+  if (empty.length > 0) {
+    throw new Error(
+      `Paths without geometry: ${empty.map(({ name }) => name).join(", ")}`
+    );
   }
 
   mkdirSync(OUT_DIR, { recursive: true });

@@ -314,3 +314,5 @@ export { WrenchScrewdriverIcon } from "./icons/wrench-screwdriver";
 export { WrenchIcon } from "./icons/wrench";
 export { XCircleIcon } from "./icons/x-circle";
 export { XMarkIcon } from "./icons/x-mark";
+export type { IconState } from "./icon-state";
+export type { IconTrigger } from "./icon-trigger";

@@ -62,7 +62,7 @@ See [packages/react-native/README.md](packages/react-native/README.md) for full 
 
 ```bash
 # Clone the repo
-git clone https://github.com/heroicons-animated/heroicons-animated-react-native.git
+git clone https://github.com/Aniket-508/heroicons-animated-react-native.git
 cd heroicons-animated-react-native
 
 # Install dependencies
@@ -87,11 +87,11 @@ pnpm web
 
 ### Regenerating Icons
 
-If the upstream [heroicons-animated](https://github.com/heroicons-animated/heroicons-animated) library adds new icons:
+If the upstream [heroicons-animated](https://github.com/Aniket-508/heroicons-animated) library adds new icons:
 
 ```bash
 # Clone the upstream repo (one-time)
-git clone --depth 1 https://github.com/heroicons-animated/heroicons-animated.git /tmp/heroicons-animated-upstream
+git clone --depth 1 https://github.com/Aniket-508/heroicons-animated.git /tmp/heroicons-animated-upstream
 
 # Run the generation script
 pnpm generate-icons

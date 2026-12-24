@@ -12,7 +12,7 @@ import type { IconHandle, IconProps } from "../types";
 export type FlagIconHandle = IconHandle;
 
 const FlagIcon = forwardRef<FlagIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const skewX = useSharedValue(0);
 
     const startAnimation = useCallback(() => {
@@ -42,6 +42,7 @@ const FlagIcon = forwardRef<FlagIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

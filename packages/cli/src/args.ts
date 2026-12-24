@@ -1,6 +1,6 @@
 import { parseArgs } from "node:util";
 
-import { ANIMATIONS, FORMATS, STYLES } from "./project.js";
+import { ANIMATIONS, FORMATS, STATES, STYLES } from "./project.js";
 import { DEFAULT_SKILL_AGENT, SKILL_AGENTS } from "./skill.js";
 
 type OptionSpec = {
@@ -70,6 +70,11 @@ export const COMMANDS = {
       overwrite: {
         description: "Replace files that already exist.",
         type: "boolean",
+      },
+      state: {
+        description: `For icons with states: the one an SVG shows, or a component that takes a state starts in: ${STATES.join(", ")}.`,
+        type: "string",
+        value: "name",
       },
     },
     positionals: { max: Number.POSITIVE_INFINITY, min: 1 },

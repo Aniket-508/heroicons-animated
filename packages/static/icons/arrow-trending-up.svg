@@ -16,7 +16,10 @@
     transform-box: fill-box;
     transform-origin: center;
   }
-  .heroicon-arrow-trending-up:hover {
+  .heroicon-arrow-trending-up[data-playing]:not([data-state]),
+  .heroicon-arrow-trending-up:hover:not([data-trigger], [data-state]),
+  [data-heroicon-trigger]:is(:hover, :focus-visible) .heroicon-arrow-trending-up:not([data-trigger], [data-state]),
+  .heroicon-arrow-trending-up[data-trigger="mount"]:not([data-state]) {
     animation: heroicon-arrow-trending-up 0.3s ease-in-out;
   }
   @keyframes heroicon-arrow-trending-up {
@@ -24,6 +27,7 @@
     50% { transform: translateX(2px); }
     100% { transform: translateX(0px); }
   }
+  @media (prefers-reduced-motion: reduce) { .heroicon-arrow-trending-up { animation: none !important; } }
   </style>
     <path d="M2.25 18L9 11.25L13.3064 15.5564C14.5101 13.188 16.5042 11.2022 19.1203 10.0375L21.8609 8.81726" />
     <path d="M21.8609 8.81726L15.9196 6.53662M21.8609 8.81726L19.5802 14.7585" />

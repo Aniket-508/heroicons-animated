@@ -1,4 +1,5 @@
 import createHeroicon from "../create-heroicon";
+import { states } from "../states/shield-check";
 import type { HeroiconData } from "../types";
 
 export const __iconData: HeroiconData = {
@@ -8,6 +9,7 @@ export const __iconData: HeroiconData = {
     ["path", { "d": "M9 12.7498L11.25 14.9998L15 9.74985" }],
   ],
   animation: {"prop":"opacity","keyframes":[0,1],"duration":0.4},
+  states,
 };
 
 /**

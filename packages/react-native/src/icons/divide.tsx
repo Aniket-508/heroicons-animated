@@ -14,7 +14,7 @@ const AnimatedG = Animated.createAnimatedComponent(G);
 export type DivideIconHandle = IconHandle;
 
 const DivideIcon = forwardRef<DivideIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const lineScaleX = useSharedValue(1);
     const g0TranslateY = useSharedValue(0);
     const g1TranslateY = useSharedValue(0);
@@ -65,6 +65,7 @@ const DivideIcon = forwardRef<DivideIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

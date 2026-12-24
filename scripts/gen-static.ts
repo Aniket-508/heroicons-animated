@@ -2,17 +2,21 @@
  * Generates the @heroicons-animated/static package (lucide-static equivalent):
  * self-contained animated SVG files + a sprite sheet.
  */
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import {
-  COMMON_SVG_ATTRS,
   attrsToString,
+  clearPackage,
+  COMMON_SVG_ATTRS,
   cssKeyframes,
   cssStylesheet,
   loadIcons,
+  svgAttrs,
   svgInner,
+  writeManifest,
 } from "./lib/gen";
+import { DRAWN_STATES, iconsWithStates, stateMarkup } from "./lib/states";
 
 const PKG_DIR = path.join(process.cwd(), "packages/static");
 const ICONS_DIR = path.join(PKG_DIR, "icons");
@@ -35,6 +39,7 @@ const buildSvg = (name: string, inner: string, anim: { style: string }) => {
     `  <style>`,
     `  .${cls} { display: inline-block; }`,
     anim.style,
+    `  @media (prefers-reduced-motion: reduce) { .${cls} { animation: none !important; } }`,
     `  </style>`,
     inner,
     `</svg>`,
@@ -42,10 +47,16 @@ const buildSvg = (name: string, inner: string, anim: { style: string }) => {
   ].join("\n");
 };
 
+const STATES_DIR = path.join(PKG_DIR, "states");
+
+/** An icon in one state, playing on its own. */
+const stateSvg = (markup: string): string =>
+  `<svg ${svgAttrs({ height: "24", width: "24" })}>${markup}</svg>\n`;
+
 const main = () => {
   const icons = loadIcons();
 
-  rmSync(PKG_DIR, { recursive: true, force: true });
+  clearPackage(PKG_DIR);
   mkdirSync(ICONS_DIR, { recursive: true });
 
   const symbols: string[] = [];
@@ -65,6 +76,16 @@ const main = () => {
     );
   }
 
+  mkdirSync(STATES_DIR, { recursive: true });
+  for (const { drawings, icon } of iconsWithStates(icons)) {
+    for (const state of DRAWN_STATES) {
+      writeFileSync(
+        path.join(STATES_DIR, `${icon.name}-${state}.svg`),
+        stateSvg(stateMarkup(icon.name, state, drawings[state]))
+      );
+    }
+  }
+
   const sprite = [
     `<svg xmlns="${COMMON_SVG_ATTRS.xmlns}" style="display:none">`,
     ...symbols,
@@ -80,38 +101,35 @@ const main = () => {
     cssStylesheet(icons)
   );
 
-  writeFileSync(
-    path.join(PKG_DIR, "package.json"),
-    `${JSON.stringify(
-      {
-        name: "@heroicons-animated/static",
-        version: "0.1.0",
-        description:
-          "Static animated Heroicons (raw SVG files + sprite + CSS).",
-        author: "Aniket-508",
-        license: "MIT",
-        homepage: "https://www.heroicons-animated.com",
-        repository: {
-          type: "git",
-          url: "git+https://github.com/heroicons-animated/heroicons-animated.git",
-          directory: "packages/static",
-        },
-        bugs: {
-          url: "https://github.com/heroicons-animated/heroicons-animated/issues",
-        },
-        keywords: ["heroicons", "static", "svg", "icons", "animated", "sprite"],
-        files: [
-          "icons",
-          "sprite.svg",
-          "heroicons-animated.css",
-          "README.md",
-          "LICENSE",
-        ],
-      },
-      null,
-      2
-    )}\n`
-  );
+  writeManifest(PKG_DIR, {
+    name: "@heroicons-animated/static",
+    version: "0.1.0",
+    description: "Static animated Heroicons (raw SVG files + sprite + CSS).",
+    author: "Aniket-508",
+    license: "MIT",
+    homepage: "https://www.heroicons-animated.com",
+    repository: {
+      type: "git",
+      url: "git+https://github.com/Aniket-508/heroicons-animated.git",
+      directory: "packages/static",
+    },
+    bugs: {
+      url: "https://github.com/Aniket-508/heroicons-animated/issues",
+    },
+    keywords: ["heroicons", "static", "svg", "icons", "animated", "sprite"],
+    files: [
+      "icons",
+      "states",
+      "sprite.svg",
+      "heroicons-animated.css",
+      "README.md",
+      "LICENSE",
+    ],
+    scripts: {
+      prepack: "cp ../../LICENSE . 2>/dev/null || true",
+      postpack: "rm -f LICENSE 2>/dev/null || true",
+    },
+  });
 
   const count = icons.length;
   writeFileSync(
@@ -145,6 +163,22 @@ Or import the raw markup at build time:
 
 \`\`\`js
 import beaker from "@heroicons-animated/static/icons/beaker.svg?raw";
+\`\`\`
+
+### Triggers
+
+Inline icons play on hover. Add \`data-heroicon-trigger\` to a button or link to
+have it play the icon inside, on hover and keyboard focus. On the \`<svg>\`,
+\`data-trigger="mount"\` plays it once as it appears, and \`data-trigger="none"\`
+keeps it still.
+
+### States
+
+\`states/<name>-<state>.svg\` shows 24 of the icons as \`waiting\`, \`working\`,
+\`failed\` or \`done\`. They play on their own, in an \`<img>\` too:
+
+\`\`\`html
+<img src="states/wrench-working.svg" alt="Working" />
 \`\`\`
 
 ### Sprite

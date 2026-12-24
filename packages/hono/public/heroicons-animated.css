@@ -6,7 +6,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-academic-cap:hover {
+.heroicon-academic-cap[data-playing]:not([data-state]),
+.heroicon-academic-cap:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-academic-cap:not([data-trigger], [data-state]),
+.heroicon-academic-cap[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-academic-cap 0.6s ease-in-out;
 }
 @keyframes heroicon-academic-cap {
@@ -28,7 +32,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-adjustments-horizontal:hover {
+.heroicon-adjustments-horizontal[data-playing]:not([data-state]),
+.heroicon-adjustments-horizontal:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-adjustments-horizontal:not([data-trigger], [data-state]),
+.heroicon-adjustments-horizontal[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-adjustments-horizontal 0.4s ease-in-out;
 }
 @keyframes heroicon-adjustments-horizontal {
@@ -47,7 +55,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-adjustments-vertical:hover {
+.heroicon-adjustments-vertical[data-playing]:not([data-state]),
+.heroicon-adjustments-vertical:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-adjustments-vertical:not([data-trigger], [data-state]),
+.heroicon-adjustments-vertical[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-adjustments-vertical 0.4s ease-in-out;
 }
 @keyframes heroicon-adjustments-vertical {
@@ -66,7 +78,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-archive-box-arrow-down:hover {
+.heroicon-archive-box-arrow-down[data-playing]:not([data-state]),
+.heroicon-archive-box-arrow-down:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-archive-box-arrow-down:not([data-trigger], [data-state]),
+.heroicon-archive-box-arrow-down[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-archive-box-arrow-down 0.4s ease-in-out;
 }
 @keyframes heroicon-archive-box-arrow-down {
@@ -83,7 +99,11 @@
 
 .heroicon-archive-box-x-mark {
 }
-.heroicon-archive-box-x-mark:hover {
+.heroicon-archive-box-x-mark[data-playing]:not([data-state]),
+.heroicon-archive-box-x-mark:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-archive-box-x-mark:not([data-trigger], [data-state]),
+.heroicon-archive-box-x-mark[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-archive-box-x-mark 0.2s ease-in-out;
 }
 @keyframes heroicon-archive-box-x-mark {
@@ -99,7 +119,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-archive-box:hover {
+.heroicon-archive-box[data-playing]:not([data-state]),
+.heroicon-archive-box:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-archive-box:not([data-trigger], [data-state]),
+.heroicon-archive-box[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-archive-box 0.4s ease-in-out;
 }
 @keyframes heroicon-archive-box {
@@ -118,7 +142,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-down-circle:hover {
+.heroicon-arrow-down-circle[data-playing]:not([data-state]),
+.heroicon-arrow-down-circle:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-down-circle:not([data-trigger], [data-state]),
+.heroicon-arrow-down-circle[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-down-circle 0.5s ease-in-out;
 }
 @keyframes heroicon-arrow-down-circle {
@@ -137,7 +165,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-down-left:hover {
+.heroicon-arrow-down-left[data-playing]:not([data-state]),
+.heroicon-arrow-down-left:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-down-left:not([data-trigger], [data-state]),
+.heroicon-arrow-down-left[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-down-left 0.5s ease-in-out;
 }
 @keyframes heroicon-arrow-down-left {
@@ -156,7 +188,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-down-on-square-stack:hover {
+.heroicon-arrow-down-on-square-stack[data-playing]:not([data-state]),
+.heroicon-arrow-down-on-square-stack:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-down-on-square-stack:not([data-trigger], [data-state]),
+.heroicon-arrow-down-on-square-stack[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-down-on-square-stack 0.4s ease-in-out;
 }
 @keyframes heroicon-arrow-down-on-square-stack {
@@ -178,7 +214,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-down-on-square:hover {
+.heroicon-arrow-down-on-square[data-playing]:not([data-state]),
+.heroicon-arrow-down-on-square:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-down-on-square:not([data-trigger], [data-state]),
+.heroicon-arrow-down-on-square[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-down-on-square 0.4s ease-in-out;
 }
 @keyframes heroicon-arrow-down-on-square {
@@ -200,7 +240,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-down-right:hover {
+.heroicon-arrow-down-right[data-playing]:not([data-state]),
+.heroicon-arrow-down-right:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-down-right:not([data-trigger], [data-state]),
+.heroicon-arrow-down-right[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-down-right 0.5s ease-in-out;
 }
 @keyframes heroicon-arrow-down-right {
@@ -219,7 +263,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-down-tray:hover {
+.heroicon-arrow-down-tray[data-playing]:not([data-state]),
+.heroicon-arrow-down-tray:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-down-tray:not([data-trigger], [data-state]),
+.heroicon-arrow-down-tray[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-down-tray 0.5s ease-in-out;
 }
 @keyframes heroicon-arrow-down-tray {
@@ -238,7 +286,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-down:hover {
+.heroicon-arrow-down[data-playing]:not([data-state]),
+.heroicon-arrow-down:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-down:not([data-trigger], [data-state]),
+.heroicon-arrow-down[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-down 0.4s ease-in-out;
 }
 @keyframes heroicon-arrow-down {
@@ -257,7 +309,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-left-circle:hover {
+.heroicon-arrow-left-circle[data-playing]:not([data-state]),
+.heroicon-arrow-left-circle:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-left-circle:not([data-trigger], [data-state]),
+.heroicon-arrow-left-circle[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-left-circle 0.5s ease-in-out;
 }
 @keyframes heroicon-arrow-left-circle {
@@ -276,7 +332,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-left-end-on-rectangle:hover {
+.heroicon-arrow-left-end-on-rectangle[data-playing]:not([data-state]),
+.heroicon-arrow-left-end-on-rectangle:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-left-end-on-rectangle:not([data-trigger], [data-state]),
+.heroicon-arrow-left-end-on-rectangle[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-left-end-on-rectangle 0.5s ease-in-out;
 }
 @keyframes heroicon-arrow-left-end-on-rectangle {
@@ -295,7 +355,13 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-left-start-on-rectangle:hover {
+.heroicon-arrow-left-start-on-rectangle[data-playing]:not([data-state]),
+.heroicon-arrow-left-start-on-rectangle:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-left-start-on-rectangle:not([data-trigger], [data-state]),
+.heroicon-arrow-left-start-on-rectangle[data-trigger="mount"]:not(
+    [data-state]
+  ) {
   animation: heroicon-arrow-left-start-on-rectangle 0.5s ease-in-out;
 }
 @keyframes heroicon-arrow-left-start-on-rectangle {
@@ -314,7 +380,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-left:hover {
+.heroicon-arrow-left[data-playing]:not([data-state]),
+.heroicon-arrow-left:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-left:not([data-trigger], [data-state]),
+.heroicon-arrow-left[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-left 0.4s ease-in-out;
 }
 @keyframes heroicon-arrow-left {
@@ -333,7 +403,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-long-down:hover {
+.heroicon-arrow-long-down[data-playing]:not([data-state]),
+.heroicon-arrow-long-down:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-long-down:not([data-trigger], [data-state]),
+.heroicon-arrow-long-down[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-long-down 0.4s ease-in-out;
 }
 @keyframes heroicon-arrow-long-down {
@@ -352,7 +426,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-long-left:hover {
+.heroicon-arrow-long-left[data-playing]:not([data-state]),
+.heroicon-arrow-long-left:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-long-left:not([data-trigger], [data-state]),
+.heroicon-arrow-long-left[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-long-left 0.4s ease-in-out;
 }
 @keyframes heroicon-arrow-long-left {
@@ -371,7 +449,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-long-right:hover {
+.heroicon-arrow-long-right[data-playing]:not([data-state]),
+.heroicon-arrow-long-right:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-long-right:not([data-trigger], [data-state]),
+.heroicon-arrow-long-right[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-long-right 0.4s ease-in-out;
 }
 @keyframes heroicon-arrow-long-right {
@@ -390,7 +472,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-long-up:hover {
+.heroicon-arrow-long-up[data-playing]:not([data-state]),
+.heroicon-arrow-long-up:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-long-up:not([data-trigger], [data-state]),
+.heroicon-arrow-long-up[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-long-up 0.4s ease-in-out;
 }
 @keyframes heroicon-arrow-long-up {
@@ -409,7 +495,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-path-rounded-square:hover {
+.heroicon-arrow-path-rounded-square[data-playing]:not([data-state]),
+.heroicon-arrow-path-rounded-square:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-path-rounded-square:not([data-trigger], [data-state]),
+.heroicon-arrow-path-rounded-square[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-path-rounded-square 0.4s ease-in-out;
 }
 @keyframes heroicon-arrow-path-rounded-square {
@@ -428,7 +518,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-path:hover {
+.heroicon-arrow-path[data-playing]:not([data-state]),
+.heroicon-arrow-path:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-path:not([data-trigger], [data-state]),
+.heroicon-arrow-path[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-path 0.4s ease-in-out;
 }
 @keyframes heroicon-arrow-path {
@@ -447,7 +541,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-right-circle:hover {
+.heroicon-arrow-right-circle[data-playing]:not([data-state]),
+.heroicon-arrow-right-circle:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-right-circle:not([data-trigger], [data-state]),
+.heroicon-arrow-right-circle[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-right-circle 0.5s ease-in-out;
 }
 @keyframes heroicon-arrow-right-circle {
@@ -466,7 +564,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-right-end-on-rectangle:hover {
+.heroicon-arrow-right-end-on-rectangle[data-playing]:not([data-state]),
+.heroicon-arrow-right-end-on-rectangle:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-right-end-on-rectangle:not([data-trigger], [data-state]),
+.heroicon-arrow-right-end-on-rectangle[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-right-end-on-rectangle 0.5s ease-in-out;
 }
 @keyframes heroicon-arrow-right-end-on-rectangle {
@@ -485,7 +587,16 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-right-start-on-rectangle:hover {
+.heroicon-arrow-right-start-on-rectangle[data-playing]:not([data-state]),
+.heroicon-arrow-right-start-on-rectangle:hover:not(
+    [data-trigger],
+    [data-state]
+  ),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-right-start-on-rectangle:not([data-trigger], [data-state]),
+.heroicon-arrow-right-start-on-rectangle[data-trigger="mount"]:not(
+    [data-state]
+  ) {
   animation: heroicon-arrow-right-start-on-rectangle 0.5s ease-in-out;
 }
 @keyframes heroicon-arrow-right-start-on-rectangle {
@@ -504,7 +615,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-right:hover {
+.heroicon-arrow-right[data-playing]:not([data-state]),
+.heroicon-arrow-right:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-right:not([data-trigger], [data-state]),
+.heroicon-arrow-right[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-right 0.4s ease-in-out;
 }
 @keyframes heroicon-arrow-right {
@@ -523,7 +638,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-top-right-on-square:hover {
+.heroicon-arrow-top-right-on-square[data-playing]:not([data-state]),
+.heroicon-arrow-top-right-on-square:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-top-right-on-square:not([data-trigger], [data-state]),
+.heroicon-arrow-top-right-on-square[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-top-right-on-square 0.5s ease-in-out;
 }
 @keyframes heroicon-arrow-top-right-on-square {
@@ -542,7 +661,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-trending-down:hover {
+.heroicon-arrow-trending-down[data-playing]:not([data-state]),
+.heroicon-arrow-trending-down:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-trending-down:not([data-trigger], [data-state]),
+.heroicon-arrow-trending-down[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-trending-down 0.3s ease-in-out;
 }
 @keyframes heroicon-arrow-trending-down {
@@ -561,7 +684,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-trending-up:hover {
+.heroicon-arrow-trending-up[data-playing]:not([data-state]),
+.heroicon-arrow-trending-up:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-trending-up:not([data-trigger], [data-state]),
+.heroicon-arrow-trending-up[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-trending-up 0.3s ease-in-out;
 }
 @keyframes heroicon-arrow-trending-up {
@@ -580,7 +707,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-turn-down-left:hover {
+.heroicon-arrow-turn-down-left[data-playing]:not([data-state]),
+.heroicon-arrow-turn-down-left:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-turn-down-left:not([data-trigger], [data-state]),
+.heroicon-arrow-turn-down-left[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-turn-down-left 0.45s ease-in-out;
 }
 @keyframes heroicon-arrow-turn-down-left {
@@ -599,7 +730,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-turn-down-right:hover {
+.heroicon-arrow-turn-down-right[data-playing]:not([data-state]),
+.heroicon-arrow-turn-down-right:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-turn-down-right:not([data-trigger], [data-state]),
+.heroicon-arrow-turn-down-right[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-turn-down-right 0.45s ease-in-out;
 }
 @keyframes heroicon-arrow-turn-down-right {
@@ -618,7 +753,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-turn-left-down:hover {
+.heroicon-arrow-turn-left-down[data-playing]:not([data-state]),
+.heroicon-arrow-turn-left-down:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-turn-left-down:not([data-trigger], [data-state]),
+.heroicon-arrow-turn-left-down[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-turn-left-down 0.45s ease-in-out;
 }
 @keyframes heroicon-arrow-turn-left-down {
@@ -637,7 +776,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-turn-left-up:hover {
+.heroicon-arrow-turn-left-up[data-playing]:not([data-state]),
+.heroicon-arrow-turn-left-up:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-turn-left-up:not([data-trigger], [data-state]),
+.heroicon-arrow-turn-left-up[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-turn-left-up 0.45s ease-in-out;
 }
 @keyframes heroicon-arrow-turn-left-up {
@@ -656,7 +799,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-turn-right-down:hover {
+.heroicon-arrow-turn-right-down[data-playing]:not([data-state]),
+.heroicon-arrow-turn-right-down:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-turn-right-down:not([data-trigger], [data-state]),
+.heroicon-arrow-turn-right-down[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-turn-right-down 0.45s ease-in-out;
 }
 @keyframes heroicon-arrow-turn-right-down {
@@ -675,7 +822,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-turn-right-up:hover {
+.heroicon-arrow-turn-right-up[data-playing]:not([data-state]),
+.heroicon-arrow-turn-right-up:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-turn-right-up:not([data-trigger], [data-state]),
+.heroicon-arrow-turn-right-up[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-turn-right-up 0.45s ease-in-out;
 }
 @keyframes heroicon-arrow-turn-right-up {
@@ -694,7 +845,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-turn-up-left:hover {
+.heroicon-arrow-turn-up-left[data-playing]:not([data-state]),
+.heroicon-arrow-turn-up-left:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-turn-up-left:not([data-trigger], [data-state]),
+.heroicon-arrow-turn-up-left[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-turn-up-left 0.45s ease-in-out;
 }
 @keyframes heroicon-arrow-turn-up-left {
@@ -713,7 +868,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-turn-up-right:hover {
+.heroicon-arrow-turn-up-right[data-playing]:not([data-state]),
+.heroicon-arrow-turn-up-right:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-turn-up-right:not([data-trigger], [data-state]),
+.heroicon-arrow-turn-up-right[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-turn-up-right 0.45s ease-in-out;
 }
 @keyframes heroicon-arrow-turn-up-right {
@@ -732,7 +891,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-up-circle:hover {
+.heroicon-arrow-up-circle[data-playing]:not([data-state]),
+.heroicon-arrow-up-circle:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-up-circle:not([data-trigger], [data-state]),
+.heroicon-arrow-up-circle[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-up-circle 0.5s ease-in-out;
 }
 @keyframes heroicon-arrow-up-circle {
@@ -751,7 +914,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-up-left:hover {
+.heroicon-arrow-up-left[data-playing]:not([data-state]),
+.heroicon-arrow-up-left:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-up-left:not([data-trigger], [data-state]),
+.heroicon-arrow-up-left[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-up-left 0.5s ease-in-out;
 }
 @keyframes heroicon-arrow-up-left {
@@ -770,7 +937,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-up-on-square-stack:hover {
+.heroicon-arrow-up-on-square-stack[data-playing]:not([data-state]),
+.heroicon-arrow-up-on-square-stack:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-up-on-square-stack:not([data-trigger], [data-state]),
+.heroicon-arrow-up-on-square-stack[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-up-on-square-stack 0.4s ease-in-out;
 }
 @keyframes heroicon-arrow-up-on-square-stack {
@@ -792,7 +963,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-up-on-square:hover {
+.heroicon-arrow-up-on-square[data-playing]:not([data-state]),
+.heroicon-arrow-up-on-square:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-up-on-square:not([data-trigger], [data-state]),
+.heroicon-arrow-up-on-square[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-up-on-square 0.4s ease-in-out;
 }
 @keyframes heroicon-arrow-up-on-square {
@@ -814,7 +989,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-up-right:hover {
+.heroicon-arrow-up-right[data-playing]:not([data-state]),
+.heroicon-arrow-up-right:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-up-right:not([data-trigger], [data-state]),
+.heroicon-arrow-up-right[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-up-right 0.5s ease-in-out;
 }
 @keyframes heroicon-arrow-up-right {
@@ -833,7 +1012,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-up-tray:hover {
+.heroicon-arrow-up-tray[data-playing]:not([data-state]),
+.heroicon-arrow-up-tray:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-up-tray:not([data-trigger], [data-state]),
+.heroicon-arrow-up-tray[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-up-tray 0.5s ease-in-out;
 }
 @keyframes heroicon-arrow-up-tray {
@@ -852,7 +1035,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-up:hover {
+.heroicon-arrow-up[data-playing]:not([data-state]),
+.heroicon-arrow-up:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-up:not([data-trigger], [data-state]),
+.heroicon-arrow-up[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-up 0.4s ease-in-out;
 }
 @keyframes heroicon-arrow-up {
@@ -871,7 +1058,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-uturn-down:hover {
+.heroicon-arrow-uturn-down[data-playing]:not([data-state]),
+.heroicon-arrow-uturn-down:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-uturn-down:not([data-trigger], [data-state]),
+.heroicon-arrow-uturn-down[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-uturn-down 0.45s ease-in-out;
 }
 @keyframes heroicon-arrow-uturn-down {
@@ -890,7 +1081,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-uturn-left:hover {
+.heroicon-arrow-uturn-left[data-playing]:not([data-state]),
+.heroicon-arrow-uturn-left:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-uturn-left:not([data-trigger], [data-state]),
+.heroicon-arrow-uturn-left[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-uturn-left 0.45s ease-in-out;
 }
 @keyframes heroicon-arrow-uturn-left {
@@ -909,7 +1104,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-uturn-right:hover {
+.heroicon-arrow-uturn-right[data-playing]:not([data-state]),
+.heroicon-arrow-uturn-right:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-uturn-right:not([data-trigger], [data-state]),
+.heroicon-arrow-uturn-right[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-uturn-right 0.45s ease-in-out;
 }
 @keyframes heroicon-arrow-uturn-right {
@@ -928,7 +1127,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrow-uturn-up:hover {
+.heroicon-arrow-uturn-up[data-playing]:not([data-state]),
+.heroicon-arrow-uturn-up:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrow-uturn-up:not([data-trigger], [data-state]),
+.heroicon-arrow-uturn-up[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrow-uturn-up 0.45s ease-in-out;
 }
 @keyframes heroicon-arrow-uturn-up {
@@ -947,7 +1150,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrows-pointing-in:hover {
+.heroicon-arrows-pointing-in[data-playing]:not([data-state]),
+.heroicon-arrows-pointing-in:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrows-pointing-in:not([data-trigger], [data-state]),
+.heroicon-arrows-pointing-in[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrows-pointing-in 0.5s ease-in-out;
 }
 @keyframes heroicon-arrows-pointing-in {
@@ -966,7 +1173,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrows-pointing-out:hover {
+.heroicon-arrows-pointing-out[data-playing]:not([data-state]),
+.heroicon-arrows-pointing-out:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrows-pointing-out:not([data-trigger], [data-state]),
+.heroicon-arrows-pointing-out[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrows-pointing-out 0.5s ease-in-out;
 }
 @keyframes heroicon-arrows-pointing-out {
@@ -985,7 +1196,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrows-right-left:hover {
+.heroicon-arrows-right-left[data-playing]:not([data-state]),
+.heroicon-arrows-right-left:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrows-right-left:not([data-trigger], [data-state]),
+.heroicon-arrows-right-left[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrows-right-left 0.5s ease-in-out;
 }
 @keyframes heroicon-arrows-right-left {
@@ -1004,7 +1219,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-arrows-up-down:hover {
+.heroicon-arrows-up-down[data-playing]:not([data-state]),
+.heroicon-arrows-up-down:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-arrows-up-down:not([data-trigger], [data-state]),
+.heroicon-arrows-up-down[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-arrows-up-down 0.5s ease-in-out;
 }
 @keyframes heroicon-arrows-up-down {
@@ -1021,7 +1240,11 @@
 
 .heroicon-at-symbol {
 }
-.heroicon-at-symbol:hover {
+.heroicon-at-symbol[data-playing]:not([data-state]),
+.heroicon-at-symbol:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-at-symbol:not([data-trigger], [data-state]),
+.heroicon-at-symbol[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-at-symbol 0.3s ease-in-out;
 }
 @keyframes heroicon-at-symbol {
@@ -1037,7 +1260,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-backspace:hover {
+.heroicon-backspace[data-playing]:not([data-state]),
+.heroicon-backspace:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-backspace:not([data-trigger], [data-state]),
+.heroicon-backspace[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-backspace 0.3s ease-in-out;
 }
 @keyframes heroicon-backspace {
@@ -1056,7 +1283,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-backward:hover {
+.heroicon-backward[data-playing]:not([data-state]),
+.heroicon-backward:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-backward:not([data-trigger], [data-state]),
+.heroicon-backward[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-backward 0.5s ease-in-out;
 }
 @keyframes heroicon-backward {
@@ -1078,7 +1309,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-banknotes:hover {
+.heroicon-banknotes[data-playing]:not([data-state]),
+.heroicon-banknotes:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-banknotes:not([data-trigger], [data-state]),
+.heroicon-banknotes[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-banknotes 0.5s ease-in-out;
 }
 @keyframes heroicon-banknotes {
@@ -1109,7 +1344,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-bars-2:hover {
+.heroicon-bars-2[data-playing]:not([data-state]),
+.heroicon-bars-2:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-bars-2:not([data-trigger], [data-state]),
+.heroicon-bars-2[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-bars-2 0.4s ease-in-out;
 }
 @keyframes heroicon-bars-2 {
@@ -1128,7 +1367,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-bars-3-bottom-left:hover {
+.heroicon-bars-3-bottom-left[data-playing]:not([data-state]),
+.heroicon-bars-3-bottom-left:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-bars-3-bottom-left:not([data-trigger], [data-state]),
+.heroicon-bars-3-bottom-left[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-bars-3-bottom-left 0.5s ease-in-out;
 }
 @keyframes heroicon-bars-3-bottom-left {
@@ -1147,7 +1390,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-bars-3-bottom-right:hover {
+.heroicon-bars-3-bottom-right[data-playing]:not([data-state]),
+.heroicon-bars-3-bottom-right:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-bars-3-bottom-right:not([data-trigger], [data-state]),
+.heroicon-bars-3-bottom-right[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-bars-3-bottom-right 0.5s ease-in-out;
 }
 @keyframes heroicon-bars-3-bottom-right {
@@ -1166,7 +1413,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-bars-3-center-left:hover {
+.heroicon-bars-3-center-left[data-playing]:not([data-state]),
+.heroicon-bars-3-center-left:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-bars-3-center-left:not([data-trigger], [data-state]),
+.heroicon-bars-3-center-left[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-bars-3-center-left 0.5s ease-in-out;
 }
 @keyframes heroicon-bars-3-center-left {
@@ -1185,7 +1436,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-bars-3:hover {
+.heroicon-bars-3[data-playing]:not([data-state]),
+.heroicon-bars-3:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-bars-3:not([data-trigger], [data-state]),
+.heroicon-bars-3[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-bars-3 0.4s ease-in-out;
 }
 @keyframes heroicon-bars-3 {
@@ -1204,7 +1459,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-bars-4:hover {
+.heroicon-bars-4[data-playing]:not([data-state]),
+.heroicon-bars-4:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-bars-4:not([data-trigger], [data-state]),
+.heroicon-bars-4[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-bars-4 0.4s ease-in-out;
 }
 @keyframes heroicon-bars-4 {
@@ -1223,7 +1482,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-bars-arrow-down:hover {
+.heroicon-bars-arrow-down[data-playing]:not([data-state]),
+.heroicon-bars-arrow-down:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-bars-arrow-down:not([data-trigger], [data-state]),
+.heroicon-bars-arrow-down[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-bars-arrow-down 0.5s ease-in-out;
 }
 @keyframes heroicon-bars-arrow-down {
@@ -1242,7 +1505,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-bars-arrow-up:hover {
+.heroicon-bars-arrow-up[data-playing]:not([data-state]),
+.heroicon-bars-arrow-up:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-bars-arrow-up:not([data-trigger], [data-state]),
+.heroicon-bars-arrow-up[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-bars-arrow-up 0.5s ease-in-out;
 }
 @keyframes heroicon-bars-arrow-up {
@@ -1259,7 +1526,11 @@
 
 .heroicon-battery-0 {
 }
-.heroicon-battery-0:hover {
+.heroicon-battery-0[data-playing]:not([data-state]),
+.heroicon-battery-0:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-battery-0:not([data-trigger], [data-state]),
+.heroicon-battery-0[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-battery-0 1s ease-in-out;
 }
 @keyframes heroicon-battery-0 {
@@ -1284,7 +1555,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-battery-100:hover {
+.heroicon-battery-100[data-playing]:not([data-state]),
+.heroicon-battery-100:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-battery-100:not([data-trigger], [data-state]),
+.heroicon-battery-100[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-battery-100 0.4s ease-in-out;
 }
 @keyframes heroicon-battery-100 {
@@ -1303,7 +1578,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-battery-50:hover {
+.heroicon-battery-50[data-playing]:not([data-state]),
+.heroicon-battery-50:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-battery-50:not([data-trigger], [data-state]),
+.heroicon-battery-50[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-battery-50 0.4s ease-in-out;
 }
 @keyframes heroicon-battery-50 {
@@ -1322,7 +1601,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-beaker:hover {
+.heroicon-beaker[data-playing]:not([data-state]),
+.heroicon-beaker:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-beaker:not([data-trigger], [data-state]),
+.heroicon-beaker[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-beaker 0.8s ease-in-out;
 }
 @keyframes heroicon-beaker {
@@ -1350,7 +1633,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-bell-alert:hover {
+.heroicon-bell-alert[data-playing]:not([data-state]),
+.heroicon-bell-alert:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-bell-alert:not([data-trigger], [data-state]),
+.heroicon-bell-alert[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-bell-alert 0.4s ease-in-out;
 }
 @keyframes heroicon-bell-alert {
@@ -1375,7 +1662,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-bell-slash:hover {
+.heroicon-bell-slash[data-playing]:not([data-state]),
+.heroicon-bell-slash:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-bell-slash:not([data-trigger], [data-state]),
+.heroicon-bell-slash[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-bell-slash 0.6s ease-in-out;
 }
 @keyframes heroicon-bell-slash {
@@ -1403,7 +1694,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-bell-snooze:hover {
+.heroicon-bell-snooze[data-playing]:not([data-state]),
+.heroicon-bell-snooze:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-bell-snooze:not([data-trigger], [data-state]),
+.heroicon-bell-snooze[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-bell-snooze 0.8s ease-in-out;
 }
 @keyframes heroicon-bell-snooze {
@@ -1425,7 +1720,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-bell:hover {
+.heroicon-bell[data-playing]:not([data-state]),
+.heroicon-bell:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-bell:not([data-trigger], [data-state]),
+.heroicon-bell[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-bell 0.4s ease-in-out;
 }
 @keyframes heroicon-bell {
@@ -1450,7 +1749,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-bold:hover {
+.heroicon-bold[data-playing]:not([data-state]),
+.heroicon-bold:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-bold:not([data-trigger], [data-state]),
+.heroicon-bold[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-bold 0.4s ease-in-out;
 }
 @keyframes heroicon-bold {
@@ -1469,7 +1772,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-bolt-slash:hover {
+.heroicon-bolt-slash[data-playing]:not([data-state]),
+.heroicon-bolt-slash:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-bolt-slash:not([data-trigger], [data-state]),
+.heroicon-bolt-slash[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-bolt-slash 0.6s ease-in-out;
 }
 @keyframes heroicon-bolt-slash {
@@ -1495,7 +1802,11 @@
 
 .heroicon-bolt {
 }
-.heroicon-bolt:hover {
+.heroicon-bolt[data-playing]:not([data-state]),
+.heroicon-bolt:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-bolt:not([data-trigger], [data-state]),
+.heroicon-bolt[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-bolt 0.6s ease-in-out;
 }
 @keyframes heroicon-bolt {
@@ -1511,7 +1822,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-book-open:hover {
+.heroicon-book-open[data-playing]:not([data-state]),
+.heroicon-book-open:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-book-open:not([data-trigger], [data-state]),
+.heroicon-book-open[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-book-open 0.4s ease-in-out;
 }
 @keyframes heroicon-book-open {
@@ -1530,7 +1845,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-bookmark-slash:hover {
+.heroicon-bookmark-slash[data-playing]:not([data-state]),
+.heroicon-bookmark-slash:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-bookmark-slash:not([data-trigger], [data-state]),
+.heroicon-bookmark-slash[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-bookmark-slash 0.6s ease-in-out;
 }
 @keyframes heroicon-bookmark-slash {
@@ -1558,7 +1877,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-bookmark-square:hover {
+.heroicon-bookmark-square[data-playing]:not([data-state]),
+.heroicon-bookmark-square:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-bookmark-square:not([data-trigger], [data-state]),
+.heroicon-bookmark-square[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-bookmark-square 0.4s ease-in-out;
 }
 @keyframes heroicon-bookmark-square {
@@ -1577,7 +1900,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-bookmark:hover {
+.heroicon-bookmark[data-playing]:not([data-state]),
+.heroicon-bookmark:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-bookmark:not([data-trigger], [data-state]),
+.heroicon-bookmark[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-bookmark 0.4s ease-in-out;
 }
 @keyframes heroicon-bookmark {
@@ -1596,7 +1923,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-briefcase:hover {
+.heroicon-briefcase[data-playing]:not([data-state]),
+.heroicon-briefcase:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-briefcase:not([data-trigger], [data-state]),
+.heroicon-briefcase[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-briefcase 0.4s ease-in-out;
 }
 @keyframes heroicon-briefcase {
@@ -1615,7 +1946,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-bug-ant:hover {
+.heroicon-bug-ant[data-playing]:not([data-state]),
+.heroicon-bug-ant:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-bug-ant:not([data-trigger], [data-state]),
+.heroicon-bug-ant[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-bug-ant 0.5s ease-in-out;
 }
 @keyframes heroicon-bug-ant {
@@ -1641,7 +1976,11 @@
 
 .heroicon-building-library {
 }
-.heroicon-building-library:hover {
+.heroicon-building-library[data-playing]:not([data-state]),
+.heroicon-building-library:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-building-library:not([data-trigger], [data-state]),
+.heroicon-building-library[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-building-library 0.3s ease-in-out;
 }
 @keyframes heroicon-building-library {
@@ -1655,7 +1994,11 @@
 
 .heroicon-building-office-2 {
 }
-.heroicon-building-office-2:hover {
+.heroicon-building-office-2[data-playing]:not([data-state]),
+.heroicon-building-office-2:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-building-office-2:not([data-trigger], [data-state]),
+.heroicon-building-office-2[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-building-office-2 0.3s ease-in-out;
 }
 @keyframes heroicon-building-office-2 {
@@ -1669,7 +2012,11 @@
 
 .heroicon-building-office {
 }
-.heroicon-building-office:hover {
+.heroicon-building-office[data-playing]:not([data-state]),
+.heroicon-building-office:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-building-office:not([data-trigger], [data-state]),
+.heroicon-building-office[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-building-office 0.3s ease-in-out;
 }
 @keyframes heroicon-building-office {
@@ -1685,7 +2032,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-building-storefront:hover {
+.heroicon-building-storefront[data-playing]:not([data-state]),
+.heroicon-building-storefront:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-building-storefront:not([data-trigger], [data-state]),
+.heroicon-building-storefront[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-building-storefront 0.4s ease-in-out;
 }
 @keyframes heroicon-building-storefront {
@@ -1704,7 +2055,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-cake:hover {
+.heroicon-cake[data-playing]:not([data-state]),
+.heroicon-cake:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-cake:not([data-trigger], [data-state]),
+.heroicon-cake[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-cake 0.25s ease-in-out;
 }
 @keyframes heroicon-cake {
@@ -1723,7 +2078,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-calculator:hover {
+.heroicon-calculator[data-playing]:not([data-state]),
+.heroicon-calculator:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-calculator:not([data-trigger], [data-state]),
+.heroicon-calculator[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-calculator 0.2s ease-in-out;
 }
 @keyframes heroicon-calculator {
@@ -1740,7 +2099,11 @@
 
 .heroicon-calendar-date-range {
 }
-.heroicon-calendar-date-range:hover {
+.heroicon-calendar-date-range[data-playing]:not([data-state]),
+.heroicon-calendar-date-range:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-calendar-date-range:not([data-trigger], [data-state]),
+.heroicon-calendar-date-range[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-calendar-date-range 0.4s ease-in-out;
 }
 @keyframes heroicon-calendar-date-range {
@@ -1757,7 +2120,11 @@
 
 .heroicon-calendar-days {
 }
-.heroicon-calendar-days:hover {
+.heroicon-calendar-days[data-playing]:not([data-state]),
+.heroicon-calendar-days:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-calendar-days:not([data-trigger], [data-state]),
+.heroicon-calendar-days[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-calendar-days 0.4s ease-in-out;
 }
 @keyframes heroicon-calendar-days {
@@ -1776,7 +2143,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-calendar:hover {
+.heroicon-calendar[data-playing]:not([data-state]),
+.heroicon-calendar:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-calendar:not([data-trigger], [data-state]),
+.heroicon-calendar[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-calendar 0.4s ease-in-out;
 }
 @keyframes heroicon-calendar {
@@ -1795,7 +2166,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-camera:hover {
+.heroicon-camera[data-playing]:not([data-state]),
+.heroicon-camera:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-camera:not([data-trigger], [data-state]),
+.heroicon-camera[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-camera 0.3s ease-in-out;
 }
 @keyframes heroicon-camera {
@@ -1814,7 +2189,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-chart-bar-square:hover {
+.heroicon-chart-bar-square[data-playing]:not([data-state]),
+.heroicon-chart-bar-square:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-chart-bar-square:not([data-trigger], [data-state]),
+.heroicon-chart-bar-square[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-chart-bar-square 0.4s ease-in-out;
 }
 @keyframes heroicon-chart-bar-square {
@@ -1833,7 +2212,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-chart-bar:hover {
+.heroicon-chart-bar[data-playing]:not([data-state]),
+.heroicon-chart-bar:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-chart-bar:not([data-trigger], [data-state]),
+.heroicon-chart-bar[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-chart-bar 0.4s ease-in-out;
 }
 @keyframes heroicon-chart-bar {
@@ -1852,7 +2235,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-chart-pie:hover {
+.heroicon-chart-pie[data-playing]:not([data-state]),
+.heroicon-chart-pie:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-chart-pie:not([data-trigger], [data-state]),
+.heroicon-chart-pie[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-chart-pie 0.4s ease-in-out;
 }
 @keyframes heroicon-chart-pie {
@@ -1871,7 +2258,16 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-chat-bubble-bottom-center-text:hover {
+.heroicon-chat-bubble-bottom-center-text[data-playing]:not([data-state]),
+.heroicon-chat-bubble-bottom-center-text:hover:not(
+    [data-trigger],
+    [data-state]
+  ),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-chat-bubble-bottom-center-text:not([data-trigger], [data-state]),
+.heroicon-chat-bubble-bottom-center-text[data-trigger="mount"]:not(
+    [data-state]
+  ) {
   animation: heroicon-chat-bubble-bottom-center-text 0.4s ease-in-out;
 }
 @keyframes heroicon-chat-bubble-bottom-center-text {
@@ -1890,7 +2286,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-chat-bubble-bottom-center:hover {
+.heroicon-chat-bubble-bottom-center[data-playing]:not([data-state]),
+.heroicon-chat-bubble-bottom-center:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-chat-bubble-bottom-center:not([data-trigger], [data-state]),
+.heroicon-chat-bubble-bottom-center[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-chat-bubble-bottom-center 0.5s ease-in-out;
 }
 @keyframes heroicon-chat-bubble-bottom-center {
@@ -1910,7 +2310,11 @@
 
 .heroicon-chat-bubble-left-ellipsis {
 }
-.heroicon-chat-bubble-left-ellipsis:hover {
+.heroicon-chat-bubble-left-ellipsis[data-playing]:not([data-state]),
+.heroicon-chat-bubble-left-ellipsis:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-chat-bubble-left-ellipsis:not([data-trigger], [data-state]),
+.heroicon-chat-bubble-left-ellipsis[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-chat-bubble-left-ellipsis 1.5s ease-in-out;
 }
 @keyframes heroicon-chat-bubble-left-ellipsis {
@@ -1944,7 +2348,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-chat-bubble-left-right:hover {
+.heroicon-chat-bubble-left-right[data-playing]:not([data-state]),
+.heroicon-chat-bubble-left-right:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-chat-bubble-left-right:not([data-trigger], [data-state]),
+.heroicon-chat-bubble-left-right[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-chat-bubble-left-right 0.5s ease-in-out;
 }
 @keyframes heroicon-chat-bubble-left-right {
@@ -1966,7 +2374,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-chat-bubble-left:hover {
+.heroicon-chat-bubble-left[data-playing]:not([data-state]),
+.heroicon-chat-bubble-left:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-chat-bubble-left:not([data-trigger], [data-state]),
+.heroicon-chat-bubble-left[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-chat-bubble-left 0.5s ease-in-out;
 }
 @keyframes heroicon-chat-bubble-left {
@@ -1986,7 +2398,16 @@
 
 .heroicon-chat-bubble-oval-left-ellipsis {
 }
-.heroicon-chat-bubble-oval-left-ellipsis:hover {
+.heroicon-chat-bubble-oval-left-ellipsis[data-playing]:not([data-state]),
+.heroicon-chat-bubble-oval-left-ellipsis:hover:not(
+    [data-trigger],
+    [data-state]
+  ),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-chat-bubble-oval-left-ellipsis:not([data-trigger], [data-state]),
+.heroicon-chat-bubble-oval-left-ellipsis[data-trigger="mount"]:not(
+    [data-state]
+  ) {
   animation: heroicon-chat-bubble-oval-left-ellipsis 1.5s ease-in-out;
 }
 @keyframes heroicon-chat-bubble-oval-left-ellipsis {
@@ -2020,7 +2441,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-chat-bubble-oval-left:hover {
+.heroicon-chat-bubble-oval-left[data-playing]:not([data-state]),
+.heroicon-chat-bubble-oval-left:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-chat-bubble-oval-left:not([data-trigger], [data-state]),
+.heroicon-chat-bubble-oval-left[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-chat-bubble-oval-left 0.5s ease-in-out;
 }
 @keyframes heroicon-chat-bubble-oval-left {
@@ -2040,7 +2465,11 @@
 
 .heroicon-check-badge {
 }
-.heroicon-check-badge:hover {
+.heroicon-check-badge[data-playing]:not([data-state]),
+.heroicon-check-badge:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-check-badge:not([data-trigger], [data-state]),
+.heroicon-check-badge[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-check-badge 0.4s ease-in-out;
 }
 @keyframes heroicon-check-badge {
@@ -2054,7 +2483,11 @@
 
 .heroicon-check-circle {
 }
-.heroicon-check-circle:hover {
+.heroicon-check-circle[data-playing]:not([data-state]),
+.heroicon-check-circle:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-check-circle:not([data-trigger], [data-state]),
+.heroicon-check-circle[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-check-circle 0.4s ease-in-out;
 }
 @keyframes heroicon-check-circle {
@@ -2070,7 +2503,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-check:hover {
+.heroicon-check[data-playing]:not([data-state]),
+.heroicon-check:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-check:not([data-trigger], [data-state]),
+.heroicon-check[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-check 0.4s ease-in-out;
 }
 @keyframes heroicon-check {
@@ -2086,7 +2523,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-chevron-double-down:hover {
+.heroicon-chevron-double-down[data-playing]:not([data-state]),
+.heroicon-chevron-double-down:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-chevron-double-down:not([data-trigger], [data-state]),
+.heroicon-chevron-double-down[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-chevron-double-down 0.5s ease-in-out;
 }
 @keyframes heroicon-chevron-double-down {
@@ -2105,7 +2546,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-chevron-double-left:hover {
+.heroicon-chevron-double-left[data-playing]:not([data-state]),
+.heroicon-chevron-double-left:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-chevron-double-left:not([data-trigger], [data-state]),
+.heroicon-chevron-double-left[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-chevron-double-left 0.5s ease-in-out;
 }
 @keyframes heroicon-chevron-double-left {
@@ -2124,7 +2569,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-chevron-double-right:hover {
+.heroicon-chevron-double-right[data-playing]:not([data-state]),
+.heroicon-chevron-double-right:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-chevron-double-right:not([data-trigger], [data-state]),
+.heroicon-chevron-double-right[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-chevron-double-right 0.5s ease-in-out;
 }
 @keyframes heroicon-chevron-double-right {
@@ -2143,7 +2592,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-chevron-double-up:hover {
+.heroicon-chevron-double-up[data-playing]:not([data-state]),
+.heroicon-chevron-double-up:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-chevron-double-up:not([data-trigger], [data-state]),
+.heroicon-chevron-double-up[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-chevron-double-up 0.5s ease-in-out;
 }
 @keyframes heroicon-chevron-double-up {
@@ -2162,7 +2615,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-chevron-down:hover {
+.heroicon-chevron-down[data-playing]:not([data-state]),
+.heroicon-chevron-down:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-chevron-down:not([data-trigger], [data-state]),
+.heroicon-chevron-down[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-chevron-down 0.5s ease-in-out;
 }
 @keyframes heroicon-chevron-down {
@@ -2181,7 +2638,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-chevron-left:hover {
+.heroicon-chevron-left[data-playing]:not([data-state]),
+.heroicon-chevron-left:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-chevron-left:not([data-trigger], [data-state]),
+.heroicon-chevron-left[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-chevron-left 0.5s ease-in-out;
 }
 @keyframes heroicon-chevron-left {
@@ -2200,7 +2661,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-chevron-right:hover {
+.heroicon-chevron-right[data-playing]:not([data-state]),
+.heroicon-chevron-right:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-chevron-right:not([data-trigger], [data-state]),
+.heroicon-chevron-right[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-chevron-right 0.5s ease-in-out;
 }
 @keyframes heroicon-chevron-right {
@@ -2219,7 +2684,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-chevron-up-down:hover {
+.heroicon-chevron-up-down[data-playing]:not([data-state]),
+.heroicon-chevron-up-down:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-chevron-up-down:not([data-trigger], [data-state]),
+.heroicon-chevron-up-down[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-chevron-up-down 0.5s ease-in-out;
 }
 @keyframes heroicon-chevron-up-down {
@@ -2238,7 +2707,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-chevron-up:hover {
+.heroicon-chevron-up[data-playing]:not([data-state]),
+.heroicon-chevron-up:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-chevron-up:not([data-trigger], [data-state]),
+.heroicon-chevron-up[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-chevron-up 0.5s ease-in-out;
 }
 @keyframes heroicon-chevron-up {
@@ -2257,7 +2730,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-circle-stack:hover {
+.heroicon-circle-stack[data-playing]:not([data-state]),
+.heroicon-circle-stack:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-circle-stack:not([data-trigger], [data-state]),
+.heroicon-circle-stack[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-circle-stack 0.4s ease-in-out;
 }
 @keyframes heroicon-circle-stack {
@@ -2274,7 +2751,11 @@
 
 .heroicon-clipboard-document-check {
 }
-.heroicon-clipboard-document-check:hover {
+.heroicon-clipboard-document-check[data-playing]:not([data-state]),
+.heroicon-clipboard-document-check:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-clipboard-document-check:not([data-trigger], [data-state]),
+.heroicon-clipboard-document-check[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-clipboard-document-check 0.4s ease-in-out;
 }
 @keyframes heroicon-clipboard-document-check {
@@ -2290,7 +2771,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-clipboard-document-list:hover {
+.heroicon-clipboard-document-list[data-playing]:not([data-state]),
+.heroicon-clipboard-document-list:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-clipboard-document-list:not([data-trigger], [data-state]),
+.heroicon-clipboard-document-list[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-clipboard-document-list 0.4s ease-in-out;
 }
 @keyframes heroicon-clipboard-document-list {
@@ -2309,7 +2794,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-clipboard-document:hover {
+.heroicon-clipboard-document[data-playing]:not([data-state]),
+.heroicon-clipboard-document:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-clipboard-document:not([data-trigger], [data-state]),
+.heroicon-clipboard-document[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-clipboard-document 0.3s ease-in-out;
 }
 @keyframes heroicon-clipboard-document {
@@ -2325,7 +2814,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-clipboard:hover {
+.heroicon-clipboard[data-playing]:not([data-state]),
+.heroicon-clipboard:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-clipboard:not([data-trigger], [data-state]),
+.heroicon-clipboard[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-clipboard 0.3s ease-in-out;
 }
 @keyframes heroicon-clipboard {
@@ -2344,7 +2837,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-clock:hover {
+.heroicon-clock[data-playing]:not([data-state]),
+.heroicon-clock:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-clock:not([data-trigger], [data-state]),
+.heroicon-clock[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-clock 0.4s ease-in-out;
 }
 @keyframes heroicon-clock {
@@ -2363,7 +2860,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-cloud-arrow-down:hover {
+.heroicon-cloud-arrow-down[data-playing]:not([data-state]),
+.heroicon-cloud-arrow-down:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-cloud-arrow-down:not([data-trigger], [data-state]),
+.heroicon-cloud-arrow-down[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-cloud-arrow-down 0.5s ease-in-out;
 }
 @keyframes heroicon-cloud-arrow-down {
@@ -2382,7 +2883,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-cloud-arrow-up:hover {
+.heroicon-cloud-arrow-up[data-playing]:not([data-state]),
+.heroicon-cloud-arrow-up:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-cloud-arrow-up:not([data-trigger], [data-state]),
+.heroicon-cloud-arrow-up[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-cloud-arrow-up 0.5s ease-in-out;
 }
 @keyframes heroicon-cloud-arrow-up {
@@ -2401,7 +2906,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-cloud:hover {
+.heroicon-cloud[data-playing]:not([data-state]),
+.heroicon-cloud:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-cloud:not([data-trigger], [data-state]),
+.heroicon-cloud[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-cloud 0.4s ease-in-out;
 }
 @keyframes heroicon-cloud {
@@ -2420,7 +2929,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-code-bracket-square:hover {
+.heroicon-code-bracket-square[data-playing]:not([data-state]),
+.heroicon-code-bracket-square:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-code-bracket-square:not([data-trigger], [data-state]),
+.heroicon-code-bracket-square[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-code-bracket-square 0.4s ease-in-out;
 }
 @keyframes heroicon-code-bracket-square {
@@ -2437,7 +2950,11 @@
 
 .heroicon-code-bracket {
 }
-.heroicon-code-bracket:hover {
+.heroicon-code-bracket[data-playing]:not([data-state]),
+.heroicon-code-bracket:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-code-bracket:not([data-trigger], [data-state]),
+.heroicon-code-bracket[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-code-bracket 0.6s ease-in-out;
 }
 @keyframes heroicon-code-bracket {
@@ -2453,7 +2970,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-cog-6-tooth:hover {
+.heroicon-cog-6-tooth[data-playing]:not([data-state]),
+.heroicon-cog-6-tooth:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-cog-6-tooth:not([data-trigger], [data-state]),
+.heroicon-cog-6-tooth[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-cog-6-tooth 0.4s ease-in-out;
 }
 @keyframes heroicon-cog-6-tooth {
@@ -2472,7 +2993,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-cog-8-tooth:hover {
+.heroicon-cog-8-tooth[data-playing]:not([data-state]),
+.heroicon-cog-8-tooth:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-cog-8-tooth:not([data-trigger], [data-state]),
+.heroicon-cog-8-tooth[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-cog-8-tooth 0.4s ease-in-out;
 }
 @keyframes heroicon-cog-8-tooth {
@@ -2491,7 +3016,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-cog:hover {
+.heroicon-cog[data-playing]:not([data-state]),
+.heroicon-cog:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-cog:not([data-trigger], [data-state]),
+.heroicon-cog[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-cog 0.4s ease-in-out;
 }
 @keyframes heroicon-cog {
@@ -2508,7 +3037,11 @@
 
 .heroicon-command-line {
 }
-.heroicon-command-line:hover {
+.heroicon-command-line[data-playing]:not([data-state]),
+.heroicon-command-line:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-command-line:not([data-trigger], [data-state]),
+.heroicon-command-line[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-command-line 0.8s ease-in-out;
 }
 @keyframes heroicon-command-line {
@@ -2527,7 +3060,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-computer-desktop:hover {
+.heroicon-computer-desktop[data-playing]:not([data-state]),
+.heroicon-computer-desktop:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-computer-desktop:not([data-trigger], [data-state]),
+.heroicon-computer-desktop[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-computer-desktop 0.4s ease-in-out;
 }
 @keyframes heroicon-computer-desktop {
@@ -2544,7 +3081,11 @@
 
 .heroicon-cpu-chip {
 }
-.heroicon-cpu-chip:hover {
+.heroicon-cpu-chip[data-playing]:not([data-state]),
+.heroicon-cpu-chip:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-cpu-chip:not([data-trigger], [data-state]),
+.heroicon-cpu-chip[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-cpu-chip 0.4s ease-in-out;
 }
 @keyframes heroicon-cpu-chip {
@@ -2563,7 +3104,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-credit-card:hover {
+.heroicon-credit-card[data-playing]:not([data-state]),
+.heroicon-credit-card:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-credit-card:not([data-trigger], [data-state]),
+.heroicon-credit-card[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-credit-card 0.4s ease-in-out;
 }
 @keyframes heroicon-credit-card {
@@ -2582,7 +3127,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-cube-transparent:hover {
+.heroicon-cube-transparent[data-playing]:not([data-state]),
+.heroicon-cube-transparent:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-cube-transparent:not([data-trigger], [data-state]),
+.heroicon-cube-transparent[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-cube-transparent 0.4s ease-in-out;
 }
 @keyframes heroicon-cube-transparent {
@@ -2601,7 +3150,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-cube:hover {
+.heroicon-cube[data-playing]:not([data-state]),
+.heroicon-cube:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-cube:not([data-trigger], [data-state]),
+.heroicon-cube[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-cube 0.4s ease-in-out;
 }
 @keyframes heroicon-cube {
@@ -2620,7 +3173,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-currency-bangladeshi:hover {
+.heroicon-currency-bangladeshi[data-playing]:not([data-state]),
+.heroicon-currency-bangladeshi:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-currency-bangladeshi:not([data-trigger], [data-state]),
+.heroicon-currency-bangladeshi[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-currency-bangladeshi 0.4s ease-in-out;
 }
 @keyframes heroicon-currency-bangladeshi {
@@ -2639,7 +3196,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-currency-dollar:hover {
+.heroicon-currency-dollar[data-playing]:not([data-state]),
+.heroicon-currency-dollar:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-currency-dollar:not([data-trigger], [data-state]),
+.heroicon-currency-dollar[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-currency-dollar 0.4s ease-in-out;
 }
 @keyframes heroicon-currency-dollar {
@@ -2658,7 +3219,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-currency-euro:hover {
+.heroicon-currency-euro[data-playing]:not([data-state]),
+.heroicon-currency-euro:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-currency-euro:not([data-trigger], [data-state]),
+.heroicon-currency-euro[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-currency-euro 0.4s ease-in-out;
 }
 @keyframes heroicon-currency-euro {
@@ -2677,7 +3242,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-currency-pound:hover {
+.heroicon-currency-pound[data-playing]:not([data-state]),
+.heroicon-currency-pound:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-currency-pound:not([data-trigger], [data-state]),
+.heroicon-currency-pound[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-currency-pound 0.4s ease-in-out;
 }
 @keyframes heroicon-currency-pound {
@@ -2696,7 +3265,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-currency-rupee:hover {
+.heroicon-currency-rupee[data-playing]:not([data-state]),
+.heroicon-currency-rupee:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-currency-rupee:not([data-trigger], [data-state]),
+.heroicon-currency-rupee[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-currency-rupee 0.4s ease-in-out;
 }
 @keyframes heroicon-currency-rupee {
@@ -2715,7 +3288,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-currency-yen:hover {
+.heroicon-currency-yen[data-playing]:not([data-state]),
+.heroicon-currency-yen:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-currency-yen:not([data-trigger], [data-state]),
+.heroicon-currency-yen[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-currency-yen 0.4s ease-in-out;
 }
 @keyframes heroicon-currency-yen {
@@ -2734,7 +3311,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-cursor-arrow-rays:hover {
+.heroicon-cursor-arrow-rays[data-playing]:not([data-state]),
+.heroicon-cursor-arrow-rays:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-cursor-arrow-rays:not([data-trigger], [data-state]),
+.heroicon-cursor-arrow-rays[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-cursor-arrow-rays 1s ease-in-out;
 }
 @keyframes heroicon-cursor-arrow-rays {
@@ -2756,7 +3337,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-cursor-arrow-ripple:hover {
+.heroicon-cursor-arrow-ripple[data-playing]:not([data-state]),
+.heroicon-cursor-arrow-ripple:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-cursor-arrow-ripple:not([data-trigger], [data-state]),
+.heroicon-cursor-arrow-ripple[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-cursor-arrow-ripple 1s ease-in-out;
 }
 @keyframes heroicon-cursor-arrow-ripple {
@@ -2778,7 +3363,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-device-phone-mobile:hover {
+.heroicon-device-phone-mobile[data-playing]:not([data-state]),
+.heroicon-device-phone-mobile:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-device-phone-mobile:not([data-trigger], [data-state]),
+.heroicon-device-phone-mobile[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-device-phone-mobile 0.5s ease-in-out;
 }
 @keyframes heroicon-device-phone-mobile {
@@ -2812,7 +3401,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-device-tablet:hover {
+.heroicon-device-tablet[data-playing]:not([data-state]),
+.heroicon-device-tablet:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-device-tablet:not([data-trigger], [data-state]),
+.heroicon-device-tablet[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-device-tablet 0.5s ease-in-out;
 }
 @keyframes heroicon-device-tablet {
@@ -2846,7 +3439,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-divide:hover {
+.heroicon-divide[data-playing]:not([data-state]),
+.heroicon-divide:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-divide:not([data-trigger], [data-state]),
+.heroicon-divide[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-divide 0.4s ease-in-out;
 }
 @keyframes heroicon-divide {
@@ -2865,7 +3462,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-document-arrow-down:hover {
+.heroicon-document-arrow-down[data-playing]:not([data-state]),
+.heroicon-document-arrow-down:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-document-arrow-down:not([data-trigger], [data-state]),
+.heroicon-document-arrow-down[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-document-arrow-down 0.5s ease-in-out;
 }
 @keyframes heroicon-document-arrow-down {
@@ -2884,7 +3485,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-document-arrow-up:hover {
+.heroicon-document-arrow-up[data-playing]:not([data-state]),
+.heroicon-document-arrow-up:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-document-arrow-up:not([data-trigger], [data-state]),
+.heroicon-document-arrow-up[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-document-arrow-up 0.5s ease-in-out;
 }
 @keyframes heroicon-document-arrow-up {
@@ -2903,7 +3508,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-document-chart-bar:hover {
+.heroicon-document-chart-bar[data-playing]:not([data-state]),
+.heroicon-document-chart-bar:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-document-chart-bar:not([data-trigger], [data-state]),
+.heroicon-document-chart-bar[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-document-chart-bar 0.4s ease-in-out;
 }
 @keyframes heroicon-document-chart-bar {
@@ -2920,7 +3529,11 @@
 
 .heroicon-document-check {
 }
-.heroicon-document-check:hover {
+.heroicon-document-check[data-playing]:not([data-state]),
+.heroicon-document-check:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-document-check:not([data-trigger], [data-state]),
+.heroicon-document-check[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-document-check 0.4s ease-in-out;
 }
 @keyframes heroicon-document-check {
@@ -2934,7 +3547,13 @@
 
 .heroicon-document-currency-bangladeshi {
 }
-.heroicon-document-currency-bangladeshi:hover {
+.heroicon-document-currency-bangladeshi[data-playing]:not([data-state]),
+.heroicon-document-currency-bangladeshi:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-document-currency-bangladeshi:not([data-trigger], [data-state]),
+.heroicon-document-currency-bangladeshi[data-trigger="mount"]:not(
+    [data-state]
+  ) {
   animation: heroicon-document-currency-bangladeshi 0.6s ease-in-out;
 }
 @keyframes heroicon-document-currency-bangladeshi {
@@ -2948,7 +3567,11 @@
 
 .heroicon-document-currency-dollar {
 }
-.heroicon-document-currency-dollar:hover {
+.heroicon-document-currency-dollar[data-playing]:not([data-state]),
+.heroicon-document-currency-dollar:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-document-currency-dollar:not([data-trigger], [data-state]),
+.heroicon-document-currency-dollar[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-document-currency-dollar 0.6s ease-in-out;
 }
 @keyframes heroicon-document-currency-dollar {
@@ -2962,7 +3585,11 @@
 
 .heroicon-document-currency-euro {
 }
-.heroicon-document-currency-euro:hover {
+.heroicon-document-currency-euro[data-playing]:not([data-state]),
+.heroicon-document-currency-euro:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-document-currency-euro:not([data-trigger], [data-state]),
+.heroicon-document-currency-euro[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-document-currency-euro 0.6s ease-in-out;
 }
 @keyframes heroicon-document-currency-euro {
@@ -2976,7 +3603,11 @@
 
 .heroicon-document-currency-pound {
 }
-.heroicon-document-currency-pound:hover {
+.heroicon-document-currency-pound[data-playing]:not([data-state]),
+.heroicon-document-currency-pound:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-document-currency-pound:not([data-trigger], [data-state]),
+.heroicon-document-currency-pound[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-document-currency-pound 0.6s ease-in-out;
 }
 @keyframes heroicon-document-currency-pound {
@@ -2990,7 +3621,11 @@
 
 .heroicon-document-currency-rupee {
 }
-.heroicon-document-currency-rupee:hover {
+.heroicon-document-currency-rupee[data-playing]:not([data-state]),
+.heroicon-document-currency-rupee:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-document-currency-rupee:not([data-trigger], [data-state]),
+.heroicon-document-currency-rupee[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-document-currency-rupee 0.6s ease-in-out;
 }
 @keyframes heroicon-document-currency-rupee {
@@ -3004,7 +3639,11 @@
 
 .heroicon-document-currency-yen {
 }
-.heroicon-document-currency-yen:hover {
+.heroicon-document-currency-yen[data-playing]:not([data-state]),
+.heroicon-document-currency-yen:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-document-currency-yen:not([data-trigger], [data-state]),
+.heroicon-document-currency-yen[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-document-currency-yen 0.6s ease-in-out;
 }
 @keyframes heroicon-document-currency-yen {
@@ -3020,7 +3659,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-document-duplicate:hover {
+.heroicon-document-duplicate[data-playing]:not([data-state]),
+.heroicon-document-duplicate:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-document-duplicate:not([data-trigger], [data-state]),
+.heroicon-document-duplicate[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-document-duplicate 0.3s ease-in-out;
 }
 @keyframes heroicon-document-duplicate {
@@ -3036,7 +3679,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-document-magnifying-glass:hover {
+.heroicon-document-magnifying-glass[data-playing]:not([data-state]),
+.heroicon-document-magnifying-glass:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-document-magnifying-glass:not([data-trigger], [data-state]),
+.heroicon-document-magnifying-glass[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-document-magnifying-glass 1s ease-in-out;
 }
 @keyframes heroicon-document-magnifying-glass {
@@ -3056,7 +3703,11 @@
 
 .heroicon-document-minus {
 }
-.heroicon-document-minus:hover {
+.heroicon-document-minus[data-playing]:not([data-state]),
+.heroicon-document-minus:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-document-minus:not([data-trigger], [data-state]),
+.heroicon-document-minus[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-document-minus 0.4s ease-in-out;
 }
 @keyframes heroicon-document-minus {
@@ -3070,7 +3721,11 @@
 
 .heroicon-document-plus {
 }
-.heroicon-document-plus:hover {
+.heroicon-document-plus[data-playing]:not([data-state]),
+.heroicon-document-plus:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-document-plus:not([data-trigger], [data-state]),
+.heroicon-document-plus[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-document-plus 0.2s ease-in-out;
 }
 @keyframes heroicon-document-plus {
@@ -3086,7 +3741,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-document-text:hover {
+.heroicon-document-text[data-playing]:not([data-state]),
+.heroicon-document-text:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-document-text:not([data-trigger], [data-state]),
+.heroicon-document-text[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-document-text 0.4s ease-in-out;
 }
 @keyframes heroicon-document-text {
@@ -3105,7 +3764,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-document:hover {
+.heroicon-document[data-playing]:not([data-state]),
+.heroicon-document:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-document:not([data-trigger], [data-state]),
+.heroicon-document[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-document 0.3s ease-in-out;
 }
 @keyframes heroicon-document {
@@ -3124,7 +3787,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-ellipsis-horizontal-circle:hover {
+.heroicon-ellipsis-horizontal-circle[data-playing]:not([data-state]),
+.heroicon-ellipsis-horizontal-circle:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-ellipsis-horizontal-circle:not([data-trigger], [data-state]),
+.heroicon-ellipsis-horizontal-circle[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-ellipsis-horizontal-circle 0.4s ease-in-out;
 }
 @keyframes heroicon-ellipsis-horizontal-circle {
@@ -3143,7 +3810,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-ellipsis-horizontal:hover {
+.heroicon-ellipsis-horizontal[data-playing]:not([data-state]),
+.heroicon-ellipsis-horizontal:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-ellipsis-horizontal:not([data-trigger], [data-state]),
+.heroicon-ellipsis-horizontal[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-ellipsis-horizontal 0.4s ease-in-out;
 }
 @keyframes heroicon-ellipsis-horizontal {
@@ -3162,7 +3833,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-ellipsis-vertical:hover {
+.heroicon-ellipsis-vertical[data-playing]:not([data-state]),
+.heroicon-ellipsis-vertical:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-ellipsis-vertical:not([data-trigger], [data-state]),
+.heroicon-ellipsis-vertical[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-ellipsis-vertical 0.4s ease-in-out;
 }
 @keyframes heroicon-ellipsis-vertical {
@@ -3181,7 +3856,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-envelope-open:hover {
+.heroicon-envelope-open[data-playing]:not([data-state]),
+.heroicon-envelope-open:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-envelope-open:not([data-trigger], [data-state]),
+.heroicon-envelope-open[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-envelope-open 0.4s ease-in-out;
 }
 @keyframes heroicon-envelope-open {
@@ -3200,7 +3879,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-envelope:hover {
+.heroicon-envelope[data-playing]:not([data-state]),
+.heroicon-envelope:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-envelope:not([data-trigger], [data-state]),
+.heroicon-envelope[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-envelope 0.5s ease-in-out;
 }
 @keyframes heroicon-envelope {
@@ -3226,7 +3909,11 @@
 
 .heroicon-equals {
 }
-.heroicon-equals:hover {
+.heroicon-equals[data-playing]:not([data-state]),
+.heroicon-equals:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-equals:not([data-trigger], [data-state]),
+.heroicon-equals[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-equals 0.4s ease-in-out;
 }
 @keyframes heroicon-equals {
@@ -3242,7 +3929,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-exclamation-circle:hover {
+.heroicon-exclamation-circle[data-playing]:not([data-state]),
+.heroicon-exclamation-circle:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-exclamation-circle:not([data-trigger], [data-state]),
+.heroicon-exclamation-circle[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-exclamation-circle 0.8s ease-in-out;
 }
 @keyframes heroicon-exclamation-circle {
@@ -3261,7 +3952,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-exclamation-triangle:hover {
+.heroicon-exclamation-triangle[data-playing]:not([data-state]),
+.heroicon-exclamation-triangle:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-exclamation-triangle:not([data-trigger], [data-state]),
+.heroicon-exclamation-triangle[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-exclamation-triangle 0.8s ease-in-out;
 }
 @keyframes heroicon-exclamation-triangle {
@@ -3280,7 +3975,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-eye-dropper:hover {
+.heroicon-eye-dropper[data-playing]:not([data-state]),
+.heroicon-eye-dropper:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-eye-dropper:not([data-trigger], [data-state]),
+.heroicon-eye-dropper[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-eye-dropper 0.4s ease-in-out;
 }
 @keyframes heroicon-eye-dropper {
@@ -3299,7 +3998,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-eye-slash:hover {
+.heroicon-eye-slash[data-playing]:not([data-state]),
+.heroicon-eye-slash:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-eye-slash:not([data-trigger], [data-state]),
+.heroicon-eye-slash[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-eye-slash 0.6s ease-in-out;
 }
 @keyframes heroicon-eye-slash {
@@ -3327,7 +4030,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-eye:hover {
+.heroicon-eye[data-playing]:not([data-state]),
+.heroicon-eye:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-eye:not([data-trigger], [data-state]),
+.heroicon-eye[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-eye 0.4s ease-in-out;
 }
 @keyframes heroicon-eye {
@@ -3346,7 +4053,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-face-frown:hover {
+.heroicon-face-frown[data-playing]:not([data-state]),
+.heroicon-face-frown:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-face-frown:not([data-trigger], [data-state]),
+.heroicon-face-frown[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-face-frown 0.6s ease-in-out;
 }
 @keyframes heroicon-face-frown {
@@ -3368,7 +4079,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-face-smile:hover {
+.heroicon-face-smile[data-playing]:not([data-state]),
+.heroicon-face-smile:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-face-smile:not([data-trigger], [data-state]),
+.heroicon-face-smile[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-face-smile 0.5s ease-in-out;
 }
 @keyframes heroicon-face-smile {
@@ -3390,7 +4105,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-film:hover {
+.heroicon-film[data-playing]:not([data-state]),
+.heroicon-film:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-film:not([data-trigger], [data-state]),
+.heroicon-film[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-film 0.5s ease-in-out;
 }
 @keyframes heroicon-film {
@@ -3416,7 +4135,11 @@
 
 .heroicon-finger-print {
 }
-.heroicon-finger-print:hover {
+.heroicon-finger-print[data-playing]:not([data-state]),
+.heroicon-finger-print:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-finger-print:not([data-trigger], [data-state]),
+.heroicon-finger-print[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-finger-print 0.5s ease-in-out;
 }
 @keyframes heroicon-finger-print {
@@ -3441,7 +4164,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-fire:hover {
+.heroicon-fire[data-playing]:not([data-state]),
+.heroicon-fire:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-fire:not([data-trigger], [data-state]),
+.heroicon-fire[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-fire 0.5s ease-in-out;
 }
 @keyframes heroicon-fire {
@@ -3469,7 +4196,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-flag:hover {
+.heroicon-flag[data-playing]:not([data-state]),
+.heroicon-flag:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-flag:not([data-trigger], [data-state]),
+.heroicon-flag[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-flag 0.4s ease-in-out;
 }
 @keyframes heroicon-flag {
@@ -3488,7 +4219,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-folder-arrow-down:hover {
+.heroicon-folder-arrow-down[data-playing]:not([data-state]),
+.heroicon-folder-arrow-down:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-folder-arrow-down:not([data-trigger], [data-state]),
+.heroicon-folder-arrow-down[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-folder-arrow-down 0.4s ease-in-out;
 }
 @keyframes heroicon-folder-arrow-down {
@@ -3505,7 +4240,11 @@
 
 .heroicon-folder-minus {
 }
-.heroicon-folder-minus:hover {
+.heroicon-folder-minus[data-playing]:not([data-state]),
+.heroicon-folder-minus:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-folder-minus:not([data-trigger], [data-state]),
+.heroicon-folder-minus[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-folder-minus 0.4s ease-in-out;
 }
 @keyframes heroicon-folder-minus {
@@ -3521,7 +4260,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-folder-open:hover {
+.heroicon-folder-open[data-playing]:not([data-state]),
+.heroicon-folder-open:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-folder-open:not([data-trigger], [data-state]),
+.heroicon-folder-open[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-folder-open 0.6s ease-in-out;
 }
 @keyframes heroicon-folder-open {
@@ -3544,7 +4287,11 @@
 
 .heroicon-folder-plus {
 }
-.heroicon-folder-plus:hover {
+.heroicon-folder-plus[data-playing]:not([data-state]),
+.heroicon-folder-plus:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-folder-plus:not([data-trigger], [data-state]),
+.heroicon-folder-plus[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-folder-plus 0.2s ease-in-out;
 }
 @keyframes heroicon-folder-plus {
@@ -3560,7 +4307,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-folder:hover {
+.heroicon-folder[data-playing]:not([data-state]),
+.heroicon-folder:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-folder:not([data-trigger], [data-state]),
+.heroicon-folder[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-folder 0.4s ease-in-out;
 }
 @keyframes heroicon-folder {
@@ -3579,7 +4330,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-forward:hover {
+.heroicon-forward[data-playing]:not([data-state]),
+.heroicon-forward:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-forward:not([data-trigger], [data-state]),
+.heroicon-forward[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-forward 0.5s ease-in-out;
 }
 @keyframes heroicon-forward {
@@ -3601,7 +4356,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-funnel:hover {
+.heroicon-funnel[data-playing]:not([data-state]),
+.heroicon-funnel:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-funnel:not([data-trigger], [data-state]),
+.heroicon-funnel[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-funnel 0.4s ease-in-out;
 }
 @keyframes heroicon-funnel {
@@ -3620,7 +4379,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-gif:hover {
+.heroicon-gif[data-playing]:not([data-state]),
+.heroicon-gif:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-gif:not([data-trigger], [data-state]),
+.heroicon-gif[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-gif 0.5s ease-in-out;
 }
 @keyframes heroicon-gif {
@@ -3654,7 +4417,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-gift-top:hover {
+.heroicon-gift-top[data-playing]:not([data-state]),
+.heroicon-gift-top:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-gift-top:not([data-trigger], [data-state]),
+.heroicon-gift-top[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-gift-top 0.5s ease-in-out;
 }
 @keyframes heroicon-gift-top {
@@ -3682,7 +4449,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-gift:hover {
+.heroicon-gift[data-playing]:not([data-state]),
+.heroicon-gift:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-gift:not([data-trigger], [data-state]),
+.heroicon-gift[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-gift 0.5s ease-in-out;
 }
 @keyframes heroicon-gift {
@@ -3710,7 +4481,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-globe-alt:hover {
+.heroicon-globe-alt[data-playing]:not([data-state]),
+.heroicon-globe-alt:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-globe-alt:not([data-trigger], [data-state]),
+.heroicon-globe-alt[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-globe-alt 0.4s ease-in-out;
 }
 @keyframes heroicon-globe-alt {
@@ -3727,7 +4502,11 @@
 
 .heroicon-globe-americas {
 }
-.heroicon-globe-americas:hover {
+.heroicon-globe-americas[data-playing]:not([data-state]),
+.heroicon-globe-americas:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-globe-americas:not([data-trigger], [data-state]),
+.heroicon-globe-americas[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-globe-americas 0.6s ease-in-out;
 }
 @keyframes heroicon-globe-americas {
@@ -3741,7 +4520,11 @@
 
 .heroicon-globe-asia-australia {
 }
-.heroicon-globe-asia-australia:hover {
+.heroicon-globe-asia-australia[data-playing]:not([data-state]),
+.heroicon-globe-asia-australia:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-globe-asia-australia:not([data-trigger], [data-state]),
+.heroicon-globe-asia-australia[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-globe-asia-australia 0.6s ease-in-out;
 }
 @keyframes heroicon-globe-asia-australia {
@@ -3755,7 +4538,11 @@
 
 .heroicon-globe-europe-africa {
 }
-.heroicon-globe-europe-africa:hover {
+.heroicon-globe-europe-africa[data-playing]:not([data-state]),
+.heroicon-globe-europe-africa:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-globe-europe-africa:not([data-trigger], [data-state]),
+.heroicon-globe-europe-africa[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-globe-europe-africa 0.6s ease-in-out;
 }
 @keyframes heroicon-globe-europe-africa {
@@ -3771,7 +4558,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-h1:hover {
+.heroicon-h1[data-playing]:not([data-state]),
+.heroicon-h1:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-h1:not([data-trigger], [data-state]),
+.heroicon-h1[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-h1 0.4s ease-in-out;
 }
 @keyframes heroicon-h1 {
@@ -3790,7 +4581,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-h2:hover {
+.heroicon-h2[data-playing]:not([data-state]),
+.heroicon-h2:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-h2:not([data-trigger], [data-state]),
+.heroicon-h2[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-h2 0.4s ease-in-out;
 }
 @keyframes heroicon-h2 {
@@ -3809,7 +4604,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-h3:hover {
+.heroicon-h3[data-playing]:not([data-state]),
+.heroicon-h3:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-h3:not([data-trigger], [data-state]),
+.heroicon-h3[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-h3 0.4s ease-in-out;
 }
 @keyframes heroicon-h3 {
@@ -3828,7 +4627,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-hand-raised:hover {
+.heroicon-hand-raised[data-playing]:not([data-state]),
+.heroicon-hand-raised:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-hand-raised:not([data-trigger], [data-state]),
+.heroicon-hand-raised[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-hand-raised 0.8s ease-in-out;
 }
 @keyframes heroicon-hand-raised {
@@ -3853,7 +4656,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-hand-thumb-down:hover {
+.heroicon-hand-thumb-down[data-playing]:not([data-state]),
+.heroicon-hand-thumb-down:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-hand-thumb-down:not([data-trigger], [data-state]),
+.heroicon-hand-thumb-down[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-hand-thumb-down 0.6s ease-in-out;
 }
 @keyframes heroicon-hand-thumb-down {
@@ -3875,7 +4682,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-hand-thumb-up:hover {
+.heroicon-hand-thumb-up[data-playing]:not([data-state]),
+.heroicon-hand-thumb-up:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-hand-thumb-up:not([data-trigger], [data-state]),
+.heroicon-hand-thumb-up[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-hand-thumb-up 0.6s ease-in-out;
 }
 @keyframes heroicon-hand-thumb-up {
@@ -3895,7 +4706,11 @@
 
 .heroicon-hashtag {
 }
-.heroicon-hashtag:hover {
+.heroicon-hashtag[data-playing]:not([data-state]),
+.heroicon-hashtag:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-hashtag:not([data-trigger], [data-state]),
+.heroicon-hashtag[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-hashtag 0.6s ease-in-out;
 }
 @keyframes heroicon-hashtag {
@@ -3911,7 +4726,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-heart:hover {
+.heroicon-heart[data-playing]:not([data-state]),
+.heroicon-heart:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-heart:not([data-trigger], [data-state]),
+.heroicon-heart[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-heart 0.4s ease-in-out;
 }
 @keyframes heroicon-heart {
@@ -3930,7 +4749,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-home-modern:hover {
+.heroicon-home-modern[data-playing]:not([data-state]),
+.heroicon-home-modern:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-home-modern:not([data-trigger], [data-state]),
+.heroicon-home-modern[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-home-modern 0.4s ease-in-out;
 }
 @keyframes heroicon-home-modern {
@@ -3949,7 +4772,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-home:hover {
+.heroicon-home[data-playing]:not([data-state]),
+.heroicon-home:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-home:not([data-trigger], [data-state]),
+.heroicon-home[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-home 0.4s ease-in-out;
 }
 @keyframes heroicon-home {
@@ -3966,7 +4793,11 @@
 
 .heroicon-identification {
 }
-.heroicon-identification:hover {
+.heroicon-identification[data-playing]:not([data-state]),
+.heroicon-identification:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-identification:not([data-trigger], [data-state]),
+.heroicon-identification[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-identification 0.3s ease-in-out;
 }
 @keyframes heroicon-identification {
@@ -3982,7 +4813,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-inbox-arrow-down:hover {
+.heroicon-inbox-arrow-down[data-playing]:not([data-state]),
+.heroicon-inbox-arrow-down:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-inbox-arrow-down:not([data-trigger], [data-state]),
+.heroicon-inbox-arrow-down[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-inbox-arrow-down 0.5s ease-in-out;
 }
 @keyframes heroicon-inbox-arrow-down {
@@ -4001,7 +4836,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-inbox-stack:hover {
+.heroicon-inbox-stack[data-playing]:not([data-state]),
+.heroicon-inbox-stack:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-inbox-stack:not([data-trigger], [data-state]),
+.heroicon-inbox-stack[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-inbox-stack 0.4s ease-in-out;
 }
 @keyframes heroicon-inbox-stack {
@@ -4018,7 +4857,11 @@
 
 .heroicon-inbox {
 }
-.heroicon-inbox:hover {
+.heroicon-inbox[data-playing]:not([data-state]),
+.heroicon-inbox:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-inbox:not([data-trigger], [data-state]),
+.heroicon-inbox[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-inbox 0.4s ease-in-out;
 }
 @keyframes heroicon-inbox {
@@ -4034,7 +4877,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-information-circle:hover {
+.heroicon-information-circle[data-playing]:not([data-state]),
+.heroicon-information-circle:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-information-circle:not([data-trigger], [data-state]),
+.heroicon-information-circle[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-information-circle 0.8s ease-in-out;
 }
 @keyframes heroicon-information-circle {
@@ -4051,7 +4898,11 @@
 
 .heroicon-italic {
 }
-.heroicon-italic:hover {
+.heroicon-italic[data-playing]:not([data-state]),
+.heroicon-italic:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-italic:not([data-trigger], [data-state]),
+.heroicon-italic[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-italic 0.4s ease-in-out;
 }
 @keyframes heroicon-italic {
@@ -4067,7 +4918,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-key:hover {
+.heroicon-key[data-playing]:not([data-state]),
+.heroicon-key:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-key:not([data-trigger], [data-state]),
+.heroicon-key[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-key 0.4s ease-in-out;
 }
 @keyframes heroicon-key {
@@ -4084,7 +4939,11 @@
 
 .heroicon-language {
 }
-.heroicon-language:hover {
+.heroicon-language[data-playing]:not([data-state]),
+.heroicon-language:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-language:not([data-trigger], [data-state]),
+.heroicon-language[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-language 0.01s ease-in-out;
 }
 @keyframes heroicon-language {
@@ -4100,7 +4959,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-lifebuoy:hover {
+.heroicon-lifebuoy[data-playing]:not([data-state]),
+.heroicon-lifebuoy:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-lifebuoy:not([data-trigger], [data-state]),
+.heroicon-lifebuoy[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-lifebuoy 0.6s ease-in-out;
 }
 @keyframes heroicon-lifebuoy {
@@ -4128,7 +4991,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-light-bulb:hover {
+.heroicon-light-bulb[data-playing]:not([data-state]),
+.heroicon-light-bulb:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-light-bulb:not([data-trigger], [data-state]),
+.heroicon-light-bulb[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-light-bulb 0.4s ease-in-out;
 }
 @keyframes heroicon-light-bulb {
@@ -4147,7 +5014,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-link-slash:hover {
+.heroicon-link-slash[data-playing]:not([data-state]),
+.heroicon-link-slash:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-link-slash:not([data-trigger], [data-state]),
+.heroicon-link-slash[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-link-slash 0.6s ease-in-out;
 }
 @keyframes heroicon-link-slash {
@@ -4175,7 +5046,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-link:hover {
+.heroicon-link[data-playing]:not([data-state]),
+.heroicon-link:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-link:not([data-trigger], [data-state]),
+.heroicon-link[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-link 0.5s ease-in-out;
 }
 @keyframes heroicon-link {
@@ -4194,7 +5069,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-list-bullet:hover {
+.heroicon-list-bullet[data-playing]:not([data-state]),
+.heroicon-list-bullet:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-list-bullet:not([data-trigger], [data-state]),
+.heroicon-list-bullet[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-list-bullet 0.4s ease-in-out;
 }
 @keyframes heroicon-list-bullet {
@@ -4213,7 +5092,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-lock-closed:hover {
+.heroicon-lock-closed[data-playing]:not([data-state]),
+.heroicon-lock-closed:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-lock-closed:not([data-trigger], [data-state]),
+.heroicon-lock-closed[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-lock-closed 0.3s ease-in-out;
 }
 @keyframes heroicon-lock-closed {
@@ -4238,7 +5121,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-lock-open:hover {
+.heroicon-lock-open[data-playing]:not([data-state]),
+.heroicon-lock-open:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-lock-open:not([data-trigger], [data-state]),
+.heroicon-lock-open[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-lock-open 0.4s ease-in-out;
 }
 @keyframes heroicon-lock-open {
@@ -4257,7 +5144,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-magnifying-glass-circle:hover {
+.heroicon-magnifying-glass-circle[data-playing]:not([data-state]),
+.heroicon-magnifying-glass-circle:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-magnifying-glass-circle:not([data-trigger], [data-state]),
+.heroicon-magnifying-glass-circle[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-magnifying-glass-circle 1s ease-in-out;
 }
 @keyframes heroicon-magnifying-glass-circle {
@@ -4277,7 +5168,11 @@
 
 .heroicon-magnifying-glass-minus {
 }
-.heroicon-magnifying-glass-minus:hover {
+.heroicon-magnifying-glass-minus[data-playing]:not([data-state]),
+.heroicon-magnifying-glass-minus:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-magnifying-glass-minus:not([data-trigger], [data-state]),
+.heroicon-magnifying-glass-minus[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-magnifying-glass-minus 0.4s ease-in-out;
 }
 @keyframes heroicon-magnifying-glass-minus {
@@ -4291,7 +5186,11 @@
 
 .heroicon-magnifying-glass-plus {
 }
-.heroicon-magnifying-glass-plus:hover {
+.heroicon-magnifying-glass-plus[data-playing]:not([data-state]),
+.heroicon-magnifying-glass-plus:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-magnifying-glass-plus:not([data-trigger], [data-state]),
+.heroicon-magnifying-glass-plus[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-magnifying-glass-plus 0.2s ease-in-out;
 }
 @keyframes heroicon-magnifying-glass-plus {
@@ -4307,7 +5206,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-magnifying-glass:hover {
+.heroicon-magnifying-glass[data-playing]:not([data-state]),
+.heroicon-magnifying-glass:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-magnifying-glass:not([data-trigger], [data-state]),
+.heroicon-magnifying-glass[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-magnifying-glass 1s ease-in-out;
 }
 @keyframes heroicon-magnifying-glass {
@@ -4329,7 +5232,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-map-pin:hover {
+.heroicon-map-pin[data-playing]:not([data-state]),
+.heroicon-map-pin:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-map-pin:not([data-trigger], [data-state]),
+.heroicon-map-pin[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-map-pin 0.4s ease-in-out;
 }
 @keyframes heroicon-map-pin {
@@ -4348,7 +5255,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-map:hover {
+.heroicon-map[data-playing]:not([data-state]),
+.heroicon-map:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-map:not([data-trigger], [data-state]),
+.heroicon-map[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-map 0.4s ease-in-out;
 }
 @keyframes heroicon-map {
@@ -4367,7 +5278,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-megaphone:hover {
+.heroicon-megaphone[data-playing]:not([data-state]),
+.heroicon-megaphone:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-megaphone:not([data-trigger], [data-state]),
+.heroicon-megaphone[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-megaphone 0.4s ease-in-out;
 }
 @keyframes heroicon-megaphone {
@@ -4386,7 +5301,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-microphone:hover {
+.heroicon-microphone[data-playing]:not([data-state]),
+.heroicon-microphone:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-microphone:not([data-trigger], [data-state]),
+.heroicon-microphone[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-microphone 0.6s ease-in-out;
 }
 @keyframes heroicon-microphone {
@@ -4409,7 +5328,11 @@
 
 .heroicon-minus-circle {
 }
-.heroicon-minus-circle:hover {
+.heroicon-minus-circle[data-playing]:not([data-state]),
+.heroicon-minus-circle:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-minus-circle:not([data-trigger], [data-state]),
+.heroicon-minus-circle[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-minus-circle 0.4s ease-in-out;
 }
 @keyframes heroicon-minus-circle {
@@ -4423,7 +5346,11 @@
 
 .heroicon-minus {
 }
-.heroicon-minus:hover {
+.heroicon-minus[data-playing]:not([data-state]),
+.heroicon-minus:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-minus:not([data-trigger], [data-state]),
+.heroicon-minus[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-minus 0.3s ease-in-out;
 }
 @keyframes heroicon-minus {
@@ -4439,7 +5366,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-moon:hover {
+.heroicon-moon[data-playing]:not([data-state]),
+.heroicon-moon:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-moon:not([data-trigger], [data-state]),
+.heroicon-moon[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-moon 0.4s ease-in-out;
 }
 @keyframes heroicon-moon {
@@ -4467,7 +5398,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-musical-note:hover {
+.heroicon-musical-note[data-playing]:not([data-state]),
+.heroicon-musical-note:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-musical-note:not([data-trigger], [data-state]),
+.heroicon-musical-note[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-musical-note 0.5s ease-in-out;
 }
 @keyframes heroicon-musical-note {
@@ -4493,7 +5428,11 @@
 
 .heroicon-newspaper {
 }
-.heroicon-newspaper:hover {
+.heroicon-newspaper[data-playing]:not([data-state]),
+.heroicon-newspaper:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-newspaper:not([data-trigger], [data-state]),
+.heroicon-newspaper[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-newspaper 0.3s ease-in-out;
 }
 @keyframes heroicon-newspaper {
@@ -4509,7 +5448,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-no-symbol:hover {
+.heroicon-no-symbol[data-playing]:not([data-state]),
+.heroicon-no-symbol:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-no-symbol:not([data-trigger], [data-state]),
+.heroicon-no-symbol[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-no-symbol 0.3s ease-in-out;
 }
 @keyframes heroicon-no-symbol {
@@ -4528,7 +5471,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-numbered-list:hover {
+.heroicon-numbered-list[data-playing]:not([data-state]),
+.heroicon-numbered-list:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-numbered-list:not([data-trigger], [data-state]),
+.heroicon-numbered-list[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-numbered-list 0.4s ease-in-out;
 }
 @keyframes heroicon-numbered-list {
@@ -4547,7 +5494,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-paint-brush:hover {
+.heroicon-paint-brush[data-playing]:not([data-state]),
+.heroicon-paint-brush:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-paint-brush:not([data-trigger], [data-state]),
+.heroicon-paint-brush[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-paint-brush 0.6s ease-in-out;
 }
 @keyframes heroicon-paint-brush {
@@ -4569,7 +5520,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-paper-airplane:hover {
+.heroicon-paper-airplane[data-playing]:not([data-state]),
+.heroicon-paper-airplane:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-paper-airplane:not([data-trigger], [data-state]),
+.heroicon-paper-airplane[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-paper-airplane 1.2s ease-in-out;
 }
 @keyframes heroicon-paper-airplane {
@@ -4592,7 +5547,11 @@
 
 .heroicon-paper-clip {
 }
-.heroicon-paper-clip:hover {
+.heroicon-paper-clip[data-playing]:not([data-state]),
+.heroicon-paper-clip:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-paper-clip:not([data-trigger], [data-state]),
+.heroicon-paper-clip[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-paper-clip 1.2s ease-in-out;
 }
 @keyframes heroicon-paper-clip {
@@ -4608,7 +5567,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-pause-circle:hover {
+.heroicon-pause-circle[data-playing]:not([data-state]),
+.heroicon-pause-circle:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-pause-circle:not([data-trigger], [data-state]),
+.heroicon-pause-circle[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-pause-circle 0.4s ease-in-out;
 }
 @keyframes heroicon-pause-circle {
@@ -4630,7 +5593,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-pause:hover {
+.heroicon-pause[data-playing]:not([data-state]),
+.heroicon-pause:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-pause:not([data-trigger], [data-state]),
+.heroicon-pause[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-pause 0.4s ease-in-out;
 }
 @keyframes heroicon-pause {
@@ -4652,7 +5619,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-pencil-square:hover {
+.heroicon-pencil-square[data-playing]:not([data-state]),
+.heroicon-pencil-square:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-pencil-square:not([data-trigger], [data-state]),
+.heroicon-pencil-square[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-pencil-square 0.6s ease-in-out;
 }
 @keyframes heroicon-pencil-square {
@@ -4671,7 +5642,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-pencil:hover {
+.heroicon-pencil[data-playing]:not([data-state]),
+.heroicon-pencil:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-pencil:not([data-trigger], [data-state]),
+.heroicon-pencil[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-pencil 0.6s ease-in-out;
 }
 @keyframes heroicon-pencil {
@@ -4693,7 +5668,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-percent-badge:hover {
+.heroicon-percent-badge[data-playing]:not([data-state]),
+.heroicon-percent-badge:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-percent-badge:not([data-trigger], [data-state]),
+.heroicon-percent-badge[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-percent-badge 0.4s ease-in-out;
 }
 @keyframes heroicon-percent-badge {
@@ -4712,7 +5691,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-phone-arrow-down-left:hover {
+.heroicon-phone-arrow-down-left[data-playing]:not([data-state]),
+.heroicon-phone-arrow-down-left:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-phone-arrow-down-left:not([data-trigger], [data-state]),
+.heroicon-phone-arrow-down-left[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-phone-arrow-down-left 0.5s ease-in-out;
 }
 @keyframes heroicon-phone-arrow-down-left {
@@ -4731,7 +5714,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-phone-arrow-up-right:hover {
+.heroicon-phone-arrow-up-right[data-playing]:not([data-state]),
+.heroicon-phone-arrow-up-right:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-phone-arrow-up-right:not([data-trigger], [data-state]),
+.heroicon-phone-arrow-up-right[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-phone-arrow-up-right 0.5s ease-in-out;
 }
 @keyframes heroicon-phone-arrow-up-right {
@@ -4748,7 +5735,11 @@
 
 .heroicon-phone-x-mark {
 }
-.heroicon-phone-x-mark:hover {
+.heroicon-phone-x-mark[data-playing]:not([data-state]),
+.heroicon-phone-x-mark:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-phone-x-mark:not([data-trigger], [data-state]),
+.heroicon-phone-x-mark[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-phone-x-mark 0.4s ease-in-out;
 }
 @keyframes heroicon-phone-x-mark {
@@ -4764,7 +5755,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-phone:hover {
+.heroicon-phone[data-playing]:not([data-state]),
+.heroicon-phone:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-phone:not([data-trigger], [data-state]),
+.heroicon-phone[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-phone 0.6s ease-in-out;
 }
 @keyframes heroicon-phone {
@@ -4798,7 +5793,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-photo:hover {
+.heroicon-photo[data-playing]:not([data-state]),
+.heroicon-photo:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-photo:not([data-trigger], [data-state]),
+.heroicon-photo[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-photo 0.5s ease-in-out;
 }
 @keyframes heroicon-photo {
@@ -4826,7 +5825,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-play-circle:hover {
+.heroicon-play-circle[data-playing]:not([data-state]),
+.heroicon-play-circle:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-play-circle:not([data-trigger], [data-state]),
+.heroicon-play-circle[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-play-circle 0.5s ease-in-out;
 }
 @keyframes heroicon-play-circle {
@@ -4848,7 +5851,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-play-pause:hover {
+.heroicon-play-pause[data-playing]:not([data-state]),
+.heroicon-play-pause:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-play-pause:not([data-trigger], [data-state]),
+.heroicon-play-pause[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-play-pause 0.5s ease-in-out;
 }
 @keyframes heroicon-play-pause {
@@ -4870,7 +5877,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-play:hover {
+.heroicon-play[data-playing]:not([data-state]),
+.heroicon-play:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-play:not([data-trigger], [data-state]),
+.heroicon-play[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-play 0.5s ease-in-out;
 }
 @keyframes heroicon-play {
@@ -4890,7 +5901,11 @@
 
 .heroicon-plus-circle {
 }
-.heroicon-plus-circle:hover {
+.heroicon-plus-circle[data-playing]:not([data-state]),
+.heroicon-plus-circle:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-plus-circle:not([data-trigger], [data-state]),
+.heroicon-plus-circle[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-plus-circle 0.2s ease-in-out;
 }
 @keyframes heroicon-plus-circle {
@@ -4906,7 +5921,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-plus:hover {
+.heroicon-plus[data-playing]:not([data-state]),
+.heroicon-plus:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-plus:not([data-trigger], [data-state]),
+.heroicon-plus[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-plus 0.4s ease-in-out;
 }
 @keyframes heroicon-plus {
@@ -4925,7 +5944,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-power:hover {
+.heroicon-power[data-playing]:not([data-state]),
+.heroicon-power:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-power:not([data-trigger], [data-state]),
+.heroicon-power[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-power 0.3s ease-in-out;
 }
 @keyframes heroicon-power {
@@ -4944,7 +5967,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-presentation-chart-bar:hover {
+.heroicon-presentation-chart-bar[data-playing]:not([data-state]),
+.heroicon-presentation-chart-bar:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-presentation-chart-bar:not([data-trigger], [data-state]),
+.heroicon-presentation-chart-bar[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-presentation-chart-bar 0.4s ease-in-out;
 }
 @keyframes heroicon-presentation-chart-bar {
@@ -4961,7 +5988,11 @@
 
 .heroicon-presentation-chart-line {
 }
-.heroicon-presentation-chart-line:hover {
+.heroicon-presentation-chart-line[data-playing]:not([data-state]),
+.heroicon-presentation-chart-line:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-presentation-chart-line:not([data-trigger], [data-state]),
+.heroicon-presentation-chart-line[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-presentation-chart-line 0.4s ease-in-out;
 }
 @keyframes heroicon-presentation-chart-line {
@@ -4977,7 +6008,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-printer:hover {
+.heroicon-printer[data-playing]:not([data-state]),
+.heroicon-printer:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-printer:not([data-trigger], [data-state]),
+.heroicon-printer[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-printer 0.5s ease-in-out;
 }
 @keyframes heroicon-printer {
@@ -4994,7 +6029,11 @@
 
 .heroicon-puzzle-piece {
 }
-.heroicon-puzzle-piece:hover {
+.heroicon-puzzle-piece[data-playing]:not([data-state]),
+.heroicon-puzzle-piece:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-puzzle-piece:not([data-trigger], [data-state]),
+.heroicon-puzzle-piece[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-puzzle-piece 0.6s ease-in-out;
 }
 @keyframes heroicon-puzzle-piece {
@@ -5010,7 +6049,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-qr-code:hover {
+.heroicon-qr-code[data-playing]:not([data-state]),
+.heroicon-qr-code:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-qr-code:not([data-trigger], [data-state]),
+.heroicon-qr-code[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-qr-code 0.3s ease-in-out;
 }
 @keyframes heroicon-qr-code {
@@ -5029,7 +6072,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-question-mark-circle:hover {
+.heroicon-question-mark-circle[data-playing]:not([data-state]),
+.heroicon-question-mark-circle:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-question-mark-circle:not([data-trigger], [data-state]),
+.heroicon-question-mark-circle[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-question-mark-circle 0.8s ease-in-out;
 }
 @keyframes heroicon-question-mark-circle {
@@ -5048,7 +6095,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-queue-list:hover {
+.heroicon-queue-list[data-playing]:not([data-state]),
+.heroicon-queue-list:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-queue-list:not([data-trigger], [data-state]),
+.heroicon-queue-list[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-queue-list 0.4s ease-in-out;
 }
 @keyframes heroicon-queue-list {
@@ -5067,7 +6118,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-radio:hover {
+.heroicon-radio[data-playing]:not([data-state]),
+.heroicon-radio:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-radio:not([data-trigger], [data-state]),
+.heroicon-radio[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-radio 0.5s ease-in-out;
 }
 @keyframes heroicon-radio {
@@ -5083,7 +6138,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-receipt-percent:hover {
+.heroicon-receipt-percent[data-playing]:not([data-state]),
+.heroicon-receipt-percent:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-receipt-percent:not([data-trigger], [data-state]),
+.heroicon-receipt-percent[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-receipt-percent 0.3s ease-in-out;
 }
 @keyframes heroicon-receipt-percent {
@@ -5102,7 +6161,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-receipt-refund:hover {
+.heroicon-receipt-refund[data-playing]:not([data-state]),
+.heroicon-receipt-refund:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-receipt-refund:not([data-trigger], [data-state]),
+.heroicon-receipt-refund[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-receipt-refund 0.4s ease-in-out;
 }
 @keyframes heroicon-receipt-refund {
@@ -5118,7 +6181,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-rectangle-group:hover {
+.heroicon-rectangle-group[data-playing]:not([data-state]),
+.heroicon-rectangle-group:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-rectangle-group:not([data-trigger], [data-state]),
+.heroicon-rectangle-group[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-rectangle-group 0.4s ease-in-out;
 }
 @keyframes heroicon-rectangle-group {
@@ -5137,7 +6204,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-rectangle-stack:hover {
+.heroicon-rectangle-stack[data-playing]:not([data-state]),
+.heroicon-rectangle-stack:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-rectangle-stack:not([data-trigger], [data-state]),
+.heroicon-rectangle-stack[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-rectangle-stack 0.4s ease-in-out;
 }
 @keyframes heroicon-rectangle-stack {
@@ -5156,7 +6227,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-rocket-launch:hover {
+.heroicon-rocket-launch[data-playing]:not([data-state]),
+.heroicon-rocket-launch:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-rocket-launch:not([data-trigger], [data-state]),
+.heroicon-rocket-launch[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-rocket-launch 2s ease-in-out;
 }
 @keyframes heroicon-rocket-launch {
@@ -5190,7 +6265,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-rss:hover {
+.heroicon-rss[data-playing]:not([data-state]),
+.heroicon-rss:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-rss:not([data-trigger], [data-state]),
+.heroicon-rss[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-rss 0.4s ease-in-out;
 }
 @keyframes heroicon-rss {
@@ -5209,7 +6288,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-scale:hover {
+.heroicon-scale[data-playing]:not([data-state]),
+.heroicon-scale:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-scale:not([data-trigger], [data-state]),
+.heroicon-scale[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-scale 1.2s ease-in-out;
 }
 @keyframes heroicon-scale {
@@ -5237,7 +6320,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-scissors:hover {
+.heroicon-scissors[data-playing]:not([data-state]),
+.heroicon-scissors:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-scissors:not([data-trigger], [data-state]),
+.heroicon-scissors[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-scissors 0.4s ease-in-out;
 }
 @keyframes heroicon-scissors {
@@ -5256,7 +6343,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-server-stack:hover {
+.heroicon-server-stack[data-playing]:not([data-state]),
+.heroicon-server-stack:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-server-stack:not([data-trigger], [data-state]),
+.heroicon-server-stack[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-server-stack 0.4s ease-in-out;
 }
 @keyframes heroicon-server-stack {
@@ -5275,7 +6366,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-server:hover {
+.heroicon-server[data-playing]:not([data-state]),
+.heroicon-server:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-server:not([data-trigger], [data-state]),
+.heroicon-server[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-server 0.6s ease-in-out;
 }
 @keyframes heroicon-server {
@@ -5294,7 +6389,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-share:hover {
+.heroicon-share[data-playing]:not([data-state]),
+.heroicon-share:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-share:not([data-trigger], [data-state]),
+.heroicon-share[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-share 0.4s ease-in-out;
 }
 @keyframes heroicon-share {
@@ -5311,7 +6410,11 @@
 
 .heroicon-shield-check {
 }
-.heroicon-shield-check:hover {
+.heroicon-shield-check[data-playing]:not([data-state]),
+.heroicon-shield-check:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-shield-check:not([data-trigger], [data-state]),
+.heroicon-shield-check[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-shield-check 0.4s ease-in-out;
 }
 @keyframes heroicon-shield-check {
@@ -5327,7 +6430,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-shield-exclamation:hover {
+.heroicon-shield-exclamation[data-playing]:not([data-state]),
+.heroicon-shield-exclamation:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-shield-exclamation:not([data-trigger], [data-state]),
+.heroicon-shield-exclamation[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-shield-exclamation 0.8s ease-in-out;
 }
 @keyframes heroicon-shield-exclamation {
@@ -5346,7 +6453,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-shopping-bag:hover {
+.heroicon-shopping-bag[data-playing]:not([data-state]),
+.heroicon-shopping-bag:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-shopping-bag:not([data-trigger], [data-state]),
+.heroicon-shopping-bag[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-shopping-bag 0.5s ease-in-out;
 }
 @keyframes heroicon-shopping-bag {
@@ -5374,7 +6485,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-shopping-cart:hover {
+.heroicon-shopping-cart[data-playing]:not([data-state]),
+.heroicon-shopping-cart:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-shopping-cart:not([data-trigger], [data-state]),
+.heroicon-shopping-cart[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-shopping-cart 0.3s ease-in-out;
 }
 @keyframes heroicon-shopping-cart {
@@ -5393,7 +6508,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-signal-slash:hover {
+.heroicon-signal-slash[data-playing]:not([data-state]),
+.heroicon-signal-slash:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-signal-slash:not([data-trigger], [data-state]),
+.heroicon-signal-slash[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-signal-slash 0.6s ease-in-out;
 }
 @keyframes heroicon-signal-slash {
@@ -5421,7 +6540,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-signal:hover {
+.heroicon-signal[data-playing]:not([data-state]),
+.heroicon-signal:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-signal:not([data-trigger], [data-state]),
+.heroicon-signal[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-signal 0.4s ease-in-out;
 }
 @keyframes heroicon-signal {
@@ -5438,7 +6561,11 @@
 
 .heroicon-slash {
 }
-.heroicon-slash:hover {
+.heroicon-slash[data-playing]:not([data-state]),
+.heroicon-slash:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-slash:not([data-trigger], [data-state]),
+.heroicon-slash[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-slash 0.6s ease-in-out;
 }
 @keyframes heroicon-slash {
@@ -5454,7 +6581,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-sparkles:hover {
+.heroicon-sparkles[data-playing]:not([data-state]),
+.heroicon-sparkles:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-sparkles:not([data-trigger], [data-state]),
+.heroicon-sparkles[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-sparkles 1.5s ease-in-out;
 }
 @keyframes heroicon-sparkles {
@@ -5479,7 +6610,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-speaker-wave:hover {
+.heroicon-speaker-wave[data-playing]:not([data-state]),
+.heroicon-speaker-wave:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-speaker-wave:not([data-trigger], [data-state]),
+.heroicon-speaker-wave[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-speaker-wave 0.4s ease-in-out;
 }
 @keyframes heroicon-speaker-wave {
@@ -5496,7 +6631,11 @@
 
 .heroicon-speaker-x-mark {
 }
-.heroicon-speaker-x-mark:hover {
+.heroicon-speaker-x-mark[data-playing]:not([data-state]),
+.heroicon-speaker-x-mark:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-speaker-x-mark:not([data-trigger], [data-state]),
+.heroicon-speaker-x-mark[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-speaker-x-mark 0.4s ease-in-out;
 }
 @keyframes heroicon-speaker-x-mark {
@@ -5512,7 +6651,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-square-2-stack:hover {
+.heroicon-square-2-stack[data-playing]:not([data-state]),
+.heroicon-square-2-stack:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-square-2-stack:not([data-trigger], [data-state]),
+.heroicon-square-2-stack[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-square-2-stack 0.3s ease-in-out;
 }
 @keyframes heroicon-square-2-stack {
@@ -5531,7 +6674,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-square-3-stack-3d:hover {
+.heroicon-square-3-stack-3d[data-playing]:not([data-state]),
+.heroicon-square-3-stack-3d:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-square-3-stack-3d:not([data-trigger], [data-state]),
+.heroicon-square-3-stack-3d[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-square-3-stack-3d 0.4s ease-in-out;
 }
 @keyframes heroicon-square-3-stack-3d {
@@ -5550,7 +6697,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-squares-2x2:hover {
+.heroicon-squares-2x2[data-playing]:not([data-state]),
+.heroicon-squares-2x2:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-squares-2x2:not([data-trigger], [data-state]),
+.heroicon-squares-2x2[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-squares-2x2 0.35s ease-in-out;
 }
 @keyframes heroicon-squares-2x2 {
@@ -5564,7 +6715,11 @@
 
 .heroicon-squares-plus {
 }
-.heroicon-squares-plus:hover {
+.heroicon-squares-plus[data-playing]:not([data-state]),
+.heroicon-squares-plus:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-squares-plus:not([data-trigger], [data-state]),
+.heroicon-squares-plus[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-squares-plus 0.2s ease-in-out;
 }
 @keyframes heroicon-squares-plus {
@@ -5580,7 +6735,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-star:hover {
+.heroicon-star[data-playing]:not([data-state]),
+.heroicon-star:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-star:not([data-trigger], [data-state]),
+.heroicon-star[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-star 0.6s ease-in-out;
 }
 @keyframes heroicon-star {
@@ -5602,7 +6761,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-stop-circle:hover {
+.heroicon-stop-circle[data-playing]:not([data-state]),
+.heroicon-stop-circle:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-stop-circle:not([data-trigger], [data-state]),
+.heroicon-stop-circle[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-stop-circle 0.2s ease-in-out;
 }
 @keyframes heroicon-stop-circle {
@@ -5621,7 +6784,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-stop:hover {
+.heroicon-stop[data-playing]:not([data-state]),
+.heroicon-stop:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-stop:not([data-trigger], [data-state]),
+.heroicon-stop[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-stop 0.2s ease-in-out;
 }
 @keyframes heroicon-stop {
@@ -5638,7 +6805,11 @@
 
 .heroicon-strikethrough {
 }
-.heroicon-strikethrough:hover {
+.heroicon-strikethrough[data-playing]:not([data-state]),
+.heroicon-strikethrough:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-strikethrough:not([data-trigger], [data-state]),
+.heroicon-strikethrough[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-strikethrough 0.4s ease-in-out;
 }
 @keyframes heroicon-strikethrough {
@@ -5652,7 +6823,11 @@
 
 .heroicon-sun {
 }
-.heroicon-sun:hover {
+.heroicon-sun[data-playing]:not([data-state]),
+.heroicon-sun:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-sun:not([data-trigger], [data-state]),
+.heroicon-sun[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-sun 0.3s ease-in-out;
 }
 @keyframes heroicon-sun {
@@ -5668,7 +6843,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-swatch:hover {
+.heroicon-swatch[data-playing]:not([data-state]),
+.heroicon-swatch:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-swatch:not([data-trigger], [data-state]),
+.heroicon-swatch[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-swatch 0.5s ease-in-out;
 }
 @keyframes heroicon-swatch {
@@ -5687,7 +6866,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-table-cells:hover {
+.heroicon-table-cells[data-playing]:not([data-state]),
+.heroicon-table-cells:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-table-cells:not([data-trigger], [data-state]),
+.heroicon-table-cells[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-table-cells 0.4s ease-in-out;
 }
 @keyframes heroicon-table-cells {
@@ -5709,7 +6892,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-tag:hover {
+.heroicon-tag[data-playing]:not([data-state]),
+.heroicon-tag:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-tag:not([data-trigger], [data-state]),
+.heroicon-tag[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-tag 0.5s ease-in-out;
 }
 @keyframes heroicon-tag {
@@ -5737,7 +6924,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-ticket:hover {
+.heroicon-ticket[data-playing]:not([data-state]),
+.heroicon-ticket:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-ticket:not([data-trigger], [data-state]),
+.heroicon-ticket[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-ticket 0.5s ease-in-out;
 }
 @keyframes heroicon-ticket {
@@ -5765,7 +6956,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-trash:hover {
+.heroicon-trash[data-playing]:not([data-state]),
+.heroicon-trash:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-trash:not([data-trigger], [data-state]),
+.heroicon-trash[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-trash 0.4s ease-in-out;
 }
 @keyframes heroicon-trash {
@@ -5784,7 +6979,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-trophy:hover {
+.heroicon-trophy[data-playing]:not([data-state]),
+.heroicon-trophy:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-trophy:not([data-trigger], [data-state]),
+.heroicon-trophy[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-trophy 0.6s ease-in-out;
 }
 @keyframes heroicon-trophy {
@@ -5806,7 +7005,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-truck:hover {
+.heroicon-truck[data-playing]:not([data-state]),
+.heroicon-truck:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-truck:not([data-trigger], [data-state]),
+.heroicon-truck[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-truck 0.5s ease-in-out;
 }
 @keyframes heroicon-truck {
@@ -5828,7 +7031,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-tv:hover {
+.heroicon-tv[data-playing]:not([data-state]),
+.heroicon-tv:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-tv:not([data-trigger], [data-state]),
+.heroicon-tv[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-tv 0.4s ease-in-out;
 }
 @keyframes heroicon-tv {
@@ -5845,7 +7052,11 @@
 
 .heroicon-underline {
 }
-.heroicon-underline:hover {
+.heroicon-underline[data-playing]:not([data-state]),
+.heroicon-underline:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-underline:not([data-trigger], [data-state]),
+.heroicon-underline[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-underline 0.1s ease-in-out;
 }
 @keyframes heroicon-underline {
@@ -5859,7 +7070,11 @@
 
 .heroicon-user-circle {
 }
-.heroicon-user-circle:hover {
+.heroicon-user-circle[data-playing]:not([data-state]),
+.heroicon-user-circle:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-user-circle:not([data-trigger], [data-state]),
+.heroicon-user-circle[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-user-circle 0.4s ease-in-out;
 }
 @keyframes heroicon-user-circle {
@@ -5875,7 +7090,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-user-group:hover {
+.heroicon-user-group[data-playing]:not([data-state]),
+.heroicon-user-group:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-user-group:not([data-trigger], [data-state]),
+.heroicon-user-group[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-user-group 0.4s ease-in-out;
 }
 @keyframes heroicon-user-group {
@@ -5889,7 +7108,11 @@
 
 .heroicon-user-minus {
 }
-.heroicon-user-minus:hover {
+.heroicon-user-minus[data-playing]:not([data-state]),
+.heroicon-user-minus:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-user-minus:not([data-trigger], [data-state]),
+.heroicon-user-minus[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-user-minus 0.4s ease-in-out;
 }
 @keyframes heroicon-user-minus {
@@ -5903,7 +7126,11 @@
 
 .heroicon-user-plus {
 }
-.heroicon-user-plus:hover {
+.heroicon-user-plus[data-playing]:not([data-state]),
+.heroicon-user-plus:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-user-plus:not([data-trigger], [data-state]),
+.heroicon-user-plus[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-user-plus 0.2s ease-in-out;
 }
 @keyframes heroicon-user-plus {
@@ -5917,7 +7144,11 @@
 
 .heroicon-user {
 }
-.heroicon-user:hover {
+.heroicon-user[data-playing]:not([data-state]),
+.heroicon-user:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-user:not([data-trigger], [data-state]),
+.heroicon-user[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-user 0.4s ease-in-out;
 }
 @keyframes heroicon-user {
@@ -5933,7 +7164,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-users:hover {
+.heroicon-users[data-playing]:not([data-state]),
+.heroicon-users:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-users:not([data-trigger], [data-state]),
+.heroicon-users[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-users 0.4s ease-in-out;
 }
 @keyframes heroicon-users {
@@ -5949,7 +7184,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-variable:hover {
+.heroicon-variable[data-playing]:not([data-state]),
+.heroicon-variable:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-variable:not([data-trigger], [data-state]),
+.heroicon-variable[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-variable 0.4s ease-in-out;
 }
 @keyframes heroicon-variable {
@@ -5968,7 +7207,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-video-camera-slash:hover {
+.heroicon-video-camera-slash[data-playing]:not([data-state]),
+.heroicon-video-camera-slash:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-video-camera-slash:not([data-trigger], [data-state]),
+.heroicon-video-camera-slash[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-video-camera-slash 0.6s ease-in-out;
 }
 @keyframes heroicon-video-camera-slash {
@@ -5996,7 +7239,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-video-camera:hover {
+.heroicon-video-camera[data-playing]:not([data-state]),
+.heroicon-video-camera:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-video-camera:not([data-trigger], [data-state]),
+.heroicon-video-camera[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-video-camera 0.8s ease-in-out;
 }
 @keyframes heroicon-video-camera {
@@ -6013,7 +7260,11 @@
 
 .heroicon-view-columns {
 }
-.heroicon-view-columns:hover {
+.heroicon-view-columns[data-playing]:not([data-state]),
+.heroicon-view-columns:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-view-columns:not([data-trigger], [data-state]),
+.heroicon-view-columns[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-view-columns 0.3s ease-in-out;
 }
 @keyframes heroicon-view-columns {
@@ -6029,7 +7280,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-viewfinder-circle:hover {
+.heroicon-viewfinder-circle[data-playing]:not([data-state]),
+.heroicon-viewfinder-circle:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-viewfinder-circle:not([data-trigger], [data-state]),
+.heroicon-viewfinder-circle[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-viewfinder-circle 0.4s ease-in-out;
 }
 @keyframes heroicon-viewfinder-circle {
@@ -6048,7 +7303,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-wallet:hover {
+.heroicon-wallet[data-playing]:not([data-state]),
+.heroicon-wallet:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-wallet:not([data-trigger], [data-state]),
+.heroicon-wallet[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-wallet 0.4s ease-in-out;
 }
 @keyframes heroicon-wallet {
@@ -6064,7 +7323,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-wifi:hover {
+.heroicon-wifi[data-playing]:not([data-state]),
+.heroicon-wifi:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-wifi:not([data-trigger], [data-state]),
+.heroicon-wifi[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-wifi 0.4s ease-in-out;
 }
 @keyframes heroicon-wifi {
@@ -6083,7 +7346,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-window:hover {
+.heroicon-window[data-playing]:not([data-state]),
+.heroicon-window:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-window:not([data-trigger], [data-state]),
+.heroicon-window[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-window 0.3s ease-in-out;
 }
 @keyframes heroicon-window {
@@ -6102,7 +7369,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-wrench-screwdriver:hover {
+.heroicon-wrench-screwdriver[data-playing]:not([data-state]),
+.heroicon-wrench-screwdriver:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-wrench-screwdriver:not([data-trigger], [data-state]),
+.heroicon-wrench-screwdriver[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-wrench-screwdriver 1.05s ease-in-out;
 }
 @keyframes heroicon-wrench-screwdriver {
@@ -6127,7 +7398,11 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-.heroicon-wrench:hover {
+.heroicon-wrench[data-playing]:not([data-state]),
+.heroicon-wrench:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-wrench:not([data-trigger], [data-state]),
+.heroicon-wrench[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-wrench 1.05s ease-in-out;
 }
 @keyframes heroicon-wrench {
@@ -6150,7 +7425,11 @@
 
 .heroicon-x-circle {
 }
-.heroicon-x-circle:hover {
+.heroicon-x-circle[data-playing]:not([data-state]),
+.heroicon-x-circle:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-x-circle:not([data-trigger], [data-state]),
+.heroicon-x-circle[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-x-circle 0.4s ease-in-out;
 }
 @keyframes heroicon-x-circle {
@@ -6164,7 +7443,11 @@
 
 .heroicon-x-mark {
 }
-.heroicon-x-mark:hover {
+.heroicon-x-mark[data-playing]:not([data-state]),
+.heroicon-x-mark:hover:not([data-trigger], [data-state]),
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-x-mark:not([data-trigger], [data-state]),
+.heroicon-x-mark[data-trigger="mount"]:not([data-state]) {
   animation: heroicon-x-mark 0.4s ease-in-out;
 }
 @keyframes heroicon-x-mark {
@@ -6173,5 +7456,11 @@
   }
   100% {
     opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="heroicon-"] {
+    animation: none !important;
   }
 }

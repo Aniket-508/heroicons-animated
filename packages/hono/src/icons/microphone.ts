@@ -1,4 +1,5 @@
 import createHeroicon from "../create-heroicon";
+import { states } from "../states/microphone";
 import type { HeroiconData } from "../types";
 
 export const __iconData: HeroiconData = {
@@ -8,6 +9,7 @@ export const __iconData: HeroiconData = {
     ["path", { "d": "M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" }],
   ],
   animation: {"prop":"y","keyframes":[0,-3,0,-2,0],"duration":0.6},
+  states,
 };
 
 /**

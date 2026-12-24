@@ -7,12 +7,15 @@
 // - `/icons/<name>`: every icon, free and Pro, at the URL the free icons have
 //   always had. The library itself is `/icons` (content/icons/index.mdx).
 // - `/categories` and `/categories/<id>`: the categories, and each one's icons.
+// - `/<collection slug>` (`/christmas-icons`): each collection in lib/collections.ts.
 
 import type { ContentSource, SourceEntry } from "blume/sources";
 
+import { COLLECTIONS } from "./collections";
 import {
   categoriesOverview,
   categoryDetail,
+  collectionDetail,
   iconDetail,
   siteCategories,
   siteIcons,
@@ -24,6 +27,8 @@ interface PageSpec {
   description: string;
   seoTitle: string;
   seoDescription: string;
+  /** The social card, when the page has its own instead of the site's. */
+  image?: string;
   /** The island, with its data written as a JSX expression. */
   island: string;
   props: Record<string, string | object>;
@@ -35,6 +40,7 @@ const toEntry = ({
   description,
   seoTitle,
   seoDescription,
+  image,
   island,
   props,
 }: PageSpec): SourceEntry => {
@@ -56,6 +62,7 @@ const toEntry = ({
     "seo:",
     `  title: ${JSON.stringify(seoTitle)}`,
     `  description: ${JSON.stringify(seoDescription)}`,
+    ...(image === undefined ? [] : [`  image: ${JSON.stringify(image)}`]),
     "search:",
     "  exclude: true",
   ].join("\n");
@@ -67,7 +74,11 @@ const toEntry = ({
       title,
       description,
       mode: "custom",
-      seo: { title: seoTitle, description: seoDescription },
+      seo: {
+        title: seoTitle,
+        description: seoDescription,
+        ...(image === undefined ? {} : { image }),
+      },
       // The ⌘K menu finds icons by name; thousands of icon pages would
       // swamp the site search index.
       search: { exclude: true },
@@ -157,4 +168,25 @@ const categoriesSource = (): ContentSource => {
   ]);
 };
 
-export { categoriesSource, iconsSource };
+/** A page for each collection, at its own top-level path. */
+const collectionsSource = (): ContentSource =>
+  sourceOf(
+    "collections",
+    COLLECTIONS.map((collection): PageSpec => {
+      const detail = collectionDetail(collection);
+      const count = detail.icons.length;
+      const { label } = collection;
+      return {
+        description: `${count} animated ${label} icons in Heroicons' style`,
+        image: collection.image,
+        island: "CollectionPage",
+        props: { collection: collection.id, data: detail },
+        seoDescription: `${count} animated ${label} icons in Heroicons' style: ${collection.highlights}. Preview the animations and copy SVG or code for React, Vue, Svelte and more.`,
+        seoTitle: `${collection.label} icons, animated`,
+        slug: collection.slug,
+        title: `${collection.label} icons`,
+      };
+    })
+  );
+
+export { categoriesSource, collectionsSource, iconsSource };

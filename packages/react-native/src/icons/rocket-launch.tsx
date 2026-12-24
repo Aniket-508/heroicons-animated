@@ -24,7 +24,7 @@ const FIRE_PATHS = [
 ] as const;
 
 const RocketLaunchIcon = forwardRef<RocketLaunchIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const translateX = useSharedValue(0);
     const translateY = useSharedValue(0);
     const firePhase = useSharedValue(0);
@@ -89,6 +89,7 @@ const RocketLaunchIcon = forwardRef<RocketLaunchIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

@@ -7,7 +7,7 @@ import type { IconHandle, IconProps } from "../types";
 export type H3IconHandle = IconHandle;
 
 const H3Icon = forwardRef<H3IconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const scale = useSharedValue(1);
 
     const startAnimation = useCallback(() => {
@@ -30,6 +30,7 @@ const H3Icon = forwardRef<H3IconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

@@ -2,6 +2,8 @@ import type { JSX } from "solid-js";
 import { createSignal, mergeProps, splitProps } from "solid-js";
 import { Motion } from "solid-motionone";
 import { resolveTransition, resolveValues } from "@/lib/motion-compat";
+import type { IconTrigger } from "@/icon-trigger";
+import { useIconTrigger } from "@/lib/use-icon-trigger";
 import { cn } from "@/lib/utils";
 
 export interface CursorArrowRaysIconHandle {
@@ -13,6 +15,8 @@ interface CursorArrowRaysIconProps
   extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "ref"> {
   size?: number;
   ref?: (handle: CursorArrowRaysIconHandle) => void;
+  /** What plays the icon by itself; without it, hover, or only code with a ref. */
+  trigger?: IconTrigger;
 }
 
 const CURSOR_VARIANTS = {
@@ -47,15 +51,13 @@ const RAY_SPREAD_DELAY = 1.3;
 const CursorArrowRaysIcon = (rawProps: CursorArrowRaysIconProps) => {
   const props = mergeProps({ size: 28 }, rawProps);
   const [local, others] = splitProps(props, [
-    "onMouseEnter",
-    "onMouseLeave",
     "class",
     "size",
     "ref",
+    "trigger",
   ]);
   const [cursorVariant, setCursorVariant] = createSignal("normal");
   const [rayVariant, setRayVariant] = createSignal("normal");
-  let isControlled = false;
 
   const resolveRayTransition = (custom: { x: number; y: number }) =>
     resolveTransition(
@@ -65,51 +67,26 @@ const CursorArrowRaysIcon = (rawProps: CursorArrowRaysIconProps) => {
       rayVariant() === "spread" ? { delay: RAY_SPREAD_DELAY } : undefined
     );
 
-  if (local.ref) {
-    isControlled = true;
-    local.ref({
-      startAnimation: () => {
-        setCursorVariant("animate");
-        setRayVariant("spread");
-      },
-      stopAnimation: () => {
-        setCursorVariant("normal");
-        setRayVariant("normal");
-      },
-    });
-  }
-
-  const handleMouseEnter: JSX.EventHandler<HTMLDivElement, MouseEvent> = (
-    e
-  ) => {
-    if (isControlled) {
-      if (typeof local.onMouseEnter === "function") {
-        local.onMouseEnter(e);
-      }
-    } else {
+  const icon = {
+    startAnimation: () => {
       setCursorVariant("animate");
       setRayVariant("spread");
-    }
-  };
-
-  const handleMouseLeave: JSX.EventHandler<HTMLDivElement, MouseEvent> = (
-    e
-  ) => {
-    if (isControlled) {
-      if (typeof local.onMouseLeave === "function") {
-        local.onMouseLeave(e);
-      }
-    } else {
+    },
+    stopAnimation: () => {
       setCursorVariant("normal");
       setRayVariant("normal");
-    }
+    },
   };
+  local.ref?.(icon);
+  const setRoot = useIconTrigger(
+    () => local.trigger ?? (local.ref ? "none" : "hover"),
+    icon
+  );
 
   return (
     <div
       class={cn(local.class)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      ref={setRoot}
       {...others}
     >
       <svg

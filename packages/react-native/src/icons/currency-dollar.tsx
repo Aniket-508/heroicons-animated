@@ -12,7 +12,7 @@ import type { IconHandle, IconProps } from "../types";
 export type CurrencyDollarIconHandle = IconHandle;
 
 const CurrencyDollarIcon = forwardRef<CurrencyDollarIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const scaleX = useSharedValue(1);
 
     const startAnimation = useCallback(() => {
@@ -39,6 +39,7 @@ const CurrencyDollarIcon = forwardRef<CurrencyDollarIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

@@ -1,3 +1,4 @@
+import type { IconState } from "@heroicons-animated/catalog";
 import type { ComponentType } from "react";
 import { useState } from "react";
 
@@ -6,44 +7,50 @@ import { Badge } from "@/components/ui/badge";
 import type { IconRef } from "@/lib/site-icons";
 import { cn } from "@/lib/utils";
 
-// The Pro preview, when `pnpm site` in the Pro repo has pulled Pro into
-// `pro/` (see scripts/pull-pro.mjs). Without it every icon is a free one.
+// The Pro icon, when `pnpm site` in the Pro repo has pulled Pro into `pro/`
+// (see scripts/pull-pro.mjs). Without it every icon is a free one.
 const pulled = import.meta.glob<{
-  Preview: ComponentType<{
-    variant: "standard";
-    style: "outline";
+  ShowcaseIcon: ComponentType<{
     name: string;
+    playing?: boolean;
     className?: string;
   }>;
 }>("../pro/art.tsx", { eager: true });
-const ProPreview = Object.values(pulled)[0]?.Preview;
+const ProIcon = Object.values(pulled)[0]?.ShowcaseIcon;
 
 /**
  * An icon as a page shows it in a list: the animated free icon, playing while
- * `playing`, or a Pro icon's still outline preview (its art stays private).
+ * `playing`; a Pro icon marked `showcase` (a collection's), playing likewise
+ * in its outline; or any other Pro icon's still outline preview (its art
+ * stays private).
  */
 const IconGlyph = ({
   icon,
   playing = false,
   className,
+  state,
 }: {
   icon: IconRef;
   playing?: boolean;
   className?: string;
+  /** For a free icon with states. */
+  state?: IconState;
 }) =>
   icon.pro ? (
-    ProPreview && (
-      <ProPreview
+    ProIcon && (
+      <ProIcon
         className={cn("text-foreground", className)}
         name={icon.name}
-        // The Pro preview's drawing style, not a CSS style object.
-        // oxlint-disable-next-line react/style-prop-object
-        style="outline"
-        variant="standard"
+        playing={playing}
       />
     )
   ) : (
-    <HoverIcon className={className} name={icon.name} playing={playing} />
+    <HoverIcon
+      className={className}
+      name={icon.name}
+      playing={playing}
+      state={state}
+    />
   );
 
 /** A link to an icon's page: the icon, its name, and a Pro mark. */

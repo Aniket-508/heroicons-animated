@@ -3,7 +3,12 @@
 import type { Variants } from "motion/react";
 import { motion, useAnimation } from "motion/react";
 import type { HTMLAttributes } from "react";
-import { forwardRef, useCallback, useImperativeHandle, useRef } from "react";
+import { forwardRef } from "react";
+
+import { useIconTrigger } from "@/hooks/use-icon-trigger";
+import type { IconTrigger } from "@/hooks/use-icon-trigger";
+import { IconStateMark, useIconState } from "@/lib/icon-state";
+import type { IconState } from "@/lib/icon-state";
 import { cn } from "@/lib/utils";
 
 export interface CreditCardIconHandle {
@@ -13,22 +18,38 @@ export interface CreditCardIconHandle {
 
 interface CreditCardIconProps extends HTMLAttributes<HTMLDivElement> {
   size?: number;
+  /** What the icon shows; while it isn't idle, nothing else plays the icon. */
+  state?: IconState;
+  trigger?: IconTrigger;
 }
 
 const LINE_VARIANTS: Variants = {
   visible: { pathLength: 1, opacity: 1 },
   hidden: { pathLength: 0, opacity: 0 },
+  normal: { pathLength: 1, opacity: 1 },
+  waiting: { pathLength: 1, opacity: 1 },
+  working: (index: number) => ({
+    opacity: 1,
+    pathLength: [1, 0, 1],
+    transition: {
+      duration: 1.4,
+      ease: "easeInOut",
+      repeat: Number.POSITIVE_INFINITY,
+      delay: index * 0.2,
+    },
+  }),
+  failed: { pathLength: 1, opacity: 1 },
+  done: { pathLength: 1, opacity: 1 },
 };
 
 const CreditCardIcon = forwardRef<CreditCardIconHandle, CreditCardIconProps>(
-  ({ onMouseEnter, onMouseLeave, className, size = 28, ...props }, ref) => {
+  ({ className, size = 28, state = "idle", trigger, ...props }, ref) => {
     const controls = useAnimation();
-    const isControlledRef = useRef(false);
 
-    useImperativeHandle(ref, () => {
-      isControlledRef.current = true;
-
-      return {
+    const rootRef = useIconTrigger(
+      ref,
+      trigger,
+      {
         startAnimation: async () => {
           await controls.start((i) => ({
             pathLength: 0,
@@ -42,51 +63,22 @@ const CreditCardIcon = forwardRef<CreditCardIconHandle, CreditCardIconProps>(
           }));
         },
         stopAnimation: () => controls.start("visible"),
-      };
-    });
-
-    const handleMouseEnter = useCallback(
-      async (e: React.MouseEvent<HTMLDivElement>) => {
-        if (isControlledRef.current) {
-          onMouseEnter?.(e);
-        } else {
-          await controls.start((i) => ({
-            pathLength: 0,
-            opacity: 0,
-            transition: { delay: i * 0.1, duration: 0.3 },
-          }));
-          await controls.start((i) => ({
-            pathLength: 1,
-            opacity: 1,
-            transition: { delay: i * 0.1, duration: 0.3 },
-          }));
-        }
       },
-      [controls, onMouseEnter]
+      state !== "idle"
     );
-
-    const handleMouseLeave = useCallback(
-      (e: React.MouseEvent<HTMLDivElement>) => {
-        if (isControlledRef.current) {
-          onMouseLeave?.(e);
-        } else {
-          controls.start("visible");
-        }
-      },
-      [controls, onMouseLeave]
+    const { initial, mark, strokeDasharray } = useIconState(
+      rootRef,
+      controls,
+      state
     );
 
     return (
-      <div
-        className={cn(className)}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        {...props}
-      >
+      <div className={cn(className)} ref={rootRef} {...props}>
         <svg
           fill="none"
           height={size}
           stroke="currentColor"
+          strokeDasharray={strokeDasharray}
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth="1.5"
@@ -103,11 +95,12 @@ const CreditCardIcon = forwardRef<CreditCardIconHandle, CreditCardIconProps>(
               animate={controls}
               custom={line.index}
               d={line.d}
-              initial="visible"
+              initial={initial}
               key={line.index}
               variants={LINE_VARIANTS}
             />
           ))}
+          <IconStateMark cx={16.5} cy={14.25} mark={mark} />
         </svg>
       </div>
     );

@@ -1,6 +1,6 @@
 {
   "name": "@heroicons-animated/astro",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Beautifully animated Heroicons for Astro",
   "keywords": [
     "animated",
@@ -10,13 +10,13 @@
   ],
   "homepage": "https://astro.heroicons-animated.com",
   "bugs": {
-    "url": "https://github.com/heroicons-animated/heroicons-animated/issues"
+    "url": "https://github.com/Aniket-508/heroicons-animated/issues"
   },
   "license": "MIT",
   "author": "Aniket-508",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/heroicons-animated/heroicons-animated.git",
+    "url": "git+https://github.com/Aniket-508/heroicons-animated.git",
     "directory": "packages/astro"
   },
   "files": [
@@ -39,7 +39,9 @@
   },
   "scripts": {
     "build": "echo 'Astro packages ship source files directly'",
-    "type-check": "astro check || true"
+    "type-check": "astro check || true",
+    "prepack": "cp ../../LICENSE . 2>/dev/null || true",
+    "postpack": "rm -f LICENSE 2>/dev/null || true"
   },
   "devDependencies": {
     "astro": "^7.5.1",

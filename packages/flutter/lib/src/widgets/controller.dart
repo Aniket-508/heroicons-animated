@@ -94,6 +94,9 @@ enum AnimationTrigger {
   /// Animate on mouse enter (useful for web/desktop).
   onHover,
 
+  /// Animate once, as soon as the icon appears.
+  onMount,
+
   /// Continuously loop the animation.
   loop,
 

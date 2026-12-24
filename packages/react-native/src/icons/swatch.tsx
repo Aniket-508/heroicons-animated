@@ -12,7 +12,7 @@ import type { IconHandle, IconProps } from "../types";
 export type SwatchIconHandle = IconHandle;
 
 const SwatchIcon = forwardRef<SwatchIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const rotate = useSharedValue(0);
 
     const startAnimation = useCallback(() => {
@@ -39,6 +39,7 @@ const SwatchIcon = forwardRef<SwatchIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

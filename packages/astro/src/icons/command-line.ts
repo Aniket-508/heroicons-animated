@@ -1,4 +1,5 @@
 import { createIcon } from '../create-icon';
+import { states } from '../states/command-line';
 
 const CommandLineIcon = createIcon({
   name: 'command-line',
@@ -8,6 +9,7 @@ const CommandLineIcon = createIcon({
   ['path', { d: 'M6.75 7.5L9.75 9.75L6.75 12' }],
   ['path', { d: 'M11.25 12H14.25' }],
   ],
+  states,
 });
 
 export default CommandLineIcon;

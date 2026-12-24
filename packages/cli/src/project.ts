@@ -28,6 +28,7 @@ export const STYLES = [
 ] as const;
 export const VARIANTS = ["standard", "sharp"] as const;
 export const ANIMATIONS = ["css", "motion"] as const;
+export const STATES = ["idle", "waiting", "working", "failed", "done"] as const;
 
 export type Format = (typeof FORMATS)[number];
 export type Style = (typeof STYLES)[number];
@@ -166,6 +167,8 @@ export const parseVariant = (value: unknown) =>
   oneOf(VARIANTS, value, "variant");
 export const parseAnimation = (value: unknown) =>
   oneOf(ANIMATIONS, value, "animation");
+
+export const parseState = (value: unknown) => oneOf(STATES, value, "state");
 
 /** Styles from `outline,solid`, an array, or a mix of both. */
 export const parseStyles = (value: unknown): Style[] => {

@@ -12,7 +12,7 @@ import type { IconHandle, IconProps } from "../types";
 export type HandRaisedIconHandle = IconHandle;
 
 const HandRaisedIcon = forwardRef<HandRaisedIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const rotate = useSharedValue(0);
 
     const startAnimation = useCallback(() => {
@@ -41,6 +41,7 @@ const HandRaisedIcon = forwardRef<HandRaisedIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

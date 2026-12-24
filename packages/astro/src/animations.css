@@ -8,7 +8,11 @@
   transition: transform 0.45s ease-in-out;
 }
 
-.heroicon-animated:hover svg {
+.heroicon-animated:hover:not([data-trigger], [data-state]) svg,
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-animated:not([data-trigger], [data-state])
+  svg,
+.heroicon-animated[data-trigger="mount"]:not([data-state]) svg {
   animation-duration: 0.45s;
   animation-iteration-count: 2;
   animation-timing-function: ease-in-out;
@@ -16,7 +20,11 @@
 }
 
 /* Scale animation */
-.heroicon-animate-scale:hover svg {
+.heroicon-animate-scale:hover:not([data-trigger], [data-state]) svg,
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-animate-scale:not([data-trigger], [data-state])
+  svg,
+.heroicon-animate-scale[data-trigger="mount"]:not([data-state]) svg {
   animation-name: heroicon-scale;
 }
 
@@ -31,7 +39,11 @@
 }
 
 /* Rotate animation */
-.heroicon-animate-rotate:hover svg {
+.heroicon-animate-rotate:hover:not([data-trigger], [data-state]) svg,
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-animate-rotate:not([data-trigger], [data-state])
+  svg,
+.heroicon-animate-rotate[data-trigger="mount"]:not([data-state]) svg {
   animation-name: heroicon-rotate;
 }
 
@@ -49,7 +61,11 @@
 }
 
 /* Shake animation */
-.heroicon-animate-shake:hover svg {
+.heroicon-animate-shake:hover:not([data-trigger], [data-state]) svg,
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-animate-shake:not([data-trigger], [data-state])
+  svg,
+.heroicon-animate-shake[data-trigger="mount"]:not([data-state]) svg {
   animation-name: heroicon-shake;
 }
 
@@ -73,7 +89,11 @@
 }
 
 /* Bounce animation */
-.heroicon-animate-bounce:hover svg {
+.heroicon-animate-bounce:hover:not([data-trigger], [data-state]) svg,
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-animate-bounce:not([data-trigger], [data-state])
+  svg,
+.heroicon-animate-bounce[data-trigger="mount"]:not([data-state]) svg {
   animation-name: heroicon-bounce;
 }
 
@@ -88,7 +108,11 @@
 }
 
 /* Swing animation */
-.heroicon-animate-swing:hover svg {
+.heroicon-animate-swing:hover:not([data-trigger], [data-state]) svg,
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-animate-swing:not([data-trigger], [data-state])
+  svg,
+.heroicon-animate-swing[data-trigger="mount"]:not([data-state]) svg {
   animation-name: heroicon-swing;
   transform-origin: top center;
 }
@@ -113,7 +137,11 @@
 }
 
 /* Pulse animation */
-.heroicon-animate-pulse:hover svg {
+.heroicon-animate-pulse:hover:not([data-trigger], [data-state]) svg,
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-animate-pulse:not([data-trigger], [data-state])
+  svg,
+.heroicon-animate-pulse[data-trigger="mount"]:not([data-state]) svg {
   animation-name: heroicon-pulse;
 }
 
@@ -130,7 +158,11 @@
 }
 
 /* Spin animation */
-.heroicon-animate-spin:hover svg {
+.heroicon-animate-spin:hover:not([data-trigger], [data-state]) svg,
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-animate-spin:not([data-trigger], [data-state])
+  svg,
+.heroicon-animate-spin[data-trigger="mount"]:not([data-state]) svg {
   animation-name: heroicon-spin;
 }
 
@@ -144,7 +176,11 @@
 }
 
 /* Wiggle animation */
-.heroicon-animate-wiggle:hover svg {
+.heroicon-animate-wiggle:hover:not([data-trigger], [data-state]) svg,
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-animate-wiggle:not([data-trigger], [data-state])
+  svg,
+.heroicon-animate-wiggle[data-trigger="mount"]:not([data-state]) svg {
   animation-name: heroicon-wiggle;
 }
 
@@ -171,7 +207,11 @@
 }
 
 /* Flip animation */
-.heroicon-animate-flip:hover svg {
+.heroicon-animate-flip:hover:not([data-trigger], [data-state]) svg,
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-animate-flip:not([data-trigger], [data-state])
+  svg,
+.heroicon-animate-flip[data-trigger="mount"]:not([data-state]) svg {
   animation-name: heroicon-flip;
 }
 
@@ -185,7 +225,11 @@
 }
 
 /* Fade animation */
-.heroicon-animate-fade:hover svg {
+.heroicon-animate-fade:hover:not([data-trigger], [data-state]) svg,
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-animate-fade:not([data-trigger], [data-state])
+  svg,
+.heroicon-animate-fade[data-trigger="mount"]:not([data-state]) svg {
   animation-name: heroicon-fade;
 }
 
@@ -200,7 +244,11 @@
 }
 
 /* Slide animation */
-.heroicon-animate-slide:hover svg {
+.heroicon-animate-slide:hover:not([data-trigger], [data-state]) svg,
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-animate-slide:not([data-trigger], [data-state])
+  svg,
+.heroicon-animate-slide[data-trigger="mount"]:not([data-state]) svg {
   animation-name: heroicon-slide;
 }
 
@@ -215,7 +263,11 @@
 }
 
 /* Float animation */
-.heroicon-animate-float:hover svg {
+.heroicon-animate-float:hover:not([data-trigger], [data-state]) svg,
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-animate-float:not([data-trigger], [data-state])
+  svg,
+.heroicon-animate-float[data-trigger="mount"]:not([data-state]) svg {
   animation-name: heroicon-float;
 }
 
@@ -230,7 +282,11 @@
 }
 
 /* Rubber band animation */
-.heroicon-animate-rubber-band:hover svg {
+.heroicon-animate-rubber-band:hover:not([data-trigger], [data-state]) svg,
+[data-heroicon-trigger]:is(:hover, :focus-visible)
+  .heroicon-animate-rubber-band:not([data-trigger], [data-state])
+  svg,
+.heroicon-animate-rubber-band[data-trigger="mount"]:not([data-state]) svg {
   animation-name: heroicon-rubber-band;
 }
 
@@ -253,5 +309,11 @@
   }
   75% {
     transform: scaleX(1.05) scaleY(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroicon-animated svg {
+    animation: none !important;
   }
 }

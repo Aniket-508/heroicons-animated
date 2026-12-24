@@ -161,9 +161,9 @@ const ThemePicker = ({ value }: { value: ThemePreference }) => (
     aria-keyshortcuts="D"
     aria-label="Theme"
     className={TRACK}
-    onValueChange={(next: ThemePreference[]) => {
+    onValueChange={(next) => {
       // Pressing the chosen option again keeps it: one is always chosen.
-      const [chosen] = next;
+      const [chosen] = next as ThemePreference[];
       if (chosen) {
         setThemePreference(chosen);
       }

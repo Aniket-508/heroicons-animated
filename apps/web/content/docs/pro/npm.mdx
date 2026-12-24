@@ -78,7 +78,7 @@ export function Example() {
 }
 ```
 
-Components render a `div` around the SVG and play on hover. Props: `size` (default 24), `className`, `sound` (default `false`) and any other `div` attribute. A ref gives `startAnimation()` and `stopAnimation()` through `BeakerIconHandle`, as in the [free package](/docs/frameworks/react#ref-handle). The components are client components.
+Components render a `div` around the SVG and play on hover. Props: `size` (default 24), `className`, `sound` (default `false`), `state` and any other `div` attribute. A ref gives `startAnimation()` and `stopAnimation()` through `BeakerIconHandle`, as in the [free package](/docs/frameworks/react#ref-handle). The components are client components.
 
   </Tab>
   <Tab title="Vue">
@@ -179,6 +179,18 @@ Files are at `svg/<variant>/<style>/<name>.svg`, where the variant is `standard`
 ## Why one scope
 
 The free and Pro packages share the `@heroicons-animated` scope, and npm sends every request in a scope to one registry. The Pro registry answers for the `-pro` packages itself and passes every other `@heroicons-animated/*` package through from the public npm registry unchanged, and free package files still download from npm directly. So the two lines in `.npmrc` are all the setup there is, and `@heroicons-animated/react` and `@heroicons-animated/react-pro` install side by side.
+
+## States
+
+An icon with states takes `state` in every package: `idle` (the default), `waiting`, `working`, `failed` or `done`. The state plays by itself, in every style:
+
+```tsx
+import { WrenchIcon } from "@heroicons-animated/react-pro/duostroke";
+
+<WrenchIcon state={isDone ? "done" : "working"} />
+```
+
+In `core-pro`, pass it to `createIcon` or `renderSvg`. An icon without states ignores it. See [Icon states](/docs/guides/states#pro-icons).
 
 ## Lockfiles and CI
 

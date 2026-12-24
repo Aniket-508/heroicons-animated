@@ -1,8 +1,12 @@
 import type { JSX } from "solid-js";
-import { createSignal, mergeProps, splitProps } from "solid-js";
+import { createEffect, createSignal, mergeProps, Show, splitProps } from "solid-js";
 import { Motion } from "solid-motionone";
 import { resolveTransition, resolveValues } from "@/lib/motion-compat";
+import type { IconTrigger } from "@/icon-trigger";
+import { useIconTrigger } from "@/lib/use-icon-trigger";
 import { cn } from "@/lib/utils";
+import type { IconState } from "@/icon-state";
+import { states } from "@/states/credit-card";
 
 export interface CreditCardIconHandle {
   startAnimation: () => void;
@@ -13,6 +17,10 @@ interface CreditCardIconProps
   extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "ref"> {
   size?: number;
   ref?: (handle: CreditCardIconHandle) => void;
+  /** What plays the icon by itself; without it, hover, or only code with a ref. */
+  trigger?: IconTrigger;
+  /** What the icon shows; while it isn't idle, nothing else plays the icon. */
+  state?: IconState;
 }
 
 const LINE_VARIANTS = {
@@ -30,16 +38,15 @@ const LINE_VARIANTS = {
 
 const LINE_ANIMATION_STEP_MS = 400;
 const CreditCardIcon = (rawProps: CreditCardIconProps) => {
-  const props = mergeProps({ size: 28 }, rawProps);
+  const props = mergeProps({ size: 28, state: "idle" as IconState }, rawProps);
   const [local, others] = splitProps(props, [
-    "onMouseEnter",
-    "onMouseLeave",
     "class",
     "size",
     "ref",
+    "trigger",
+    "state",
   ]);
   const [variant, setVariant] = createSignal("visible");
-  let isControlled = false;
 
   const runLineAnimation = () => {
     setVariant("hidden");
@@ -48,43 +55,25 @@ const CreditCardIcon = (rawProps: CreditCardIconProps) => {
     }, LINE_ANIMATION_STEP_MS);
   };
 
-  if (local.ref) {
-    isControlled = true;
-    local.ref({
-      startAnimation: () => runLineAnimation(),
-      stopAnimation: () => setVariant("visible"),
-    });
-  }
-
-  const handleMouseEnter: JSX.EventHandler<HTMLDivElement, MouseEvent> = (
-    e
-  ) => {
-    if (isControlled) {
-      if (typeof local.onMouseEnter === "function") {
-        local.onMouseEnter(e);
-      }
-    } else {
-      runLineAnimation();
-    }
+  const icon = {
+    startAnimation: () => {
+      if (local.state === "idle") runLineAnimation();
+    },
+    stopAnimation: () => setVariant("visible"),
   };
-
-  const handleMouseLeave: JSX.EventHandler<HTMLDivElement, MouseEvent> = (
-    e
-  ) => {
-    if (isControlled) {
-      if (typeof local.onMouseLeave === "function") {
-        local.onMouseLeave(e);
-      }
-    } else {
-      setVariant("visible");
-    }
-  };
+  local.ref?.(icon);
+  const setRoot = useIconTrigger(
+    () => local.trigger ?? (local.ref ? "none" : "hover"),
+    icon
+  );
+  createEffect(() => {
+    if (local.state !== "idle") icon.stopAnimation();
+  });
 
   return (
     <div
       class={cn(local.class)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      ref={setRoot}
       {...others}
     >
       <svg
@@ -98,19 +87,26 @@ const CreditCardIcon = (rawProps: CreditCardIconProps) => {
         width={local.size}
         xmlns="http://www.w3.org/2000/svg"
       >
-        <path d="M2.25 8.25h19.5M2.25 9h19.5M4.5 19.5h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" />
-        {[
-          { d: "M5.25 14.25h6", index: 0 },
-          { d: "M5.25 16.5h3", index: 1 },
-        ].map((line) => (
-          <Motion.path
-          pathLength="1"
-            animate={resolveValues(LINE_VARIANTS, variant(), line.index)}
-            d={line.d}
-            initial="visible"
-            transition={resolveTransition(LINE_VARIANTS, variant(), line.index)}
-          />
-        ))}
+        <Show
+          fallback={
+            <g innerHTML={local.state === "idle" ? "" : states[local.state]} />
+          }
+          when={local.state === "idle"}
+        >
+          <path d="M2.25 8.25h19.5M2.25 9h19.5M4.5 19.5h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" />
+          {[
+            { d: "M5.25 14.25h6", index: 0 },
+            { d: "M5.25 16.5h3", index: 1 },
+          ].map((line) => (
+            <Motion.path
+            pathLength="1"
+              animate={resolveValues(LINE_VARIANTS, variant(), line.index)}
+              d={line.d}
+              initial="visible"
+              transition={resolveTransition(LINE_VARIANTS, variant(), line.index)}
+            />
+          ))}
+        </Show>
       </svg>
     </div>
   );

@@ -37,7 +37,7 @@ const pulse = (custom: number) => {
 export type ChatBubbleOvalLeftEllipsisIconHandle = IconHandle;
 
 const ChatBubbleOvalLeftEllipsisIcon = forwardRef<ChatBubbleOvalLeftEllipsisIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const o0 = useSharedValue(1);
     const o1 = useSharedValue(1);
     const o2 = useSharedValue(1);
@@ -67,6 +67,7 @@ const ChatBubbleOvalLeftEllipsisIcon = forwardRef<ChatBubbleOvalLeftEllipsisIcon
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

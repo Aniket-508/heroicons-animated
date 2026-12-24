@@ -27,6 +27,18 @@ Or import the raw markup at build time:
 import beaker from "@heroicons-animated/static/icons/beaker.svg?raw";
 ```
 
+### Triggers
+
+Inline icons play on hover. Add `data-heroicon-trigger` to a button or link to have it play the icon inside, on hover and keyboard focus. On the `<svg>`, `data-trigger="mount"` plays it once as it appears, and `data-trigger="none"` keeps it still.
+
+### States
+
+`states/<name>-<state>.svg` shows 24 of the icons as `waiting`, `working`, `failed` or `done`. They play on their own, in an `<img>` too:
+
+```html
+<img src="states/wrench-working.svg" alt="Working" />
+```
+
 ### Sprite
 
 ```html

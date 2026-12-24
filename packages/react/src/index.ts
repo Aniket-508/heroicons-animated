@@ -824,3 +824,5 @@ export {
 } from "./icons/wrench-screwdriver";
 export { XCircleIcon, type XCircleIconHandle } from "./icons/x-circle";
 export { XMarkIcon, type XMarkIconHandle } from "./icons/x-mark";
+export type { IconTrigger } from "./hooks/use-icon-trigger";
+export type { IconState } from "./lib/icon-state";

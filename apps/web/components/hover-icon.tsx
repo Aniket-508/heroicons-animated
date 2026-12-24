@@ -1,3 +1,4 @@
+import type { IconState } from "@heroicons-animated/catalog";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { AnimatedIcon } from "@/components/animated-icon";
@@ -9,10 +10,17 @@ interface HoverIconProps {
   /** Plays the motion while true, besides on hover. */
   playing?: boolean;
   className?: string;
+  /** For an icon with states. */
+  state?: IconState;
 }
 
 /** An animated icon that plays while hovered or while `playing` is set. */
-const HoverIcon = ({ name, playing = false, className }: HoverIconProps) => {
+const HoverIcon = ({
+  name,
+  playing = false,
+  className,
+  state,
+}: HoverIconProps) => {
   const ref = useRef<AnimatedIconHandle>(null);
   const wasPlaying = useRef(false);
 
@@ -41,6 +49,7 @@ const HoverIcon = ({ name, playing = false, className }: HoverIconProps) => {
         }
       }}
       ref={ref}
+      state={state}
     />
   );
 };
