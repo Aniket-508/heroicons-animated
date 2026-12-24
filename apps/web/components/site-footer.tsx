@@ -2,7 +2,6 @@ import { GithubIcon, Logo, XLogoIcon } from "@/components/icons";
 import { buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { LINK, SITE } from "@/constants";
-import { COLLECTIONS } from "@/lib/collections";
 import { cn } from "@/lib/utils";
 
 const GROUPS = [
@@ -22,10 +21,6 @@ const GROUPS = [
       { href: "/compare", label: "Compare" },
       { href: "/changelog", label: "Changelog" },
       { href: "/llms.txt", label: "llms.txt" },
-      ...COLLECTIONS.map(({ slug, label }) => ({
-        href: `/${slug}`,
-        label: `${label} icons`,
-      })),
     ],
     title: "Resources",
   },
