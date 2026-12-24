@@ -1,0 +1,22 @@
+{
+  "name": "@heroicons-animated/shared",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The icon motion spec format and the framework-agnostic code that draws and plays it, copied into or bundled with each package.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "motion": "12.23.26",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "motion": "^11.0.0 || ^12.0.0"
+  }
+}

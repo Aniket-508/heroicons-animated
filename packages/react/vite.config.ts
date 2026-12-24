@@ -50,7 +50,7 @@ export default defineConfig({
       external: [
         "react",
         "react/jsx-runtime",
-        "motion/react",
+        "motion",
         "clsx",
         "tailwind-merge",
       ],

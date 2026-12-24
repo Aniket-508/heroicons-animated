@@ -1,63 +1,67 @@
 "use client";
 
-import type { Variants } from "motion/react";
-import { motion, useAnimation } from "motion/react";
-import type { HTMLAttributes } from "react";
-import { forwardRef } from "react";
-import { useIconTrigger } from "@/hooks/use-icon-trigger";
-import type { IconTrigger } from "@/hooks/use-icon-trigger";
-import { cn } from "@/lib/utils";
+// Generated from icons/bell-slash.json by scripts/gen-react.ts; edit the spec.
+import { createIcon } from "@/lib/create-icon";
+import type { AnimatedIconHandle } from "@/lib/types";
 
-export interface BellSlashIconHandle {
-  startAnimation: () => void;
-  stopAnimation: () => void;
-}
+export type BellSlashIconHandle = AnimatedIconHandle;
 
-interface BellSlashIconProps extends HTMLAttributes<HTMLDivElement> {
-  size?: number;
-  trigger?: IconTrigger;
-}
-
-const VARIANTS: Variants = {
-  normal: { x: 0 },
-  animate: {
-    x: [0, "-7%", "7%", "-7%", "7%", 0],
-    transition: { duration: 0.6, ease: "easeInOut" },
+export const BellSlashIcon = createIcon("BellSlashIcon", {
+  controls: ["c0"],
+  name: "bell-slash",
+  size: 28,
+  start: [
+    [
+      {
+        controls: "c0",
+        label: "animate",
+      },
+    ],
+  ],
+  stop: [
+    [
+      {
+        controls: "c0",
+        label: "normal",
+      },
+    ],
+  ],
+  svg: {
+    attrs: {
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "stroke-width": "1.5",
+      viewBox: "0 0 24 24",
+      xmlns: "http://www.w3.org/2000/svg",
+    },
+    id: "n0",
+    tag: "svg",
+    motion: {
+      controls: "c0",
+      initial: "normal",
+      variants: {
+        normal: {
+          x: 0,
+        },
+        animate: {
+          x: [0, "-7%", "7%", "-7%", "7%", 0],
+          transition: {
+            duration: 0.6,
+            ease: "easeInOut",
+          },
+        },
+      },
+    },
+    children: [
+      {
+        attrs: {
+          d: "M9.143 17.082a24.248 24.248 0 0 0 3.844.148m-3.844-.148a23.856 23.856 0 0 1-5.455-1.31 8.964 8.964 0 0 0 2.3-5.542m3.155 6.852a3 3 0 0 0 5.667 1.97m1.965-2.277L21 21m-4.225-4.225a23.81 23.81 0 0 0 3.536-1.003A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6.53 6.53m10.245 10.245L6.53 6.53M3 3l3.53 3.53",
+        },
+        id: "n1",
+        tag: "path",
+      },
+    ],
   },
-};
-
-const BellSlashIcon = forwardRef<BellSlashIconHandle, BellSlashIconProps>(
-  ({ className, size = 28, trigger, ...props }, ref) => {
-    const controls = useAnimation();
-
-    const rootRef = useIconTrigger(ref, trigger, {
-      startAnimation: () => controls.start("animate"),
-      stopAnimation: () => controls.start("normal"),
-    });
-
-    return (
-      <div className={cn(className)} ref={rootRef} {...props}>
-        <motion.svg
-          animate={controls}
-          fill="none"
-          height={size}
-          initial="normal"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-          variants={VARIANTS}
-          viewBox="0 0 24 24"
-          width={size}
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path d="M9.143 17.082a24.248 24.248 0 0 0 3.844.148m-3.844-.148a23.856 23.856 0 0 1-5.455-1.31 8.964 8.964 0 0 0 2.3-5.542m3.155 6.852a3 3 0 0 0 5.667 1.97m1.965-2.277L21 21m-4.225-4.225a23.81 23.81 0 0 0 3.536-1.003A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6.53 6.53m10.245 10.245L6.53 6.53M3 3l3.53 3.53" />
-        </motion.svg>
-      </div>
-    );
-  }
-);
-
-BellSlashIcon.displayName = "BellSlashIcon";
-
-export { BellSlashIcon };
+});

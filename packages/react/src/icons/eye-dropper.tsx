@@ -1,70 +1,69 @@
 "use client";
 
-import type { Variants } from "motion/react";
-import { motion, useAnimation } from "motion/react";
-import type { HTMLAttributes } from "react";
-import { forwardRef } from "react";
-import { useIconTrigger } from "@/hooks/use-icon-trigger";
-import type { IconTrigger } from "@/hooks/use-icon-trigger";
-import { cn } from "@/lib/utils";
+// Generated from icons/eye-dropper.json by scripts/gen-react.ts; edit the spec.
+import { createIcon } from "@/lib/create-icon";
+import type { AnimatedIconHandle } from "@/lib/types";
 
-export interface EyeDropperIconHandle {
-  startAnimation: () => void;
-  stopAnimation: () => void;
-}
+export type EyeDropperIconHandle = AnimatedIconHandle;
 
-interface EyeDropperIconProps extends HTMLAttributes<HTMLDivElement> {
-  size?: number;
-  trigger?: IconTrigger;
-}
-
-const SVG_VARIANTS: Variants = {
-  normal: {
-    y: 0,
-    rotate: 0,
-  },
-  animate: {
-    y: [0, 2, 0],
-    rotate: [0, -3, 0],
-    transition: {
-      duration: 0.4,
-      ease: "easeInOut",
+export const EyeDropperIcon = createIcon("EyeDropperIcon", {
+  controls: ["c0"],
+  name: "eye-dropper",
+  size: 28,
+  start: [
+    [
+      {
+        controls: "c0",
+        label: "animate",
+      },
+    ],
+  ],
+  stop: [
+    [
+      {
+        controls: "c0",
+        label: "normal",
+      },
+    ],
+  ],
+  svg: {
+    attrs: {
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "stroke-width": "1.5",
+      viewBox: "0 0 24 24",
+      xmlns: "http://www.w3.org/2000/svg",
     },
+    id: "n0",
+    tag: "svg",
+    motion: {
+      controls: "c0",
+      initial: "normal",
+      variants: {
+        normal: {
+          y: 0,
+          rotate: 0,
+        },
+        animate: {
+          y: [0, 2, 0],
+          rotate: [0, -3, 0],
+          transition: {
+            duration: 0.4,
+            ease: "easeInOut",
+          },
+        },
+      },
+    },
+    children: [
+      {
+        attrs: {
+          d: "M15 11.25L16.5 12.75L17.25 12V8.75798L19.5264 8.14802C20.019 8.01652 20.4847 7.75778 20.8712 7.37132C22.0428 6.19975 22.0428 4.30025 20.8712 3.12868C19.6996 1.95711 17.8001 1.95711 16.6286 3.12868C16.2421 3.51509 15.9832 3.98069 15.8517 4.47324L15.2416 6.74998H12L11.25 7.49998L12.75 8.99999M15 11.25L6.53033 19.7197C6.19077 20.0592 5.73022 20.25 5.25 20.25C4.76978 20.25 4.30924 20.4408 3.96967 20.7803L3 21.75L2.25 21L3.21967 20.0303C3.55923 19.6908 3.75 19.2302 3.75 18.75C3.75 18.2698 3.94077 17.8092 4.28033 17.4697L12.75 8.99999M15 11.25L12.75 8.99999",
+        },
+        id: "n1",
+        tag: "path",
+      },
+    ],
   },
-};
-
-const EyeDropperIcon = forwardRef<EyeDropperIconHandle, EyeDropperIconProps>(
-  ({ className, size = 28, trigger, ...props }, ref) => {
-    const controls = useAnimation();
-
-    const rootRef = useIconTrigger(ref, trigger, {
-      startAnimation: () => controls.start("animate"),
-      stopAnimation: () => controls.start("normal"),
-    });
-
-    return (
-      <div className={cn(className)} ref={rootRef} {...props}>
-        <motion.svg
-          animate={controls}
-          fill="none"
-          height={size}
-          initial="normal"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-          variants={SVG_VARIANTS}
-          viewBox="0 0 24 24"
-          width={size}
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path d="M15 11.25L16.5 12.75L17.25 12V8.75798L19.5264 8.14802C20.019 8.01652 20.4847 7.75778 20.8712 7.37132C22.0428 6.19975 22.0428 4.30025 20.8712 3.12868C19.6996 1.95711 17.8001 1.95711 16.6286 3.12868C16.2421 3.51509 15.9832 3.98069 15.8517 4.47324L15.2416 6.74998H12L11.25 7.49998L12.75 8.99999M15 11.25L6.53033 19.7197C6.19077 20.0592 5.73022 20.25 5.25 20.25C4.76978 20.25 4.30924 20.4408 3.96967 20.7803L3 21.75L2.25 21L3.21967 20.0303C3.55923 19.6908 3.75 19.2302 3.75 18.75C3.75 18.2698 3.94077 17.8092 4.28033 17.4697L12.75 8.99999M15 11.25L12.75 8.99999" />
-        </motion.svg>
-      </div>
-    );
-  }
-);
-
-EyeDropperIcon.displayName = "EyeDropperIcon";
-
-export { EyeDropperIcon };
+});

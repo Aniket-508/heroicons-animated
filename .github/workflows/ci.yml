@@ -80,6 +80,31 @@ jobs:
       - name: Check duplicates
         run: pnpm run check-duplicates
 
+  check-icon-specs:
+    name: Check Icon Specs
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # packages/react/src/icons and the shadcn registry are generated from
+      # icons/*.json and current.
+      - name: Check icon specs
+        run: pnpm run icons:check
+
   build-all:
     name: Build All Packages
     runs-on: ubuntu-latest

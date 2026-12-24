@@ -1,104 +1,152 @@
 "use client";
 
-import type { Variants } from "motion/react";
-import { motion, useAnimation } from "motion/react";
-import type { HTMLAttributes } from "react";
-import { forwardRef } from "react";
-import { useIconTrigger } from "@/hooks/use-icon-trigger";
-import type { IconTrigger } from "@/hooks/use-icon-trigger";
-import { cn } from "@/lib/utils";
+// Generated from icons/building-library.json by scripts/gen-react.ts; edit the spec.
+import { createIcon } from "@/lib/create-icon";
+import type { AnimatedIconHandle } from "@/lib/types";
 
-export interface BuildingLibraryIconHandle {
-  startAnimation: () => void;
-  stopAnimation: () => void;
-}
+export type BuildingLibraryIconHandle = AnimatedIconHandle;
 
-interface BuildingLibraryIconProps extends HTMLAttributes<HTMLDivElement> {
-  size?: number;
-  trigger?: IconTrigger;
-}
-
-const DOT_VARIANTS: Variants = {
-  normal: {
-    opacity: 1,
-  },
-  animate: {
-    opacity: [0, 1],
-    transition: {
-      delay: 0.1,
-      duration: 0.1,
+export const BuildingLibraryIcon = createIcon("BuildingLibraryIcon", {
+  controls: ["c0"],
+  name: "building-library",
+  size: 28,
+  start: [
+    [
+      {
+        controls: "c0",
+        label: "animate",
+      },
+    ],
+  ],
+  stop: [
+    [
+      {
+        controls: "c0",
+        label: "normal",
+      },
+    ],
+  ],
+  svg: {
+    attrs: {
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "stroke-width": "1.5",
+      viewBox: "0 0 24 24",
+      xmlns: "http://www.w3.org/2000/svg",
     },
+    id: "n0",
+    tag: "svg",
+    children: [
+      {
+        attrs: {
+          d: "M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18",
+        },
+        id: "n1",
+        tag: "path",
+      },
+      {
+        attrs: {
+          d: "M12 6.75h.008v.008H12V6.75Z",
+        },
+        id: "n2",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              opacity: 1,
+            },
+            animate: {
+              opacity: [0, 1],
+              transition: {
+                delay: 0.1,
+                duration: 0.1,
+              },
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M8.25 12.75v8.25",
+        },
+        id: "n3",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              pathLength: 1,
+              opacity: 1,
+            },
+            animate: {
+              pathLength: [0, 1],
+              opacity: [0, 1],
+              transition: {
+                delay: 0.2,
+                duration: 0.3,
+                ease: "linear",
+              },
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M12 12.75v8.25",
+        },
+        id: "n4",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              pathLength: 1,
+              opacity: 1,
+            },
+            animate: {
+              pathLength: [0, 1],
+              opacity: [0, 1],
+              transition: {
+                delay: 0.35,
+                duration: 0.3,
+                ease: "linear",
+              },
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M15.75 12.75v8.25",
+        },
+        id: "n5",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              pathLength: 1,
+              opacity: 1,
+            },
+            animate: {
+              pathLength: [0, 1],
+              opacity: [0, 1],
+              transition: {
+                delay: 0.5,
+                duration: 0.3,
+                ease: "linear",
+              },
+            },
+          },
+        },
+      },
+    ],
   },
-};
-
-const PILLAR_VARIANTS: Variants = {
-  normal: {
-    pathLength: 1,
-    opacity: 1,
-  },
-  animate: (custom: number) => ({
-    pathLength: [0, 1],
-    opacity: [0, 1],
-    transition: {
-      delay: 0.2 + custom * 0.15,
-      duration: 0.3,
-      ease: "linear",
-    },
-  }),
-};
-
-const PILLARS = [
-  { d: "M8.25 12.75v8.25", index: 0 },
-  { d: "M12 12.75v8.25", index: 1 },
-  { d: "M15.75 12.75v8.25", index: 2 },
-] as const;
-
-const BuildingLibraryIcon = forwardRef<
-  BuildingLibraryIconHandle,
-  BuildingLibraryIconProps
->(({ className, size = 28, trigger, ...props }, ref) => {
-  const controls = useAnimation();
-
-  const rootRef = useIconTrigger(ref, trigger, {
-    startAnimation: () => controls.start("animate"),
-    stopAnimation: () => controls.start("normal"),
-  });
-
-  return (
-    <div className={cn(className)} ref={rootRef} {...props}>
-      <svg
-        fill="none"
-        height={size}
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
-        viewBox="0 0 24 24"
-        width={size}
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path d="M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18" />
-        <motion.path
-          animate={controls}
-          d="M12 6.75h.008v.008H12V6.75Z"
-          initial="normal"
-          variants={DOT_VARIANTS}
-        />
-        {PILLARS.map((pillar) => (
-          <motion.path
-            animate={controls}
-            custom={pillar.index}
-            d={pillar.d}
-            initial="normal"
-            key={pillar.index}
-            variants={PILLAR_VARIANTS}
-          />
-        ))}
-      </svg>
-    </div>
-  );
 });
-
-BuildingLibraryIcon.displayName = "BuildingLibraryIcon";
-
-export { BuildingLibraryIcon };

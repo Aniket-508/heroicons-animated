@@ -1,65 +1,62 @@
 "use client";
 
-import type { Variants } from "motion/react";
-import { motion, useAnimation } from "motion/react";
-import type { HTMLAttributes } from "react";
-import { forwardRef } from "react";
-import { useIconTrigger } from "@/hooks/use-icon-trigger";
-import type { IconTrigger } from "@/hooks/use-icon-trigger";
-import { cn } from "@/lib/utils";
+// Generated from icons/bold.json by scripts/gen-react.ts; edit the spec.
+import { createIcon } from "@/lib/create-icon";
+import type { AnimatedIconHandle } from "@/lib/types";
 
-export interface BoldIconHandle {
-  startAnimation: () => void;
-  stopAnimation: () => void;
-}
+export type BoldIconHandle = AnimatedIconHandle;
 
-interface BoldIconProps extends HTMLAttributes<HTMLDivElement> {
-  size?: number;
-  trigger?: IconTrigger;
-}
-
-const PATH_VARIANTS: Variants = {
-  normal: {
-    strokeWidth: 2,
+export const BoldIcon = createIcon("BoldIcon", {
+  controls: ["c0"],
+  name: "bold",
+  size: 28,
+  start: [
+    [
+      {
+        controls: "c0",
+        label: "animate",
+      },
+    ],
+  ],
+  stop: [
+    [
+      {
+        controls: "c0",
+        label: "normal",
+      },
+    ],
+  ],
+  svg: {
+    attrs: {
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "stroke-width": "1.5",
+      viewBox: "0 0 24 24",
+      xmlns: "http://www.w3.org/2000/svg",
+    },
+    id: "n0",
+    tag: "svg",
+    children: [
+      {
+        attrs: {
+          d: "M6.75 3.744h-.753v8.25h7.125a4.125 4.125 0 0 0 0-8.25H6.75Zm0 0v.38m0 16.122h6.747a4.5 4.5 0 0 0 0-9.001h-7.5v9h.753Zm0 0v-.37m0-15.751h6a3.75 3.75 0 1 1 0 7.5h-6m0-7.5v7.5m0 0v8.25m0-8.25h6.375a4.125 4.125 0 0 1 0 8.25H6.75m.747-15.38h4.875a3.375 3.375 0 0 1 0 6.75H7.497v-6.75Zm0 7.5h5.25a3.75 3.75 0 0 1 0 7.5h-5.25v-7.5Z",
+        },
+        id: "n1",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          variants: {
+            normal: {
+              strokeWidth: 2,
+            },
+            animate: {
+              strokeWidth: 3.5,
+            },
+          },
+        },
+      },
+    ],
   },
-  animate: {
-    strokeWidth: 3.5,
-  },
-};
-
-const BoldIcon = forwardRef<BoldIconHandle, BoldIconProps>(
-  ({ className, size = 28, trigger, ...props }, ref) => {
-    const controls = useAnimation();
-
-    const rootRef = useIconTrigger(ref, trigger, {
-      startAnimation: () => controls.start("animate"),
-      stopAnimation: () => controls.start("normal"),
-    });
-
-    return (
-      <div className={cn(className)} ref={rootRef} {...props}>
-        <svg
-          fill="none"
-          height={size}
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-          viewBox="0 0 24 24"
-          width={size}
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <motion.path
-            animate={controls}
-            d="M6.75 3.744h-.753v8.25h7.125a4.125 4.125 0 0 0 0-8.25H6.75Zm0 0v.38m0 16.122h6.747a4.5 4.5 0 0 0 0-9.001h-7.5v9h.753Zm0 0v-.37m0-15.751h6a3.75 3.75 0 1 1 0 7.5h-6m0-7.5v7.5m0 0v8.25m0-8.25h6.375a4.125 4.125 0 0 1 0 8.25H6.75m.747-15.38h4.875a3.375 3.375 0 0 1 0 6.75H7.497v-6.75Zm0 7.5h5.25a3.75 3.75 0 0 1 0 7.5h-5.25v-7.5Z"
-            variants={PATH_VARIANTS}
-          />
-        </svg>
-      </div>
-    );
-  }
-);
-
-BoldIcon.displayName = "BoldIcon";
-
-export { BoldIcon };
+});

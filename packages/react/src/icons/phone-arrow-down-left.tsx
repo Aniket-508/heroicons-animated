@@ -1,73 +1,76 @@
 "use client";
 
-import type { Variants } from "motion/react";
-import { motion, useAnimation } from "motion/react";
-import type { HTMLAttributes } from "react";
-import { forwardRef } from "react";
-import { useIconTrigger } from "@/hooks/use-icon-trigger";
-import type { IconTrigger } from "@/hooks/use-icon-trigger";
-import { cn } from "@/lib/utils";
+// Generated from icons/phone-arrow-down-left.json by scripts/gen-react.ts; edit the spec.
+import { createIcon } from "@/lib/create-icon";
+import type { AnimatedIconHandle } from "@/lib/types";
 
-export interface PhoneArrowDownLeftIconHandle {
-  startAnimation: () => void;
-  stopAnimation: () => void;
-}
+export type PhoneArrowDownLeftIconHandle = AnimatedIconHandle;
 
-interface PhoneArrowDownLeftIconProps extends HTMLAttributes<HTMLDivElement> {
-  size?: number;
-  trigger?: IconTrigger;
-}
-
-const ARROW_VARIANTS: Variants = {
-  normal: { translateX: 0, translateY: 0 },
-  animate: {
-    translateX: [0, -3, 0],
-    translateY: [0, 3, 0],
-    transition: {
-      duration: 0.5,
-      ease: "easeInOut",
+export const PhoneArrowDownLeftIcon = createIcon("PhoneArrowDownLeftIcon", {
+  controls: ["c0"],
+  name: "phone-arrow-down-left",
+  size: 28,
+  start: [
+    [
+      {
+        controls: "c0",
+        label: "animate",
+      },
+    ],
+  ],
+  stop: [
+    [
+      {
+        controls: "c0",
+        label: "normal",
+      },
+    ],
+  ],
+  svg: {
+    attrs: {
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "stroke-width": "1.5",
+      viewBox: "0 0 24 24",
+      xmlns: "http://www.w3.org/2000/svg",
     },
+    id: "n0",
+    tag: "svg",
+    children: [
+      {
+        attrs: {
+          d: "M17.25 21.75c-8.284 0-15-6.716-15-15V4.5A2.25 2.25 0 0 1 4.5 2.25h1.372c.516 0 .966.351 1.091.852l1.106 4.423c.11.44-.054.902-.417 1.173l-1.293.97a1.062 1.062 0 0 0-.38 1.21 12.035 12.035 0 0 0 7.143 7.143c.441.162.928-.004 1.21-.38l.97-1.293a1.125 1.125 0 0 1 1.173-.417l4.423 1.106c.5.125.852.575.852 1.091V19.5a2.25 2.25 0 0 1-2.25 2.25h-2.25Z",
+        },
+        id: "n1",
+        tag: "path",
+      },
+      {
+        attrs: {
+          d: "M14.25 9.75v-4.5m0 4.5h4.5m-4.5 0 6-6",
+        },
+        id: "n2",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              translateX: 0,
+              translateY: 0,
+            },
+            animate: {
+              translateX: [0, -3, 0],
+              translateY: [0, 3, 0],
+              transition: {
+                duration: 0.5,
+                ease: "easeInOut",
+              },
+            },
+          },
+        },
+      },
+    ],
   },
-};
-
-const PhoneArrowDownLeftIcon = forwardRef<
-  PhoneArrowDownLeftIconHandle,
-  PhoneArrowDownLeftIconProps
->(({ className, size = 28, trigger, ...props }, ref) => {
-  const controls = useAnimation();
-
-  const rootRef = useIconTrigger(ref, trigger, {
-    startAnimation: () => controls.start("animate"),
-    stopAnimation: () => {
-      controls.start("normal");
-    },
-  });
-
-  return (
-    <div className={cn(className)} ref={rootRef} {...props}>
-      <svg
-        fill="none"
-        height={size}
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
-        viewBox="0 0 24 24"
-        width={size}
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path d="M17.25 21.75c-8.284 0-15-6.716-15-15V4.5A2.25 2.25 0 0 1 4.5 2.25h1.372c.516 0 .966.351 1.091.852l1.106 4.423c.11.44-.054.902-.417 1.173l-1.293.97a1.062 1.062 0 0 0-.38 1.21 12.035 12.035 0 0 0 7.143 7.143c.441.162.928-.004 1.21-.38l.97-1.293a1.125 1.125 0 0 1 1.173-.417l4.423 1.106c.5.125.852.575.852 1.091V19.5a2.25 2.25 0 0 1-2.25 2.25h-2.25Z" />
-        <motion.path
-          animate={controls}
-          d="M14.25 9.75v-4.5m0 4.5h4.5m-4.5 0 6-6"
-          initial="normal"
-          variants={ARROW_VARIANTS}
-        />
-      </svg>
-    </div>
-  );
 });
-
-PhoneArrowDownLeftIcon.displayName = "PhoneArrowDownLeftIcon";
-
-export { PhoneArrowDownLeftIcon };

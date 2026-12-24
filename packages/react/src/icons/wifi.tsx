@@ -1,129 +1,237 @@
 "use client";
 
-import type { Variants } from "motion/react";
-import { motion, useAnimation } from "motion/react";
-import type { HTMLAttributes } from "react";
-import { forwardRef } from "react";
+// Generated from icons/wifi.json by scripts/gen-react.ts; edit the spec.
+import { createIcon } from "@/lib/create-icon";
+import type { AnimatedIconHandle } from "@/lib/types";
 
-import { useIconTrigger } from "@/hooks/use-icon-trigger";
-import type { IconTrigger } from "@/hooks/use-icon-trigger";
-import { IconStateMark, useIconState } from "@/lib/icon-state";
-import type { IconState } from "@/lib/icon-state";
-import { cn } from "@/lib/utils";
+export type WifiIconHandle = AnimatedIconHandle;
 
-export interface WifiIconHandle {
-  startAnimation: () => void;
-  stopAnimation: () => void;
-}
-
-interface WifiIconProps extends HTMLAttributes<HTMLDivElement> {
-  size?: number;
-  /** What the icon shows; while it isn't idle, nothing else plays the icon. */
-  state?: IconState;
-  trigger?: IconTrigger;
-}
-
-const ARC_VARIANTS: Variants = {
-  normal: { opacity: 1, scale: 1 },
-  animate: (custom: number) => ({
-    opacity: 0,
-    scale: 0,
-    transition: {
-      opacity: {
-        duration: 0.2,
-        ease: "easeInOut",
-        repeat: 1,
-        repeatType: "reverse",
-        repeatDelay: 0.2,
-        delay: 0.2 * (custom - 1),
-      },
-      scale: {
-        duration: 0.2,
-        ease: "easeInOut",
-        repeat: 1,
-        repeatType: "reverse",
-        repeatDelay: 0.2,
-        delay: 0.2 * (custom - 1),
-      },
-    },
-  }),
-  waiting: { opacity: 1, scale: 1 },
-  working: (custom: number) => ({
-    opacity: [1, 0.2, 1],
-    scale: 1,
-    transition: {
-      duration: 1.2,
-      ease: "easeInOut",
-      repeat: Number.POSITIVE_INFINITY,
-      delay: custom * 0.2,
-    },
-  }),
-  failed: { opacity: 1, scale: 1 },
-  done: { opacity: 1, scale: 1 },
-};
-
-const WifiIcon = forwardRef<WifiIconHandle, WifiIconProps>(
-  ({ className, size = 28, state = "idle", trigger, ...props }, ref) => {
-    const controls = useAnimation();
-
-    const rootRef = useIconTrigger(
-      ref,
-      trigger,
+export const WifiIcon = createIcon("WifiIcon", {
+  controls: ["c0"],
+  name: "wifi",
+  size: 28,
+  start: [
+    [
       {
-        startAnimation: () => controls.start("animate"),
-        stopAnimation: () => controls.start("normal"),
+        controls: "c0",
+        label: "animate",
       },
-      state !== "idle"
-    );
-    const { initial, mark, strokeDasharray } = useIconState(
-      rootRef,
-      controls,
-      state
-    );
-
-    return (
-      <div className={cn(className)} ref={rootRef} {...props}>
-        <svg
-          fill="none"
-          height={size}
-          stroke="currentColor"
-          strokeDasharray={strokeDasharray}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-          viewBox="0 0 24 24"
-          width={size}
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path d="M12.53 18.22l-.53.53-.53-.53a.75.75 0 0 1 1.06 0" />
-          <motion.path
-            animate={controls}
-            custom={1}
-            d="M8.288 15.038a5.25 5.25 0 0 1 7.424 0"
-            initial={initial}
-            variants={ARC_VARIANTS}
-          />
-          <motion.path
-            animate={controls}
-            custom={2}
-            d="M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0"
-            initial={initial}
-            variants={ARC_VARIANTS}
-          />
-          <motion.path
-            animate={controls}
-            custom={3}
-            d="M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0"
-            initial={initial}
-            variants={ARC_VARIANTS}
-          />
-          <IconStateMark cx={18.5} cy={18.75} mark={mark} />
-        </svg>
-      </div>
-    );
-  }
-);
-
-WifiIcon.displayName = "WifiIcon";
-
-export { WifiIcon };
+    ],
+  ],
+  states: {
+    mark: [18.5, 18.75],
+  },
+  stop: [
+    [
+      {
+        controls: "c0",
+        label: "normal",
+      },
+    ],
+  ],
+  svg: {
+    attrs: {
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "stroke-width": "1.5",
+      viewBox: "0 0 24 24",
+      xmlns: "http://www.w3.org/2000/svg",
+    },
+    id: "n0",
+    tag: "svg",
+    children: [
+      {
+        attrs: {
+          d: "M12.53 18.22l-.53.53-.53-.53a.75.75 0 0 1 1.06 0",
+        },
+        id: "n1",
+        tag: "path",
+      },
+      {
+        attrs: {
+          d: "M8.288 15.038a5.25 5.25 0 0 1 7.424 0",
+        },
+        id: "n2",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              opacity: 1,
+              scale: 1,
+            },
+            animate: {
+              opacity: 0,
+              scale: 0,
+              transition: {
+                opacity: {
+                  duration: 0.2,
+                  ease: "easeInOut",
+                  repeat: 1,
+                  repeatType: "reverse",
+                  repeatDelay: 0.2,
+                  delay: 0,
+                },
+                scale: {
+                  duration: 0.2,
+                  ease: "easeInOut",
+                  repeat: 1,
+                  repeatType: "reverse",
+                  repeatDelay: 0.2,
+                  delay: 0,
+                },
+              },
+            },
+            waiting: {
+              opacity: 1,
+              scale: 1,
+            },
+            working: {
+              opacity: [1, 0.2, 1],
+              scale: 1,
+              transition: {
+                duration: 1.2,
+                ease: "easeInOut",
+                repeat: Infinity,
+                delay: 0.2,
+              },
+            },
+            failed: {
+              opacity: 1,
+              scale: 1,
+            },
+            done: {
+              opacity: 1,
+              scale: 1,
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0",
+        },
+        id: "n3",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              opacity: 1,
+              scale: 1,
+            },
+            animate: {
+              opacity: 0,
+              scale: 0,
+              transition: {
+                opacity: {
+                  duration: 0.2,
+                  ease: "easeInOut",
+                  repeat: 1,
+                  repeatType: "reverse",
+                  repeatDelay: 0.2,
+                  delay: 0.2,
+                },
+                scale: {
+                  duration: 0.2,
+                  ease: "easeInOut",
+                  repeat: 1,
+                  repeatType: "reverse",
+                  repeatDelay: 0.2,
+                  delay: 0.2,
+                },
+              },
+            },
+            waiting: {
+              opacity: 1,
+              scale: 1,
+            },
+            working: {
+              opacity: [1, 0.2, 1],
+              scale: 1,
+              transition: {
+                duration: 1.2,
+                ease: "easeInOut",
+                repeat: Infinity,
+                delay: 0.4,
+              },
+            },
+            failed: {
+              opacity: 1,
+              scale: 1,
+            },
+            done: {
+              opacity: 1,
+              scale: 1,
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0",
+        },
+        id: "n4",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              opacity: 1,
+              scale: 1,
+            },
+            animate: {
+              opacity: 0,
+              scale: 0,
+              transition: {
+                opacity: {
+                  duration: 0.2,
+                  ease: "easeInOut",
+                  repeat: 1,
+                  repeatType: "reverse",
+                  repeatDelay: 0.2,
+                  delay: 0.4,
+                },
+                scale: {
+                  duration: 0.2,
+                  ease: "easeInOut",
+                  repeat: 1,
+                  repeatType: "reverse",
+                  repeatDelay: 0.2,
+                  delay: 0.4,
+                },
+              },
+            },
+            waiting: {
+              opacity: 1,
+              scale: 1,
+            },
+            working: {
+              opacity: [1, 0.2, 1],
+              scale: 1,
+              transition: {
+                duration: 1.2,
+                ease: "easeInOut",
+                repeat: Infinity,
+                delay: 0.6000000000000001,
+              },
+            },
+            failed: {
+              opacity: 1,
+              scale: 1,
+            },
+            done: {
+              opacity: 1,
+              scale: 1,
+            },
+          },
+        },
+      },
+    ],
+  },
+});

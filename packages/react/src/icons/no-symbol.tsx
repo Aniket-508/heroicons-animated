@@ -1,89 +1,103 @@
 "use client";
 
-import type { Variants } from "motion/react";
-import { motion, useAnimation } from "motion/react";
-import type { HTMLAttributes } from "react";
-import { forwardRef } from "react";
-import { useIconTrigger } from "@/hooks/use-icon-trigger";
-import type { IconTrigger } from "@/hooks/use-icon-trigger";
-import { cn } from "@/lib/utils";
+// Generated from icons/no-symbol.json by scripts/gen-react.ts; edit the spec.
+import { createIcon } from "@/lib/create-icon";
+import type { AnimatedIconHandle } from "@/lib/types";
 
-export interface NoSymbolIconHandle {
-  startAnimation: () => void;
-  stopAnimation: () => void;
-}
+export type NoSymbolIconHandle = AnimatedIconHandle;
 
-interface NoSymbolIconProps extends HTMLAttributes<HTMLDivElement> {
-  size?: number;
-  trigger?: IconTrigger;
-}
-
-const CIRCLE_VARIANTS: Variants = {
-  normal: { scale: 1 },
-  animate: {
-    scale: [1, 1.1, 1],
-    transition: {
-      duration: 0.4,
-      ease: "easeInOut",
+export const NoSymbolIcon = createIcon("NoSymbolIcon", {
+  controls: ["c0"],
+  name: "no-symbol",
+  size: 28,
+  start: [
+    [
+      {
+        controls: "c0",
+        label: "animate",
+      },
+    ],
+  ],
+  stop: [
+    [
+      {
+        controls: "c0",
+        label: "normal",
+      },
+    ],
+  ],
+  svg: {
+    attrs: {
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "stroke-width": "1.5",
+      viewBox: "0 0 24 24",
+      xmlns: "http://www.w3.org/2000/svg",
     },
+    id: "n0",
+    tag: "svg",
+    children: [
+      {
+        attrs: {},
+        id: "n1",
+        tag: "g",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          style: {
+            transformOrigin: "center center",
+          },
+          variants: {
+            normal: {
+              scale: 1,
+            },
+            animate: {
+              scale: [1, 1.1, 1],
+              transition: {
+                duration: 0.4,
+                ease: "easeInOut",
+              },
+            },
+          },
+        },
+        children: [
+          {
+            attrs: {
+              d: "M18.364 18.364A9 9 0 0 0 5.636 5.636m12.728 12.728A9 9 0 0 1 5.636 5.636",
+            },
+            id: "n2",
+            tag: "path",
+          },
+        ],
+      },
+      {
+        attrs: {
+          d: "M18.364 18.364L5.636 5.636",
+        },
+        id: "n3",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              pathLength: 1,
+              opacity: 1,
+            },
+            animate: {
+              pathLength: [0, 1],
+              pathOffset: [1, 0],
+              opacity: [0, 1],
+              transition: {
+                duration: 0.3,
+                ease: "easeOut",
+              },
+            },
+          },
+        },
+      },
+    ],
   },
-};
-
-const LINE_VARIANTS: Variants = {
-  normal: { pathLength: 1, opacity: 1 },
-  animate: {
-    pathLength: [0, 1],
-    pathOffset: [1, 0],
-    opacity: [0, 1],
-    transition: {
-      duration: 0.3,
-      ease: "easeOut",
-    },
-  },
-};
-
-const NoSymbolIcon = forwardRef<NoSymbolIconHandle, NoSymbolIconProps>(
-  ({ className, size = 28, trigger, ...props }, ref) => {
-    const controls = useAnimation();
-
-    const rootRef = useIconTrigger(ref, trigger, {
-      startAnimation: () => controls.start("animate"),
-      stopAnimation: () => controls.start("normal"),
-    });
-
-    return (
-      <div className={cn(className)} ref={rootRef} {...props}>
-        <svg
-          fill="none"
-          height={size}
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-          viewBox="0 0 24 24"
-          width={size}
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <motion.g
-            animate={controls}
-            initial="normal"
-            style={{ transformOrigin: "center center" }}
-            variants={CIRCLE_VARIANTS}
-          >
-            <path d="M18.364 18.364A9 9 0 0 0 5.636 5.636m12.728 12.728A9 9 0 0 1 5.636 5.636" />
-          </motion.g>
-          <motion.path
-            animate={controls}
-            d="M18.364 18.364L5.636 5.636"
-            initial="normal"
-            variants={LINE_VARIANTS}
-          />
-        </svg>
-      </div>
-    );
-  }
-);
-
-NoSymbolIcon.displayName = "NoSymbolIcon";
-
-export { NoSymbolIcon };
+});

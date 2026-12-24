@@ -22,6 +22,9 @@ importers:
       '@changesets/cli':
         specifier: ^3.1.0
         version: 3.1.0
+      esbuild:
+        specifier: ^0.28.2
+        version: 0.28.2
       lefthook:
         specifier: ^2.3.2
         version: 2.3.2
@@ -31,6 +34,9 @@ importers:
       oxlint:
         specifier: ^1.97.0
         version: 1.97.0
+      playwright-core:
+        specifier: ^1.66.0
+        version: 1.66.0
       tsx:
         specifier: ^4.23.15
         version: 4.23.15
@@ -290,6 +296,9 @@ importers:
         specifier: ^3.7.3
         version: 3.7.3
     devDependencies:
+      '@heroicons-animated/shared':
+        specifier: workspace:*
+        version: link:../shared
       '@types/react':
         specifier: ^19.3.3
         version: 19.3.3
@@ -326,6 +335,15 @@ importers:
       react-native-svg:
         specifier: 15.12.1
         version: 15.12.1(react-native@0.81.5(@babel/core@8.1.0)(@react-native/metro-config@0.87.1(@babel/core@8.1.0))(@types/react@19.1.17)(react@19.1.0))(react@19.1.0)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/shared:
+    devDependencies:
+      motion:
+        specifier: 12.23.26
+        version: 12.23.26(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
@@ -7561,6 +7579,11 @@ packages:
   pkg-up@3.1.0:
     resolution: {integrity: sha512-nDywThFk1i4BQK4twPQ6TA4RT8bDY96yeuCVBWL3ePARCiEKDRSrNGbFIgUJpLp+XeIR65v8ra7WuJOFUBtkMA==}
     engines: {node: '>=8'}
+
+  playwright-core@1.66.0:
+    resolution: {integrity: sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   postcss-selector-parser@6.0.10:
     resolution: {integrity: sha512-IQ7TZdoaqbT+LCpShg46jnZVlhWD2w6iQYAcYXfHARZ7X1t/UGhhceQDs5X0cGqKvYlHNOuv7Oa1xmb0oQuA3w==}
@@ -17329,6 +17352,8 @@ snapshots:
   pkg-up@3.1.0:
     dependencies:
       find-up: 3.0.0
+
+  playwright-core@1.66.0: {}
 
   postcss-selector-parser@6.0.10:
     dependencies:

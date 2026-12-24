@@ -1,93 +1,267 @@
 "use client";
 
-import type { Variants } from "motion/react";
-import { motion, useAnimation } from "motion/react";
-import type { HTMLAttributes } from "react";
-import { forwardRef } from "react";
-import { useIconTrigger } from "@/hooks/use-icon-trigger";
-import type { IconTrigger } from "@/hooks/use-icon-trigger";
-import { cn } from "@/lib/utils";
+// Generated from icons/building-office-2.json by scripts/gen-react.ts; edit the spec.
+import { createIcon } from "@/lib/create-icon";
+import type { AnimatedIconHandle } from "@/lib/types";
 
-export interface BuildingOffice2IconHandle {
-  startAnimation: () => void;
-  stopAnimation: () => void;
-}
+export type BuildingOffice2IconHandle = AnimatedIconHandle;
 
-interface BuildingOffice2IconProps extends HTMLAttributes<HTMLDivElement> {
-  size?: number;
-  trigger?: IconTrigger;
-}
-
-const WINDOW_VARIANTS: Variants = {
-  normal: {
-    opacity: 1,
-  },
-  animate: (custom: number) => ({
-    opacity: [0, 1],
-    transition: {
-      duration: 0.3,
-      ease: "linear",
-      delay: 0.1 + custom * 0.15,
+export const BuildingOffice2Icon = createIcon("BuildingOffice2Icon", {
+  controls: ["c0"],
+  name: "building-office-2",
+  size: 28,
+  start: [
+    [
+      {
+        controls: "c0",
+        label: "animate",
+      },
+    ],
+  ],
+  stop: [
+    [
+      {
+        controls: "c0",
+        label: "normal",
+      },
+    ],
+  ],
+  svg: {
+    attrs: {
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "stroke-width": "1.5",
+      viewBox: "0 0 24 24",
+      xmlns: "http://www.w3.org/2000/svg",
     },
-  }),
-};
-
-const WINDOWS = [
-  { path: "M6.75 12.75h.75", index: 0 },
-  { path: "M6.75 9.75h.75", index: 1 },
-  { path: "M6.75 6.75h.75", index: 2 },
-  { path: "M10.5 12.75h.75", index: 0 },
-  { path: "M10.5 9.75h.75", index: 1 },
-  { path: "M10.5 6.75h.75", index: 2 },
-  { path: "M17.25 17h.008v.008h-.008v-.008Z", index: 0 },
-  { path: "M17.25 14h.008v.008h-.008v-.008Z", index: 1 },
-  { path: "M17.25 11h.008v.008h-.008v-.008Z", index: 2 },
-] as const;
-
-const BuildingOffice2Icon = forwardRef<
-  BuildingOffice2IconHandle,
-  BuildingOffice2IconProps
->(({ className, size = 28, trigger, ...props }, ref) => {
-  const controls = useAnimation();
-
-  const rootRef = useIconTrigger(ref, trigger, {
-    startAnimation: () => controls.start("animate"),
-    stopAnimation: () => controls.start("normal"),
-  });
-
-  /* oxlint-disable arrow-body-style -- scripts/extract-icons.ts copies the svg children verbatim into icon-data.json; the block-bodied map must stay as written */
-  return (
-    <div className={cn(className)} ref={rootRef} {...props}>
-      <svg
-        fill="none"
-        height={size}
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
-        viewBox="0 0 24 24"
-        width={size}
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21" />
-        {WINDOWS.map((window, index) => {
-          return (
-            <motion.path
-              animate={controls}
-              custom={window.index}
-              d={window.path}
-              initial="normal"
-              key={`${window.path}-${index}`}
-              variants={WINDOW_VARIANTS}
-            />
-          );
-        })}
-      </svg>
-    </div>
-  );
-  /* oxlint-enable arrow-body-style */
+    id: "n0",
+    tag: "svg",
+    children: [
+      {
+        attrs: {
+          d: "M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21",
+        },
+        id: "n1",
+        tag: "path",
+      },
+      {
+        attrs: {
+          d: "M6.75 12.75h.75",
+        },
+        id: "n2",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              opacity: 1,
+            },
+            animate: {
+              opacity: [0, 1],
+              transition: {
+                duration: 0.3,
+                ease: "linear",
+                delay: 0.1,
+              },
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M6.75 9.75h.75",
+        },
+        id: "n3",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              opacity: 1,
+            },
+            animate: {
+              opacity: [0, 1],
+              transition: {
+                duration: 0.3,
+                ease: "linear",
+                delay: 0.25,
+              },
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M6.75 6.75h.75",
+        },
+        id: "n4",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              opacity: 1,
+            },
+            animate: {
+              opacity: [0, 1],
+              transition: {
+                duration: 0.3,
+                ease: "linear",
+                delay: 0.4,
+              },
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M10.5 12.75h.75",
+        },
+        id: "n5",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              opacity: 1,
+            },
+            animate: {
+              opacity: [0, 1],
+              transition: {
+                duration: 0.3,
+                ease: "linear",
+                delay: 0.1,
+              },
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M10.5 9.75h.75",
+        },
+        id: "n6",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              opacity: 1,
+            },
+            animate: {
+              opacity: [0, 1],
+              transition: {
+                duration: 0.3,
+                ease: "linear",
+                delay: 0.25,
+              },
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M10.5 6.75h.75",
+        },
+        id: "n7",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              opacity: 1,
+            },
+            animate: {
+              opacity: [0, 1],
+              transition: {
+                duration: 0.3,
+                ease: "linear",
+                delay: 0.4,
+              },
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M17.25 17h.008v.008h-.008v-.008Z",
+        },
+        id: "n8",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              opacity: 1,
+            },
+            animate: {
+              opacity: [0, 1],
+              transition: {
+                duration: 0.3,
+                ease: "linear",
+                delay: 0.1,
+              },
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M17.25 14h.008v.008h-.008v-.008Z",
+        },
+        id: "n9",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              opacity: 1,
+            },
+            animate: {
+              opacity: [0, 1],
+              transition: {
+                duration: 0.3,
+                ease: "linear",
+                delay: 0.25,
+              },
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M17.25 11h.008v.008h-.008v-.008Z",
+        },
+        id: "n10",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              opacity: 1,
+            },
+            animate: {
+              opacity: [0, 1],
+              transition: {
+                duration: 0.3,
+                ease: "linear",
+                delay: 0.4,
+              },
+            },
+          },
+        },
+      },
+    ],
+  },
 });
-
-BuildingOffice2Icon.displayName = "BuildingOffice2Icon";
-
-export { BuildingOffice2Icon };

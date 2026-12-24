@@ -1,101 +1,100 @@
 "use client";
 
-import type { Variants } from "motion/react";
-import { motion, useAnimation } from "motion/react";
-import type { HTMLAttributes } from "react";
-import { forwardRef } from "react";
+// Generated from icons/cloud-arrow-up.json by scripts/gen-react.ts; edit the spec.
+import { createIcon } from "@/lib/create-icon";
+import type { AnimatedIconHandle } from "@/lib/types";
 
-import { useIconTrigger } from "@/hooks/use-icon-trigger";
-import type { IconTrigger } from "@/hooks/use-icon-trigger";
-import { IconStateMark, useIconState } from "@/lib/icon-state";
-import type { IconState } from "@/lib/icon-state";
-import { cn } from "@/lib/utils";
+export type CloudArrowUpIconHandle = AnimatedIconHandle;
 
-export interface CloudArrowUpIconHandle {
-  startAnimation: () => void;
-  stopAnimation: () => void;
-}
-
-interface CloudArrowUpIconProps extends HTMLAttributes<HTMLDivElement> {
-  size?: number;
-  /** What the icon shows; while it isn't idle, nothing else plays the icon. */
-  state?: IconState;
-  trigger?: IconTrigger;
-}
-
-const ARROW_VARIANTS: Variants = {
-  normal: { opacity: 1, translateY: 0 },
-  animate: {
-    translateY: [0, -2, 0],
-    transition: {
-      duration: 0.5,
-      times: [0, 0.4, 1],
-    },
+export const CloudArrowUpIcon = createIcon("CloudArrowUpIcon", {
+  controls: ["c0"],
+  name: "cloud-arrow-up",
+  size: 28,
+  start: [
+    [
+      {
+        controls: "c0",
+        label: "animate",
+      },
+    ],
+  ],
+  states: {
+    mark: [12, 13.5],
   },
-  waiting: { opacity: 1, translateY: 0 },
-  // The arrow leaves upwards and comes back in from below.
-  working: {
-    opacity: [1, 0, 0, 1],
-    translateY: [0, -3, 3, 0],
-    transition: {
-      duration: 1.1,
-      times: [0, 0.45, 0.46, 1],
-      ease: "easeInOut",
-      repeat: Number.POSITIVE_INFINITY,
+  stop: [
+    [
+      {
+        controls: "c0",
+        label: "normal",
+      },
+    ],
+  ],
+  svg: {
+    attrs: {
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "stroke-width": "1.5",
+      viewBox: "0 0 24 24",
+      xmlns: "http://www.w3.org/2000/svg",
     },
+    id: "n0",
+    tag: "svg",
+    children: [
+      {
+        attrs: {
+          d: "M6.75 19.5a4.5 4.5 0 0 1-1.41-8.775 5.25 5.25 0 0 1 10.233-2.33 3 3 0 0 1 3.758 3.848A3.752 3.752 0 0 1 18 19.5H6.75Z",
+        },
+        id: "n1",
+        tag: "path",
+      },
+      {
+        attrs: {
+          d: "M12 16.5V9.75m0 0 3 3m-3-3-3 3",
+        },
+        id: "n2",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              opacity: 1,
+              translateY: 0,
+            },
+            animate: {
+              translateY: [0, -2, 0],
+              transition: {
+                duration: 0.5,
+                times: [0, 0.4, 1],
+              },
+            },
+            waiting: {
+              opacity: 1,
+              translateY: 0,
+            },
+            working: {
+              opacity: [1, 0, 0, 1],
+              translateY: [0, -3, 3, 0],
+              transition: {
+                duration: 1.1,
+                times: [0, 0.45, 0.46, 1],
+                ease: "easeInOut",
+                repeat: Infinity,
+              },
+            },
+            failed: {
+              opacity: 0,
+              translateY: 0,
+            },
+            done: {
+              opacity: 0,
+              translateY: -3,
+            },
+          },
+        },
+      },
+    ],
   },
-  failed: { opacity: 0, translateY: 0 },
-  done: { opacity: 0, translateY: -3 },
-};
-
-const CloudArrowUpIcon = forwardRef<
-  CloudArrowUpIconHandle,
-  CloudArrowUpIconProps
->(({ className, size = 28, state = "idle", trigger, ...props }, ref) => {
-  const controls = useAnimation();
-
-  const rootRef = useIconTrigger(
-    ref,
-    trigger,
-    {
-      startAnimation: () => controls.start("animate"),
-      stopAnimation: () => controls.start("normal"),
-    },
-    state !== "idle"
-  );
-  const { initial, mark, strokeDasharray } = useIconState(
-    rootRef,
-    controls,
-    state
-  );
-
-  return (
-    <div className={cn(className)} ref={rootRef} {...props}>
-      <svg
-        fill="none"
-        height={size}
-        stroke="currentColor"
-        strokeDasharray={strokeDasharray}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
-        viewBox="0 0 24 24"
-        width={size}
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path d="M6.75 19.5a4.5 4.5 0 0 1-1.41-8.775 5.25 5.25 0 0 1 10.233-2.33 3 3 0 0 1 3.758 3.848A3.752 3.752 0 0 1 18 19.5H6.75Z" />
-        <motion.path
-          animate={controls}
-          d="M12 16.5V9.75m0 0 3 3m-3-3-3 3"
-          initial={initial}
-          variants={ARROW_VARIANTS}
-        />
-        <IconStateMark cx={12} cy={13.5} mark={mark} />
-      </svg>
-    </div>
-  );
 });
-
-CloudArrowUpIcon.displayName = "CloudArrowUpIcon";
-
-export { CloudArrowUpIcon };

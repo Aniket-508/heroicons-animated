@@ -1,160 +1,313 @@
 "use client";
 
-import type { Variants } from "motion/react";
-import { motion, useAnimation } from "motion/react";
-import type { HTMLAttributes } from "react";
-import { forwardRef } from "react";
-import { useIconTrigger } from "@/hooks/use-icon-trigger";
-import type { IconTrigger } from "@/hooks/use-icon-trigger";
-import { cn } from "@/lib/utils";
+// Generated from icons/calculator.json by scripts/gen-react.ts; edit the spec.
+import { createIcon } from "@/lib/create-icon";
+import type { AnimatedIconHandle } from "@/lib/types";
 
-export interface CalculatorIconHandle {
-  startAnimation: () => void;
-  stopAnimation: () => void;
-}
+export type CalculatorIconHandle = AnimatedIconHandle;
 
-interface CalculatorIconProps extends HTMLAttributes<HTMLDivElement> {
-  size?: number;
-  trigger?: IconTrigger;
-}
-
-const BUTTON_VARIANTS: Variants = {
-  normal: {
-    scale: 1,
-    opacity: 1,
-  },
-  animate: (delay: number) => ({
-    scale: [1, 1.5, 1],
-    opacity: [1, 0.5, 1],
-    transition: {
-      duration: 0.15,
-      delay: delay * 0.08,
-      ease: "easeOut",
+export const CalculatorIcon = createIcon("CalculatorIcon", {
+  controls: ["c0"],
+  name: "calculator",
+  size: 28,
+  start: [
+    [
+      {
+        controls: "c0",
+        label: "animate",
+      },
+    ],
+  ],
+  stop: [
+    [
+      {
+        controls: "c0",
+        label: "normal",
+      },
+    ],
+  ],
+  svg: {
+    attrs: {
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "stroke-width": "1.5",
+      viewBox: "0 0 24 24",
+      xmlns: "http://www.w3.org/2000/svg",
     },
-  }),
-};
-
-const ENTER_VARIANTS: Variants = {
-  normal: {
-    scale: 1,
-    opacity: 1,
+    id: "n0",
+    tag: "svg",
+    children: [
+      {
+        attrs: {
+          d: "M12 2.25C10.108 2.25 8.24156 2.35947 6.40668 2.57241C5.30608 2.70014 4.5 3.649 4.5 4.75699V19.5C4.5 20.7426 5.50736 21.75 6.75 21.75H17.25C18.4926 21.75 19.5 20.7426 19.5 19.5V4.75699C19.5 3.649 18.6939 2.70014 17.5933 2.57241C15.7584 2.35947 13.892 2.25 12 2.25Z",
+        },
+        id: "n1",
+        tag: "path",
+      },
+      {
+        attrs: {
+          d: "M8.25 6H15.75V8.25H8.25V6Z",
+        },
+        id: "n2",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              opacity: 1,
+            },
+            animate: {
+              opacity: [1, 0.4, 1],
+              transition: {
+                duration: 0.2,
+                delay: 0.65,
+                ease: "easeOut",
+              },
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M8.25 11.25H8.2575V11.2575H8.25V11.25Z",
+        },
+        id: "n3",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              scale: 1,
+              opacity: 1,
+            },
+            animate: {
+              scale: [1, 1.5, 1],
+              opacity: [1, 0.5, 1],
+              transition: {
+                duration: 0.15,
+                delay: 0,
+                ease: "easeOut",
+              },
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M10.7476 11.25H10.7551V11.2575H10.7476V11.25Z",
+        },
+        id: "n4",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              scale: 1,
+              opacity: 1,
+            },
+            animate: {
+              scale: [1, 1.5, 1],
+              opacity: [1, 0.5, 1],
+              transition: {
+                duration: 0.15,
+                delay: 0.16,
+                ease: "easeOut",
+              },
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M13.2524 13.5H13.2599V13.5075H13.2524V13.5Z",
+        },
+        id: "n5",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              scale: 1,
+              opacity: 1,
+            },
+            animate: {
+              scale: [1, 1.5, 1],
+              opacity: [1, 0.5, 1],
+              transition: {
+                duration: 0.15,
+                delay: 0.08,
+                ease: "easeOut",
+              },
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M8.25 15.75H8.2575V15.7575H8.25V15.75Z",
+        },
+        id: "n6",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              scale: 1,
+              opacity: 1,
+            },
+            animate: {
+              scale: [1, 1.5, 1],
+              opacity: [1, 0.5, 1],
+              transition: {
+                duration: 0.15,
+                delay: 0.32,
+                ease: "easeOut",
+              },
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M15.75 11.25H15.7575V11.2575H15.75V11.25Z",
+        },
+        id: "n7",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              scale: 1,
+              opacity: 1,
+            },
+            animate: {
+              scale: [1, 1.5, 1],
+              opacity: [1, 0.5, 1],
+              transition: {
+                duration: 0.15,
+                delay: 0.24,
+                ease: "easeOut",
+              },
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M10.7476 18H10.7551V18.0075H10.7476V18Z",
+        },
+        id: "n8",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              scale: 1,
+              opacity: 1,
+            },
+            animate: {
+              scale: [1, 1.5, 1],
+              opacity: [1, 0.5, 1],
+              transition: {
+                duration: 0.15,
+                delay: 0.4,
+                ease: "easeOut",
+              },
+            },
+          },
+        },
+      },
+      {
+        attrs: {
+          d: "M8.25 13.5H8.2575V13.5075H8.25V13.5Z",
+        },
+        id: "n9",
+        tag: "path",
+      },
+      {
+        attrs: {
+          d: "M8.25 18H8.2575V18.0075H8.25V18Z",
+        },
+        id: "n10",
+        tag: "path",
+      },
+      {
+        attrs: {
+          d: "M10.7476 13.5H10.7551V13.5075H10.7476V13.5Z",
+        },
+        id: "n11",
+        tag: "path",
+      },
+      {
+        attrs: {
+          d: "M10.7476 15.75H10.7551V15.7575H10.7476V15.75Z",
+        },
+        id: "n12",
+        tag: "path",
+      },
+      {
+        attrs: {
+          d: "M13.2524 11.25H13.2599V11.2575H13.2524V11.25Z",
+        },
+        id: "n13",
+        tag: "path",
+      },
+      {
+        attrs: {
+          d: "M13.2524 15.75H13.2599V15.7575H13.2524V15.75Z",
+        },
+        id: "n14",
+        tag: "path",
+      },
+      {
+        attrs: {
+          d: "M13.2524 18H13.2599V18.0075H13.2524V18Z",
+        },
+        id: "n15",
+        tag: "path",
+      },
+      {
+        attrs: {
+          d: "M15.75 13.5H15.7575V13.5075H15.75V13.5Z",
+        },
+        id: "n16",
+        tag: "path",
+      },
+      {
+        attrs: {
+          d: "M15.75 15.75V18",
+        },
+        id: "n17",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              scale: 1,
+              opacity: 1,
+            },
+            animate: {
+              scale: [1, 1.3, 1],
+              opacity: [1, 0.6, 1],
+              transition: {
+                duration: 0.2,
+                delay: 0.5,
+                ease: "easeOut",
+              },
+            },
+          },
+        },
+      },
+    ],
   },
-  animate: {
-    scale: [1, 1.3, 1],
-    opacity: [1, 0.6, 1],
-    transition: {
-      duration: 0.2,
-      delay: 0.5,
-      ease: "easeOut",
-    },
-  },
-};
-
-const SCREEN_VARIANTS: Variants = {
-  normal: {
-    opacity: 1,
-  },
-  animate: {
-    opacity: [1, 0.4, 1],
-    transition: {
-      duration: 0.2,
-      delay: 0.65,
-      ease: "easeOut",
-    },
-  },
-};
-
-const CalculatorIcon = forwardRef<CalculatorIconHandle, CalculatorIconProps>(
-  ({ className, size = 28, trigger, ...props }, ref) => {
-    const controls = useAnimation();
-
-    const rootRef = useIconTrigger(ref, trigger, {
-      startAnimation: () => controls.start("animate"),
-      stopAnimation: () => controls.start("normal"),
-    });
-
-    return (
-      <div className={cn(className)} ref={rootRef} {...props}>
-        <svg
-          fill="none"
-          height={size}
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-          viewBox="0 0 24 24"
-          width={size}
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path d="M12 2.25C10.108 2.25 8.24156 2.35947 6.40668 2.57241C5.30608 2.70014 4.5 3.649 4.5 4.75699V19.5C4.5 20.7426 5.50736 21.75 6.75 21.75H17.25C18.4926 21.75 19.5 20.7426 19.5 19.5V4.75699C19.5 3.649 18.6939 2.70014 17.5933 2.57241C15.7584 2.35947 13.892 2.25 12 2.25Z" />
-          <motion.path
-            animate={controls}
-            d="M8.25 6H15.75V8.25H8.25V6Z"
-            initial="normal"
-            variants={SCREEN_VARIANTS}
-          />
-          <motion.path
-            animate={controls}
-            custom={0}
-            d="M8.25 11.25H8.2575V11.2575H8.25V11.25Z"
-            initial="normal"
-            variants={BUTTON_VARIANTS}
-          />
-          <motion.path
-            animate={controls}
-            custom={2}
-            d="M10.7476 11.25H10.7551V11.2575H10.7476V11.25Z"
-            initial="normal"
-            variants={BUTTON_VARIANTS}
-          />
-          <motion.path
-            animate={controls}
-            custom={1}
-            d="M13.2524 13.5H13.2599V13.5075H13.2524V13.5Z"
-            initial="normal"
-            variants={BUTTON_VARIANTS}
-          />
-          <motion.path
-            animate={controls}
-            custom={4}
-            d="M8.25 15.75H8.2575V15.7575H8.25V15.75Z"
-            initial="normal"
-            variants={BUTTON_VARIANTS}
-          />
-          <motion.path
-            animate={controls}
-            custom={3}
-            d="M15.75 11.25H15.7575V11.2575H15.75V11.25Z"
-            initial="normal"
-            variants={BUTTON_VARIANTS}
-          />
-          <motion.path
-            animate={controls}
-            custom={5}
-            d="M10.7476 18H10.7551V18.0075H10.7476V18Z"
-            initial="normal"
-            variants={BUTTON_VARIANTS}
-          />
-          <path d="M8.25 13.5H8.2575V13.5075H8.25V13.5Z" />
-          <path d="M8.25 18H8.2575V18.0075H8.25V18Z" />
-          <path d="M10.7476 13.5H10.7551V13.5075H10.7476V13.5Z" />
-          <path d="M10.7476 15.75H10.7551V15.7575H10.7476V15.75Z" />
-          <path d="M13.2524 11.25H13.2599V11.2575H13.2524V11.25Z" />
-          <path d="M13.2524 15.75H13.2599V15.7575H13.2524V15.75Z" />
-          <path d="M13.2524 18H13.2599V18.0075H13.2524V18Z" />
-          <path d="M15.75 13.5H15.7575V13.5075H15.75V13.5Z" />
-          <motion.path
-            animate={controls}
-            d="M15.75 15.75V18"
-            initial="normal"
-            variants={ENTER_VARIANTS}
-          />
-        </svg>
-      </div>
-    );
-  }
-);
-
-CalculatorIcon.displayName = "CalculatorIcon";
-
-export { CalculatorIcon };
+});

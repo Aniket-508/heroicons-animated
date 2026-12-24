@@ -1,68 +1,67 @@
 "use client";
 
-import type { Variants } from "motion/react";
-import { motion, useAnimation } from "motion/react";
-import type { HTMLAttributes } from "react";
-import { forwardRef } from "react";
-import { useIconTrigger } from "@/hooks/use-icon-trigger";
-import type { IconTrigger } from "@/hooks/use-icon-trigger";
-import { cn } from "@/lib/utils";
+// Generated from icons/chevron-down.json by scripts/gen-react.ts; edit the spec.
+import { createIcon } from "@/lib/create-icon";
+import type { AnimatedIconHandle } from "@/lib/types";
 
-export interface ChevronDownIconHandle {
-  startAnimation: () => void;
-  stopAnimation: () => void;
-}
+export type ChevronDownIconHandle = AnimatedIconHandle;
 
-interface ChevronDownIconProps extends HTMLAttributes<HTMLDivElement> {
-  size?: number;
-  trigger?: IconTrigger;
-}
-
-const VARIANTS: Variants = {
-  normal: { translateY: 0 },
-  animate: {
-    translateY: [0, 2, 0],
-    transition: {
-      duration: 0.5,
-      times: [0, 0.4, 1],
+export const ChevronDownIcon = createIcon("ChevronDownIcon", {
+  controls: ["c0"],
+  name: "chevron-down",
+  size: 28,
+  start: [
+    [
+      {
+        controls: "c0",
+        label: "animate",
+      },
+    ],
+  ],
+  stop: [
+    [
+      {
+        controls: "c0",
+        label: "normal",
+      },
+    ],
+  ],
+  svg: {
+    attrs: {
+      fill: "none",
+      stroke: "currentColor",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "stroke-width": "1.5",
+      viewBox: "0 0 24 24",
+      xmlns: "http://www.w3.org/2000/svg",
     },
+    id: "n0",
+    tag: "svg",
+    children: [
+      {
+        attrs: {
+          d: "m19.5 8.25-7.5 7.5-7.5-7.5",
+        },
+        id: "n1",
+        tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              translateY: 0,
+            },
+            animate: {
+              translateY: [0, 2, 0],
+              transition: {
+                duration: 0.5,
+                times: [0, 0.4, 1],
+              },
+            },
+          },
+        },
+      },
+    ],
   },
-};
-
-const ChevronDownIcon = forwardRef<ChevronDownIconHandle, ChevronDownIconProps>(
-  ({ className, size = 28, trigger, ...props }, ref) => {
-    const controls = useAnimation();
-
-    const rootRef = useIconTrigger(ref, trigger, {
-      startAnimation: () => controls.start("animate"),
-      stopAnimation: () => controls.start("normal"),
-    });
-
-    return (
-      <div className={cn(className)} ref={rootRef} {...props}>
-        <svg
-          fill="none"
-          height={size}
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-          viewBox="0 0 24 24"
-          width={size}
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <motion.path
-            animate={controls}
-            d="m19.5 8.25-7.5 7.5-7.5-7.5"
-            initial="normal"
-            variants={VARIANTS}
-          />
-        </svg>
-      </div>
-    );
-  }
-);
-
-ChevronDownIcon.displayName = "ChevronDownIcon";
-
-export { ChevronDownIcon };
+});

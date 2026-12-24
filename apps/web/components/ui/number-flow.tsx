@@ -5,7 +5,9 @@ import { useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
 
 // Nothing to subscribe to: the value only flips once, at hydration.
-const subscribeNever = () => () => {};
+const subscribeNever = () => () => {
+  // Nor to unsubscribe from.
+};
 
 /**
  * NumberFlow, mounted only in the browser. Its server render is a declarative
