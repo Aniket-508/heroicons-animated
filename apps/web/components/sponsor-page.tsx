@@ -224,7 +224,7 @@ const SponsorPage = () => {
               , GitHub and npm · updated hourly
             </span>
           }
-          captionClassName="justify-center"
+          captionClassName="justify-center text-center"
           className="mx-auto max-w-[960px]"
           // Each stat is its own card: the panel around them draws nothing.
           // `!`: tailwind-merge doesn't know `shadow-raised` is a shadow.
@@ -361,7 +361,7 @@ const SponsorPage = () => {
           <a
             className={cn(
               buttonVariants({ size: "lg", variant: "outline" }),
-              "mt-6 h-11 px-6"
+              "mt-6 px-4"
             )}
             href="/contact?topic=sponsor"
           >

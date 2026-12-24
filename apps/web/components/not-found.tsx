@@ -29,7 +29,7 @@ const NotFound = () => {
         </EmptyHeader>
         <EmptyContent>
           <a
-            className={buttonVariants()}
+            className={buttonVariants({ size: "lg" })}
             href="/"
             onMouseEnter={() => homeRef.current?.startAnimation()}
             onMouseLeave={() => homeRef.current?.stopAnimation()}

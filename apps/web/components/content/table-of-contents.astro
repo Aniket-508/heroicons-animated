@@ -1,0 +1,31 @@
+---
+// The table of contents (`layout.TableOfContents` in components.ts): Blume's
+// own, plus a call to action at the foot of a blog post's or comparison's
+// right rail (moved below the page actions by the styles in page-header.astro).
+// On the blog, comparisons and changelog the page actions shrink to "Scroll to
+// top", which the mobile dropdown never shows, so a page there without
+// headings gets no dropdown rather than an empty one.
+import TableOfContents from "blume/components/layout/TableOfContents.astro";
+
+import { contentKind } from "./entries";
+import { RailCta } from "./rail-cta";
+
+const { headings, variant } = Astro.props;
+const kind = contentKind(Astro.url.pathname);
+const hidden = variant === "mobile" && kind !== null && headings.length === 0;
+const cta = variant === "desktop" && (kind === "blog" || kind === "compare");
+---
+
+{!hidden &&
+  (Astro.slots.has("default") ? (
+    <TableOfContents {...Astro.props}>
+      <slot />
+    </TableOfContents>
+  ) : (
+    <TableOfContents {...Astro.props} />
+  ))}
+{cta && (
+  <div data-rail-cta>
+    <RailCta client:visible />
+  </div>
+)}

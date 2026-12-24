@@ -1,0 +1,28 @@
+---
+title: One Pro plan, the icon-design skill, and a new MCP address
+type: changelog
+date: 2026-12-17
+description: Pro becomes one plan at $49 once, the CLI installs a new icon-design skill for coding agents, and the hosted MCP server moves to /api/mcp.
+changelog:
+  category: Release
+---
+
+Pro is simpler to buy, and coding agents get a new tool for the icons the set doesn't have.
+
+## Pro
+
+- **One plan.** Pro is $49, paid once, for one person on every computer and in every project. Every icon, style and sound added later is included. See [Pricing](/pricing).
+- **The icon-design skill.** An agent skill that teaches Claude Code, Codex, Cursor and other coding agents to draw custom icons that match heroicons-animated, with motion and sound, and to audit and fix the icons a project already has. See [Icon-design skill](/docs/pro/skill).
+
+## CLI 0.2.0
+
+- **`npx heroicons-animated skill`** installs the skill into `.agents/skills`, or `.claude/skills` and `.cursor/skills` with `--agent`, and updates it when run again. See [CLI](/docs/pro/cli#skill).
+
+## MCP server
+
+- **The hosted server moved** to `https://www.heroicons-animated.com/api/mcp`. Update the URL in your editor's MCP configuration; [MCP server](/docs/pro/mcp) has the new snippets. The local server (`npx heroicons-animated mcp`) is unchanged.
+
+## Site
+
+- The Pro shadcn registry is now the [Pro icons](/docs/getting-started/shadcn-registry#pro-icons) section of the shadcn registry page, and the Pro docs open on [Licence keys](/docs/pro/licence-keys), which also covers signing in with an email code and the offline archives.
+- The changelog, blog posts and comparisons read like the docs, with a sidebar to move between entries and a table of contents.

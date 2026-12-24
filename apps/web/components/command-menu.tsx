@@ -1,17 +1,13 @@
 import { Dialog } from "@base-ui/react/dialog";
 import { ICONS } from "@heroicons-animated/catalog";
-import {
-  ArrowRightIcon,
-  BookOpenIcon,
-  DocumentTextIcon,
-  MagnifyingGlassIcon,
-} from "@heroicons/react/24/outline";
 import { useSearch } from "blume/hooks";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { KeyboardEvent, ReactNode } from "react";
+import type { KeyboardEvent } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 
+import { HoverIcon, useHoverPlay } from "@/components/hover-icon";
 import { IconGlyph } from "@/components/icon-glyph";
+import { Badge } from "@/components/ui/badge";
 import { Kbd } from "@/components/ui/kbd";
 import type { IconRef } from "@/lib/site-icons";
 import { cn } from "@/lib/utils";
@@ -30,7 +26,10 @@ interface Item {
   href: string;
   label: string;
   detail?: string;
-  icon: ReactNode;
+  /** A Pro icon: marked with a Pro pill under the Esc key. */
+  pro?: boolean;
+  /** The row's icon, animated while the row is the active one: a catalog name, or the icon a row stands for. */
+  icon: string | IconRef;
 }
 
 const ICON_LIMIT = 8;
@@ -79,7 +78,9 @@ const iconRank = (icon: SearchableIcon, query: string) => {
 };
 
 const GO_TO: Item[] = [
-  { href: "/icons", label: "Icons" },
+  { href: "/icons", label: "Library" },
+  { href: "/skill", label: "Skill" },
+  { href: "/mcp", label: "MCP" },
   { href: "/docs", label: "Docs" },
   { href: "/pricing", label: "Pricing" },
   { href: "/license", label: "License" },
@@ -88,7 +89,7 @@ const GO_TO: Item[] = [
 ].map((link) => ({
   ...link,
   group: "Go to",
-  icon: <ArrowRightIcon aria-hidden="true" />,
+  icon: "arrow-right",
 }));
 
 /** A hit's title or excerpt, which Blume gives as HTML with `<mark>`s, as text. */
@@ -151,11 +152,11 @@ const CommandMenu = () => {
       )
       .slice(0, ICON_LIMIT)
       .map(({ icon }) => ({
-        detail: icon.pro ? "Pro" : undefined,
         group: "Icons",
         href: `/icons/${icon.name}`,
-        icon: <IconGlyph className="size-4" icon={icon} />,
+        icon,
         label: icon.name,
+        pro: icon.pro,
       }));
     const hits = results?.hits ?? [];
     const pageItems = (docs: boolean) =>
@@ -166,11 +167,7 @@ const CommandMenu = () => {
           detail: plain(hit.excerpt),
           group: docs ? "Docs" : "Pages",
           href: hit.url,
-          icon: docs ? (
-            <BookOpenIcon aria-hidden="true" />
-          ) : (
-            <DocumentTextIcon aria-hidden="true" />
-          ),
+          icon: docs ? "book-open" : "document-text",
           label: plain(hit.title),
         }));
     return [...iconItems, ...pageItems(true), ...pageItems(false)];
@@ -201,6 +198,7 @@ const CommandMenu = () => {
   };
 
   const groups = [...new Set(items.map((item) => item.group))];
+  const trigger = useHoverPlay();
 
   return (
     <Dialog.Root
@@ -216,9 +214,14 @@ const CommandMenu = () => {
         aria-keyshortcuts="Meta+K Control+K"
         aria-label="Search"
         // Below `md` an icon button like its neighbours; from `md` a field.
-        className="bg-card shadow-edge hover:bg-muted focus-visible:ring-ring/50 md:bg-secondary/70 md:text-muted-foreground md:hover:bg-secondary md:hover:text-foreground flex size-9 shrink-0 items-center justify-center gap-2 rounded-lg text-sm outline-none focus-visible:ring-3 md:w-56 md:justify-start md:px-2.5 md:shadow-none"
+        className="bg-card shadow-edge hover:bg-muted focus-visible:ring-ring/50 md:bg-secondary/70 md:text-muted-foreground md:hover:bg-secondary md:hover:text-foreground flex size-8 shrink-0 items-center justify-center gap-2 rounded-lg text-sm outline-none focus-visible:ring-3 md:w-56 md:justify-start md:px-2.5 md:shadow-none"
+        {...trigger.bind}
       >
-        <MagnifyingGlassIcon aria-hidden="true" className="size-4" />
+        <HoverIcon
+          className="size-4"
+          name="magnifying-glass"
+          playing={trigger.playing}
+        />
         <span className="hidden flex-1 text-left md:inline">Search…</span>
         <Kbd className="bg-background hidden md:inline-flex">⌘K</Kbd>
       </Dialog.Trigger>
@@ -227,9 +230,10 @@ const CommandMenu = () => {
         <Dialog.Popup className="bg-popover text-popover-foreground ring-foreground/10 fixed top-[12vh] left-1/2 z-50 flex w-[min(640px,calc(100vw-2rem))] -translate-x-1/2 flex-col overflow-hidden rounded-xl shadow-lg ring-1 transition duration-150 outline-none data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0">
           <Dialog.Title className="sr-only">Search the site</Dialog.Title>
           <div className="border-border flex items-center gap-2.5 border-b px-4">
-            <MagnifyingGlassIcon
-              aria-hidden="true"
-              className="text-muted-foreground size-4 shrink-0"
+            <HoverIcon
+              className="text-muted-foreground size-4"
+              name="magnifying-glass"
+              playing={query.length > 0}
             />
             <input
               aria-activedescendant={
@@ -288,8 +292,20 @@ const CommandMenu = () => {
                         // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- each option is a link to its page
                         role="option"
                       >
-                        <span className="text-muted-foreground flex size-4 shrink-0 items-center justify-center [&>svg]:size-4">
-                          {item.icon}
+                        <span className="text-muted-foreground flex size-4 shrink-0 items-center justify-center">
+                          {typeof item.icon === "string" ? (
+                            <HoverIcon
+                              className="size-4"
+                              name={item.icon}
+                              playing={index === active}
+                            />
+                          ) : (
+                            <IconGlyph
+                              className="size-4"
+                              icon={item.icon}
+                              playing={index === active}
+                            />
+                          )}
                         </span>
                         <span
                           className={cn(
@@ -303,6 +319,16 @@ const CommandMenu = () => {
                           <span className="text-muted-foreground min-w-0 truncate text-xs">
                             {item.detail}
                           </span>
+                        )}
+                        {/* Sized as the Esc key, at the row's end: the
+                            rows' padding puts it right under Esc. */}
+                        {item.pro && (
+                          <Badge
+                            className="ml-auto h-5 rounded-sm border-0 px-1 font-sans"
+                            variant="pro"
+                          >
+                            Pro
+                          </Badge>
                         )}
                       </a>
                     ) : null

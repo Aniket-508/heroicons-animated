@@ -1,0 +1,47 @@
+---
+// Above the article (`layout.PageHeader` in components.ts). A blog post shows
+// its date and reading time, a release its date and category. The blog,
+// comparisons and changelog are marked, so their right rail keeps only the
+// table of contents and "Scroll to top" of Blume's page actions.
+import { contentKind, formatDate, loadEntries } from "./entries";
+
+const { route } = Astro.props;
+const kind = contentKind(route);
+const dated =
+  kind === "blog" || kind === "changelog" ? await loadEntries(kind) : [];
+const entry = dated.find(({ href }) => href === route);
+const detail = kind === "blog" ? `${entry?.minutes} min read` : entry?.category;
+---
+
+{kind && <span data-content-kind={kind} hidden />}
+{entry?.date && (
+  <p class="max-w-content text-muted-foreground mx-auto mb-4 text-sm">
+    <time datetime={entry.date}>{formatDate(entry.date)}</time>
+    {detail && ` · ${detail}`}
+  </p>
+)}
+
+<style is:global>
+  /* The blog, comparisons and changelog: "Scroll to top" is the only page
+     action; Edit on GitHub, Copy as Markdown and Open in chat are the docs'. */
+  body:has([data-content-kind])
+    [data-blume-page-actions]
+    > :not([data-blume-scroll-top]) {
+    display: none;
+  }
+
+  /* The rail's call to action (table-of-contents.astro) sits at its foot,
+     below the page actions, where the rail is shown. */
+  @media (min-width: 80rem) {
+    [data-blume-toc]:has(> [data-rail-cta]) {
+      display: flex;
+      flex-direction: column;
+    }
+
+    [data-blume-toc] > [data-rail-cta] {
+      order: 1;
+      margin-top: auto;
+      padding-top: 2rem;
+    }
+  }
+</style>

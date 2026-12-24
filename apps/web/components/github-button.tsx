@@ -45,7 +45,7 @@ const GithubStarsButton = () => {
     <a
       aria-label={`Star on GitHub${typeof stars === "number" ? ` (${stars.toLocaleString("en-US")} stars)` : ""}`}
       className={cn(
-        buttonVariants({ variant: "outline", size: "lg" }),
+        buttonVariants({ variant: "outline" }),
         "group/github-stars px-3"
       )}
       href={LINK.GITHUB}

@@ -2,11 +2,11 @@ import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { useEffect, useState } from "react";
 
 import { IconGlyph, IconTileGrid } from "@/components/icon-glyph";
-import { ProPrice } from "@/components/pro-price";
 import { SiteFooter } from "@/components/site-footer";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Digits } from "@/components/ui/digits";
+import { PRICING } from "@/constants";
 import type { CollectionDetail } from "@/lib/site-icons";
 import { cn } from "@/lib/utils";
 
@@ -99,7 +99,7 @@ const CollectionPage = ({ data }: { data: CollectionDetail }) => {
                   className="h-8 gap-1.5 px-3 font-mono text-sm tabular-nums"
                   variant="secondary"
                 >
-                  <ProPrice />
+                  ${PRICING.PRO}
                 </Badge>
               </a>
             )}

@@ -1,13 +1,7 @@
-import {
-  ComputerDesktopIcon,
-  MoonIcon,
-  SpeakerWaveIcon,
-  SpeakerXMarkIcon,
-  SunIcon,
-} from "@heroicons/react/24/outline";
 import { useEffect, useSyncExternalStore } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 
+import { HoverIcon, useHoverPlay } from "@/components/hover-icon";
 import { setSoundMuted, useSoundMuted } from "@/components/ui/sound";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
@@ -15,7 +9,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { cn } from "@/lib/utils";
 
 type ThemePreference = "system" | "light" | "dark";
 
@@ -33,12 +26,47 @@ const OPTION =
 
 const SOUNDS = ["on", "off"] as const;
 
+const SOUND_ICON = { off: "speaker-x-mark", on: "speaker-wave" };
+
 const THEMES = ["system", "light", "dark"] as const;
 
 const THEME_ICON = {
-  dark: MoonIcon,
-  light: SunIcon,
-  system: ComputerDesktopIcon,
+  dark: "moon",
+  light: "sun",
+  system: "computer-desktop",
+};
+
+/** One option of a picker: its animated icon plays while hovered or focused. */
+const PickerOption = ({
+  icon,
+  label,
+  value,
+}: {
+  icon: string;
+  label: string;
+  value: string;
+}) => {
+  const { bind, playing } = useHoverPlay();
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <ToggleGroupItem
+            aria-label={value}
+            className={OPTION}
+            value={value}
+            {...bind}
+          />
+        }
+      >
+        <HoverIcon className="size-4" name={icon} playing={playing} />
+      </TooltipTrigger>
+      {/* Moving across options opens each at once, without replaying the fade-in. */}
+      <TooltipContent className="data-instant:animate-none">
+        {label}
+      </TooltipContent>
+    </Tooltip>
+  );
 };
 
 const readPreference = (): ThemePreference => {
@@ -143,28 +171,14 @@ const ThemePicker = ({ value }: { value: ThemePreference }) => (
     spacing={0}
     value={[value]}
   >
-    {THEMES.map((option) => {
-      const Icon = THEME_ICON[option];
-      return (
-        <Tooltip key={option}>
-          <TooltipTrigger
-            render={
-              <ToggleGroupItem
-                aria-label={option}
-                className={OPTION}
-                value={option}
-              />
-            }
-          >
-            <Icon aria-hidden="true" className="size-4" />
-          </TooltipTrigger>
-          {/* Moving across options opens each at once, without replaying the fade-in. */}
-          <TooltipContent className="data-instant:animate-none">
-            {`${option.charAt(0).toUpperCase()}${option.slice(1)}`}
-          </TooltipContent>
-        </Tooltip>
-      );
-    })}
+    {THEMES.map((option) => (
+      <PickerOption
+        icon={THEME_ICON[option]}
+        key={option}
+        label={`${option.charAt(0).toUpperCase()}${option.slice(1)}`}
+        value={option}
+      />
+    ))}
   </ToggleGroup>
 );
 
@@ -186,26 +200,12 @@ const SoundPicker = () => {
       value={[muted ? "off" : "on"]}
     >
       {SOUNDS.map((option) => (
-        <Tooltip key={option}>
-          <TooltipTrigger
-            render={
-              <ToggleGroupItem
-                aria-label={option}
-                className={OPTION}
-                value={option}
-              />
-            }
-          >
-            {option === "on" ? (
-              <SpeakerWaveIcon aria-hidden="true" className="size-4" />
-            ) : (
-              <SpeakerXMarkIcon aria-hidden="true" className="size-4" />
-            )}
-          </TooltipTrigger>
-          <TooltipContent className="data-instant:animate-none">
-            {`Sound ${option}`}
-          </TooltipContent>
-        </Tooltip>
+        <PickerOption
+          icon={SOUND_ICON[option]}
+          key={option}
+          label={`Sound ${option}`}
+          value={option}
+        />
       ))}
     </ToggleGroup>
   );

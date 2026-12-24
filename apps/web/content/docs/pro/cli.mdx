@@ -1,6 +1,6 @@
 ---
 title: CLI
-description: Log in with your licence key, then search for icons and add them to your project as components in its framework, in any style.
+description: Log in with your licence key, then search for icons, add them to your project as components in its framework in any style, run the MCP server or install the icon-design skill.
 ---
 
 `heroicons-animated` is a command-line tool that writes icons into your project as source files, in your framework's format and in any style. It runs with `npx`, so there is nothing to install.
@@ -23,6 +23,7 @@ Free icons (the 316 Heroicons in outline and solid, standard corners) work witho
 | `categories` | Lists the categories and how many icons each holds. |
 | `init` | Writes `heroicons-animated.json` with this project's defaults. |
 | `add <names…>` | Writes icons into the project. |
+| `skill` | Installs or updates the [icon-design skill](/docs/pro/skill) for your coding agent. |
 | `mcp` | Starts the local [MCP server](/docs/pro/mcp) on standard input and output. |
 | `help [command]` | Shows the help for a command. Every command also takes `-h` or `--help`. |
 
@@ -36,7 +37,9 @@ npx heroicons-animated login <key>        # takes it from the argument
 echo "$KEY" | npx heroicons-animated login # reads it from standard input
 ```
 
-The key is checked before it is saved, so a typo fails here rather than on the next `add`. Logging in doesn't use one of your key's browser slots.
+The key is checked before it is saved, so a typo fails here rather than on the next `add`. Logging in doesn't use one of your key's browser places. Find your key on [your account](/account).
+
+`logout` removes the saved key, and `whoami` shows which key is in use and where it comes from: the saved login or `HEROICONS_ANIMATED_KEY`.
 
 ### search and categories
 
@@ -87,6 +90,30 @@ When a flag isn't given, `add` takes it from `heroicons-animated.json`, and fail
 File names follow the icon, its corners and its style: `beaker.tsx`, `beaker-sharp-duostroke.tsx`. Vue, Svelte and Astro files are named after the component instead, such as `BeakerSharpDuostrokeIcon.vue`. Components are named the same way: `BeakerSharpDuostrokeIcon`.
 
 For React, Preact, Solid and vanilla JavaScript, `add` also keeps an `index.ts` (or `index.js`) in the directory exporting every icon in it. When the icons need a package your project doesn't have, such as `motion` or `react-native-svg`, `add` prints the install command for your package manager.
+
+### skill
+
+```bash
+npx heroicons-animated skill                  # into .agents/skills
+npx heroicons-animated skill --agent claude   # into .claude/skills
+npx heroicons-animated skill --dir tools/skills
+```
+
+Downloads the [icon-design skill](/docs/pro/skill) and writes it into the project's skills directory, in its own `heroicons-animated-icon-design` folder. Run it again to update: the earlier copy is replaced whole. Needs Pro, from the saved login or `HEROICONS_ANIMATED_KEY`.
+
+| Flag | Short | Description |
+| --- | --- | --- |
+| `--agent <name>` | `-a` | Whose skills directory to use: `agents` (`.agents/skills`, the default), `claude` (`.claude/skills`) or `cursor` (`.cursor/skills`). |
+| `--dir <path>` | `-d` | Another skills directory instead, relative to the current directory or absolute, such as `~/.claude/skills` to use the skill in every project. It still gets its own folder inside. |
+| `--json` | | Prints what was installed as JSON. |
+
+### mcp
+
+```bash
+npx heroicons-animated mcp
+```
+
+Starts the local MCP server over standard input and output. Your editor runs this command, not you: see [MCP server](/docs/pro/mcp) for each editor's setup.
 
 ## Project defaults
 

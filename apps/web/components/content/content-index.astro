@@ -1,0 +1,58 @@
+---
+// The blog's and the comparisons' index pages (`<ContentIndex>` in
+// content/blog/index.mdx and content/compare/index.mdx, `mode: custom`): a
+// heading and a card per entry on the grey page, then the page's own Markdown,
+// if it has any, on a white card, then the site footer. The entries come from
+// the content collection, so a new post or comparison lists itself. For
+// agents, blume.config.ts turns the component into a Markdown list.
+import { SiteFooter } from "../site-footer";
+import { ContentIndexView } from "./content-index-view";
+import type { IndexCard } from "./content-index-view";
+import { formatDate, loadEntries } from "./entries";
+
+interface Props {
+  kind: "blog" | "compare";
+  heading: string;
+  tagline?: string;
+  intro: string;
+}
+
+const { kind, heading, tagline, intro } = Astro.props;
+
+const entries = await loadEntries(kind);
+const cards: IndexCard[] = entries.map((entry) => ({
+  description: entry.description,
+  eyebrow:
+    kind === "blog"
+      ? [entry.date && formatDate(entry.date), `${entry.minutes} min read`]
+          .filter(Boolean)
+          .join(" · ")
+      : "heroicons-animated vs",
+  href: entry.href,
+  title: kind === "blog" ? entry.title : entry.label,
+}));
+const hasBody = Astro.slots.has("default");
+---
+
+<div class="not-prose" data-site-page>
+  <ContentIndexView
+    action={kind === "blog" ? "Read post" : "Read comparison"}
+    cards={cards}
+    client:visible
+    featured={kind === "blog"}
+    feed={kind === "blog" ? "/blog/rss.xml" : undefined}
+    heading={heading}
+    intro={intro}
+    tagline={tagline}
+  />
+</div>
+{hasBody && (
+  <section class="view-container pb-16">
+    <div class="bg-card text-card-foreground shadow-raised rounded-3xl px-6 py-10 sm:px-10">
+      <slot />
+    </div>
+  </section>
+)}
+<div class="not-prose" data-site-page>
+  <SiteFooter />
+</div>

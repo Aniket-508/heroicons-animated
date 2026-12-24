@@ -1,18 +1,20 @@
 ---
 title: MCP server
-description: Give Claude Code, Cursor or VS Code tools to search heroicons-animated and add icons, locally through the CLI or from the hosted server.
+description: Give Claude Code, Codex, Cursor or VS Code tools to search heroicons-animated and add icons, locally through the CLI or from the hosted server.
 ---
 
 The MCP server lets a coding agent search the 2,740 icons, read any icon in any format and style, and (locally) write icons into your project. There are two ways to run it:
 
 | | Local | Hosted |
 | --- | --- | --- |
-| Runs | `npx heroicons-animated mcp` on your machine, over standard input and output | `https://www.heroicons-animated.com/mcp`, over HTTP |
+| Runs | `npx heroicons-animated mcp` on your machine, over standard input and output | `https://www.heroicons-animated.com/api/mcp`, over HTTP |
 | Key | The [CLI login](/docs/pro/cli#login), or `HEROICONS_ANIMATED_KEY` | An `Authorization: Bearer` header |
 | Writes files | Yes, with `add_icons` | No: the agent writes the code it gets |
 | Needs Node.js | Yes | No |
 
-Pick the local server when the agent works in your project; it can add icons the same way `npx heroicons-animated add` does. Pick the hosted one for agents without Node.js or a project on disk.
+Pick the local server when the agent works in your project; it can add icons the same way `npx heroicons-animated add` does. Pick the hosted one for agents without Node.js or a project on disk. The [MCP page](/mcp) shows what the server does at a glance.
+
+The server finds and adds icons that exist. For an icon the set doesn't have, install the [icon-design skill](/docs/pro/skill) as well: it teaches the agent to draw a custom icon that matches heroicons-animated, with motion and sound.
 
 Both serve free icons without a key. Pro icons need one: without it, the tool answers with an error saying so.
 
@@ -31,6 +33,15 @@ Then add the server to your editor.
 
 ```bash
 claude mcp add heroicons-animated -- npx -y heroicons-animated mcp
+```
+
+  </Tab>
+  <Tab title="Codex">
+
+```toml ~/.codex/config.toml
+[mcp_servers.heroicons-animated]
+command = "npx"
+args = ["-y", "heroicons-animated", "mcp"]
 ```
 
   </Tab>
@@ -75,11 +86,22 @@ The hosted server needs your key in a header. Keep it out of files you commit.
   <Tab title="Claude Code">
 
 ```bash
-claude mcp add --transport http heroicons-animated https://www.heroicons-animated.com/mcp \
+claude mcp add --transport http heroicons-animated https://www.heroicons-animated.com/api/mcp \
   --header "Authorization: Bearer $HEROICONS_ANIMATED_KEY"
 ```
 
 Your shell fills in the key when you run the command, and Claude Code saves it in its own configuration.
+
+  </Tab>
+  <Tab title="Codex">
+
+```toml ~/.codex/config.toml
+[mcp_servers.heroicons-animated]
+url = "https://www.heroicons-animated.com/api/mcp"
+bearer_token_env_var = "HEROICONS_ANIMATED_KEY"
+```
+
+Codex reads the key from `HEROICONS_ANIMATED_KEY` when it starts the server.
 
   </Tab>
   <Tab title="Cursor">
@@ -88,7 +110,7 @@ Your shell fills in the key when you run the command, and Claude Code saves it i
 {
   "mcpServers": {
     "heroicons-animated": {
-      "url": "https://www.heroicons-animated.com/mcp",
+      "url": "https://www.heroicons-animated.com/api/mcp",
       "headers": {
         "Authorization": "Bearer ${env:HEROICONS_ANIMATED_KEY}"
       }
@@ -115,7 +137,7 @@ Cursor reads `HEROICONS_ANIMATED_KEY` from the environment it was started in.
   "servers": {
     "heroicons-animated": {
       "type": "http",
-      "url": "https://www.heroicons-animated.com/mcp",
+      "url": "https://www.heroicons-animated.com/api/mcp",
       "headers": {
         "Authorization": "Bearer ${input:heroicons-animated-key}"
       }
@@ -138,6 +160,8 @@ VS Code asks for the key the first time the server starts and stores it securely
 | `get_icon` | `name`, `format?`, `style?`, `variant?`, `animation?`, `sound?`, `state?` | Returns an icon's code in a format, with its file name and the packages it needs. |
 | `get_icon_svg` | `name`, `style?`, `variant?` | Returns an icon's plain SVG. |
 | `add_icons` | The options of [`add`](/docs/pro/cli#add) | Writes icons into the project. Local server only. |
+
+The hosted server speaks MCP's Streamable HTTP transport without sessions: every request is a JSON-RPC `POST` answered with plain JSON.
 
 The defaults match the CLI: format `svg`, style `outline`, variant `standard`, animation `css`, no sound. Formats, styles and variants take the same values as the [CLI flags](/docs/pro/cli#add).
 

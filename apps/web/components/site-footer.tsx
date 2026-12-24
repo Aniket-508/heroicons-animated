@@ -7,7 +7,9 @@ import { cn } from "@/lib/utils";
 const GROUPS = [
   {
     links: [
-      { href: "/icons", label: "Icons" },
+      { href: "/icons", label: "Library" },
+      { href: "/skill", label: "Skill" },
+      { href: "/mcp", label: "MCP" },
       { href: "/categories", label: "Categories" },
       { href: "/docs", label: "Docs" },
       { href: "/pricing", label: "Pricing" },

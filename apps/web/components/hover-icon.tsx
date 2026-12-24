@@ -1,5 +1,5 @@
 import type { IconState } from "@heroicons-animated/catalog";
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { AnimatedIcon } from "@/components/animated-icon";
 import { cn } from "@/lib/utils";
@@ -36,8 +36,9 @@ const HoverIcon = ({
 
   return (
     <AnimatedIcon
+      aria-hidden="true"
       className={cn(
-        "flex items-center justify-center [&_svg]:size-full",
+        "flex shrink-0 items-center justify-center [&_svg]:size-full",
         className
       )}
       name={name}
@@ -53,4 +54,22 @@ const HoverIcon = ({
   );
 };
 
-export { HoverIcon };
+/**
+ * Whether a control is hovered or focused, to play its HoverIcon: spread
+ * `bind` on the control and pass `playing` to the icon.
+ */
+const useHoverPlay = () => {
+  const [playing, setPlaying] = useState(false);
+  const bind = useMemo(
+    () => ({
+      onBlur: () => setPlaying(false),
+      onFocus: () => setPlaying(true),
+      onMouseEnter: () => setPlaying(true),
+      onMouseLeave: () => setPlaying(false),
+    }),
+    []
+  );
+  return { bind, playing };
+};
+
+export { HoverIcon, useHoverPlay };
