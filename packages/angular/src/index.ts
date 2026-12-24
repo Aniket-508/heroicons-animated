@@ -5,897 +5,975 @@
 export {
   AcademicCapIcon,
   AcademicCapIcon as AcademicCap,
-} from "./icons/academic-cap";
+} from "./icons/academic-cap.js";
 export {
   AdjustmentsHorizontalIcon,
   AdjustmentsHorizontalIcon as AdjustmentsHorizontal,
-} from "./icons/adjustments-horizontal";
+} from "./icons/adjustments-horizontal.js";
 export {
   AdjustmentsVerticalIcon,
   AdjustmentsVerticalIcon as AdjustmentsVertical,
-} from "./icons/adjustments-vertical";
+} from "./icons/adjustments-vertical.js";
 export {
   ArchiveBoxArrowDownIcon,
   ArchiveBoxArrowDownIcon as ArchiveBoxArrowDown,
-} from "./icons/archive-box-arrow-down";
+} from "./icons/archive-box-arrow-down.js";
 export {
   ArchiveBoxXMarkIcon,
   ArchiveBoxXMarkIcon as ArchiveBoxXMark,
-} from "./icons/archive-box-x-mark";
+} from "./icons/archive-box-x-mark.js";
 export {
   ArchiveBoxIcon,
   ArchiveBoxIcon as ArchiveBox,
-} from "./icons/archive-box";
+} from "./icons/archive-box.js";
 export {
   ArrowDownCircleIcon,
   ArrowDownCircleIcon as ArrowDownCircle,
-} from "./icons/arrow-down-circle";
+} from "./icons/arrow-down-circle.js";
 export {
   ArrowDownLeftIcon,
   ArrowDownLeftIcon as ArrowDownLeft,
-} from "./icons/arrow-down-left";
+} from "./icons/arrow-down-left.js";
 export {
   ArrowDownOnSquareStackIcon,
   ArrowDownOnSquareStackIcon as ArrowDownOnSquareStack,
-} from "./icons/arrow-down-on-square-stack";
+} from "./icons/arrow-down-on-square-stack.js";
 export {
   ArrowDownOnSquareIcon,
   ArrowDownOnSquareIcon as ArrowDownOnSquare,
-} from "./icons/arrow-down-on-square";
+} from "./icons/arrow-down-on-square.js";
 export {
   ArrowDownRightIcon,
   ArrowDownRightIcon as ArrowDownRight,
-} from "./icons/arrow-down-right";
+} from "./icons/arrow-down-right.js";
 export {
   ArrowDownTrayIcon,
   ArrowDownTrayIcon as ArrowDownTray,
-} from "./icons/arrow-down-tray";
-export { ArrowDownIcon, ArrowDownIcon as ArrowDown } from "./icons/arrow-down";
+} from "./icons/arrow-down-tray.js";
+export {
+  ArrowDownIcon,
+  ArrowDownIcon as ArrowDown,
+} from "./icons/arrow-down.js";
 export {
   ArrowLeftCircleIcon,
   ArrowLeftCircleIcon as ArrowLeftCircle,
-} from "./icons/arrow-left-circle";
+} from "./icons/arrow-left-circle.js";
 export {
   ArrowLeftEndOnRectangleIcon,
   ArrowLeftEndOnRectangleIcon as ArrowLeftEndOnRectangle,
-} from "./icons/arrow-left-end-on-rectangle";
+} from "./icons/arrow-left-end-on-rectangle.js";
 export {
   ArrowLeftStartOnRectangleIcon,
   ArrowLeftStartOnRectangleIcon as ArrowLeftStartOnRectangle,
-} from "./icons/arrow-left-start-on-rectangle";
-export { ArrowLeftIcon, ArrowLeftIcon as ArrowLeft } from "./icons/arrow-left";
+} from "./icons/arrow-left-start-on-rectangle.js";
+export {
+  ArrowLeftIcon,
+  ArrowLeftIcon as ArrowLeft,
+} from "./icons/arrow-left.js";
 export {
   ArrowLongDownIcon,
   ArrowLongDownIcon as ArrowLongDown,
-} from "./icons/arrow-long-down";
+} from "./icons/arrow-long-down.js";
 export {
   ArrowLongLeftIcon,
   ArrowLongLeftIcon as ArrowLongLeft,
-} from "./icons/arrow-long-left";
+} from "./icons/arrow-long-left.js";
 export {
   ArrowLongRightIcon,
   ArrowLongRightIcon as ArrowLongRight,
-} from "./icons/arrow-long-right";
+} from "./icons/arrow-long-right.js";
 export {
   ArrowLongUpIcon,
   ArrowLongUpIcon as ArrowLongUp,
-} from "./icons/arrow-long-up";
+} from "./icons/arrow-long-up.js";
 export {
   ArrowPathRoundedSquareIcon,
   ArrowPathRoundedSquareIcon as ArrowPathRoundedSquare,
-} from "./icons/arrow-path-rounded-square";
-export { ArrowPathIcon, ArrowPathIcon as ArrowPath } from "./icons/arrow-path";
+} from "./icons/arrow-path-rounded-square.js";
+export {
+  ArrowPathIcon,
+  ArrowPathIcon as ArrowPath,
+} from "./icons/arrow-path.js";
 export {
   ArrowRightCircleIcon,
   ArrowRightCircleIcon as ArrowRightCircle,
-} from "./icons/arrow-right-circle";
+} from "./icons/arrow-right-circle.js";
 export {
   ArrowRightEndOnRectangleIcon,
   ArrowRightEndOnRectangleIcon as ArrowRightEndOnRectangle,
-} from "./icons/arrow-right-end-on-rectangle";
+} from "./icons/arrow-right-end-on-rectangle.js";
 export {
   ArrowRightStartOnRectangleIcon,
   ArrowRightStartOnRectangleIcon as ArrowRightStartOnRectangle,
-} from "./icons/arrow-right-start-on-rectangle";
+} from "./icons/arrow-right-start-on-rectangle.js";
 export {
   ArrowRightIcon,
   ArrowRightIcon as ArrowRight,
-} from "./icons/arrow-right";
+} from "./icons/arrow-right.js";
 export {
   ArrowTopRightOnSquareIcon,
   ArrowTopRightOnSquareIcon as ArrowTopRightOnSquare,
-} from "./icons/arrow-top-right-on-square";
+} from "./icons/arrow-top-right-on-square.js";
 export {
   ArrowTrendingDownIcon,
   ArrowTrendingDownIcon as ArrowTrendingDown,
-} from "./icons/arrow-trending-down";
+} from "./icons/arrow-trending-down.js";
 export {
   ArrowTrendingUpIcon,
   ArrowTrendingUpIcon as ArrowTrendingUp,
-} from "./icons/arrow-trending-up";
+} from "./icons/arrow-trending-up.js";
 export {
   ArrowTurnDownLeftIcon,
   ArrowTurnDownLeftIcon as ArrowTurnDownLeft,
-} from "./icons/arrow-turn-down-left";
+} from "./icons/arrow-turn-down-left.js";
 export {
   ArrowTurnDownRightIcon,
   ArrowTurnDownRightIcon as ArrowTurnDownRight,
-} from "./icons/arrow-turn-down-right";
+} from "./icons/arrow-turn-down-right.js";
 export {
   ArrowTurnLeftDownIcon,
   ArrowTurnLeftDownIcon as ArrowTurnLeftDown,
-} from "./icons/arrow-turn-left-down";
+} from "./icons/arrow-turn-left-down.js";
 export {
   ArrowTurnLeftUpIcon,
   ArrowTurnLeftUpIcon as ArrowTurnLeftUp,
-} from "./icons/arrow-turn-left-up";
+} from "./icons/arrow-turn-left-up.js";
 export {
   ArrowTurnRightDownIcon,
   ArrowTurnRightDownIcon as ArrowTurnRightDown,
-} from "./icons/arrow-turn-right-down";
+} from "./icons/arrow-turn-right-down.js";
 export {
   ArrowTurnRightUpIcon,
   ArrowTurnRightUpIcon as ArrowTurnRightUp,
-} from "./icons/arrow-turn-right-up";
+} from "./icons/arrow-turn-right-up.js";
 export {
   ArrowTurnUpLeftIcon,
   ArrowTurnUpLeftIcon as ArrowTurnUpLeft,
-} from "./icons/arrow-turn-up-left";
+} from "./icons/arrow-turn-up-left.js";
 export {
   ArrowTurnUpRightIcon,
   ArrowTurnUpRightIcon as ArrowTurnUpRight,
-} from "./icons/arrow-turn-up-right";
+} from "./icons/arrow-turn-up-right.js";
 export {
   ArrowUpCircleIcon,
   ArrowUpCircleIcon as ArrowUpCircle,
-} from "./icons/arrow-up-circle";
+} from "./icons/arrow-up-circle.js";
 export {
   ArrowUpLeftIcon,
   ArrowUpLeftIcon as ArrowUpLeft,
-} from "./icons/arrow-up-left";
+} from "./icons/arrow-up-left.js";
 export {
   ArrowUpOnSquareStackIcon,
   ArrowUpOnSquareStackIcon as ArrowUpOnSquareStack,
-} from "./icons/arrow-up-on-square-stack";
+} from "./icons/arrow-up-on-square-stack.js";
 export {
   ArrowUpOnSquareIcon,
   ArrowUpOnSquareIcon as ArrowUpOnSquare,
-} from "./icons/arrow-up-on-square";
+} from "./icons/arrow-up-on-square.js";
 export {
   ArrowUpRightIcon,
   ArrowUpRightIcon as ArrowUpRight,
-} from "./icons/arrow-up-right";
+} from "./icons/arrow-up-right.js";
 export {
   ArrowUpTrayIcon,
   ArrowUpTrayIcon as ArrowUpTray,
-} from "./icons/arrow-up-tray";
-export { ArrowUpIcon, ArrowUpIcon as ArrowUp } from "./icons/arrow-up";
+} from "./icons/arrow-up-tray.js";
+export { ArrowUpIcon, ArrowUpIcon as ArrowUp } from "./icons/arrow-up.js";
 export {
   ArrowUturnDownIcon,
   ArrowUturnDownIcon as ArrowUturnDown,
-} from "./icons/arrow-uturn-down";
+} from "./icons/arrow-uturn-down.js";
 export {
   ArrowUturnLeftIcon,
   ArrowUturnLeftIcon as ArrowUturnLeft,
-} from "./icons/arrow-uturn-left";
+} from "./icons/arrow-uturn-left.js";
 export {
   ArrowUturnRightIcon,
   ArrowUturnRightIcon as ArrowUturnRight,
-} from "./icons/arrow-uturn-right";
+} from "./icons/arrow-uturn-right.js";
 export {
   ArrowUturnUpIcon,
   ArrowUturnUpIcon as ArrowUturnUp,
-} from "./icons/arrow-uturn-up";
+} from "./icons/arrow-uturn-up.js";
 export {
   ArrowsPointingInIcon,
   ArrowsPointingInIcon as ArrowsPointingIn,
-} from "./icons/arrows-pointing-in";
+} from "./icons/arrows-pointing-in.js";
 export {
   ArrowsPointingOutIcon,
   ArrowsPointingOutIcon as ArrowsPointingOut,
-} from "./icons/arrows-pointing-out";
+} from "./icons/arrows-pointing-out.js";
 export {
   ArrowsRightLeftIcon,
   ArrowsRightLeftIcon as ArrowsRightLeft,
-} from "./icons/arrows-right-left";
+} from "./icons/arrows-right-left.js";
 export {
   ArrowsUpDownIcon,
   ArrowsUpDownIcon as ArrowsUpDown,
-} from "./icons/arrows-up-down";
-export { AtSymbolIcon, AtSymbolIcon as AtSymbol } from "./icons/at-symbol";
-export { BackspaceIcon, BackspaceIcon as Backspace } from "./icons/backspace";
-export { BackwardIcon, BackwardIcon as Backward } from "./icons/backward";
-export { BanknotesIcon, BanknotesIcon as Banknotes } from "./icons/banknotes";
-export { Bars2Icon, Bars2Icon as Bars2 } from "./icons/bars-2";
+} from "./icons/arrows-up-down.js";
+export { AtSymbolIcon, AtSymbolIcon as AtSymbol } from "./icons/at-symbol.js";
+export {
+  BackspaceIcon,
+  BackspaceIcon as Backspace,
+} from "./icons/backspace.js";
+export { BackwardIcon, BackwardIcon as Backward } from "./icons/backward.js";
+export {
+  BanknotesIcon,
+  BanknotesIcon as Banknotes,
+} from "./icons/banknotes.js";
+export { Bars2Icon, Bars2Icon as Bars2 } from "./icons/bars-2.js";
 export {
   Bars3BottomLeftIcon,
   Bars3BottomLeftIcon as Bars3BottomLeft,
-} from "./icons/bars-3-bottom-left";
+} from "./icons/bars-3-bottom-left.js";
 export {
   Bars3BottomRightIcon,
   Bars3BottomRightIcon as Bars3BottomRight,
-} from "./icons/bars-3-bottom-right";
+} from "./icons/bars-3-bottom-right.js";
 export {
   Bars3CenterLeftIcon,
   Bars3CenterLeftIcon as Bars3CenterLeft,
-} from "./icons/bars-3-center-left";
-export { Bars3Icon, Bars3Icon as Bars3 } from "./icons/bars-3";
-export { Bars4Icon, Bars4Icon as Bars4 } from "./icons/bars-4";
+} from "./icons/bars-3-center-left.js";
+export { Bars3Icon, Bars3Icon as Bars3 } from "./icons/bars-3.js";
+export { Bars4Icon, Bars4Icon as Bars4 } from "./icons/bars-4.js";
 export {
   BarsArrowDownIcon,
   BarsArrowDownIcon as BarsArrowDown,
-} from "./icons/bars-arrow-down";
+} from "./icons/bars-arrow-down.js";
 export {
   BarsArrowUpIcon,
   BarsArrowUpIcon as BarsArrowUp,
-} from "./icons/bars-arrow-up";
-export { Battery0Icon, Battery0Icon as Battery0 } from "./icons/battery-0";
+} from "./icons/bars-arrow-up.js";
+export { Battery0Icon, Battery0Icon as Battery0 } from "./icons/battery-0.js";
 export {
   Battery100Icon,
   Battery100Icon as Battery100,
-} from "./icons/battery-100";
-export { Battery50Icon, Battery50Icon as Battery50 } from "./icons/battery-50";
-export { BeakerIcon, BeakerIcon as Beaker } from "./icons/beaker";
-export { BellAlertIcon, BellAlertIcon as BellAlert } from "./icons/bell-alert";
-export { BellSlashIcon, BellSlashIcon as BellSlash } from "./icons/bell-slash";
+} from "./icons/battery-100.js";
+export {
+  Battery50Icon,
+  Battery50Icon as Battery50,
+} from "./icons/battery-50.js";
+export { BeakerIcon, BeakerIcon as Beaker } from "./icons/beaker.js";
+export {
+  BellAlertIcon,
+  BellAlertIcon as BellAlert,
+} from "./icons/bell-alert.js";
+export {
+  BellSlashIcon,
+  BellSlashIcon as BellSlash,
+} from "./icons/bell-slash.js";
 export {
   BellSnoozeIcon,
   BellSnoozeIcon as BellSnooze,
-} from "./icons/bell-snooze";
-export { BellIcon, BellIcon as Bell } from "./icons/bell";
-export { BoldIcon, BoldIcon as Bold } from "./icons/bold";
-export { BoltSlashIcon, BoltSlashIcon as BoltSlash } from "./icons/bolt-slash";
-export { BoltIcon, BoltIcon as Bolt } from "./icons/bolt";
-export { BookOpenIcon, BookOpenIcon as BookOpen } from "./icons/book-open";
+} from "./icons/bell-snooze.js";
+export { BellIcon, BellIcon as Bell } from "./icons/bell.js";
+export { BoldIcon, BoldIcon as Bold } from "./icons/bold.js";
+export {
+  BoltSlashIcon,
+  BoltSlashIcon as BoltSlash,
+} from "./icons/bolt-slash.js";
+export { BoltIcon, BoltIcon as Bolt } from "./icons/bolt.js";
+export { BookOpenIcon, BookOpenIcon as BookOpen } from "./icons/book-open.js";
 export {
   BookmarkSlashIcon,
   BookmarkSlashIcon as BookmarkSlash,
-} from "./icons/bookmark-slash";
+} from "./icons/bookmark-slash.js";
 export {
   BookmarkSquareIcon,
   BookmarkSquareIcon as BookmarkSquare,
-} from "./icons/bookmark-square";
-export { BookmarkIcon, BookmarkIcon as Bookmark } from "./icons/bookmark";
-export { BriefcaseIcon, BriefcaseIcon as Briefcase } from "./icons/briefcase";
-export { BugAntIcon, BugAntIcon as BugAnt } from "./icons/bug-ant";
+} from "./icons/bookmark-square.js";
+export { BookmarkIcon, BookmarkIcon as Bookmark } from "./icons/bookmark.js";
+export {
+  BriefcaseIcon,
+  BriefcaseIcon as Briefcase,
+} from "./icons/briefcase.js";
+export { BugAntIcon, BugAntIcon as BugAnt } from "./icons/bug-ant.js";
 export {
   BuildingLibraryIcon,
   BuildingLibraryIcon as BuildingLibrary,
-} from "./icons/building-library";
+} from "./icons/building-library.js";
 export {
   BuildingOffice2Icon,
   BuildingOffice2Icon as BuildingOffice2,
-} from "./icons/building-office-2";
+} from "./icons/building-office-2.js";
 export {
   BuildingOfficeIcon,
   BuildingOfficeIcon as BuildingOffice,
-} from "./icons/building-office";
+} from "./icons/building-office.js";
 export {
   BuildingStorefrontIcon,
   BuildingStorefrontIcon as BuildingStorefront,
-} from "./icons/building-storefront";
-export { CakeIcon, CakeIcon as Cake } from "./icons/cake";
+} from "./icons/building-storefront.js";
+export { CakeIcon, CakeIcon as Cake } from "./icons/cake.js";
 export {
   CalculatorIcon,
   CalculatorIcon as Calculator,
-} from "./icons/calculator";
+} from "./icons/calculator.js";
 export {
   CalendarDateRangeIcon,
   CalendarDateRangeIcon as CalendarDateRange,
-} from "./icons/calendar-date-range";
+} from "./icons/calendar-date-range.js";
 export {
   CalendarDaysIcon,
   CalendarDaysIcon as CalendarDays,
-} from "./icons/calendar-days";
-export { CalendarIcon, CalendarIcon as Calendar } from "./icons/calendar";
-export { CameraIcon, CameraIcon as Camera } from "./icons/camera";
+} from "./icons/calendar-days.js";
+export { CalendarIcon, CalendarIcon as Calendar } from "./icons/calendar.js";
+export { CameraIcon, CameraIcon as Camera } from "./icons/camera.js";
 export {
   ChartBarSquareIcon,
   ChartBarSquareIcon as ChartBarSquare,
-} from "./icons/chart-bar-square";
-export { ChartBarIcon, ChartBarIcon as ChartBar } from "./icons/chart-bar";
-export { ChartPieIcon, ChartPieIcon as ChartPie } from "./icons/chart-pie";
+} from "./icons/chart-bar-square.js";
+export { ChartBarIcon, ChartBarIcon as ChartBar } from "./icons/chart-bar.js";
+export { ChartPieIcon, ChartPieIcon as ChartPie } from "./icons/chart-pie.js";
 export {
   ChatBubbleBottomCenterTextIcon,
   ChatBubbleBottomCenterTextIcon as ChatBubbleBottomCenterText,
-} from "./icons/chat-bubble-bottom-center-text";
+} from "./icons/chat-bubble-bottom-center-text.js";
 export {
   ChatBubbleBottomCenterIcon,
   ChatBubbleBottomCenterIcon as ChatBubbleBottomCenter,
-} from "./icons/chat-bubble-bottom-center";
+} from "./icons/chat-bubble-bottom-center.js";
 export {
   ChatBubbleLeftEllipsisIcon,
   ChatBubbleLeftEllipsisIcon as ChatBubbleLeftEllipsis,
-} from "./icons/chat-bubble-left-ellipsis";
+} from "./icons/chat-bubble-left-ellipsis.js";
 export {
   ChatBubbleLeftRightIcon,
   ChatBubbleLeftRightIcon as ChatBubbleLeftRight,
-} from "./icons/chat-bubble-left-right";
+} from "./icons/chat-bubble-left-right.js";
 export {
   ChatBubbleLeftIcon,
   ChatBubbleLeftIcon as ChatBubbleLeft,
-} from "./icons/chat-bubble-left";
+} from "./icons/chat-bubble-left.js";
 export {
   ChatBubbleOvalLeftEllipsisIcon,
   ChatBubbleOvalLeftEllipsisIcon as ChatBubbleOvalLeftEllipsis,
-} from "./icons/chat-bubble-oval-left-ellipsis";
+} from "./icons/chat-bubble-oval-left-ellipsis.js";
 export {
   ChatBubbleOvalLeftIcon,
   ChatBubbleOvalLeftIcon as ChatBubbleOvalLeft,
-} from "./icons/chat-bubble-oval-left";
+} from "./icons/chat-bubble-oval-left.js";
 export {
   CheckBadgeIcon,
   CheckBadgeIcon as CheckBadge,
-} from "./icons/check-badge";
+} from "./icons/check-badge.js";
 export {
   CheckCircleIcon,
   CheckCircleIcon as CheckCircle,
-} from "./icons/check-circle";
-export { CheckIcon, CheckIcon as Check } from "./icons/check";
+} from "./icons/check-circle.js";
+export { CheckIcon, CheckIcon as Check } from "./icons/check.js";
 export {
   ChevronDoubleDownIcon,
   ChevronDoubleDownIcon as ChevronDoubleDown,
-} from "./icons/chevron-double-down";
+} from "./icons/chevron-double-down.js";
 export {
   ChevronDoubleLeftIcon,
   ChevronDoubleLeftIcon as ChevronDoubleLeft,
-} from "./icons/chevron-double-left";
+} from "./icons/chevron-double-left.js";
 export {
   ChevronDoubleRightIcon,
   ChevronDoubleRightIcon as ChevronDoubleRight,
-} from "./icons/chevron-double-right";
+} from "./icons/chevron-double-right.js";
 export {
   ChevronDoubleUpIcon,
   ChevronDoubleUpIcon as ChevronDoubleUp,
-} from "./icons/chevron-double-up";
+} from "./icons/chevron-double-up.js";
 export {
   ChevronDownIcon,
   ChevronDownIcon as ChevronDown,
-} from "./icons/chevron-down";
+} from "./icons/chevron-down.js";
 export {
   ChevronLeftIcon,
   ChevronLeftIcon as ChevronLeft,
-} from "./icons/chevron-left";
+} from "./icons/chevron-left.js";
 export {
   ChevronRightIcon,
   ChevronRightIcon as ChevronRight,
-} from "./icons/chevron-right";
+} from "./icons/chevron-right.js";
 export {
   ChevronUpDownIcon,
   ChevronUpDownIcon as ChevronUpDown,
-} from "./icons/chevron-up-down";
-export { ChevronUpIcon, ChevronUpIcon as ChevronUp } from "./icons/chevron-up";
+} from "./icons/chevron-up-down.js";
+export {
+  ChevronUpIcon,
+  ChevronUpIcon as ChevronUp,
+} from "./icons/chevron-up.js";
 export {
   CircleStackIcon,
   CircleStackIcon as CircleStack,
-} from "./icons/circle-stack";
+} from "./icons/circle-stack.js";
 export {
   ClipboardDocumentCheckIcon,
   ClipboardDocumentCheckIcon as ClipboardDocumentCheck,
-} from "./icons/clipboard-document-check";
+} from "./icons/clipboard-document-check.js";
 export {
   ClipboardDocumentListIcon,
   ClipboardDocumentListIcon as ClipboardDocumentList,
-} from "./icons/clipboard-document-list";
+} from "./icons/clipboard-document-list.js";
 export {
   ClipboardDocumentIcon,
   ClipboardDocumentIcon as ClipboardDocument,
-} from "./icons/clipboard-document";
-export { ClipboardIcon, ClipboardIcon as Clipboard } from "./icons/clipboard";
-export { ClockIcon, ClockIcon as Clock } from "./icons/clock";
+} from "./icons/clipboard-document.js";
+export {
+  ClipboardIcon,
+  ClipboardIcon as Clipboard,
+} from "./icons/clipboard.js";
+export { ClockIcon, ClockIcon as Clock } from "./icons/clock.js";
 export {
   CloudArrowDownIcon,
   CloudArrowDownIcon as CloudArrowDown,
-} from "./icons/cloud-arrow-down";
+} from "./icons/cloud-arrow-down.js";
 export {
   CloudArrowUpIcon,
   CloudArrowUpIcon as CloudArrowUp,
-} from "./icons/cloud-arrow-up";
-export { CloudIcon, CloudIcon as Cloud } from "./icons/cloud";
+} from "./icons/cloud-arrow-up.js";
+export { CloudIcon, CloudIcon as Cloud } from "./icons/cloud.js";
 export {
   CodeBracketSquareIcon,
   CodeBracketSquareIcon as CodeBracketSquare,
-} from "./icons/code-bracket-square";
+} from "./icons/code-bracket-square.js";
 export {
   CodeBracketIcon,
   CodeBracketIcon as CodeBracket,
-} from "./icons/code-bracket";
-export { Cog6ToothIcon, Cog6ToothIcon as Cog6Tooth } from "./icons/cog-6-tooth";
-export { Cog8ToothIcon, Cog8ToothIcon as Cog8Tooth } from "./icons/cog-8-tooth";
-export { CogIcon, CogIcon as Cog } from "./icons/cog";
+} from "./icons/code-bracket.js";
+export {
+  Cog6ToothIcon,
+  Cog6ToothIcon as Cog6Tooth,
+} from "./icons/cog-6-tooth.js";
+export {
+  Cog8ToothIcon,
+  Cog8ToothIcon as Cog8Tooth,
+} from "./icons/cog-8-tooth.js";
+export { CogIcon, CogIcon as Cog } from "./icons/cog.js";
 export {
   CommandLineIcon,
   CommandLineIcon as CommandLine,
-} from "./icons/command-line";
+} from "./icons/command-line.js";
 export {
   ComputerDesktopIcon,
   ComputerDesktopIcon as ComputerDesktop,
-} from "./icons/computer-desktop";
-export { CpuChipIcon, CpuChipIcon as CpuChip } from "./icons/cpu-chip";
+} from "./icons/computer-desktop.js";
+export { CpuChipIcon, CpuChipIcon as CpuChip } from "./icons/cpu-chip.js";
 export {
   CreditCardIcon,
   CreditCardIcon as CreditCard,
-} from "./icons/credit-card";
+} from "./icons/credit-card.js";
 export {
   CubeTransparentIcon,
   CubeTransparentIcon as CubeTransparent,
-} from "./icons/cube-transparent";
-export { CubeIcon, CubeIcon as Cube } from "./icons/cube";
+} from "./icons/cube-transparent.js";
+export { CubeIcon, CubeIcon as Cube } from "./icons/cube.js";
 export {
   CurrencyBangladeshiIcon,
   CurrencyBangladeshiIcon as CurrencyBangladeshi,
-} from "./icons/currency-bangladeshi";
+} from "./icons/currency-bangladeshi.js";
 export {
   CurrencyDollarIcon,
   CurrencyDollarIcon as CurrencyDollar,
-} from "./icons/currency-dollar";
+} from "./icons/currency-dollar.js";
 export {
   CurrencyEuroIcon,
   CurrencyEuroIcon as CurrencyEuro,
-} from "./icons/currency-euro";
+} from "./icons/currency-euro.js";
 export {
   CurrencyPoundIcon,
   CurrencyPoundIcon as CurrencyPound,
-} from "./icons/currency-pound";
+} from "./icons/currency-pound.js";
 export {
   CurrencyRupeeIcon,
   CurrencyRupeeIcon as CurrencyRupee,
-} from "./icons/currency-rupee";
+} from "./icons/currency-rupee.js";
 export {
   CurrencyYenIcon,
   CurrencyYenIcon as CurrencyYen,
-} from "./icons/currency-yen";
+} from "./icons/currency-yen.js";
 export {
   CursorArrowRaysIcon,
   CursorArrowRaysIcon as CursorArrowRays,
-} from "./icons/cursor-arrow-rays";
+} from "./icons/cursor-arrow-rays.js";
 export {
   CursorArrowRippleIcon,
   CursorArrowRippleIcon as CursorArrowRipple,
-} from "./icons/cursor-arrow-ripple";
+} from "./icons/cursor-arrow-ripple.js";
 export {
   DevicePhoneMobileIcon,
   DevicePhoneMobileIcon as DevicePhoneMobile,
-} from "./icons/device-phone-mobile";
+} from "./icons/device-phone-mobile.js";
 export {
   DeviceTabletIcon,
   DeviceTabletIcon as DeviceTablet,
-} from "./icons/device-tablet";
-export { DivideIcon, DivideIcon as Divide } from "./icons/divide";
+} from "./icons/device-tablet.js";
+export { DivideIcon, DivideIcon as Divide } from "./icons/divide.js";
 export {
   DocumentArrowDownIcon,
   DocumentArrowDownIcon as DocumentArrowDown,
-} from "./icons/document-arrow-down";
+} from "./icons/document-arrow-down.js";
 export {
   DocumentArrowUpIcon,
   DocumentArrowUpIcon as DocumentArrowUp,
-} from "./icons/document-arrow-up";
+} from "./icons/document-arrow-up.js";
 export {
   DocumentChartBarIcon,
   DocumentChartBarIcon as DocumentChartBar,
-} from "./icons/document-chart-bar";
+} from "./icons/document-chart-bar.js";
 export {
   DocumentCheckIcon,
   DocumentCheckIcon as DocumentCheck,
-} from "./icons/document-check";
+} from "./icons/document-check.js";
 export {
   DocumentCurrencyBangladeshiIcon,
   DocumentCurrencyBangladeshiIcon as DocumentCurrencyBangladeshi,
-} from "./icons/document-currency-bangladeshi";
+} from "./icons/document-currency-bangladeshi.js";
 export {
   DocumentCurrencyDollarIcon,
   DocumentCurrencyDollarIcon as DocumentCurrencyDollar,
-} from "./icons/document-currency-dollar";
+} from "./icons/document-currency-dollar.js";
 export {
   DocumentCurrencyEuroIcon,
   DocumentCurrencyEuroIcon as DocumentCurrencyEuro,
-} from "./icons/document-currency-euro";
+} from "./icons/document-currency-euro.js";
 export {
   DocumentCurrencyPoundIcon,
   DocumentCurrencyPoundIcon as DocumentCurrencyPound,
-} from "./icons/document-currency-pound";
+} from "./icons/document-currency-pound.js";
 export {
   DocumentCurrencyRupeeIcon,
   DocumentCurrencyRupeeIcon as DocumentCurrencyRupee,
-} from "./icons/document-currency-rupee";
+} from "./icons/document-currency-rupee.js";
 export {
   DocumentCurrencyYenIcon,
   DocumentCurrencyYenIcon as DocumentCurrencyYen,
-} from "./icons/document-currency-yen";
+} from "./icons/document-currency-yen.js";
 export {
   DocumentDuplicateIcon,
   DocumentDuplicateIcon as DocumentDuplicate,
-} from "./icons/document-duplicate";
+} from "./icons/document-duplicate.js";
 export {
   DocumentMagnifyingGlassIcon,
   DocumentMagnifyingGlassIcon as DocumentMagnifyingGlass,
-} from "./icons/document-magnifying-glass";
+} from "./icons/document-magnifying-glass.js";
 export {
   DocumentMinusIcon,
   DocumentMinusIcon as DocumentMinus,
-} from "./icons/document-minus";
+} from "./icons/document-minus.js";
 export {
   DocumentPlusIcon,
   DocumentPlusIcon as DocumentPlus,
-} from "./icons/document-plus";
+} from "./icons/document-plus.js";
 export {
   DocumentTextIcon,
   DocumentTextIcon as DocumentText,
-} from "./icons/document-text";
-export { DocumentIcon, DocumentIcon as Document } from "./icons/document";
+} from "./icons/document-text.js";
+export { DocumentIcon, DocumentIcon as Document } from "./icons/document.js";
 export {
   EllipsisHorizontalCircleIcon,
   EllipsisHorizontalCircleIcon as EllipsisHorizontalCircle,
-} from "./icons/ellipsis-horizontal-circle";
+} from "./icons/ellipsis-horizontal-circle.js";
 export {
   EllipsisHorizontalIcon,
   EllipsisHorizontalIcon as EllipsisHorizontal,
-} from "./icons/ellipsis-horizontal";
+} from "./icons/ellipsis-horizontal.js";
 export {
   EllipsisVerticalIcon,
   EllipsisVerticalIcon as EllipsisVertical,
-} from "./icons/ellipsis-vertical";
+} from "./icons/ellipsis-vertical.js";
 export {
   EnvelopeOpenIcon,
   EnvelopeOpenIcon as EnvelopeOpen,
-} from "./icons/envelope-open";
-export { EnvelopeIcon, EnvelopeIcon as Envelope } from "./icons/envelope";
-export { EqualsIcon, EqualsIcon as Equals } from "./icons/equals";
+} from "./icons/envelope-open.js";
+export { EnvelopeIcon, EnvelopeIcon as Envelope } from "./icons/envelope.js";
+export { EqualsIcon, EqualsIcon as Equals } from "./icons/equals.js";
 export {
   ExclamationCircleIcon,
   ExclamationCircleIcon as ExclamationCircle,
-} from "./icons/exclamation-circle";
+} from "./icons/exclamation-circle.js";
 export {
   ExclamationTriangleIcon,
   ExclamationTriangleIcon as ExclamationTriangle,
-} from "./icons/exclamation-triangle";
+} from "./icons/exclamation-triangle.js";
 export {
   EyeDropperIcon,
   EyeDropperIcon as EyeDropper,
-} from "./icons/eye-dropper";
-export { EyeSlashIcon, EyeSlashIcon as EyeSlash } from "./icons/eye-slash";
-export { EyeIcon, EyeIcon as Eye } from "./icons/eye";
-export { FaceFrownIcon, FaceFrownIcon as FaceFrown } from "./icons/face-frown";
-export { FaceSmileIcon, FaceSmileIcon as FaceSmile } from "./icons/face-smile";
-export { FilmIcon, FilmIcon as Film } from "./icons/film";
+} from "./icons/eye-dropper.js";
+export { EyeSlashIcon, EyeSlashIcon as EyeSlash } from "./icons/eye-slash.js";
+export { EyeIcon, EyeIcon as Eye } from "./icons/eye.js";
+export {
+  FaceFrownIcon,
+  FaceFrownIcon as FaceFrown,
+} from "./icons/face-frown.js";
+export {
+  FaceSmileIcon,
+  FaceSmileIcon as FaceSmile,
+} from "./icons/face-smile.js";
+export { FilmIcon, FilmIcon as Film } from "./icons/film.js";
 export {
   FingerPrintIcon,
   FingerPrintIcon as FingerPrint,
-} from "./icons/finger-print";
-export { FireIcon, FireIcon as Fire } from "./icons/fire";
-export { FlagIcon, FlagIcon as Flag } from "./icons/flag";
+} from "./icons/finger-print.js";
+export { FireIcon, FireIcon as Fire } from "./icons/fire.js";
+export { FlagIcon, FlagIcon as Flag } from "./icons/flag.js";
 export {
   FolderArrowDownIcon,
   FolderArrowDownIcon as FolderArrowDown,
-} from "./icons/folder-arrow-down";
+} from "./icons/folder-arrow-down.js";
 export {
   FolderMinusIcon,
   FolderMinusIcon as FolderMinus,
-} from "./icons/folder-minus";
+} from "./icons/folder-minus.js";
 export {
   FolderOpenIcon,
   FolderOpenIcon as FolderOpen,
-} from "./icons/folder-open";
+} from "./icons/folder-open.js";
 export {
   FolderPlusIcon,
   FolderPlusIcon as FolderPlus,
-} from "./icons/folder-plus";
-export { FolderIcon, FolderIcon as Folder } from "./icons/folder";
-export { ForwardIcon, ForwardIcon as Forward } from "./icons/forward";
-export { FunnelIcon, FunnelIcon as Funnel } from "./icons/funnel";
-export { GifIcon, GifIcon as Gif } from "./icons/gif";
-export { GiftTopIcon, GiftTopIcon as GiftTop } from "./icons/gift-top";
-export { GiftIcon, GiftIcon as Gift } from "./icons/gift";
-export { GlobeAltIcon, GlobeAltIcon as GlobeAlt } from "./icons/globe-alt";
+} from "./icons/folder-plus.js";
+export { FolderIcon, FolderIcon as Folder } from "./icons/folder.js";
+export { ForwardIcon, ForwardIcon as Forward } from "./icons/forward.js";
+export { FunnelIcon, FunnelIcon as Funnel } from "./icons/funnel.js";
+export { GifIcon, GifIcon as Gif } from "./icons/gif.js";
+export { GiftTopIcon, GiftTopIcon as GiftTop } from "./icons/gift-top.js";
+export { GiftIcon, GiftIcon as Gift } from "./icons/gift.js";
+export { GlobeAltIcon, GlobeAltIcon as GlobeAlt } from "./icons/globe-alt.js";
 export {
   GlobeAmericasIcon,
   GlobeAmericasIcon as GlobeAmericas,
-} from "./icons/globe-americas";
+} from "./icons/globe-americas.js";
 export {
   GlobeAsiaAustraliaIcon,
   GlobeAsiaAustraliaIcon as GlobeAsiaAustralia,
-} from "./icons/globe-asia-australia";
+} from "./icons/globe-asia-australia.js";
 export {
   GlobeEuropeAfricaIcon,
   GlobeEuropeAfricaIcon as GlobeEuropeAfrica,
-} from "./icons/globe-europe-africa";
-export { H1Icon, H1Icon as H1 } from "./icons/h1";
-export { H2Icon, H2Icon as H2 } from "./icons/h2";
-export { H3Icon, H3Icon as H3 } from "./icons/h3";
+} from "./icons/globe-europe-africa.js";
+export { H1Icon, H1Icon as H1 } from "./icons/h1.js";
+export { H2Icon, H2Icon as H2 } from "./icons/h2.js";
+export { H3Icon, H3Icon as H3 } from "./icons/h3.js";
 export {
   HandRaisedIcon,
   HandRaisedIcon as HandRaised,
-} from "./icons/hand-raised";
+} from "./icons/hand-raised.js";
 export {
   HandThumbDownIcon,
   HandThumbDownIcon as HandThumbDown,
-} from "./icons/hand-thumb-down";
+} from "./icons/hand-thumb-down.js";
 export {
   HandThumbUpIcon,
   HandThumbUpIcon as HandThumbUp,
-} from "./icons/hand-thumb-up";
-export { HashtagIcon, HashtagIcon as Hashtag } from "./icons/hashtag";
-export { HeartIcon, HeartIcon as Heart } from "./icons/heart";
+} from "./icons/hand-thumb-up.js";
+export { HashtagIcon, HashtagIcon as Hashtag } from "./icons/hashtag.js";
+export { HeartIcon, HeartIcon as Heart } from "./icons/heart.js";
 export {
   HomeModernIcon,
   HomeModernIcon as HomeModern,
-} from "./icons/home-modern";
-export { HomeIcon, HomeIcon as Home } from "./icons/home";
+} from "./icons/home-modern.js";
+export { HomeIcon, HomeIcon as Home } from "./icons/home.js";
 export {
   IdentificationIcon,
   IdentificationIcon as Identification,
-} from "./icons/identification";
+} from "./icons/identification.js";
 export {
   InboxArrowDownIcon,
   InboxArrowDownIcon as InboxArrowDown,
-} from "./icons/inbox-arrow-down";
+} from "./icons/inbox-arrow-down.js";
 export {
   InboxStackIcon,
   InboxStackIcon as InboxStack,
-} from "./icons/inbox-stack";
-export { InboxIcon, InboxIcon as Inbox } from "./icons/inbox";
+} from "./icons/inbox-stack.js";
+export { InboxIcon, InboxIcon as Inbox } from "./icons/inbox.js";
 export {
   InformationCircleIcon,
   InformationCircleIcon as InformationCircle,
-} from "./icons/information-circle";
-export { ItalicIcon, ItalicIcon as Italic } from "./icons/italic";
-export { KeyIcon, KeyIcon as Key } from "./icons/key";
-export { LanguageIcon, LanguageIcon as Language } from "./icons/language";
-export { LifebuoyIcon, LifebuoyIcon as Lifebuoy } from "./icons/lifebuoy";
-export { LightBulbIcon, LightBulbIcon as LightBulb } from "./icons/light-bulb";
-export { LinkSlashIcon, LinkSlashIcon as LinkSlash } from "./icons/link-slash";
-export { LinkIcon, LinkIcon as Link } from "./icons/link";
+} from "./icons/information-circle.js";
+export { ItalicIcon, ItalicIcon as Italic } from "./icons/italic.js";
+export { KeyIcon, KeyIcon as Key } from "./icons/key.js";
+export { LanguageIcon, LanguageIcon as Language } from "./icons/language.js";
+export { LifebuoyIcon, LifebuoyIcon as Lifebuoy } from "./icons/lifebuoy.js";
+export {
+  LightBulbIcon,
+  LightBulbIcon as LightBulb,
+} from "./icons/light-bulb.js";
+export {
+  LinkSlashIcon,
+  LinkSlashIcon as LinkSlash,
+} from "./icons/link-slash.js";
+export { LinkIcon, LinkIcon as Link } from "./icons/link.js";
 export {
   ListBulletIcon,
   ListBulletIcon as ListBullet,
-} from "./icons/list-bullet";
+} from "./icons/list-bullet.js";
 export {
   LockClosedIcon,
   LockClosedIcon as LockClosed,
-} from "./icons/lock-closed";
-export { LockOpenIcon, LockOpenIcon as LockOpen } from "./icons/lock-open";
+} from "./icons/lock-closed.js";
+export { LockOpenIcon, LockOpenIcon as LockOpen } from "./icons/lock-open.js";
 export {
   MagnifyingGlassCircleIcon,
   MagnifyingGlassCircleIcon as MagnifyingGlassCircle,
-} from "./icons/magnifying-glass-circle";
+} from "./icons/magnifying-glass-circle.js";
 export {
   MagnifyingGlassMinusIcon,
   MagnifyingGlassMinusIcon as MagnifyingGlassMinus,
-} from "./icons/magnifying-glass-minus";
+} from "./icons/magnifying-glass-minus.js";
 export {
   MagnifyingGlassPlusIcon,
   MagnifyingGlassPlusIcon as MagnifyingGlassPlus,
-} from "./icons/magnifying-glass-plus";
+} from "./icons/magnifying-glass-plus.js";
 export {
   MagnifyingGlassIcon,
   MagnifyingGlassIcon as MagnifyingGlass,
-} from "./icons/magnifying-glass";
-export { MapPinIcon, MapPinIcon as MapPin } from "./icons/map-pin";
-export { MapIcon, MapIcon as Map } from "./icons/map";
-export { MegaphoneIcon, MegaphoneIcon as Megaphone } from "./icons/megaphone";
+} from "./icons/magnifying-glass.js";
+export { MapPinIcon, MapPinIcon as MapPin } from "./icons/map-pin.js";
+export { MapIcon, MapIcon as Map } from "./icons/map.js";
+export {
+  MegaphoneIcon,
+  MegaphoneIcon as Megaphone,
+} from "./icons/megaphone.js";
 export {
   MicrophoneIcon,
   MicrophoneIcon as Microphone,
-} from "./icons/microphone";
+} from "./icons/microphone.js";
 export {
   MinusCircleIcon,
   MinusCircleIcon as MinusCircle,
-} from "./icons/minus-circle";
-export { MinusIcon, MinusIcon as Minus } from "./icons/minus";
-export { MoonIcon, MoonIcon as Moon } from "./icons/moon";
+} from "./icons/minus-circle.js";
+export { MinusIcon, MinusIcon as Minus } from "./icons/minus.js";
+export { MoonIcon, MoonIcon as Moon } from "./icons/moon.js";
 export {
   MusicalNoteIcon,
   MusicalNoteIcon as MusicalNote,
-} from "./icons/musical-note";
-export { NewspaperIcon, NewspaperIcon as Newspaper } from "./icons/newspaper";
-export { NoSymbolIcon, NoSymbolIcon as NoSymbol } from "./icons/no-symbol";
+} from "./icons/musical-note.js";
+export {
+  NewspaperIcon,
+  NewspaperIcon as Newspaper,
+} from "./icons/newspaper.js";
+export { NoSymbolIcon, NoSymbolIcon as NoSymbol } from "./icons/no-symbol.js";
 export {
   NumberedListIcon,
   NumberedListIcon as NumberedList,
-} from "./icons/numbered-list";
+} from "./icons/numbered-list.js";
 export {
   PaintBrushIcon,
   PaintBrushIcon as PaintBrush,
-} from "./icons/paint-brush";
+} from "./icons/paint-brush.js";
 export {
   PaperAirplaneIcon,
   PaperAirplaneIcon as PaperAirplane,
-} from "./icons/paper-airplane";
-export { PaperClipIcon, PaperClipIcon as PaperClip } from "./icons/paper-clip";
+} from "./icons/paper-airplane.js";
+export {
+  PaperClipIcon,
+  PaperClipIcon as PaperClip,
+} from "./icons/paper-clip.js";
 export {
   PauseCircleIcon,
   PauseCircleIcon as PauseCircle,
-} from "./icons/pause-circle";
-export { PauseIcon, PauseIcon as Pause } from "./icons/pause";
+} from "./icons/pause-circle.js";
+export { PauseIcon, PauseIcon as Pause } from "./icons/pause.js";
 export {
   PencilSquareIcon,
   PencilSquareIcon as PencilSquare,
-} from "./icons/pencil-square";
-export { PencilIcon, PencilIcon as Pencil } from "./icons/pencil";
+} from "./icons/pencil-square.js";
+export { PencilIcon, PencilIcon as Pencil } from "./icons/pencil.js";
 export {
   PercentBadgeIcon,
   PercentBadgeIcon as PercentBadge,
-} from "./icons/percent-badge";
+} from "./icons/percent-badge.js";
 export {
   PhoneArrowDownLeftIcon,
   PhoneArrowDownLeftIcon as PhoneArrowDownLeft,
-} from "./icons/phone-arrow-down-left";
+} from "./icons/phone-arrow-down-left.js";
 export {
   PhoneArrowUpRightIcon,
   PhoneArrowUpRightIcon as PhoneArrowUpRight,
-} from "./icons/phone-arrow-up-right";
+} from "./icons/phone-arrow-up-right.js";
 export {
   PhoneXMarkIcon,
   PhoneXMarkIcon as PhoneXMark,
-} from "./icons/phone-x-mark";
-export { PhoneIcon, PhoneIcon as Phone } from "./icons/phone";
-export { PhotoIcon, PhotoIcon as Photo } from "./icons/photo";
+} from "./icons/phone-x-mark.js";
+export { PhoneIcon, PhoneIcon as Phone } from "./icons/phone.js";
+export { PhotoIcon, PhotoIcon as Photo } from "./icons/photo.js";
 export {
   PlayCircleIcon,
   PlayCircleIcon as PlayCircle,
-} from "./icons/play-circle";
-export { PlayPauseIcon, PlayPauseIcon as PlayPause } from "./icons/play-pause";
-export { PlayIcon, PlayIcon as Play } from "./icons/play";
+} from "./icons/play-circle.js";
+export {
+  PlayPauseIcon,
+  PlayPauseIcon as PlayPause,
+} from "./icons/play-pause.js";
+export { PlayIcon, PlayIcon as Play } from "./icons/play.js";
 export {
   PlusCircleIcon,
   PlusCircleIcon as PlusCircle,
-} from "./icons/plus-circle";
-export { PlusIcon, PlusIcon as Plus } from "./icons/plus";
-export { PowerIcon, PowerIcon as Power } from "./icons/power";
+} from "./icons/plus-circle.js";
+export { PlusIcon, PlusIcon as Plus } from "./icons/plus.js";
+export { PowerIcon, PowerIcon as Power } from "./icons/power.js";
 export {
   PresentationChartBarIcon,
   PresentationChartBarIcon as PresentationChartBar,
-} from "./icons/presentation-chart-bar";
+} from "./icons/presentation-chart-bar.js";
 export {
   PresentationChartLineIcon,
   PresentationChartLineIcon as PresentationChartLine,
-} from "./icons/presentation-chart-line";
-export { PrinterIcon, PrinterIcon as Printer } from "./icons/printer";
+} from "./icons/presentation-chart-line.js";
+export { PrinterIcon, PrinterIcon as Printer } from "./icons/printer.js";
 export {
   PuzzlePieceIcon,
   PuzzlePieceIcon as PuzzlePiece,
-} from "./icons/puzzle-piece";
-export { QrCodeIcon, QrCodeIcon as QrCode } from "./icons/qr-code";
+} from "./icons/puzzle-piece.js";
+export { QrCodeIcon, QrCodeIcon as QrCode } from "./icons/qr-code.js";
 export {
   QuestionMarkCircleIcon,
   QuestionMarkCircleIcon as QuestionMarkCircle,
-} from "./icons/question-mark-circle";
-export { QueueListIcon, QueueListIcon as QueueList } from "./icons/queue-list";
-export { RadioIcon, RadioIcon as Radio } from "./icons/radio";
+} from "./icons/question-mark-circle.js";
+export {
+  QueueListIcon,
+  QueueListIcon as QueueList,
+} from "./icons/queue-list.js";
+export { RadioIcon, RadioIcon as Radio } from "./icons/radio.js";
 export {
   ReceiptPercentIcon,
   ReceiptPercentIcon as ReceiptPercent,
-} from "./icons/receipt-percent";
+} from "./icons/receipt-percent.js";
 export {
   ReceiptRefundIcon,
   ReceiptRefundIcon as ReceiptRefund,
-} from "./icons/receipt-refund";
+} from "./icons/receipt-refund.js";
 export {
   RectangleGroupIcon,
   RectangleGroupIcon as RectangleGroup,
-} from "./icons/rectangle-group";
+} from "./icons/rectangle-group.js";
 export {
   RectangleStackIcon,
   RectangleStackIcon as RectangleStack,
-} from "./icons/rectangle-stack";
+} from "./icons/rectangle-stack.js";
 export {
   RocketLaunchIcon,
   RocketLaunchIcon as RocketLaunch,
-} from "./icons/rocket-launch";
-export { RssIcon, RssIcon as Rss } from "./icons/rss";
-export { ScaleIcon, ScaleIcon as Scale } from "./icons/scale";
-export { ScissorsIcon, ScissorsIcon as Scissors } from "./icons/scissors";
+} from "./icons/rocket-launch.js";
+export { RssIcon, RssIcon as Rss } from "./icons/rss.js";
+export { ScaleIcon, ScaleIcon as Scale } from "./icons/scale.js";
+export { ScissorsIcon, ScissorsIcon as Scissors } from "./icons/scissors.js";
 export {
   ServerStackIcon,
   ServerStackIcon as ServerStack,
-} from "./icons/server-stack";
-export { ServerIcon, ServerIcon as Server } from "./icons/server";
-export { ShareIcon, ShareIcon as Share } from "./icons/share";
+} from "./icons/server-stack.js";
+export { ServerIcon, ServerIcon as Server } from "./icons/server.js";
+export { ShareIcon, ShareIcon as Share } from "./icons/share.js";
 export {
   ShieldCheckIcon,
   ShieldCheckIcon as ShieldCheck,
-} from "./icons/shield-check";
+} from "./icons/shield-check.js";
 export {
   ShieldExclamationIcon,
   ShieldExclamationIcon as ShieldExclamation,
-} from "./icons/shield-exclamation";
+} from "./icons/shield-exclamation.js";
 export {
   ShoppingBagIcon,
   ShoppingBagIcon as ShoppingBag,
-} from "./icons/shopping-bag";
+} from "./icons/shopping-bag.js";
 export {
   ShoppingCartIcon,
   ShoppingCartIcon as ShoppingCart,
-} from "./icons/shopping-cart";
+} from "./icons/shopping-cart.js";
 export {
   SignalSlashIcon,
   SignalSlashIcon as SignalSlash,
-} from "./icons/signal-slash";
-export { SignalIcon, SignalIcon as Signal } from "./icons/signal";
-export { SlashIcon, SlashIcon as Slash } from "./icons/slash";
-export { SparklesIcon, SparklesIcon as Sparkles } from "./icons/sparkles";
+} from "./icons/signal-slash.js";
+export { SignalIcon, SignalIcon as Signal } from "./icons/signal.js";
+export { SlashIcon, SlashIcon as Slash } from "./icons/slash.js";
+export { SparklesIcon, SparklesIcon as Sparkles } from "./icons/sparkles.js";
 export {
   SpeakerWaveIcon,
   SpeakerWaveIcon as SpeakerWave,
-} from "./icons/speaker-wave";
+} from "./icons/speaker-wave.js";
 export {
   SpeakerXMarkIcon,
   SpeakerXMarkIcon as SpeakerXMark,
-} from "./icons/speaker-x-mark";
+} from "./icons/speaker-x-mark.js";
 export {
   Square2StackIcon,
   Square2StackIcon as Square2Stack,
-} from "./icons/square-2-stack";
+} from "./icons/square-2-stack.js";
 export {
   Square3Stack3dIcon,
   Square3Stack3dIcon as Square3Stack3d,
-} from "./icons/square-3-stack-3d";
+} from "./icons/square-3-stack-3d.js";
 export {
   Squares2x2Icon,
   Squares2x2Icon as Squares2x2,
-} from "./icons/squares-2x2";
+} from "./icons/squares-2x2.js";
 export {
   SquaresPlusIcon,
   SquaresPlusIcon as SquaresPlus,
-} from "./icons/squares-plus";
-export { StarIcon, StarIcon as Star } from "./icons/star";
+} from "./icons/squares-plus.js";
+export { StarIcon, StarIcon as Star } from "./icons/star.js";
 export {
   StopCircleIcon,
   StopCircleIcon as StopCircle,
-} from "./icons/stop-circle";
-export { StopIcon, StopIcon as Stop } from "./icons/stop";
+} from "./icons/stop-circle.js";
+export { StopIcon, StopIcon as Stop } from "./icons/stop.js";
 export {
   StrikethroughIcon,
   StrikethroughIcon as Strikethrough,
-} from "./icons/strikethrough";
-export { SunIcon, SunIcon as Sun } from "./icons/sun";
-export { SwatchIcon, SwatchIcon as Swatch } from "./icons/swatch";
+} from "./icons/strikethrough.js";
+export { SunIcon, SunIcon as Sun } from "./icons/sun.js";
+export { SwatchIcon, SwatchIcon as Swatch } from "./icons/swatch.js";
 export {
   TableCellsIcon,
   TableCellsIcon as TableCells,
-} from "./icons/table-cells";
-export { TagIcon, TagIcon as Tag } from "./icons/tag";
-export { TicketIcon, TicketIcon as Ticket } from "./icons/ticket";
-export { TrashIcon, TrashIcon as Trash } from "./icons/trash";
-export { TrophyIcon, TrophyIcon as Trophy } from "./icons/trophy";
-export { TruckIcon, TruckIcon as Truck } from "./icons/truck";
-export { TvIcon, TvIcon as Tv } from "./icons/tv";
-export { UnderlineIcon, UnderlineIcon as Underline } from "./icons/underline";
+} from "./icons/table-cells.js";
+export { TagIcon, TagIcon as Tag } from "./icons/tag.js";
+export { TicketIcon, TicketIcon as Ticket } from "./icons/ticket.js";
+export { TrashIcon, TrashIcon as Trash } from "./icons/trash.js";
+export { TrophyIcon, TrophyIcon as Trophy } from "./icons/trophy.js";
+export { TruckIcon, TruckIcon as Truck } from "./icons/truck.js";
+export { TvIcon, TvIcon as Tv } from "./icons/tv.js";
+export {
+  UnderlineIcon,
+  UnderlineIcon as Underline,
+} from "./icons/underline.js";
 export {
   UserCircleIcon,
   UserCircleIcon as UserCircle,
-} from "./icons/user-circle";
-export { UserGroupIcon, UserGroupIcon as UserGroup } from "./icons/user-group";
-export { UserMinusIcon, UserMinusIcon as UserMinus } from "./icons/user-minus";
-export { UserPlusIcon, UserPlusIcon as UserPlus } from "./icons/user-plus";
-export { UserIcon, UserIcon as User } from "./icons/user";
-export { UsersIcon, UsersIcon as Users } from "./icons/users";
-export { VariableIcon, VariableIcon as Variable } from "./icons/variable";
+} from "./icons/user-circle.js";
+export {
+  UserGroupIcon,
+  UserGroupIcon as UserGroup,
+} from "./icons/user-group.js";
+export {
+  UserMinusIcon,
+  UserMinusIcon as UserMinus,
+} from "./icons/user-minus.js";
+export { UserPlusIcon, UserPlusIcon as UserPlus } from "./icons/user-plus.js";
+export { UserIcon, UserIcon as User } from "./icons/user.js";
+export { UsersIcon, UsersIcon as Users } from "./icons/users.js";
+export { VariableIcon, VariableIcon as Variable } from "./icons/variable.js";
 export {
   VideoCameraSlashIcon,
   VideoCameraSlashIcon as VideoCameraSlash,
-} from "./icons/video-camera-slash";
+} from "./icons/video-camera-slash.js";
 export {
   VideoCameraIcon,
   VideoCameraIcon as VideoCamera,
-} from "./icons/video-camera";
+} from "./icons/video-camera.js";
 export {
   ViewColumnsIcon,
   ViewColumnsIcon as ViewColumns,
-} from "./icons/view-columns";
+} from "./icons/view-columns.js";
 export {
   ViewfinderCircleIcon,
   ViewfinderCircleIcon as ViewfinderCircle,
-} from "./icons/viewfinder-circle";
-export { WalletIcon, WalletIcon as Wallet } from "./icons/wallet";
-export { WifiIcon, WifiIcon as Wifi } from "./icons/wifi";
-export { WindowIcon, WindowIcon as Window } from "./icons/window";
+} from "./icons/viewfinder-circle.js";
+export { WalletIcon, WalletIcon as Wallet } from "./icons/wallet.js";
+export { WifiIcon, WifiIcon as Wifi } from "./icons/wifi.js";
+export { WindowIcon, WindowIcon as Window } from "./icons/window.js";
 export {
   WrenchScrewdriverIcon,
   WrenchScrewdriverIcon as WrenchScrewdriver,
-} from "./icons/wrench-screwdriver";
-export { WrenchIcon, WrenchIcon as Wrench } from "./icons/wrench";
-export { XCircleIcon, XCircleIcon as XCircle } from "./icons/x-circle";
-export { XMarkIcon, XMarkIcon as XMark } from "./icons/x-mark";
-export type { IconState } from "./icon-state";
-export type { IconTrigger } from "./icon-trigger";
+} from "./icons/wrench-screwdriver.js";
+export { WrenchIcon, WrenchIcon as Wrench } from "./icons/wrench.js";
+export { XCircleIcon, XCircleIcon as XCircle } from "./icons/x-circle.js";
+export { XMarkIcon, XMarkIcon as XMark } from "./icons/x-mark.js";
+export type { IconState } from "./icon-state.js";
+export type { IconTrigger } from "./icon-trigger.js";

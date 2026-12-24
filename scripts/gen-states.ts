@@ -26,7 +26,7 @@ const WEB = [
   { dir: "packages/core/src", ext: "" },
   { dir: "packages/hono/src", ext: "" },
   { dir: "packages/preact/src", ext: "" },
-  { dir: "packages/angular/src", ext: "" },
+  { dir: "packages/angular/src", ext: ".js" },
   { dir: "packages/astro/src", ext: "" },
   { dir: "packages/vue/src", ext: "" },
   { dir: "packages/solid/src", ext: "" },

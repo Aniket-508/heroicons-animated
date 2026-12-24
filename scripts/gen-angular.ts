@@ -149,9 +149,9 @@ import {
   trigger,
 } from "@angular/animations";
 
-${states ? 'import { injectStateDrawing } from "../inject-state-drawing";\nimport type { IconState } from "../icon-state";\n' : ""}import { injectIconTrigger } from "../inject-icon-trigger";
-import type { IconTrigger } from "../icon-trigger";
-${states ? `import { states } from "../states/${name}";\n` : ""}
+${states ? 'import { injectStateDrawing } from "../inject-state-drawing.js";\nimport type { IconState } from "../icon-state.js";\n' : ""}import { injectIconTrigger } from "../inject-icon-trigger.js";
+import type { IconTrigger } from "../icon-trigger.js";
+${states ? `import { states } from "../states/${name}.js";\n` : ""}
 @Component({
   selector: "ha-${name}",
   standalone: true,
@@ -254,7 +254,7 @@ const main = () => {
   const barrel = icons
     .map(
       (i) =>
-        `export { ${i.pascal}Icon, ${i.pascal}Icon as ${i.pascal} } from "./icons/${i.name}";`
+        `export { ${i.pascal}Icon, ${i.pascal}Icon as ${i.pascal} } from "./icons/${i.name}.js";`
     )
     .join("\n");
 
@@ -265,8 +265,8 @@ const main = () => {
 
 // Icons
 ${barrel}
-export type { IconState } from "./icon-state";
-export type { IconTrigger } from "./icon-trigger";
+export type { IconState } from "./icon-state.js";
+export type { IconTrigger } from "./icon-trigger.js";
 `
   );
 

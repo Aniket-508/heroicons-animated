@@ -15,11 +15,11 @@ import {
   trigger,
 } from "@angular/animations";
 
-import { injectStateDrawing } from "../inject-state-drawing";
-import type { IconState } from "../icon-state";
-import { injectIconTrigger } from "../inject-icon-trigger";
-import type { IconTrigger } from "../icon-trigger";
-import { states } from "../states/arrow-down-tray";
+import { injectStateDrawing } from "../inject-state-drawing.js";
+import type { IconState } from "../icon-state.js";
+import { injectIconTrigger } from "../inject-icon-trigger.js";
+import type { IconTrigger } from "../icon-trigger.js";
+import { states } from "../states/arrow-down-tray.js";
 
 @Component({
   selector: "ha-arrow-down-tray",
