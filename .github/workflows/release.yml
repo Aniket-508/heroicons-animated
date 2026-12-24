@@ -55,15 +55,14 @@ jobs:
       # publish its first version by hand, then add the trust.
       - name: Create Release Pull Request or Publish to npm
         if: ${{ github.event_name != 'workflow_dispatch' || !inputs['dry-run'] }}
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
-          version: pnpm run version
-          publish: pnpm run release
-          title: "chore(release): version packages"
-          commit: "chore(release): version packages"
-          createGithubReleases: true
+          version-script: pnpm run version
+          publish-script: pnpm run release
+          pr-title: "chore(release): version packages"
+          commit-message: "chore(release): version packages"
+          create-github-releases: true
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Signed provenance on npm, from this workflow's OIDC token.
           NPM_CONFIG_PROVENANCE: "true"
 
