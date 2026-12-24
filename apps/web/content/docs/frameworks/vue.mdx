@@ -61,6 +61,31 @@ Component names follow the React package: PascalCase plus `Icon`, with `3d` and 
 
 Other attributes and listeners (`style`, `aria-*`, `@click`) fall through to the wrapper `div`.
 
+## Triggers
+
+`trigger` sets what plays the icon by itself: `hover` (the default), `click`, `mount` or `none`.
+
+```vue
+<PaperAirplaneIcon trigger="click" />
+
+<button data-heroicon-trigger type="button">
+  <BellIcon aria-hidden="true" :size="20" />
+  Notifications
+</button>
+```
+
+To have a button, link or card play the icon inside it, add `data-heroicon-trigger` to that element. The icon then also plays on keyboard focus. Triggers don't play for people who prefer reduced motion.
+
+## States
+
+24 icons, such as `wrench` and `lock-closed`, can show what the thing they stand for is doing:
+
+```vue
+<LockClosedIcon :state="isDone ? 'done' : 'working'" />
+```
+
+See [Icon states](/docs/guides/states) for the states and the icons.
+
 ## Exposed methods
 
 | Method | What it does |

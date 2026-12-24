@@ -12,6 +12,7 @@ import {
   installCommand,
   parseAnimation,
   parseFormat,
+  parseState,
   parseStyles,
   parseVariant,
   pathExists,
@@ -27,6 +28,8 @@ export type AddFlags = {
   variant?: string;
   animation?: string;
   sound?: boolean;
+  /** For icons with states: which one an SVG shows, or a component starts in. */
+  state?: string;
   overwrite?: boolean;
 };
 
@@ -145,6 +148,7 @@ export const addIcons = async ({
     flags,
     await readProjectConfig(cwd)
   );
+  const state = flags.state === undefined ? undefined : parseState(flags.state);
   const unique = [...new Set(names.map((name) => name.trim()).filter(Boolean))];
   const jobs = unique.flatMap((name) =>
     settings.style.map((style) => ({ name, style }))
@@ -155,6 +159,7 @@ export const addIcons = async ({
         animation: settings.animation,
         format: settings.format,
         sound: settings.sound,
+        state,
         style: job.style,
         variant: settings.variant,
       });

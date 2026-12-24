@@ -9,31 +9,48 @@ Every icon animates on its own by default: on hover on the web, on press or tap 
 
 | Package | Plays on | Take control with |
 | --- | --- | --- |
-| React | Pointer entering the icon | `ref` handle |
-| Vue | Pointer entering the icon | Template ref and `setControlled(true)` |
-| Svelte | Pointer entering the icon | `animate` prop |
-| Solid | Pointer entering the icon | `ref` callback |
-| Angular | Pointer entering the icon | `animate` input |
-| Preact | Pointer entering the icon | Not supported |
-| Astro | Pointer entering the icon | Not supported |
-| React Native | Press | `controlled` and `ref` handle |
+| React | Pointer entering the icon | `trigger`, `data-heroicon-trigger` or `ref` handle |
+| Vue | Pointer entering the icon | `trigger`, `data-heroicon-trigger`, or a template ref and `setControlled(true)` |
+| Svelte | Pointer entering the icon | `trigger`, `data-heroicon-trigger` or `animate` |
+| Solid | Pointer entering the icon | `trigger`, `data-heroicon-trigger` or `ref` callback |
+| Angular | Pointer entering the icon | `trigger`, `data-heroicon-trigger` or `animate` |
+| Preact | Pointer entering the icon | `trigger`, `data-heroicon-trigger` or `animate` |
+| Astro | Pointer entering the icon | `trigger` or `data-heroicon-trigger` |
+| React Native | Press | `trigger`, or `controlled` and `ref` handle |
 | Hono | Pointer entering the icon (CSS or `attachAnimations`) | `animateIcon` / `revertIcon` |
 | Vanilla JS | Pointer entering the icon (Motion or CSS) | `animateIcon` / `revertIcon` |
-| Static SVG | Pointer entering the SVG | Not supported |
-| SwiftUI | Tap; pointer entering on macOS | Not supported |
-| Jetpack Compose | Tap | Not supported |
+| Static SVG | Pointer entering the SVG | `data-trigger` or `data-heroicon-trigger` |
+| SwiftUI | Tap; pointer entering on macOS | `trigger` |
+| Jetpack Compose | Tap | `trigger` |
 | Flutter | Tap (or hover or loop) | `trigger: manual` and a controller |
 
 Hover animations need a pointer. On touch screens, play icons from your own press handlers, or let them sit still.
 
 ## Play on a parent's hover and focus
 
+In every web package, `data-heroicon-trigger` on a button, link or card has it play the icon inside, on hover and keyboard focus. The examples below take control in code instead, for when you need more than that.
+
 Start the animation when the pointer enters the parent and stop it when it leaves. Do the same for keyboard focus, so keyboard users see the same feedback.
 
 <Tabs syncKey="framework">
   <Tab title="React">
 
-Attaching a ref turns off the icon's own hover handling, so it plays only when you call it.
+Add `data-heroicon-trigger` to the element that should play the icon:
+
+```tsx
+import { BellIcon } from "@heroicons-animated/react";
+
+export function NotificationsButton() {
+  return (
+    <button data-heroicon-trigger type="button">
+      <BellIcon aria-hidden="true" size={20} />
+      Notifications
+    </button>
+  );
+}
+```
+
+`trigger="click"` or `trigger="mount"` on the icon plays it [at another moment](/docs/frameworks/react#triggers). To decide in code, attach a ref. That turns off the icon's own hover handling, so it plays only when you call it:
 
 ```tsx
 import { useRef } from "react";
@@ -158,4 +175,4 @@ export function SaveStatus({ onSave }: { onSave: () => Promise<void> }) {
 
 ## Reduced motion
 
-None of the web packages check `prefers-reduced-motion` on their own. [Accessibility](/docs/guides/accessibility#reduced-motion) shows how to respect it in each package.
+On the web, triggers respect `prefers-reduced-motion`; playing an icon from code doesn't. [Accessibility](/docs/guides/accessibility#reduced-motion) shows how to respect it in each package.

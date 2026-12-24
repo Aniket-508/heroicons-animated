@@ -1,3 +1,4 @@
+import type { IconState } from "@heroicons-animated/catalog";
 import type { ComponentType } from "react";
 import { useState } from "react";
 
@@ -27,10 +28,13 @@ const IconGlyph = ({
   icon,
   playing = false,
   className,
+  state,
 }: {
   icon: IconRef;
   playing?: boolean;
   className?: string;
+  /** For a free icon with states. */
+  state?: IconState;
 }) =>
   icon.pro ? (
     ProIcon && (
@@ -41,7 +45,12 @@ const IconGlyph = ({
       />
     )
   ) : (
-    <HoverIcon className={className} name={icon.name} playing={playing} />
+    <HoverIcon
+      className={className}
+      name={icon.name}
+      playing={playing}
+      state={state}
+    />
   );
 
 /** A link to an icon's page: the icon, its name, and a Pro mark. */

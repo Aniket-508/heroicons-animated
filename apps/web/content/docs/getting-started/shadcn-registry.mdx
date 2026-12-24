@@ -41,7 +41,9 @@ The [icon library](/icons) shows the command for the selected icon, with a tab f
 
 ## What gets installed
 
-Each item contains one file, `<name>.tsx`, of type `registry:ui`, so the CLI writes it to your `ui` alias (usually `components/ui/`). It is the same component the [React package](/docs/frameworks/react) ships: a `"use client"` component with a `size` prop and a `startAnimation`/`stopAnimation` ref handle.
+Each icon is one file, `<name>.tsx`, of type `registry:ui`, so the CLI writes it to your `ui` alias (usually `components/ui/`). It is the same component the [React package](/docs/frameworks/react) ships: a `"use client"` component with `size` and `trigger` props and a `startAnimation`/`stopAnimation` ref handle.
+
+The icons share `use-icon-trigger.ts`, which the CLI adds to your `hooks` folder with the first icon. Icons with [states](/docs/guides/states) also share `icon-state.tsx`, in `lib`.
 
 ```tsx
 import { BeakerIcon } from "@/components/ui/beaker";
