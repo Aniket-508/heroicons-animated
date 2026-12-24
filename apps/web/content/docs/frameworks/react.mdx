@@ -3,7 +3,7 @@ title: React
 description: Animated Heroicons as React components, animated with Motion, with a ref handle to play them from code.
 ---
 
-`@heroicons-animated/react` ships all 316 icons as React components. Each one animates with [Motion](https://motion.dev) when the pointer enters it, and exposes `startAnimation` and `stopAnimation` through a ref.
+`@heroicons-animated/react` ships all 316 icons as React components. Each one animates with [Motion](https://motion.dev) on hover, on click, on mount, or when your code says so.
 
 ## Install
 
@@ -47,27 +47,62 @@ Component names are the icon's name in PascalCase plus `Icon`, with `3d` and `2x
     ref: {
       type: "Ref<{Name}IconHandle>",
       description:
-        "Gives you startAnimation() and stopAnimation(). Attaching a ref turns off the built-in hover animation.",
+        "Gives you startAnimation() and stopAnimation(). Attaching a ref turns off the built-in hover animation, unless you set trigger.",
     },
-    onMouseEnter: {
-      type: "MouseEventHandler<HTMLDivElement>",
-      description:
-        "Called only when a ref is attached. Without a ref, the icon uses the event to start its animation.",
+    trigger: {
+      type: '"hover" | "click" | "mount" | "none"',
+      default: '"hover", or "none" with a ref',
+      description: "What plays the icon by itself.",
     },
-    onMouseLeave: {
-      type: "MouseEventHandler<HTMLDivElement>",
+    state: {
+      type: '"idle" | "waiting" | "working" | "failed" | "done"',
+      default: '"idle"',
       description:
-        "Called only when a ref is attached. Without a ref, the icon uses the event to stop its animation.",
+        "What the icon shows. Only on the icons that have states.",
     },
     "...rest": {
       type: "HTMLAttributes<HTMLDivElement>",
       description:
-        "Any other div attribute (style, id, aria-*, onClick, data-*) goes on the wrapper div.",
+        "Any other div attribute (style, id, aria-*, onClick, onMouseEnter, data-*) goes on the wrapper div.",
     },
   }}
 />
 
 Each component renders a `div` around a 24 × 24 `svg`. The SVG uses `stroke="currentColor"` and `stroke-width="1.5"`; there are no `color` or `strokeWidth` props, so set them with CSS (see [Styling](#styling)).
+
+## Triggers
+
+| `trigger` | Plays |
+| --- | --- |
+| `hover` | While the pointer is over the icon. The default. |
+| `click` | Once per click or tap |
+| `mount` | Once, as soon as the icon appears |
+| `none` | Only from the [ref handle](#ref-handle). The default with a ref. |
+
+```tsx
+<PaperAirplaneIcon trigger="click" />
+```
+
+The icon listens on itself. To have a button, link or card play it, add `data-heroicon-trigger` to that element; the icon then also plays on keyboard focus:
+
+```tsx
+<button data-heroicon-trigger type="button">
+  <ArrowDownTrayIcon aria-hidden="true" size={20} />
+  Save
+</button>
+```
+
+An icon that loops until stopped, such as `truck`, plays for up to two seconds on click and mount.
+
+## States
+
+24 icons, such as `wrench`, `lock-closed` and `cloud-arrow-up`, can show what the thing they stand for is doing.
+
+```tsx
+<LockClosedIcon state="waiting" />
+```
+
+See [Icon states](/docs/guides/states) for the list.
 
 ## Ref handle
 
@@ -80,7 +115,7 @@ interface BeakerIconHandle {
 }
 ```
 
-`startAnimation` plays the animation; `stopAnimation` returns the icon to rest. Once a ref is attached, the icon no longer animates on its own hover and forwards `onMouseEnter` and `onMouseLeave` to you instead, so you choose when it plays:
+`startAnimation` plays the animation; `stopAnimation` returns the icon to rest. Once a ref is attached, the icon no longer animates on its own hover, so you choose when it plays. Set `trigger` as well to keep both:
 
 ```tsx save-button.tsx
 import { useRef } from "react";
@@ -129,7 +164,7 @@ Each icon file starts with `"use client"`, so you can import icons straight into
 
 ## Reduced motion
 
-The components don't check `prefers-reduced-motion` themselves. Wrap your app in Motion's `MotionConfig` to skip transform animations for people who ask for less motion:
+Triggers don't play for people who ask for less motion, and [states](/docs/guides/states#reduced-motion) show without movement. `startAnimation()` always plays: wrap your app in Motion's `MotionConfig` to skip its transform animations too:
 
 ```tsx
 import { MotionConfig } from "motion/react";

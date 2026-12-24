@@ -3,10 +3,6 @@ title: Preact
 description: Animated Heroicons as Preact components, animated by a shared CSS stylesheet or by Motion.
 ---
 
-:::warning[Not published yet]
-`@heroicons-animated/preact` is in the [repository](https://github.com/Aniket-508/heroicons-animated/tree/main/packages/preact) but not on npm yet. This page describes the API in the source. Until it's released, use the [static SVGs](/docs/frameworks/static-svg) or copy icons from the [icon library](/icons).
-:::
-
 `@heroicons-animated/preact` ships all 316 icons as Preact components. In the default CSS mode the animation comes from a stylesheet the package ships; `mode="motion"` animates with [Motion](https://motion.dev) instead.
 
 ## Install
@@ -77,7 +73,32 @@ The wrapper `div` carries the classes `heroicon` and `heroicon-<name>`, which th
 
 The SVG strokes with `currentColor` at a width of 1.5. There are no `color` or `strokeWidth` props; set `color` on the icon or a parent, and change the stroke with CSS on the inner `svg` (see [Styling](/docs/guides/styling)).
 
+## Triggers
+
+`trigger` sets what plays the icon by itself: `hover` (the default), `click`, `mount` or `none`. `animate` plays it for as long as it's true.
+
+```tsx
+<PaperAirplaneIcon trigger="click" />
+
+<button data-heroicon-trigger type="button">
+  <BellIcon aria-hidden="true" size={20} />
+  Notifications
+</button>
+```
+
+To have a button, link or card play the icon inside it, add `data-heroicon-trigger` to that element. The icon then also plays on keyboard focus. Triggers don't play for people who prefer reduced motion.
+
+## States
+
+24 icons, such as `wrench` and `lock-closed`, can show what the thing they stand for is doing:
+
+```tsx
+<LockClosedIcon state={isDone ? "done" : "working"} />
+```
+
+See [Icon states](/docs/guides/states) for the states and the icons.
+
 ## Limitations
 
-- The Preact components have no ref handle: they play only on hover. To play an icon from a parent, use the [Vanilla JS](/docs/frameworks/vanilla-js) functions or the [shared stylesheet](/docs/frameworks/static-svg#shared-stylesheet) with your own CSS.
+- The Preact components have no ref handle. To play an icon from code, set `animate`.
 - In CSS mode the whole wrapper animates, so keep the wrapper the size of the icon.

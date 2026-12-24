@@ -3,10 +3,6 @@ title: Solid
 description: Animated Heroicons as SolidJS components, animated with solid-motionone, with a ref handle to play them from code.
 ---
 
-:::warning[Not published yet]
-`@heroicons-animated/solid` is in the [repository](https://github.com/Aniket-508/heroicons-animated/tree/main/packages/solid) but not on npm yet. This page describes the API in the source. Until it's released, use the [static SVGs](/docs/frameworks/static-svg) or copy icons from the [icon library](/icons).
-:::
-
 `@heroicons-animated/solid` ships all 316 icons as SolidJS components, animated with [`solid-motionone`](https://github.com/solidjs-community/solid-motionone). Icons animate on hover and hand you a `startAnimation`/`stopAnimation` handle through `ref`.
 
 ## Install
@@ -70,6 +66,31 @@ Names follow the React package: PascalCase plus `Icon`, with `3d` and `2x2` writ
 
 The SVG strokes with `currentColor` at a width of 1.5. There are no `color` or `strokeWidth` props: set the text colour on the icon or its parent, and change the stroke with CSS on the inner `svg` (see [Styling](/docs/guides/styling)).
 
+## Triggers
+
+`trigger` sets what plays the icon by itself: `hover`, `click`, `mount` or `none`. The default is `hover`, or `none` with a `ref`.
+
+```tsx
+<PaperAirplaneIcon trigger="click" />
+
+<button data-heroicon-trigger type="button">
+  <BellIcon aria-hidden="true" size={20} />
+  Notifications
+</button>
+```
+
+To have a button, link or card play the icon inside it, add `data-heroicon-trigger` to that element. The icon then also plays on keyboard focus. Triggers don't play for people who prefer reduced motion.
+
+## States
+
+24 icons, such as `wrench` and `lock-closed`, can show what the thing they stand for is doing:
+
+```tsx
+<LockClosedIcon state={isDone() ? "done" : "working"} />
+```
+
+See [Icon states](/docs/guides/states) for the states and the icons.
+
 ## Ref handle
 
 ```tsx SaveButton.tsx
@@ -97,3 +118,7 @@ export function SaveButton() {
 ```
 
 The handle arrives when the component is created. From then on the icon ignores its own hover and calls your `onMouseEnter` and `onMouseLeave` instead.
+
+## Limitations
+
+The icons render in the browser only. In an app with server rendering, such as SolidStart, load the component that uses them with [`clientOnly`](https://docs.solidjs.com/solid-start/reference/client/client-only).

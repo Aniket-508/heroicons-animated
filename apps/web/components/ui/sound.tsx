@@ -305,12 +305,12 @@ const DISCLOSED =
 const TEXT_ENTRY =
   'input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, [contenteditable]';
 
-function isOn(el: Element) {
+function isOn(el: HTMLElement) {
   if (el instanceof HTMLInputElement) return el.checked;
   return (
     el.getAttribute("aria-checked") === "true" ||
     el.getAttribute("aria-pressed") === "true" ||
-    el.dataset.checked !== null
+    el.dataset.checked !== undefined
   );
 }
 

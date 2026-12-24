@@ -1,3 +1,5 @@
+import type { IconState } from "@heroicons-animated/catalog";
+
 import { kebabToPascalCase, reactComponentName } from "./kebab-to-pascal";
 
 export type FormatId =
@@ -60,6 +62,8 @@ export const FORMATS: readonly Format[] = [
 
 export interface ExportOptions {
   name: string;
+  /** What the icon shows. */
+  state: IconState;
   size: number;
   /** Hex color, or null to keep `currentColor`. */
   color: string | null;
@@ -91,8 +95,16 @@ const staticSvgs = import.meta.glob<string>(
   { query: "?raw", import: "default" }
 );
 
-const loadStaticSvg = (name: string) => {
-  const load = staticSvgs[`../../../packages/static/icons/${name}.svg`];
+const stateSvgs = import.meta.glob<string>(
+  "../../../packages/static/states/*.svg",
+  { query: "?raw", import: "default" }
+);
+
+const loadStaticSvg = (name: string, state: IconState) => {
+  const load =
+    state === "idle"
+      ? staticSvgs[`../../../packages/static/icons/${name}.svg`]
+      : stateSvgs[`../../../packages/static/states/${name}-${state}.svg`];
   if (!load) {
     throw new Error(`No static SVG for ${name}`);
   }
@@ -196,13 +208,14 @@ export const exportIcon = async (
   const { name, size, color } = options;
   const stroke = strokeAttribute(options);
   const customStroke = stroke === DEFAULT_STROKE ? null : stroke;
+  const shown = options.state === "idle" ? null : options.state;
   const pascal = kebabToPascalCase(name);
   const plain = `${pascal}Icon`;
   const capitalized = reactComponentName(name);
 
   switch (format) {
     case "svg": {
-      return customizeSvg(await loadStaticSvg(name), options);
+      return customizeSvg(await loadStaticSvg(name, options.state), options);
     }
     case "react": {
       return fetchComponentSource(name);
@@ -213,7 +226,7 @@ import { ${capitalized} } from "@heroicons-animated/vue";
 </script>
 
 <template>
-  <${capitalized}${prop("size", size, false)}${prop("color", color)}${prop("stroke-width", customStroke, false)} />
+  <${capitalized}${prop("size", size, false)}${prop("state", shown)}${prop("color", color)}${prop("stroke-width", customStroke, false)} />
 </template>
 `;
     }
@@ -222,26 +235,26 @@ import { ${capitalized} } from "@heroicons-animated/vue";
   import { ${pascal} } from "@heroicons-animated/svelte";
 </script>
 
-<${pascal}${prop("size", size)}${prop("color", color)}${prop("strokeWidth", customStroke)} />
+<${pascal}${prop("size", size)}${prop("state", shown)}${prop("color", color)}${prop("strokeWidth", customStroke)} />
 `;
     }
     case "solid": {
       return `import { ${capitalized} } from "@heroicons-animated/solid";
 
-<${capitalized}${prop("size", size)}${prop("color", color)}${prop("strokeWidth", customStroke)} />
+<${capitalized}${prop("size", size)}${prop("state", shown)}${prop("color", color)}${prop("strokeWidth", customStroke)} />
 `;
     }
     case "angular": {
       return `import { ${plain} } from "@heroicons-animated/angular";
 
 // Add ${plain} to your component's imports, then:
-<ha-${name} [size]="${size}"${prop("color", color)}${customStroke === null ? "" : ` [strokeWidth]="${customStroke}"`} />
+<ha-${name} [size]="${size}"${prop("state", shown)}${prop("color", color)}${customStroke === null ? "" : ` [strokeWidth]="${customStroke}"`} />
 `;
     }
     case "preact": {
       return `import { ${plain} } from "@heroicons-animated/preact";
 
-<${plain}${prop("size", size)}${color ? ` style={{ color: "${color}" }}` : ""} />
+<${plain}${prop("size", size)}${prop("state", shown)}${color ? ` style={{ color: "${color}" }}` : ""} />
 `;
     }
     case "astro": {
@@ -249,28 +262,33 @@ import { ${capitalized} } from "@heroicons-animated/vue";
 import { ${plain} } from "@heroicons-animated/astro";
 ---
 
-<${plain}${prop("size", size)}${prop("color", color)}${prop("strokeWidth", customStroke)} />
+<${plain}${prop("size", size)}${prop("state", shown)}${prop("color", color)}${prop("strokeWidth", customStroke)} />
 `;
     }
     case "react-native": {
       return `import { ${plain} } from "@heroicons-animated/react-native";
 
-<${plain}${prop("size", size)}${prop("color", color)} />
+<${plain}${prop("size", size)}${prop("state", shown)}${prop("color", color)} />
 `;
     }
     case "hono": {
       return `import { ${pascal} } from "@heroicons-animated/hono";
 
-c.html(<${pascal}${prop("size", size)}${prop("color", color)}${prop("strokeWidth", customStroke)} />);
+c.html(<${pascal}${prop("size", size)}${prop("state", shown)}${prop("color", color)}${prop("strokeWidth", customStroke)} />);
 `;
     }
     case "vanilla": {
       return `<i data-heroicon="${name}"></i>
 
 <script type="module">
-  import { createIcons, icons } from "@heroicons-animated/core";
+  import { createIcons, icons${shown ? ", setIconState" : ""} } from "@heroicons-animated/core";
 
-  createIcons({ icons });
+  createIcons({ icons });${
+    shown
+      ? `
+  setIconState(document.querySelector('[data-heroicon="${name}"]'), "${shown}");`
+      : ""
+  }
 </script>
 `;
     }

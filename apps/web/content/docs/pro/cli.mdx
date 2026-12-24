@@ -58,6 +58,7 @@ npx heroicons-animated categories
 npx heroicons-animated add beaker
 npx heroicons-animated add beaker bell --style outline,duostroke --variant sharp
 npx heroicons-animated add cog-6-tooth --format vue --dir src/icons --sound
+npx heroicons-animated add wrench --state working
 ```
 
 Icon names are kebab-case, as in the [icon library](/icons). Each icon is written once per style you ask for.
@@ -70,6 +71,7 @@ Icon names are kebab-case, as in the [icon library](/icons). Each icon is writte
 | `--variant <name>` | | `standard` or `sharp` corners. |
 | `--animation <engine>` | | `css` for CSS keyframes, or `motion` for the full Motion animation where the format supports it. |
 | `--sound` | | Includes the icon's sound, played on hover. |
+| `--state <name>` | | For icons with [states](/docs/guides/states): `waiting`, `working`, `failed` or `done`. An SVG shows that state; a component takes a `state` and starts in it. Comes without Motion or sound. |
 | `--overwrite` | | Replaces files that already exist. Without it they are skipped. |
 | `--json` | | Prints what was written as JSON. |
 

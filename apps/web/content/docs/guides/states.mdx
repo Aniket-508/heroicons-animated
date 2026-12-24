@@ -1,0 +1,71 @@
+---
+title: Icon states
+description: Show an icon as waiting, working, failed or done, for agent steps, uploads and other work that takes time.
+---
+
+Some icons can show what the thing they stand for is doing. A lock waits for permission, then opens with a check; a cloud keeps uploading until you say it's done.
+
+Every package has them. Try them in the [icon library](/icons?category=agent-states).
+
+## Usage
+
+Set `state`, and change it as the work moves on. In React:
+
+```tsx tool-call.tsx
+import { WrenchIcon } from "@heroicons-animated/react";
+import type { IconState } from "@heroicons-animated/react";
+
+export function ToolCall({ label, state }: { label: string; state: IconState }) {
+  return (
+    <p>
+      <WrenchIcon aria-hidden="true" size={20} state={state} />
+      {label}: <span role="status">{state}</span>
+    </p>
+  );
+}
+```
+
+| `state` | Shows |
+| --- | --- |
+| `idle` | The plain icon, which plays on its trigger. The default. |
+| `waiting` | A dashed outline that fades in and out |
+| `working` | A motion of the icon's own, until the state changes |
+| `failed` | A shake, then a cross |
+| `done` | A check, drawn in |
+
+The prop is called `state` in every framework. In [vanilla JS](/docs/frameworks/vanilla-js#states), call `setIconState()`; for [static SVG](/docs/frameworks/static-svg#states), each state is a file of its own.
+
+While a state other than `idle` is set, nothing else plays the icon. In React, the icon moves from one state to the next, and one that first appears as `failed` or `done` is drawn that way without playing. The other packages swap the drawing and play its motion each time.
+
+## Icons with states
+
+| For | Icons |
+| --- | --- |
+| Agent steps | `wrench` (a tool call), `lock-closed` (a permission), `command-line`, `code-bracket`, `magnifying-glass`, `globe-alt`, `sparkles`, `cpu-chip`, `circle-stack` |
+| Content | `document-text`, `photo`, `microphone`, `chat-bubble-left-ellipsis`, `folder` |
+| Sending and transfers | `cloud-arrow-up`, `cloud-arrow-down`, `arrow-up-tray`, `arrow-down-tray`, `paper-airplane`, `envelope` |
+| Checks and connections | `credit-card`, `shield-check`, `wifi`, `clock` |
+
+`shield-check` has a check when idle too, so it loses it while waiting or working.
+
+## Pro icons
+
+With [Pro](/docs/pro), most of these icons have states in the other styles and with sharp corners too, and so does every Pro icon that has a check and a cross version, such as `package`, `laptop` or `auction-gavel`. `failed` and `done` show that version, `waiting` fades the icon in and out, and `working` plays its motion again and again.
+
+Pick a state in the [icon library](/icons?category=agent-states) before you copy: an SVG shows that state, and a component takes a `state` and starts in it. The [CLI](/docs/pro/cli#add) does the same with `--state`, and the [npm packages](/docs/pro/npm#states) take `state` as a prop.
+
+## Color
+
+States keep the icon's color. Set it from the same value if you want a green check:
+
+```tsx
+<LockClosedIcon className={state === "done" ? "text-green-600" : undefined} state={state} />
+```
+
+## Accessibility
+
+An icon doesn't announce its state. Say it in text next to the icon, in an element with `role="status"` so screen readers hear the change, and hide the icon with `aria-hidden="true"`.
+
+## Reduced motion
+
+For people who ask for less motion, icons switch between states without moving. A waiting or working icon only fades in and out.
