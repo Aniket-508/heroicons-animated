@@ -1,11 +1,13 @@
-// Live numbers for the sponsor page: pageviews from Vercel Web Analytics (last
-// 30 days and since it was enabled), GitHub stars, and npm downloads of the
-// published packages in the last month. Cached at the edge for an hour.
-// Pageviews need VERCEL_ANALYTICS_TOKEN, a Vercel access token with read
-// access to the project.
+// Live numbers for the sponsor page: pageviews from Umami (last 30 days and
+// all time), GitHub stars, and npm downloads of the published packages in the
+// last month. Cached at the edge for an hour.
+//
+// Pageviews come through the site's public Umami share link, the way its share
+// page reads them, so they need no API key (Umami's API is paid). That route is
+// Umami's own and undocumented: if it changes, the pageviews report null.
 import type { APIRoute } from "astro";
 
-import { LINK, VERCEL_PROJECT } from "@/constants";
+import { LINK, UMAMI_SHARE_ID } from "@/constants";
 
 export const prerender = false;
 
@@ -18,27 +20,43 @@ const PACKAGES = ["react", "vue", "svelte"].map(
 
 const REPO = new URL(LINK.GITHUB).pathname.slice(1);
 
-/** Pageviews in a window, or since Web Analytics was enabled without `since`. */
-const pageviews = async (token: string, since?: number) => {
-  const params = new URLSearchParams({
-    projectId: VERCEL_PROJECT.ID,
-    teamId: VERCEL_PROJECT.TEAM_ID,
-  });
-  if (since !== undefined) {
-    params.set("since", String(since));
-    params.set("until", String(Date.now()));
+const UMAMI_API = "https://cloud.umami.is/analytics/us/api";
+
+/** The share link's website and the short-lived token that reads it. */
+const share = async () => {
+  const response = await fetch(`${UMAMI_API}/share/${UMAMI_SHARE_ID}`);
+  if (!response.ok) {
+    throw new Error(`Umami share: ${response.status}`);
   }
+  return (await response.json()) as { token: string; websiteId: string };
+};
+
+/** Pageviews from `since` until now; from the epoch, all of them. */
+const pageviews = async (
+  { token, websiteId }: Awaited<ReturnType<typeof share>>,
+  since = 0
+) => {
+  const params = new URLSearchParams({
+    endAt: String(Date.now()),
+    startAt: String(since),
+  });
   const response = await fetch(
-    `https://api.vercel.com/v1/query/web-analytics/visits/count?${params.toString()}`,
+    `${UMAMI_API}/websites/${websiteId}/stats?${params.toString()}`,
     {
-      headers: { authorization: `Bearer ${token}` },
+      headers: {
+        "x-umami-share-context": "1",
+        "x-umami-share-token": token,
+      },
     }
   );
   if (!response.ok) {
-    throw new Error(`Vercel Web Analytics: ${response.status}`);
+    throw new Error(`Umami: ${response.status}`);
   }
-  const { data } = (await response.json()) as { data: { pageviews: number } };
-  return data.pageviews;
+  const { pageviews: count } = (await response.json()) as {
+    pageviews: number | { value: number };
+  };
+  // Older Umami versions wrap each stat as `{ value, prev }`.
+  return typeof count === "number" ? count : count.value;
 };
 
 const stars = async () => {
@@ -92,11 +110,11 @@ const settle = async (promise: Promise<number>) => {
 };
 
 export const GET: APIRoute = async () => {
-  const token = process.env.VERCEL_ANALYTICS_TOKEN;
+  const umami = share();
   const [pageviewsLastMonth, pageviewsTotal, starCount, downloadCount] =
     await Promise.all([
-      token ? settle(pageviews(token, Date.now() - 30 * DAY_MS)) : null,
-      token ? settle(pageviews(token)) : null,
+      settle(umami.then((site) => pageviews(site, Date.now() - 30 * DAY_MS))),
+      settle(umami.then((site) => pageviews(site))),
       settle(stars()),
       settle(downloads()),
     ]);

@@ -3,10 +3,6 @@ title: Angular
 description: Animated Heroicons as standalone Angular components, animated with CSS keyframes or @angular/animations.
 ---
 
-:::warning[Not published yet]
-`@heroicons-animated/angular` is in the [repository](https://github.com/Aniket-508/heroicons-animated/tree/main/packages/angular) but not on npm yet. This page describes the API in the source. Until it's released, use the [static SVGs](/docs/frameworks/static-svg) or copy icons from the [icon library](/icons).
-:::
-
 `@heroicons-animated/angular` ships all 316 icons as standalone Angular components with signal inputs. By default they animate with CSS keyframes; `mode="motion"` uses `@angular/animations` instead.
 
 ## Install
@@ -82,6 +78,31 @@ Each icon is exported as `BeakerIcon` and as `Beaker`, from the package root or 
 />
 
 The host element is `display: inline-block`, with `role="img"` and an `aria-label` set to the icon's name. Add `aria-hidden="true"` on the element when the icon is decorative.
+
+## Triggers
+
+`trigger` sets what plays the icon by itself: `hover` (the default), `click`, `mount` or `none`.
+
+```html
+<ha-paper-airplane trigger="click" />
+
+<button data-heroicon-trigger type="button">
+  <ha-bell aria-hidden="true" [size]="20" />
+  Notifications
+</button>
+```
+
+To have a button, link or card play the icon inside it, add `data-heroicon-trigger` to that element. The icon then also plays on keyboard focus. Triggers don't play for people who prefer reduced motion.
+
+## States
+
+24 icons, such as `wrench` and `lock-closed`, can show what the thing they stand for is doing:
+
+```html
+<ha-lock-closed [state]="isDone() ? 'done' : 'working'" />
+```
+
+See [Icon states](/docs/guides/states) for the states and the icons.
 
 ## Play from a parent
 

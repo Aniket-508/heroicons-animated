@@ -18,6 +18,9 @@ export const LockClosedIcon = createIcon("LockClosedIcon", {
       },
     ],
   ],
+  states: {
+    mark: [12, 16.125],
+  },
   stop: [
     [
       {
@@ -54,6 +57,22 @@ export const LockClosedIcon = createIcon("LockClosedIcon", {
             ease: "easeInOut",
           },
         },
+        waiting: {
+          rotate: 0,
+          scale: 1,
+        },
+        working: {
+          rotate: 0,
+          scale: 1,
+        },
+        failed: {
+          rotate: 0,
+          scale: 1,
+        },
+        done: {
+          rotate: 0,
+          scale: 1,
+        },
       },
     },
     children: [
@@ -68,6 +87,7 @@ export const LockClosedIcon = createIcon("LockClosedIcon", {
           initial: "normal",
           variants: {
             normal: {
+              d: "M16.5 10.5V6.75C16.5 4.26472 14.4853 2.25 12 2.25C9.51472 2.25 7.5 4.26472 7.5 6.75V10.5",
               y: 0,
             },
             animate: {
@@ -76,6 +96,28 @@ export const LockClosedIcon = createIcon("LockClosedIcon", {
                 duration: 0.3,
                 ease: "easeInOut",
               },
+            },
+            waiting: {
+              d: "M16.5 10.5V6.75C16.5 4.26472 14.4853 2.25 12 2.25C9.51472 2.25 7.5 4.26472 7.5 6.75V10.5",
+              y: 0,
+            },
+            working: {
+              d: "M16.5 10.5V6.75C16.5 4.26472 14.4853 2.25 12 2.25C9.51472 2.25 7.5 4.26472 7.5 6.75V10.5",
+              y: [0, -1.5, 0, -1.5, 0],
+              transition: {
+                duration: 0.7,
+                ease: "easeInOut",
+                repeat: Infinity,
+                repeatDelay: 0.5,
+              },
+            },
+            failed: {
+              d: "M16.5 10.5V6.75C16.5 4.26472 14.4853 2.25 12 2.25C9.51472 2.25 7.5 4.26472 7.5 6.75V10.5",
+              y: 0,
+            },
+            done: {
+              d: "M16.5 7.5V6.75C16.5 4.26472 14.4853 2.25 12 2.25C9.51472 2.25 7.5 4.26472 7.5 6.75V10.5",
+              y: 0,
             },
           },
         },

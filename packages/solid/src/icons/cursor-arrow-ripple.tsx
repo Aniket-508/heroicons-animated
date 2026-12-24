@@ -2,6 +2,8 @@ import type { JSX } from "solid-js";
 import { createSignal, mergeProps, splitProps } from "solid-js";
 import { Motion } from "solid-motionone";
 import { resolveTransition, resolveValues } from "@/lib/motion-compat";
+import type { IconTrigger } from "@/icon-trigger";
+import { useIconTrigger } from "@/lib/use-icon-trigger";
 import { cn } from "@/lib/utils";
 
 export interface CursorArrowRippleIconHandle {
@@ -13,6 +15,8 @@ interface CursorArrowRippleIconProps
   extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "ref"> {
   size?: number;
   ref?: (handle: CursorArrowRippleIconHandle) => void;
+  /** What plays the icon by itself; without it, hover, or only code with a ref. */
+  trigger?: IconTrigger;
 }
 
 const CURSOR_VARIANTS = {
@@ -44,61 +48,34 @@ const RIPPLE_VARIANTS = {
 const CursorArrowRippleIcon = (rawProps: CursorArrowRippleIconProps) => {
   const props = mergeProps({ size: 28 }, rawProps);
   const [local, others] = splitProps(props, [
-    "onMouseEnter",
-    "onMouseLeave",
     "class",
     "size",
     "ref",
+    "trigger",
   ]);
   const [cursorVariant, setCursorVariant] = createSignal("normal");
   const [rippleVariant, setRippleVariant] = createSignal("normal");
-  let isControlled = false;
 
-  if (local.ref) {
-    isControlled = true;
-    local.ref({
-      startAnimation: () => {
-        setCursorVariant("animate");
-        setRippleVariant("ripple");
-      },
-      stopAnimation: () => {
-        setCursorVariant("normal");
-        setRippleVariant("normal");
-      },
-    });
-  }
-
-  const handleMouseEnter: JSX.EventHandler<HTMLDivElement, MouseEvent> = (
-    e
-  ) => {
-    if (isControlled) {
-      if (typeof local.onMouseEnter === "function") {
-        local.onMouseEnter(e);
-      }
-    } else {
+  const icon = {
+    startAnimation: () => {
       setCursorVariant("animate");
       setRippleVariant("ripple");
-    }
-  };
-
-  const handleMouseLeave: JSX.EventHandler<HTMLDivElement, MouseEvent> = (
-    e
-  ) => {
-    if (isControlled) {
-      if (typeof local.onMouseLeave === "function") {
-        local.onMouseLeave(e);
-      }
-    } else {
+    },
+    stopAnimation: () => {
       setCursorVariant("normal");
       setRippleVariant("normal");
-    }
+    },
   };
+  local.ref?.(icon);
+  const setRoot = useIconTrigger(
+    () => local.trigger ?? (local.ref ? "none" : "hover"),
+    icon
+  );
 
   return (
     <div
       class={cn(local.class)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      ref={setRoot}
       {...others}
     >
       <svg

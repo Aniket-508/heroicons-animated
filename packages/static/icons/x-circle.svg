@@ -14,13 +14,17 @@
   .heroicon-x-circle { display: inline-block; }
   .heroicon-x-circle {
   }
-  .heroicon-x-circle:hover {
+  .heroicon-x-circle[data-playing]:not([data-state]),
+  .heroicon-x-circle:hover:not([data-trigger], [data-state]),
+  [data-heroicon-trigger]:is(:hover, :focus-visible) .heroicon-x-circle:not([data-trigger], [data-state]),
+  .heroicon-x-circle[data-trigger="mount"]:not([data-state]) {
     animation: heroicon-x-circle 0.4s ease-in-out;
   }
   @keyframes heroicon-x-circle {
     0% { opacity: 0; }
     100% { opacity: 1; }
   }
+  @media (prefers-reduced-motion: reduce) { .heroicon-x-circle { animation: none !important; } }
   </style>
     <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
     <path d="m9.75 9.75 4.5 4.5" />

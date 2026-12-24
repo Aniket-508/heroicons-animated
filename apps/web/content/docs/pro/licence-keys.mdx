@@ -1,0 +1,70 @@
+---
+title: Licence keys
+description: Where your Pro licence key goes, how browsers and tools use it, how to change it, and who may use it.
+---
+
+Your licence key arrives by email after checkout. It is the one secret behind every Pro tool: the icon library, the CLI, the shadcn registry, the MCP server, the npm registry and the archive downloads all accept it.
+
+Lost the email? Sign in on [your account](/account) with a one-time code sent to the address you bought with; the account shows the key.
+
+## Where the key lives
+
+| Where | How it gets there | Uses a browser slot |
+| --- | --- | --- |
+| A browser | Paste it into the icon library or sign in on [/account](/account) | Yes |
+| The CLI and local MCP server | `npx heroicons-animated login`, saved to `~/.config/heroicons-animated/config.json` | No |
+| Your shell, CI or editor | The `HEROICONS_ANIMATED_KEY` environment variable | No |
+| `components.json` and `.npmrc` | A reference to `${HEROICONS_ANIMATED_KEY}`, never the key itself | No |
+
+### The environment variable
+
+Every tool reads `HEROICONS_ANIMATED_KEY`. For the CLI and the local MCP server it takes priority over the saved login, so a CI job or a single command can use a different key:
+
+```bash
+export HEROICONS_ANIMATED_KEY="<your key>"
+```
+
+`components.json` and `.npmrc` name the variable rather than holding the key, so both files can be committed: shadcn and npm read the variable when they run.
+
+### CI
+
+Store the key as a secret named `HEROICONS_ANIMATED_KEY` and expose it to the steps that install packages or add icons. In GitHub Actions:
+
+```yaml .github/workflows/ci.yml
+- run: npm ci
+  env:
+    HEROICONS_ANIMATED_KEY: ${{ secrets.HEROICONS_ANIMATED_KEY }}
+```
+
+Checking a key from the CLI, npm, shadcn or the MCP server never activates it, so builds don't use up browser slots however often they run.
+
+## Browsers
+
+Unlocking Pro in a browser activates the key there. The browser keeps the key and a signed session in its local storage and re-checks the key once a day.
+
+A key unlocks a limited number of browsers. Your account lists them under **Active browsers**, with how many your key allows; **Remove** frees a browser's place, and **Sign out** in a browser frees its own. When the key is full, remove a browser you no longer use before unlocking a new one.
+
+## Changing your key
+
+**Change key** on [your account](/account) replaces your key with a new one. Use it when a key has leaked, or when someone it was shared with leaves.
+
+The old key stops working at once:
+
+- every other browser is signed out and needs the new key;
+- `npx heroicons-animated login` needs running again on every machine;
+- CI secrets, shell profiles and editor configs that hold `HEROICONS_ANIMATED_KEY` need the new value;
+- npm can't install `-pro` packages with the old key, so update the variable before the next install.
+
+The browser you change it from moves to the new key and stays signed in. Your plan, member number and pass don't change, and no email is sent: copy the new key from your account.
+
+## Who may use a key
+
+The key covers the people your plan covers, and no one else. The [License](/license) has the full terms.
+
+| | Personal | Team |
+| --- | --- | --- |
+| Who | You, on all your computers | Each person with a seat, at one company |
+| Sharing the key | Don't | With the people who have a seat |
+| CI | Your projects' pipelines | The company's pipelines |
+
+Never put the key itself in a repository, a public `.npmrc`, a screenshot or a support message; refer to the variable instead. Open-source projects may commit the Pro icons they use, under the rules on the [License](/license#open-source) page, but not the key. A key that is shared beyond its plan can be revoked.

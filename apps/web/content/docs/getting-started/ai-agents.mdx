@@ -38,8 +38,8 @@ Add animated icons from heroicons-animated (https://www.heroicons-animated.com) 
 1. Read https://www.heroicons-animated.com/llms.txt first.
 2. Work out this project's framework, then read that framework's page at `https://www.heroicons-animated.com/docs/frameworks/<framework>.md`, where `<framework>` is one of react, vue, svelte, solid, angular, preact, astro, react-native, hono, vanilla-js, static-svg, swiftui, jetpack-compose or flutter.
 3. Icon names are the Heroicons names in kebab-case (beaker, arrow-path, cog-6-tooth). Check that each icon exists at `https://www.heroicons-animated.com/icons/<name>.md` before using it.
-4. For React projects that already have a components.json, prefer copying icons with `npx shadcn@latest add @heroicons-animated/<name>`. Otherwise install the package for the framework, for example `npm i @heroicons-animated/react motion`. Some packages are not on npm yet; each framework page says so at the top.
-5. Icons animate on hover by default. To play an icon when its parent button is hovered or focused, use the imperative API described in https://www.heroicons-animated.com/docs/guides/animation.md.
+4. For React projects that already have a components.json, prefer copying icons with `npx shadcn@latest add @heroicons-animated/<name>`. Otherwise install the package for the framework, for example `npm i @heroicons-animated/react motion`. SwiftUI, Jetpack Compose and Flutter install from the repository; their pages say how.
+5. Icons animate on hover by default. To play an icon when its parent button is hovered or focused, add `data-heroicon-trigger` to the button on the web, or see https://www.heroicons-animated.com/docs/guides/animation.md.
 6. Mark decorative icons with aria-hidden="true", and give icon-only buttons an aria-label.
 </Prompt>
 

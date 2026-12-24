@@ -27,7 +27,14 @@ import { buttonVariants } from "@/components/ui/button";
 import { NumberFlow } from "@/components/ui/number-flow";
 import { Raised } from "@/components/ui/raised";
 import { Skeleton } from "@/components/ui/skeleton";
-import { checkoutUrl, LINK, PRO, SITE, SPONSOR } from "@/constants";
+import {
+  checkoutUrl,
+  LINK,
+  PRO,
+  SITE,
+  SPONSOR,
+  UMAMI_SHARE_URL,
+} from "@/constants";
 import type { Stats } from "@/endpoints/stats";
 import { cn } from "@/lib/utils";
 
@@ -86,7 +93,7 @@ const StatNumber = ({ value, live }: { value: number; live: boolean }) => {
   }, []);
   return (
     <NumberFlow
-      className="font-mono text-[30px] leading-none tracking-[-0.04em] tabular-nums"
+      className="font-mono text-3xl tabular-nums"
       format={live ? COMPACT : undefined}
       locales="en-US"
       suffix={live ? "+" : undefined}
@@ -174,7 +181,7 @@ const SponsorPage = () => {
     <div className="not-prose" data-site-page>
       <section className="view-container pt-16 pb-16 sm:pt-24">
         <div className="mx-auto mb-12 flex max-w-[640px] flex-col items-center text-center">
-          <h1 className="font-sans text-[40px] leading-[1.05] font-semibold tracking-[-0.04em] sm:text-[56px]">
+          <h1 className="font-sans text-4xl font-semibold sm:text-6xl">
             Keep the icons
             <span className="text-neutral-400 dark:text-neutral-500">
               {" "}
@@ -183,7 +190,7 @@ const SponsorPage = () => {
           </h1>
           {/* Back from checkout, the thanks takes the subtitle's place at
               about its length, so nothing below moves when it appears. */}
-          <p className="text-muted-foreground mt-5 font-sans text-[17px] leading-relaxed">
+          <p className="text-muted-foreground mt-5 font-sans text-lg text-balance">
             {thanked ? (
               <>
                 <span className="text-primary">
@@ -205,7 +212,16 @@ const SponsorPage = () => {
         <Raised
           caption={
             <span>
-              live from Vercel Web Analytics, GitHub and npm · updated hourly
+              live from{" "}
+              <a
+                className="hover:text-foreground underline underline-offset-2"
+                href={UMAMI_SHARE_URL}
+                rel="noreferrer"
+                target="_blank"
+              >
+                Umami
+              </a>
+              , GitHub and npm · updated hourly
             </span>
           }
           captionClassName="justify-center"
@@ -225,7 +241,7 @@ const SponsorPage = () => {
                 <div className="flex h-9 items-center">
                   {value === undefined && <Skeleton className="h-7 w-20" />}
                   {value === null && (
-                    <span className="text-muted-foreground font-mono text-[30px] leading-none">
+                    <span className="text-muted-foreground font-mono text-3xl">
                       –
                     </span>
                   )}
@@ -249,10 +265,10 @@ const SponsorPage = () => {
 
         <div className="mx-auto mt-24 max-w-[1040px] scroll-mt-24" id="tiers">
           <div className="mb-10 text-center">
-            <h2 className="font-sans text-[32px] leading-tight font-semibold tracking-[-0.035em]">
+            <h2 className="font-sans text-3xl font-semibold">
               Put your logo in front of developers
             </h2>
-            <p className="text-muted-foreground mt-3 font-sans">
+            <p className="text-muted-foreground mt-3 font-sans text-balance">
               Pick a tier and reach the people building with {SITE.NAME}. Cancel
               anytime.
             </p>
@@ -296,10 +312,8 @@ const SponsorPage = () => {
         </div>
 
         <div className="mx-auto mt-24 flex max-w-[880px] flex-col items-center text-center">
-          <h2 className="font-sans text-xl font-semibold tracking-[-0.02em]">
-            Platform sponsors
-          </h2>
-          <p className="text-muted-foreground mt-2 font-sans text-sm">
+          <h2 className="font-sans text-xl font-semibold">Platform sponsors</h2>
+          <p className="text-muted-foreground mt-2 font-sans text-sm text-balance">
             Products that back {SITE.NAME} through their open-source programs.
           </p>
           <a
@@ -308,7 +322,7 @@ const SponsorPage = () => {
             rel="noopener noreferrer"
             target="_blank"
           >
-            <VercelLogo className="text-[44px] leading-none" />
+            <VercelLogo className="text-5xl" />
             <span className="text-muted-foreground font-sans text-sm">
               Hosting sponsor
             </span>
@@ -316,7 +330,7 @@ const SponsorPage = () => {
         </div>
 
         <div className="mx-auto mt-24 max-w-[880px]">
-          <h2 className="text-center font-sans text-xl font-semibold tracking-[-0.02em]">
+          <h2 className="text-center font-sans text-xl font-semibold">
             Other ways to help
           </h2>
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
@@ -337,10 +351,10 @@ const SponsorPage = () => {
         </div>
 
         <div className="mx-auto mt-24 flex max-w-[640px] flex-col items-center text-center">
-          <h2 className="font-sans text-xl font-semibold tracking-[-0.02em]">
+          <h2 className="font-sans text-xl font-semibold">
             Questions, or need a custom package?
           </h2>
-          <p className="text-muted-foreground mt-2 font-sans text-sm">
+          <p className="text-muted-foreground mt-2 font-sans text-sm text-balance">
             Happy to put something together that fits how your team wants to
             show up.
           </p>

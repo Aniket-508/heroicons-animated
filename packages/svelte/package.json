@@ -1,6 +1,6 @@
 {
   "name": "@heroicons-animated/svelte",
-  "version": "1.2.3",
+  "version": "1.3.0",
   "description": "Beautifully animated Heroicons for Svelte",
   "keywords": [
     "animated",
@@ -10,13 +10,13 @@
   ],
   "homepage": "https://svelte.heroicons-animated.com",
   "bugs": {
-    "url": "https://github.com/heroicons-animated/heroicons-animated/issues"
+    "url": "https://github.com/Aniket-508/heroicons-animated/issues"
   },
   "license": "MIT",
   "author": "Aniket-508",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/heroicons-animated/heroicons-animated.git",
+    "url": "git+https://github.com/Aniket-508/heroicons-animated.git",
     "directory": "packages/svelte"
   },
   "files": [
@@ -54,7 +54,9 @@
   "scripts": {
     "build": "svelte-package",
     "dev": "svelte-package --watch",
-    "type-check": "svelte-check --tsconfig ./tsconfig.json"
+    "type-check": "svelte-check --tsconfig ./tsconfig.json",
+    "prepack": "cp ../../LICENSE . 2>/dev/null || true",
+    "postpack": "rm -f LICENSE 2>/dev/null || true"
   },
   "devDependencies": {
     "@sveltejs/package": "^3.0.3",

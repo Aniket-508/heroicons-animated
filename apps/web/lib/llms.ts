@@ -1,6 +1,7 @@
 // Agent-facing Markdown: the llms.txt details block and the `.md` mirrors of
 // the home page (`<HomePage />`), the library (`<IconPage />`), the icon and
 // category pages (`<IconDetailPage />`, `<CategoryPage />`, `<CategoriesPage />`),
+// the collection pages (`<CollectionPage />`),
 // the pricing page (`<PricingPage />`) and the sponsor page
 // (`<SponsorPage />`), wired through `agents.markdownComponents` in
 // blume.config.ts. Imported by the config, so
@@ -18,11 +19,13 @@ import {
   SITE,
   SPONSOR,
 } from "../constants";
+import { COLLECTIONS } from "./collections";
 import { CONTACT_TOPICS } from "./contact";
 import { FAQ } from "./faq";
 import { reactComponentName } from "./kebab-to-pascal";
 import {
   categoryDetail,
+  collectionDetail,
   iconDetail,
   siteCategories,
   titleOf,
@@ -52,15 +55,15 @@ One payment, no subscription.`;
 
 // The llms.txt spec reserves headings for the link sections that follow, so
 // the details block is paragraphs, lists, and code only.
-const LLMS_DETAILS = `${SITE.NAME} is an open-source (MIT License) collection of ${ICONS.length} smooth animated icons for React projects, built with Motion and Heroicons.
+const LLMS_DETAILS = `${SITE.NAME} is an open-source (MIT License) collection of ${ICONS.length} smooth animated Heroicons, each with its sound, for ${FRAMEWORKS.length} frameworks and plain SVG.
 
 - Website: ${SITE.URL}
 - Icon library: ${SITE.URL}/icons
 - GitHub: ${LINK.GITHUB}
 - Author: ${SITE.AUTHOR.TWITTER} (${LINK.TWITTER})
-- Package: \`@heroicons-animated/react\` (React 18/19, animated with Motion)
+- Packages: one per framework, \`@heroicons-animated/<framework>\` (react, vue, svelte, solid, angular, preact, astro, hono, core, static and more): ${SITE.URL}/docs/frameworks
 
-Install the package:
+Install the package for your framework, for example React:
 
 ${INSTALL}
 
@@ -80,7 +83,7 @@ Each icon has a dedicated page at ${SITE.URL}/icons/{icon-name}. MIT licensed, f
 
 const homeMarkdown = (): string => `# ${SITE.NAME}
 
-> Beautifully animated Heroicons for React and ${FRAMEWORKS.length - 1} other platforms
+> Beautifully animated Heroicons for ${FRAMEWORKS.length} frameworks and plain SVG
 
 ${SITE.NAME} is an open-source (MIT License) collection of ${ICONS.length} animated icons built with Motion and Heroicons.
 
@@ -177,7 +180,7 @@ npx shadcn@latest add "${SITE.URL}/r/${slug}.json"
 
   return `# ${icon.title} icon
 
-> Animated ${slug.replaceAll("-", " ")} icon${icon.pro ? " in Heroicons' style (Pro)" : " for React, free and MIT licensed"}
+> Animated ${slug.replaceAll("-", " ")} icon${icon.pro ? " in Heroicons' style (Pro)" : ", free and MIT licensed"}
 
 ## Overview
 
@@ -215,6 +218,19 @@ ${category.icons.map(({ name, pro }) => `- [${titleOf(name)}](${SITE.URL}/icons/
 
 Open them in the library: ${SITE.URL}/icons?category=${id}`
     : null;
+};
+
+const collectionMarkdown = (id: string): string | null => {
+  const collection = COLLECTIONS.find((candidate) => candidate.id === id);
+  if (!collection) {
+    return null;
+  }
+  const { icons } = collectionDetail(collection);
+  return `# ${collection.label} icons
+
+> ${icons.length} animated ${collection.label} icons in Heroicons' style: ${collection.highlights}
+
+${icons.map(({ name, pro }) => `- [${titleOf(name)}](${SITE.URL}/icons/${name})${pro ? " (Pro)" : ""}`).join("\n")}`;
 };
 
 const categoriesMarkdown = (): string => `# Icon categories
@@ -265,6 +281,7 @@ Bugs in the open-source packages can also go to GitHub: ${LINK.GITHUB}/issues`;
 export {
   categoriesMarkdown,
   categoryMarkdown,
+  collectionMarkdown,
   contactMarkdown,
   homeMarkdown,
   iconMarkdown,

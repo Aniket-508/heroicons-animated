@@ -1,6 +1,6 @@
 {
   "name": "@heroicons-animated/preact",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Beautifully animated Heroicons for Preact",
   "keywords": [
     "animated",
@@ -10,13 +10,13 @@
   ],
   "homepage": "https://preact.heroicons-animated.com",
   "bugs": {
-    "url": "https://github.com/heroicons-animated/heroicons-animated/issues"
+    "url": "https://github.com/Aniket-508/heroicons-animated/issues"
   },
   "license": "MIT",
   "author": "Aniket-508",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/heroicons-animated/heroicons-animated.git",
+    "url": "git+https://github.com/Aniket-508/heroicons-animated.git",
     "directory": "packages/preact"
   },
   "files": [
@@ -52,7 +52,9 @@
   "scripts": {
     "build": "vite build",
     "dev": "vite build --watch",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "prepack": "cp ../../LICENSE . 2>/dev/null || true",
+    "postpack": "rm -f LICENSE 2>/dev/null || true"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -61,7 +63,7 @@
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
     "motion": "^15.0.2",
-    "preact": "^11.3.0",
+    "preact": "^10.29.8",
     "typescript": "^5.9.3",
     "vite": "^8.4.2",
     "vite-plugin-dts": "^5.1.2"

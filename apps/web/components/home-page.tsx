@@ -18,7 +18,7 @@ const SOFTWARE_SOURCE_CODE = {
   description: SITE.DESCRIPTION.LONG,
   url: SITE.URL,
   codeRepository: LINK.GITHUB,
-  programmingLanguage: ["TypeScript", "React", "JavaScript"],
+  programmingLanguage: ["TypeScript", "JavaScript"],
   runtimePlatform: "Node.js",
   license: LINK.LICENSE,
   author: { "@type": "Person", name: SITE.AUTHOR.NAME, url: LINK.TWITTER },

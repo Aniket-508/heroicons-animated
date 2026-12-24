@@ -9,14 +9,14 @@ const PricingPage = () => (
   <div className="not-prose" data-site-page>
     <section className="view-container pt-16 pb-12 sm:pt-24">
       <div className="mx-auto mb-14 flex max-w-[640px] flex-col items-center text-center">
-        <h1 className="font-sans text-[40px] leading-[1.05] font-semibold tracking-[-0.04em] sm:text-[56px]">
+        <h1 className="font-sans text-4xl font-semibold sm:text-6xl">
           Free forever.
           <span className="text-neutral-400 dark:text-neutral-500">
             {" "}
             Pro, once.
           </span>
         </h1>
-        <p className="text-muted-foreground mt-5 font-sans text-[17px] leading-relaxed">
+        <p className="text-muted-foreground mt-5 font-sans text-lg text-balance">
           The animated outline and solid icons, each with its sound, are free
           and MIT licensed. Pro adds{" "}
           <Digits>{PRO.NEW_ICONS.toLocaleString("en-US")}</Digits> new icons

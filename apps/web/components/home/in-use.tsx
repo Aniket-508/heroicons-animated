@@ -56,7 +56,7 @@ const Sidebar = () => (
     {NAV.map(({ label, name }, index) => (
       <div
         className={cn(
-          "flex h-8 items-center gap-2.5 rounded-lg px-2.5 text-[13px]",
+          "flex h-8 items-center gap-2.5 rounded-lg px-2.5 text-sm",
           index === 1 ? "bg-muted text-foreground" : "text-muted-foreground"
         )}
         key={name}
@@ -64,7 +64,7 @@ const Sidebar = () => (
         <HoverIcon className="size-4" name={name} />
         {label}
         {index === 1 && (
-          <span className="bg-primary text-primary-foreground ml-auto rounded-full px-1.5 text-[10px]">
+          <span className="bg-primary text-primary-foreground text-2xs ml-auto rounded-full px-1.5">
             3
           </span>
         )}
@@ -78,13 +78,13 @@ const Notification = () => (
     <span className="bg-primary/10 text-primary flex size-9 shrink-0 items-center justify-center rounded-lg">
       <HoverIcon className="size-5" name="bell" playing />
     </span>
-    <div className="min-w-0 flex-1 text-[13px]">
+    <div className="min-w-0 flex-1 text-sm">
       <p className="font-medium">Maya commented</p>
       <p className="text-muted-foreground mt-0.5 truncate">
         “Love the new onboarding flow.”
       </p>
     </div>
-    <span className="text-muted-foreground text-[11px]">now</span>
+    <span className="text-muted-foreground text-xs">now</span>
   </div>
 );
 
@@ -100,7 +100,7 @@ const TabBar = () => (
     {TABS.map(({ label, name }, index) => (
       <div
         className={cn(
-          "flex flex-col items-center gap-1 text-[10px]",
+          "text-2xs flex flex-col items-center gap-1",
           index === 0 ? "text-primary" : "text-muted-foreground"
         )}
         key={name}
@@ -122,7 +122,7 @@ const Buttons = () => (
     ].map(({ label, name, primary }) => (
       <span
         className={cn(
-          "flex h-9 items-center gap-2 rounded-lg px-3.5 text-[13px] font-medium",
+          "flex h-9 items-center gap-2 rounded-lg px-3.5 text-sm font-medium",
           primary ? "bg-primary text-primary-foreground" : "bg-card shadow-edge"
         )}
         key={name}
@@ -140,7 +140,7 @@ const Player = () => (
       <span className="bg-primary/10 text-primary flex size-10 items-center justify-center rounded-lg">
         <HoverIcon className="size-5" name="musical-note" />
       </span>
-      <div className="text-[13px]">
+      <div className="text-sm">
         <p className="font-medium">Late Night Drive</p>
         <p className="text-muted-foreground">The Midnight Hours</p>
       </div>
@@ -159,7 +159,7 @@ const Player = () => (
 );
 
 const Checkout = () => (
-  <div className="bg-card shadow-raised flex w-64 flex-col gap-2.5 rounded-xl p-4 text-[13px]">
+  <div className="bg-card shadow-raised flex w-64 flex-col gap-2.5 rounded-xl p-4 text-sm">
     <div className="flex items-center gap-2">
       <HoverIcon className="size-4" name="shopping-cart" />
       <span className="font-medium">Your cart</span>
@@ -179,7 +179,7 @@ const Checkout = () => (
 const InUse = () => (
   <section className="view-container py-24">
     <div className="mb-12 max-w-[560px]">
-      <h2 className="font-sans text-[32px] leading-tight font-semibold tracking-[-0.035em] sm:text-[40px]">
+      <h2 className="font-sans text-3xl font-semibold sm:text-4xl">
         Right at home{" "}
         <span className="text-neutral-400 dark:text-neutral-500">
           in your product.

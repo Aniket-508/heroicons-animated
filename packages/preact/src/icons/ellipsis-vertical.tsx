@@ -1,5 +1,7 @@
 import type { JSX } from "preact";
-import { useRef } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
+import { attachTrigger } from "@/icon-trigger";
+import type { IconTrigger } from "@/icon-trigger";
 import { cn } from "@/lib/utils";
 
 export interface EllipsisVerticalIconHandle {
@@ -10,6 +12,10 @@ export interface EllipsisVerticalIconHandle {
 interface EllipsisVerticalIconProps extends JSX.HTMLAttributes<HTMLDivElement> {
   size?: number;
   mode?: "css" | "motion";
+  /** Plays the icon while true. */
+  animate?: boolean;
+  /** What plays the icon by itself. */
+  trigger?: IconTrigger;
 }
 
 const PROP = "scale";
@@ -31,32 +37,40 @@ const EllipsisVerticalIcon = ({
   className,
   size = 28,
   mode = "css",
-  onMouseEnter,
-  onMouseLeave,
+  animate = false,
+  trigger = "hover",
   ...props
 }: EllipsisVerticalIconProps) => {
+  const rootRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const plays = animate || isPlaying;
 
-  const run = (state: "animate" | "normal") => {
-    if (mode !== "motion" || !svgRef.current) return;
-    runMotion(svgRef.current, state);
-  };
+  // In CSS mode the stylesheet plays hover and mount by itself.
+  const isStyled = mode === "css" && trigger !== "click";
+  useEffect(() => {
+    if (isStyled || !rootRef.current) return;
+    return attachTrigger(rootRef.current, trigger, {
+      start: () => setIsPlaying(true),
+      stop: () => setIsPlaying(false),
+    });
+  }, [isStyled, trigger]);
 
-  const handleMouseEnter = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
-    run("animate");
-    onMouseEnter?.(event);
-  };
-
-  const handleMouseLeave = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
-    run("normal");
-    onMouseLeave?.(event);
-  };
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (mode !== "motion" || !plays || !svg) return;
+    runMotion(svg, "animate");
+    return () => {
+      runMotion(svg, "normal");
+    };
+  }, [mode, plays]);
 
   return (
     <div
-      className={cn("heroicon", `heroicon-ellipsis-vertical`, className)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      ref={rootRef}
+      className={cn("heroicon", mode === "css" && "heroicon-ellipsis-vertical", className)}
+      data-playing={plays ? "" : undefined}
+      data-trigger={trigger === "hover" ? undefined : trigger}
       {...props}
     >
       <svg
@@ -71,7 +85,9 @@ const EllipsisVerticalIcon = ({
         width={size}
         xmlns="http://www.w3.org/2000/svg"
       >
-        <path  />
+        <path d="M12 6.75C11.5858 6.75 11.25 6.41421 11.25 6C11.25 5.58579 11.5858 5.25 12 5.25C12.4142 5.25 12.75 5.58579 12.75 6C12.75 6.41421 12.4142 6.75 12 6.75Z" />
+        <path d="M12 12.75C11.5858 12.75 11.25 12.4142 11.25 12C11.25 11.5858 11.5858 11.25 12 11.25C12.4142 11.25 12.75 11.5858 12.75 12C12.75 12.4142 12.4142 12.75 12 12.75Z" />
+        <path d="M12 18.75C11.5858 18.75 11.25 18.4142 11.25 18C11.25 17.5858 11.5858 17.25 12 17.25C12.4142 17.25 12.75 17.5858 12.75 18C12.75 18.4142 12.4142 18.75 12 18.75Z" />
       </svg>
     </div>
   );

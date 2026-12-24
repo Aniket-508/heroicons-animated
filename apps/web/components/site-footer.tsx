@@ -63,10 +63,10 @@ const SiteFooter = () => (
           {/* The mark and name exactly as the header draws them. */}
           <a
             aria-label="Heroicons Animated - Home"
-            className="focus-visible:outline-primary flex w-fit items-center gap-2 font-sans text-lg focus-visible:outline-1 focus-visible:outline-offset-4"
+            className="focus-visible:outline-primary flex w-fit items-center gap-2 font-sans text-base font-medium focus-visible:outline-1 focus-visible:outline-offset-4"
             href="/"
           >
-            <Logo className="text-primary w-8" />
+            <Logo className="text-primary w-[18px]" />
             {SITE.NAME}
           </a>
           <p className="text-muted-foreground mt-3 font-sans text-sm">
@@ -77,14 +77,14 @@ const SiteFooter = () => (
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-4 sm:gap-16">
           {GROUPS.map((group) => (
             <div key={group.title}>
-              <p className="text-muted-foreground font-sans text-[13px]">
+              <p className="text-muted-foreground font-sans text-sm">
                 {group.title}
               </p>
               <ul className="mt-4 flex flex-col gap-3">
                 {group.links.map((link) => (
                   <li key={link.href}>
                     <a
-                      className="text-foreground hover:text-primary font-sans text-[15px] transition-colors"
+                      className="text-foreground hover:text-primary font-sans text-base transition-colors"
                       href={link.href}
                       {...(isExternal(link.href)
                         ? { rel: "noopener noreferrer", target: "_blank" }

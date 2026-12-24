@@ -18,6 +18,9 @@ export const ShieldCheckIcon = createIcon("ShieldCheckIcon", {
       },
     ],
   ],
+  states: {
+    mark: [12, 12.375],
+  },
   stop: [
     [
       {
@@ -45,6 +48,32 @@ export const ShieldCheckIcon = createIcon("ShieldCheckIcon", {
         },
         id: "n1",
         tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              scale: 1,
+            },
+            waiting: {
+              scale: 1,
+            },
+            working: {
+              scale: [1, 0.9, 1],
+              transition: {
+                duration: 1.1,
+                ease: "easeInOut",
+                repeat: Infinity,
+              },
+            },
+            failed: {
+              scale: 1,
+            },
+            done: {
+              scale: 1,
+            },
+          },
+        },
       },
       {
         attrs: {
@@ -76,6 +105,22 @@ export const ShieldCheckIcon = createIcon("ShieldCheckIcon", {
                   ease: "easeInOut",
                 },
               },
+            },
+            waiting: {
+              pathLength: 1,
+              opacity: 0,
+            },
+            working: {
+              pathLength: 1,
+              opacity: 0,
+            },
+            failed: {
+              pathLength: 1,
+              opacity: 0,
+            },
+            done: {
+              pathLength: 1,
+              opacity: 0,
             },
           },
         },

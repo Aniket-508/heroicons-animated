@@ -1,7 +1,13 @@
 /**
  * Shared helpers for the icon package generators.
  */
-import { readFileSync } from "node:fs";
+import {
+  existsSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import path from "node:path";
 
 import type { CatalogIcon } from "../../packages/catalog/src/index";
@@ -44,6 +50,44 @@ export const loadIcons = (): IconData[] => {
     "utf-8"
   );
   return JSON.parse(raw) as IconData[];
+};
+
+/** What a generator leaves alone when it clears its package. */
+const KEPT = new Set(["CHANGELOG.md", "dist", "node_modules", "package.json"]);
+
+/** Removes everything a generator writes into its package. */
+export const clearPackage = (dir: string): void => {
+  if (!existsSync(dir)) {
+    return;
+  }
+  for (const entry of readdirSync(dir)) {
+    if (!KEPT.has(entry)) {
+      rmSync(path.join(dir, entry), { force: true, recursive: true });
+    }
+  }
+};
+
+/**
+ * Writes a package.json, keeping what releases and dependency updates own once
+ * the package exists: its version and dependency ranges.
+ */
+export const writeManifest = (
+  dir: string,
+  manifest: Record<string, unknown>
+): void => {
+  const file = path.join(dir, "package.json");
+  const current = existsSync(file)
+    ? (JSON.parse(readFileSync(file, "utf-8")) as Record<string, unknown>)
+    : {};
+  const owned = Object.fromEntries(
+    ["version", "dependencies", "devDependencies", "peerDependencies"].flatMap(
+      (field) => (field in current ? [[field, current[field]]] : [])
+    )
+  );
+  writeFileSync(
+    file,
+    `${JSON.stringify({ ...manifest, ...owned }, null, 2)}\n`
+  );
 };
 
 export const escapeAttr = (value: string): string =>
@@ -123,11 +167,22 @@ export const isTransformProp = (prop: string): boolean =>
   prop === "translateX" ||
   prop === "translateY";
 
+/**
+ * What plays an icon's CSS animation: hovering it or a `data-heroicon-trigger`
+ * around it, unless `data-trigger` says otherwise, and never in a state.
+ */
+export const playSelector = (target: string, child = ""): string =>
+  [
+    `${target}[data-playing]:not([data-state])${child}`,
+    `${target}:hover:not([data-trigger], [data-state])${child}`,
+    `[data-heroicon-trigger]:is(:hover, :focus-visible) ${target}:not([data-trigger], [data-state])${child}`,
+    `${target}[data-trigger="mount"]:not([data-state])${child}`,
+  ].join(",\n  ");
+
 /** Build CSS `@keyframes` + trigger rule for a simple animation. */
 export const cssKeyframes = (
   anim: SimpleAnimation,
-  name: string,
-  trigger = ":hover"
+  name: string
 ): { style: string } => {
   const values = anim.keyframes;
   const n = values.length > 1 ? values.length : 2;
@@ -149,7 +204,7 @@ export const cssKeyframes = (
       ? ["    transform-box: fill-box;", "    transform-origin: center;"]
       : []),
     "  }",
-    `  .${name}${trigger} {`,
+    `  ${playSelector(`.${name}`)} {`,
     `    animation: ${name} ${anim.duration}s ease-in-out;`,
     "  }",
     `  @keyframes ${name} {`,
@@ -166,6 +221,9 @@ export const cssStylesheet = (icons: IconData[]): string => {
   for (const icon of icons) {
     blocks.push(cssKeyframes(icon.animation, `heroicon-${icon.name}`).style);
   }
+  blocks.push(
+    '@media (prefers-reduced-motion: reduce) {\n  [class*="heroicon-"] { animation: none !important; }\n}'
+  );
   return `${blocks.join("\n\n")}\n`;
 };
 

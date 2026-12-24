@@ -1,6 +1,10 @@
 import type { JSX } from "preact";
-import { useRef } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
+import type { IconState } from "@/icon-state";
+import { attachTrigger } from "@/icon-trigger";
+import type { IconTrigger } from "@/icon-trigger";
 import { cn } from "@/lib/utils";
+import { states } from "@/states/arrow-up-tray";
 
 export interface ArrowUpTrayIconHandle {
   startAnimation: () => void;
@@ -10,6 +14,12 @@ export interface ArrowUpTrayIconHandle {
 interface ArrowUpTrayIconProps extends JSX.HTMLAttributes<HTMLDivElement> {
   size?: number;
   mode?: "css" | "motion";
+  /** Plays the icon while true. */
+  animate?: boolean;
+  /** What plays the icon by itself. */
+  trigger?: IconTrigger;
+  /** What the icon shows; while it isn't idle, nothing else plays the icon. */
+  state?: IconState;
 }
 
 const PROP = "translateY";
@@ -31,32 +41,43 @@ const ArrowUpTrayIcon = ({
   className,
   size = 28,
   mode = "css",
-  onMouseEnter,
-  onMouseLeave,
+  animate = false,
+  trigger = "hover",
+  state = "idle",
   ...props
 }: ArrowUpTrayIconProps) => {
+  const rootRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const isActive = state !== "idle";
+  const plays = !isActive && (animate || isPlaying);
 
-  const run = (state: "animate" | "normal") => {
-    if (mode !== "motion" || !svgRef.current) return;
-    runMotion(svgRef.current, state);
-  };
+  // In CSS mode the stylesheet plays hover and mount by itself.
+  const isStyled = mode === "css" && trigger !== "click";
+  useEffect(() => {
+    if (isActive || isStyled || !rootRef.current) return;
+    return attachTrigger(rootRef.current, trigger, {
+      start: () => setIsPlaying(true),
+      stop: () => setIsPlaying(false),
+    });
+  }, [isActive, isStyled, trigger]);
 
-  const handleMouseEnter = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
-    run("animate");
-    onMouseEnter?.(event);
-  };
-
-  const handleMouseLeave = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
-    run("normal");
-    onMouseLeave?.(event);
-  };
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (mode !== "motion" || !plays || !svg) return;
+    runMotion(svg, "animate");
+    return () => {
+      runMotion(svg, "normal");
+    };
+  }, [mode, plays]);
 
   return (
     <div
-      className={cn("heroicon", `heroicon-arrow-up-tray`, className)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      ref={rootRef}
+      className={cn("heroicon", mode === "css" && "heroicon-arrow-up-tray", className)}
+      data-playing={plays ? "" : undefined}
+      data-state={isActive ? state : undefined}
+      data-trigger={trigger === "hover" ? undefined : trigger}
       {...props}
     >
       <svg
@@ -71,8 +92,14 @@ const ArrowUpTrayIcon = ({
         width={size}
         xmlns="http://www.w3.org/2000/svg"
       >
+        {state === "idle" ? (
+          <>
         <path d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5" />
         <path d="M7.5 7.5L12 3m0 0 4.5 4.5M12 3v13.5" />
+          </>
+        ) : (
+          <g dangerouslySetInnerHTML={{ __html: states[state] }} />
+        )}
       </svg>
     </div>
   );

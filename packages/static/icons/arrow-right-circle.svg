@@ -16,7 +16,10 @@
     transform-box: fill-box;
     transform-origin: center;
   }
-  .heroicon-arrow-right-circle:hover {
+  .heroicon-arrow-right-circle[data-playing]:not([data-state]),
+  .heroicon-arrow-right-circle:hover:not([data-trigger], [data-state]),
+  [data-heroicon-trigger]:is(:hover, :focus-visible) .heroicon-arrow-right-circle:not([data-trigger], [data-state]),
+  .heroicon-arrow-right-circle[data-trigger="mount"]:not([data-state]) {
     animation: heroicon-arrow-right-circle 0.5s ease-in-out;
   }
   @keyframes heroicon-arrow-right-circle {
@@ -24,6 +27,7 @@
     50% { transform: translateX(2px); }
     100% { transform: translateX(0px); }
   }
+  @media (prefers-reduced-motion: reduce) { .heroicon-arrow-right-circle { animation: none !important; } }
   </style>
     <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
     <path d="m12.75 15 3-3m0 0-3-3m3 3h-7.5" />

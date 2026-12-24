@@ -18,6 +18,9 @@ export const SparklesIcon = createIcon("SparklesIcon", {
       },
     ],
   ],
+  states: {
+    mark: [17.25, 18.5],
+  },
   stop: [
     [
       {
@@ -63,6 +66,28 @@ export const SparklesIcon = createIcon("SparklesIcon", {
                 ease: "easeInOut",
               },
             },
+            waiting: {
+              opacity: 1,
+              scale: 1,
+            },
+            working: {
+              opacity: [1, 0.4, 1],
+              scale: [1, 0.7, 1],
+              transition: {
+                duration: 1.2,
+                ease: "easeInOut",
+                repeat: Infinity,
+                delay: 0,
+              },
+            },
+            failed: {
+              opacity: 1,
+              scale: 1,
+            },
+            done: {
+              opacity: 1,
+              scale: 1,
+            },
           },
         },
       },
@@ -90,6 +115,28 @@ export const SparklesIcon = createIcon("SparklesIcon", {
                 ease: "easeInOut",
               },
             },
+            waiting: {
+              opacity: 1,
+              scale: 1,
+            },
+            working: {
+              opacity: [1, 0.4, 1],
+              scale: [1, 0.7, 1],
+              transition: {
+                duration: 1.2,
+                ease: "easeInOut",
+                repeat: Infinity,
+                delay: 0.3,
+              },
+            },
+            failed: {
+              opacity: 1,
+              scale: 1,
+            },
+            done: {
+              opacity: 1,
+              scale: 1,
+            },
           },
         },
       },
@@ -116,6 +163,28 @@ export const SparklesIcon = createIcon("SparklesIcon", {
                 delay: 0.3,
                 ease: "easeInOut",
               },
+            },
+            waiting: {
+              opacity: 1,
+              scale: 1,
+            },
+            working: {
+              opacity: [1, 0.4, 1],
+              scale: [1, 0.7, 1],
+              transition: {
+                duration: 1.2,
+                ease: "easeInOut",
+                repeat: Infinity,
+                delay: 0.6,
+              },
+            },
+            failed: {
+              opacity: 0,
+              scale: 0.5,
+            },
+            done: {
+              opacity: 0,
+              scale: 0.5,
             },
           },
         },

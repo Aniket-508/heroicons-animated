@@ -12,7 +12,7 @@ import type { IconHandle, IconProps } from "../types";
 export type ReceiptRefundIconHandle = IconHandle;
 
 const ReceiptRefundIcon = forwardRef<ReceiptRefundIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const translateX = useSharedValue(0);
     const opacity = useSharedValue(1);
 
@@ -45,6 +45,7 @@ const ReceiptRefundIcon = forwardRef<ReceiptRefundIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

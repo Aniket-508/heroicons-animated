@@ -1,6 +1,6 @@
 {
   "name": "@heroicons-animated/react-native",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Beautifully animated Heroicons for React Native",
   "keywords": [
     "animated",
@@ -10,20 +10,21 @@
   ],
   "homepage": "https://react-native.heroicons-animated.com",
   "bugs": {
-    "url": "https://github.com/heroicons-animated/heroicons-animated/issues"
+    "url": "https://github.com/Aniket-508/heroicons-animated/issues"
   },
   "license": "MIT",
   "author": "Aniket-508",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/heroicons-animated/heroicons-animated.git",
+    "url": "git+https://github.com/Aniket-508/heroicons-animated.git",
     "directory": "packages/react-native"
   },
   "source": "src/index.ts",
   "files": [
     "lib",
     "src",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": false,
   "main": "lib/commonjs/index.js",
@@ -45,7 +46,9 @@
   "scripts": {
     "build": "bob build",
     "type-check": "tsc --noEmit",
-    "prepublishOnly": "pnpm build && pnpm type-check"
+    "prepublishOnly": "pnpm build && pnpm type-check",
+    "prepack": "cp ../../LICENSE . 2>/dev/null || true",
+    "postpack": "rm -f LICENSE 2>/dev/null || true"
   },
   "devDependencies": {
     "@types/react": "~19.1.17",

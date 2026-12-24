@@ -32,12 +32,16 @@ diff --git a/src/components/layout/RootLayout.astro b/src/components/layout/Root
 index 0f0d4a22d0626895c03f839e6be4d95e4b876619..6877a903b467909bc5253bdbd431eeb461cf4ce4 100644
 --- a/src/components/layout/RootLayout.astro
 +++ b/src/components/layout/RootLayout.astro
-@@ -447,7 +447,7 @@ if (isBare || modeLayout.width === "center") {
+@@ -447,7 +447,9 @@ if (isBare || modeLayout.width === "center") {
  // rather than repeating it ("Acme Docs - Acme Docs").
  const pageTitle =
-   page.title && page.title !== site.title
+-  page.title && page.title !== site.title
 -    ? `${page.title} - ${site.title}`
-+    ? `${page.title} | ${site.title}`
-     : site.title;
+-    : site.title;
++  !page.title || page.title === site.title
++    ? site.title
++    : page.title.startsWith(`${site.title} `)
++      ? page.title
++      : `${page.title} | ${site.title}`;
  // The article's own language, when a fallback page renders another locale's
  // content under this one.

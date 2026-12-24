@@ -17,6 +17,7 @@ import {
   SwatchIcon,
   UserGroupIcon,
 } from "@heroicons/react/24/outline";
+import type { Format } from "@number-flow/react";
 import { useEffect, useRef, useState } from "react";
 import type { ComponentType, ReactNode } from "react";
 
@@ -39,8 +40,16 @@ import {
 } from "@/constants";
 import { cn } from "@/lib/utils";
 
+/** "$79", "$1,012", "$4.50": as NumberFlow draws them, so widths reserved from it match. */
+const priceFormat = (value: number): Format => ({
+  currency: "USD",
+  maximumFractionDigits: 2,
+  minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
+  style: "currency",
+});
+
 const formatPrice = (value: number) =>
-  `$${Number.isInteger(value) ? value : value.toFixed(2)}`;
+  new Intl.NumberFormat("en-US", priceFormat(value)).format(value);
 
 /**
  * A plan's price in NumberFlow: it counts up from $0 the first time it
@@ -70,20 +79,15 @@ const PlanPrice = ({ value }: { value: number }) => {
 
   return (
     // A block of its own, so the observer has a box to see, as wide as the
-    // final price from the start: "/ month" beside it stays put as the
-    // digits count up from $0.
+    // final price from the start: the regular price beside it stays put as
+    // the digits count up from $0.
     <span
-      className="inline-block font-mono text-[40px] leading-none tracking-[-0.04em] tabular-nums"
+      className="inline-block font-mono text-4xl leading-10 tabular-nums"
       ref={ref}
       style={{ minWidth: `${formatPrice(value).length}ch` }}
     >
       <NumberFlow
-        format={{
-          currency: "USD",
-          maximumFractionDigits: 2,
-          minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
-          style: "currency",
-        }}
+        format={priceFormat(value)}
         // "$79" in every browser locale, not "US$ 79".
         locales="en-US"
         value={seen ? value : 0}
@@ -205,8 +209,11 @@ const Plan = ({
     </CardHeader>
     <CardContent className="px-0">
       {/* One row however wide the card: the price, the regular one struck
-          through, then the offer. */}
-      <p className="mt-6 flex flex-nowrap items-baseline gap-x-1.5">
+          through, then the offer. Its height is fixed: the price's box
+          changes when NumberFlow takes over from the server text (it sets
+          its own line height and digit masks), and that moved the row's
+          baseline, so the card grew or shrank by a pixel or two. */}
+      <p className="mt-6 flex h-10 flex-nowrap items-baseline gap-x-1.5">
         <PlanPrice value={price} />
         {regular === undefined ? (
           <span className="text-muted-foreground font-mono text-xs">
@@ -374,7 +381,7 @@ const PricingTable = () => {
 const PricingSection = () => (
   <section className="view-container py-24" id="pricing">
     <div className="mb-10 max-w-[600px]">
-      <h2 className="font-sans text-[32px] leading-tight font-semibold tracking-[-0.035em] sm:text-[40px]">
+      <h2 className="font-sans text-3xl font-semibold sm:text-4xl">
         Free forever.{" "}
         <span className="text-neutral-400 dark:text-neutral-500">
           Pro, once.

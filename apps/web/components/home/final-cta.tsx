@@ -25,12 +25,12 @@ const FinalCta = () => (
         ))}
       </div>
       <div className="pointer-events-none relative flex flex-col items-center">
-        <h2 className="font-sans text-[32px] leading-tight font-semibold tracking-[-0.035em] sm:text-[48px]">
+        <h2 className="font-sans text-3xl font-semibold sm:text-5xl">
           Make your interface
           <br />
           <span className="text-primary">feel alive.</span>
         </h2>
-        <p className="text-muted-foreground mt-4 max-w-[420px] font-sans text-base">
+        <p className="text-muted-foreground mt-4 max-w-[420px] font-sans text-base text-balance">
           <Digits>{ICONS.length}</Digits> animated icons with sound, free and
           MIT licensed. Pro adds every style and corner.
         </p>
@@ -38,7 +38,7 @@ const FinalCta = () => (
           <a
             className={cn(
               buttonVariants({ size: "lg" }),
-              "h-12 px-6 text-[15px]"
+              "h-12 px-6 text-base"
             )}
             href="/pricing"
           >
@@ -47,7 +47,7 @@ const FinalCta = () => (
           <a
             className={cn(
               buttonVariants({ variant: "outline", size: "lg" }),
-              "group h-12 pr-5 pl-6 text-[15px]"
+              "group h-12 pr-5 pl-6 text-base"
             )}
             href="/icons"
           >

@@ -8,9 +8,11 @@
  */
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { runInNewContext } from "node:vm";
 
 import { ICONS as CATALOG } from "../packages/catalog/src/index";
 import type { CatalogIcon } from "../packages/catalog/src/index";
+import { initialValues } from "../packages/shared/src/initial";
 import type {
   IconSpec,
   MotionTarget,
@@ -48,6 +50,11 @@ const flatten = (nodes: SpecNode[] = []): Node[] =>
     // Groups only carry animation: their shapes are kept, flattened.
     if (node.tag === "g") {
       return flatten(node.children);
+    }
+    // Shown only while the icon plays, which a still drawing never does: the
+    // truck's speed lines, the camera's recording dot.
+    if (initialValues({ node })?.opacity === 0) {
+      return [];
     }
     const attrs = Object.fromEntries(
       Object.entries(node.attrs).filter(
@@ -147,8 +154,9 @@ const simpleAnimation = (spec: IconSpec): SimpleAnimation => {
 const main = () => {
   const names = readdirSync(SPECS_DIR)
     .filter((file) => file.endsWith(".json"))
-    .map((file) => file.replace(/\.json$/u, ""))
-    .toSorted();
+    // By file name, as the packages' indexes always have been.
+    .toSorted()
+    .map((file) => file.replace(/\.json$/u, ""));
   const catalogByName = new Map(CATALOG.map((icon) => [icon.name, icon]));
 
   // Every animated icon needs a catalog entry, and every core entry an icon.
@@ -186,6 +194,16 @@ const main = () => {
       animation: simpleAnimation(spec),
     };
   });
+
+  // An empty path means geometry this script failed to read.
+  const empty = icons.filter(({ node }) =>
+    node.some(([tag, attrs]) => tag === "path" && !attrs.d)
+  );
+  if (empty.length > 0) {
+    throw new Error(
+      `Paths without geometry: ${empty.map(({ name }) => name).join(", ")}`
+    );
+  }
 
   mkdirSync(OUT_DIR, { recursive: true });
   writeFileSync(OUT_FILE, JSON.stringify(icons, null, 2));

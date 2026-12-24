@@ -58,6 +58,9 @@ export const CreditCardIcon = createIcon("CreditCardIcon", {
       },
     ],
   ],
+  states: {
+    mark: [16.5, 14.25],
+  },
   stop: [
     [
       {
@@ -94,7 +97,7 @@ export const CreditCardIcon = createIcon("CreditCardIcon", {
         tag: "path",
         motion: {
           controls: "c0",
-          initial: "visible",
+          initial: "normal",
           variants: {
             visible: {
               pathLength: 1,
@@ -103,6 +106,32 @@ export const CreditCardIcon = createIcon("CreditCardIcon", {
             hidden: {
               pathLength: 0,
               opacity: 0,
+            },
+            normal: {
+              pathLength: 1,
+              opacity: 1,
+            },
+            waiting: {
+              pathLength: 1,
+              opacity: 1,
+            },
+            working: {
+              opacity: 1,
+              pathLength: [1, 0, 1],
+              transition: {
+                duration: 1.4,
+                ease: "easeInOut",
+                repeat: Infinity,
+                delay: 0,
+              },
+            },
+            failed: {
+              pathLength: 1,
+              opacity: 1,
+            },
+            done: {
+              pathLength: 1,
+              opacity: 1,
             },
           },
         },
@@ -115,7 +144,7 @@ export const CreditCardIcon = createIcon("CreditCardIcon", {
         tag: "path",
         motion: {
           controls: "c0",
-          initial: "visible",
+          initial: "normal",
           variants: {
             visible: {
               pathLength: 1,
@@ -124,6 +153,32 @@ export const CreditCardIcon = createIcon("CreditCardIcon", {
             hidden: {
               pathLength: 0,
               opacity: 0,
+            },
+            normal: {
+              pathLength: 1,
+              opacity: 1,
+            },
+            waiting: {
+              pathLength: 1,
+              opacity: 1,
+            },
+            working: {
+              opacity: 1,
+              pathLength: [1, 0, 1],
+              transition: {
+                duration: 1.4,
+                ease: "easeInOut",
+                repeat: Infinity,
+                delay: 0.2,
+              },
+            },
+            failed: {
+              pathLength: 1,
+              opacity: 1,
+            },
+            done: {
+              pathLength: 1,
+              opacity: 1,
             },
           },
         },

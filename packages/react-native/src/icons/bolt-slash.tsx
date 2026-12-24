@@ -12,7 +12,7 @@ import type { IconHandle, IconProps } from "../types";
 export type BoltSlashIconHandle = IconHandle;
 
 const BoltSlashIcon = forwardRef<BoltSlashIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const translateX = useSharedValue(0);
 
     const startAnimation = useCallback(() => {
@@ -42,6 +42,7 @@ const BoltSlashIcon = forwardRef<BoltSlashIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

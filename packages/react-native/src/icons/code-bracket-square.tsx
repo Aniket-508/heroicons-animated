@@ -14,7 +14,7 @@ const AnimatedG = Animated.createAnimatedComponent(G);
 export type CodeBracketSquareIconHandle = IconHandle;
 
 const CodeBracketSquareIcon = forwardRef<CodeBracketSquareIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const rightRotate = useSharedValue(0);
     const rightX = useSharedValue(0);
     const leftRotate = useSharedValue(0);
@@ -66,6 +66,7 @@ const CodeBracketSquareIcon = forwardRef<CodeBracketSquareIconHandle, IconProps>
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

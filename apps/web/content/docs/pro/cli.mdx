@@ -1,0 +1,130 @@
+---
+title: CLI
+description: Log in with your licence key, then search for icons and add them to your project as components in its framework, in any style.
+---
+
+`heroicons-animated` is a command-line tool that writes icons into your project as source files, in your framework's format and in any style. It runs with `npx`, so there is nothing to install.
+
+```bash
+npx heroicons-animated login
+npx heroicons-animated add beaker bell --style outline,duostroke
+```
+
+Free icons (the 316 Heroicons in outline and solid, standard corners) work without logging in.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `login [key]` | Checks the key and saves it. Without a key it asks for one, or reads a line from standard input when piped. |
+| `logout` | Removes the saved key. |
+| `whoami` | Shows the plan, member number and email of the key in use. |
+| `search <words…>` | Searches icons by name and keyword. |
+| `categories` | Lists the categories and how many icons each holds. |
+| `init` | Writes `heroicons-animated.json` with this project's defaults. |
+| `add <names…>` | Writes icons into the project. |
+| `mcp` | Starts the local [MCP server](/docs/pro/mcp) on standard input and output. |
+| `help [command]` | Shows the help for a command. Every command also takes `-h` or `--help`. |
+
+`--version` prints the CLI's version.
+
+### login
+
+```bash
+npx heroicons-animated login              # asks for the key, hidden as you type
+npx heroicons-animated login <key>        # takes it from the argument
+echo "$KEY" | npx heroicons-animated login # reads it from standard input
+```
+
+The key is checked before it is saved, so a typo fails here rather than on the next `add`. Logging in doesn't use one of your key's browser slots.
+
+### search and categories
+
+```bash
+npx heroicons-animated search shopping cart
+npx heroicons-animated search arrow --category arrows --limit 50
+npx heroicons-animated categories
+```
+
+| Flag | Short | Description |
+| --- | --- | --- |
+| `--category <id>` | `-c` | Only icons in this category (`categories` lists the ids). |
+| `--limit <n>` | `-l` | How many results, up to 100. Default 25. |
+| `--json` | | Prints JSON instead of a table. Also on `categories` and `whoami`. |
+
+### add
+
+```bash
+npx heroicons-animated add beaker
+npx heroicons-animated add beaker bell --style outline,duostroke --variant sharp
+npx heroicons-animated add cog-6-tooth --format vue --dir src/icons --sound
+npx heroicons-animated add wrench --state working
+```
+
+Icon names are kebab-case, as in the [icon library](/icons). Each icon is written once per style you ask for.
+
+| Flag | Short | Description |
+| --- | --- | --- |
+| `--format <id>` | `-f` | The output format: `svg`, `vanilla`, `react`, `react-ts`, `react-native`, `react-native-ts`, `solid`, `solid-ts`, `preact`, `preact-ts`, `vue`, `svelte`, `angular`, `astro` or `hono`. |
+| `--dir <path>` | `-d` | Where the files go. |
+| `--style <a,b>` | `-s` | One or more of `outline`, `solid`, `duostroke`, `duosolid`, `contrast` and `glass`, separated by commas. |
+| `--variant <name>` | | `standard` or `sharp` corners. |
+| `--animation <engine>` | | `css` for CSS keyframes, or `motion` for the full Motion animation where the format supports it. |
+| `--sound` | | Includes the icon's sound, played on hover. |
+| `--state <name>` | | For icons with [states](/docs/guides/states): `waiting`, `working`, `failed` or `done`. An SVG shows that state; a component takes a `state` and starts in it. Comes without Motion or sound. |
+| `--overwrite` | | Replaces files that already exist. Without it they are skipped. |
+| `--json` | | Prints what was written as JSON. |
+
+When a flag isn't given, `add` takes it from `heroicons-animated.json`, and failing that works it out:
+
+| Option | Default |
+| --- | --- |
+| Format | From `package.json`: React Native or Expo, Angular, Astro, Svelte, Vue or Nuxt, Solid, Preact, React or Next.js, Hono, otherwise `vanilla`. The `-ts` format when the project has a `tsconfig.json`. |
+| Directory | `public/icons` for SVG; otherwise `src/components/icons` when there is a `src` folder, or `components/icons`. |
+| Style, corners | `outline`, `standard` |
+| Animation, sound | `css`, off |
+
+File names follow the icon, its corners and its style: `beaker.tsx`, `beaker-sharp-duostroke.tsx`. Vue, Svelte and Astro files are named after the component instead, such as `BeakerSharpDuostrokeIcon.vue`. Components are named the same way: `BeakerSharpDuostrokeIcon`.
+
+For React, Preact, Solid and vanilla JavaScript, `add` also keeps an `index.ts` (or `index.js`) in the directory exporting every icon in it. When the icons need a package your project doesn't have, such as `motion` or `react-native-svg`, `add` prints the install command for your package manager.
+
+## Project defaults
+
+`init` saves defaults for `add` in `heroicons-animated.json` at the project root. It takes the same flags as `add`, and `--overwrite` to replace an existing file:
+
+```bash
+npx heroicons-animated init --format react-ts --dir src/components/icons --style outline,duostroke
+```
+
+```json heroicons-animated.json
+{
+  "format": "react-ts",
+  "dir": "src/components/icons",
+  "style": ["outline", "duostroke"],
+  "variant": "standard",
+  "animation": "css",
+  "sound": false
+}
+```
+
+Flags on the command line win over the file, and the file wins over what `add` detects.
+
+## Configuration
+
+| Setting | Where |
+| --- | --- |
+| Saved key | `~/.config/heroicons-animated/config.json`, readable only by you. `$XDG_CONFIG_HOME` is respected. |
+| `HEROICONS_ANIMATED_KEY` | A key to use instead of the saved one. |
+| `HEROICONS_ANIMATED_API` | A different base URL for the API, for testing. |
+
+## CI
+
+Set `HEROICONS_ANIMATED_KEY` from a secret instead of running `login`:
+
+```yaml .github/workflows/icons.yml
+- run: npx heroicons-animated add beaker bell --style duostroke
+  env:
+    HEROICONS_ANIMATED_KEY: ${{ secrets.HEROICONS_ANIMATED_KEY }}
+```
+
+The CLI exits with `0` when everything worked, `1` on an error (including `add` when any icon failed, and `whoami` without a valid key) and `2` for an unknown command or flag, so a step fails when it should. Most projects commit the added files and only run `add` when they want new icons.

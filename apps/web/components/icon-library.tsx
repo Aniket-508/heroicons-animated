@@ -1,5 +1,15 @@
-import { CATEGORIES, ICON_STYLES, ICONS } from "@heroicons-animated/catalog";
-import type { CatalogIcon, CategoryId } from "@heroicons-animated/catalog";
+import {
+  CATEGORIES,
+  ICON_STYLES,
+  ICONS,
+  STATE_CATEGORY,
+  STATE_ICONS,
+} from "@heroicons-animated/catalog";
+import type {
+  CatalogIcon,
+  CategoryId,
+  IconState,
+} from "@heroicons-animated/catalog";
 import {
   Bars3BottomLeftIcon,
   LockClosedIcon,
@@ -62,7 +72,9 @@ const EXTENDED_PREVIEW = [
   "Events & holidays",
 ];
 
-const COUNT_BY_CATEGORY: Record<string, number> = {};
+const COUNT_BY_CATEGORY: Record<string, number> = {
+  [STATE_CATEGORY.id]: STATE_ICONS.size,
+};
 for (const icon of ICONS) {
   COUNT_BY_CATEGORY[icon.category] =
     (COUNT_BY_CATEGORY[icon.category] ?? 0) + 1;
@@ -79,8 +91,13 @@ const fuse = new Fuse(ICONS, {
   minMatchCharLength: 2,
 });
 
-const isCategory = (value: string | null): value is CategoryId =>
-  CATEGORIES.some((category) => category.id === value);
+/** A category, or the icons with states from every category. */
+type LibraryFilter = CategoryId | typeof STATE_CATEGORY.id;
+
+const FILTERS = [STATE_CATEGORY, ...CATEGORIES];
+
+const isFilter = (value: string | null): value is LibraryFilter =>
+  FILTERS.some((filter) => filter.id === value);
 
 const LG = "(min-width: 1024px)";
 
@@ -128,8 +145,8 @@ const Sidebar = ({
   category,
   onCategory,
 }: {
-  category: CategoryId | null;
-  onCategory: (category: CategoryId | null) => void;
+  category: LibraryFilter | null;
+  onCategory: (category: LibraryFilter | null) => void;
 }) => (
   <div className="flex h-full flex-col">
     <nav
@@ -143,10 +160,10 @@ const Sidebar = ({
         label="All icons"
         onClick={() => onCategory(null)}
       />
-      <p className="text-muted-foreground mt-4 mb-1 px-3 font-mono text-[11px] tracking-wider uppercase">
+      <p className="text-muted-foreground mt-4 mb-1 px-3 font-mono text-xs tracking-wider uppercase">
         Core
       </p>
-      {CATEGORIES.map((item) => (
+      {FILTERS.map((item) => (
         <SidebarButton
           active={category === item.id}
           count={COUNT_BY_CATEGORY[item.id] ?? 0}
@@ -155,7 +172,7 @@ const Sidebar = ({
           onClick={() => onCategory(item.id)}
         />
       ))}
-      <p className="text-primary mt-4 mb-1 flex items-center gap-1.5 px-3 font-mono text-[11px] tracking-wider uppercase">
+      <p className="text-primary mt-4 mb-1 flex items-center gap-1.5 px-3 font-mono text-xs tracking-wider uppercase">
         Extended · Pro
       </p>
       {EXTENDED_PREVIEW.map((label) => (
@@ -223,7 +240,7 @@ const GridCell = ({
         name={icon.name}
         ref={animationRef}
       />
-      <span className="text-muted-foreground group-aria-pressed:text-foreground w-full truncate px-1 text-center font-mono text-[11px]">
+      <span className="text-muted-foreground group-aria-pressed:text-foreground w-full truncate px-1 text-center font-mono text-xs">
         {icon.name}
       </span>
     </Button>
@@ -243,7 +260,7 @@ const readSettings = (): InspectorSettings => {
 
 const IconLibrary = () => {
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState<CategoryId | null>(null);
+  const [category, setCategory] = useState<LibraryFilter | null>(null);
   const [selectedName, setSelectedName] = useState(ICONS[0].name);
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -257,7 +274,7 @@ const IconLibrary = () => {
     // oxlint-disable-next-line react/set-state-in-effect -- hydration-safe read of the URL
     setSearch(params.get("search") ?? "");
     const fromUrl = params.get("category");
-    setCategory(isCategory(fromUrl) ? fromUrl : null);
+    setCategory(isFilter(fromUrl) ? fromUrl : null);
     setSettings(readSettings());
     const fromIcon = params.get("icon");
     if (fromIcon && ICONS.some((icon) => icon.name === fromIcon)) {
@@ -292,6 +309,9 @@ const IconLibrary = () => {
     const matches = deferredSearch.trim()
       ? fuse.search(deferredSearch).map((result) => result.item)
       : ICONS;
+    if (category === STATE_CATEGORY.id) {
+      return matches.filter((icon) => STATE_ICONS.has(icon.name));
+    }
     return category
       ? matches.filter((icon) => icon.category === category)
       : matches;
@@ -302,7 +322,7 @@ const IconLibrary = () => {
     writeQuery("search", value || null);
   };
 
-  const changeCategory = (value: CategoryId | null) => {
+  const changeCategory = (value: LibraryFilter | null) => {
     setCategory(value);
     writeQuery("category", value);
     setDrawerOpen(false);
@@ -321,8 +341,9 @@ const IconLibrary = () => {
     });
   };
 
-  const exportOptions = (name: string) => ({
+  const exportOptions = (name: string, state: IconState) => ({
     name,
+    state,
     size: settings.size,
     color: settings.useCurrentColor ? null : settings.color,
     strokeWidth: settings.strokeWidth,
@@ -332,18 +353,18 @@ const IconLibrary = () => {
   const formatLabel =
     FORMATS.find((format) => format.id === settings.format)?.label ?? "";
 
-  const copy = async (name: string) => {
+  const copy = async (name: string, state: IconState = "idle") => {
     track(ANALYTIC_EVENT.ICON_COPY, { icon: name, format: settings.format });
     await navigator.clipboard.writeText(
-      await exportIcon(settings.format, exportOptions(name))
+      await exportIcon(settings.format, exportOptions(name, state))
     );
   };
 
-  const download = async (name: string) => {
+  const download = async (name: string, state: IconState = "idle") => {
     const format = FORMATS.find((item) => item.id === settings.format);
     if (!format?.download) return;
     track(ANALYTIC_EVENT.ICON_DOWNLOAD, { icon: name, format: format.id });
-    const content = await exportIcon(format.id, exportOptions(name));
+    const content = await exportIcon(format.id, exportOptions(name, state));
     const url = URL.createObjectURL(
       new Blob([content], {
         type: format.download === "svg" ? "image/svg+xml" : "text/plain",
@@ -351,7 +372,8 @@ const IconLibrary = () => {
     );
     const link = document.createElement("a");
     link.href = url;
-    link.download = `${name}.${format.download}`;
+    const suffix = format.id === "svg" && state !== "idle" ? `-${state}` : "";
+    link.download = `${name}${suffix}.${format.download}`;
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -413,7 +435,7 @@ const IconLibrary = () => {
   };
 
   const activeLabel = category
-    ? CATEGORIES.find((item) => item.id === category)?.label
+    ? FILTERS.find((item) => item.id === category)?.label
     : "All icons";
 
   const inspectorProps = {

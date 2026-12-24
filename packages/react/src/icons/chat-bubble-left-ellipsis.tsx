@@ -18,6 +18,9 @@ export const ChatBubbleLeftEllipsisIcon = createIcon("ChatBubbleLeftEllipsisIcon
       },
     ],
   ],
+  states: {
+    mark: [12, 9.75],
+  },
   stop: [
     [
       {
@@ -47,6 +50,7 @@ export const ChatBubbleLeftEllipsisIcon = createIcon("ChatBubbleLeftEllipsisIcon
         tag: "path",
         motion: {
           controls: "c0",
+          initial: "normal",
           variants: {
             normal: {
               opacity: 1,
@@ -60,6 +64,24 @@ export const ChatBubbleLeftEllipsisIcon = createIcon("ChatBubbleLeftEllipsisIcon
                 },
               },
             },
+            waiting: {
+              opacity: 1,
+            },
+            working: {
+              opacity: [1, 0.2, 1],
+              transition: {
+                duration: 1,
+                ease: "easeInOut",
+                repeat: Infinity,
+                delay: 0,
+              },
+            },
+            failed: {
+              opacity: 0,
+            },
+            done: {
+              opacity: 0,
+            },
           },
         },
       },
@@ -71,6 +93,7 @@ export const ChatBubbleLeftEllipsisIcon = createIcon("ChatBubbleLeftEllipsisIcon
         tag: "path",
         motion: {
           controls: "c0",
+          initial: "normal",
           variants: {
             normal: {
               opacity: 1,
@@ -84,6 +107,24 @@ export const ChatBubbleLeftEllipsisIcon = createIcon("ChatBubbleLeftEllipsisIcon
                 },
               },
             },
+            waiting: {
+              opacity: 1,
+            },
+            working: {
+              opacity: [1, 0.2, 1],
+              transition: {
+                duration: 1,
+                ease: "easeInOut",
+                repeat: Infinity,
+                delay: 0.2,
+              },
+            },
+            failed: {
+              opacity: 0,
+            },
+            done: {
+              opacity: 0,
+            },
           },
         },
       },
@@ -95,6 +136,7 @@ export const ChatBubbleLeftEllipsisIcon = createIcon("ChatBubbleLeftEllipsisIcon
         tag: "path",
         motion: {
           controls: "c0",
+          initial: "normal",
           variants: {
             normal: {
               opacity: 1,
@@ -107,6 +149,24 @@ export const ChatBubbleLeftEllipsisIcon = createIcon("ChatBubbleLeftEllipsisIcon
                   duration: 1.5,
                 },
               },
+            },
+            waiting: {
+              opacity: 1,
+            },
+            working: {
+              opacity: [1, 0.2, 1],
+              transition: {
+                duration: 1,
+                ease: "easeInOut",
+                repeat: Infinity,
+                delay: 0.4,
+              },
+            },
+            failed: {
+              opacity: 0,
+            },
+            done: {
+              opacity: 0,
             },
           },
         },

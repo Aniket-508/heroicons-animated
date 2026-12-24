@@ -18,6 +18,9 @@ export const CloudArrowUpIcon = createIcon("CloudArrowUpIcon", {
       },
     ],
   ],
+  states: {
+    mark: [12, 13.5],
+  },
   stop: [
     [
       {
@@ -57,6 +60,7 @@ export const CloudArrowUpIcon = createIcon("CloudArrowUpIcon", {
           initial: "normal",
           variants: {
             normal: {
+              opacity: 1,
               translateY: 0,
             },
             animate: {
@@ -65,6 +69,28 @@ export const CloudArrowUpIcon = createIcon("CloudArrowUpIcon", {
                 duration: 0.5,
                 times: [0, 0.4, 1],
               },
+            },
+            waiting: {
+              opacity: 1,
+              translateY: 0,
+            },
+            working: {
+              opacity: [1, 0, 0, 1],
+              translateY: [0, -3, 3, 0],
+              transition: {
+                duration: 1.1,
+                times: [0, 0.45, 0.46, 1],
+                ease: "easeInOut",
+                repeat: Infinity,
+              },
+            },
+            failed: {
+              opacity: 0,
+              translateY: 0,
+            },
+            done: {
+              opacity: 0,
+              translateY: -3,
             },
           },
         },

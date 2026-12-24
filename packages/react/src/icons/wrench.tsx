@@ -18,6 +18,9 @@ export const WrenchIcon = createIcon("WrenchIcon", {
       },
     ],
   ],
+  states: {
+    mark: [18, 18],
+  },
   stop: [
     [
       {
@@ -56,6 +59,24 @@ export const WrenchIcon = createIcon("WrenchIcon", {
             times: [0, 0.42, 0.68, 0.88, 1],
             ease: ["easeInOut", "easeInOut", "easeOut", "easeOut"],
           },
+        },
+        waiting: {
+          rotate: 0,
+        },
+        working: {
+          rotate: [0, -32, 0],
+          transition: {
+            duration: 1.1,
+            times: [0, 0.6, 1],
+            ease: "easeInOut",
+            repeat: Infinity,
+          },
+        },
+        failed: {
+          rotate: 0,
+        },
+        done: {
+          rotate: 0,
         },
       },
     },

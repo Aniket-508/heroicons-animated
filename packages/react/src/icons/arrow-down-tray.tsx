@@ -18,6 +18,9 @@ export const ArrowDownTrayIcon = createIcon("ArrowDownTrayIcon", {
       },
     ],
   ],
+  states: {
+    mark: [12, 10.5],
+  },
   stop: [
     [
       {
@@ -52,8 +55,10 @@ export const ArrowDownTrayIcon = createIcon("ArrowDownTrayIcon", {
         tag: "g",
         motion: {
           controls: "c0",
+          initial: "normal",
           variants: {
             normal: {
+              opacity: 1,
               translateY: 0,
             },
             animate: {
@@ -62,6 +67,28 @@ export const ArrowDownTrayIcon = createIcon("ArrowDownTrayIcon", {
                 duration: 0.5,
                 times: [0, 0.4, 1],
               },
+            },
+            waiting: {
+              opacity: 1,
+              translateY: 0,
+            },
+            working: {
+              opacity: [1, 0, 0, 1],
+              translateY: [0, 4, -4, 0],
+              transition: {
+                duration: 1.1,
+                times: [0, 0.45, 0.46, 1],
+                ease: "easeInOut",
+                repeat: Infinity,
+              },
+            },
+            failed: {
+              opacity: 0,
+              translateY: 0,
+            },
+            done: {
+              opacity: 0,
+              translateY: 4,
             },
           },
         },

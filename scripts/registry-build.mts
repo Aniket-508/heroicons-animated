@@ -1,8 +1,9 @@
 /**
  * Builds the shadcn registry from the icon specs: one item per icon,
  * `apps/web/public/r/<name>.json`, holding a standalone Motion for React
- * component (scripts/lib/standalone.mts), and the registry index, written to
- * `apps/web/public/r/registry.json` and `registry.json`.
+ * component (scripts/lib/standalone.mts), one per module those share, and the
+ * registry index, written to `apps/web/public/r/registry.json` and
+ * `registry.json`.
  *
  *   pnpm build-registry           write them
  *   pnpm build-registry --check   fail if any is missing, stale or stray
@@ -26,6 +27,22 @@ const INDEXES = [
   path.join(ITEMS_DIR, "registry.json"),
   path.join(ROOT, "registry.json"),
 ];
+const HOMEPAGE = "https://www.heroicons-animated.com";
+const REACT_SRC = path.join(ROOT, "packages/react/src");
+
+/** What the icons share, installed with the first icon that needs it. */
+const SHARED = [
+  {
+    description: "Plays an animated icon on hover, click or mount",
+    file: "hooks/use-icon-trigger.ts",
+    type: "registry:hook",
+  },
+  {
+    description: "Shows an animated icon as waiting, working, failed or done",
+    file: "registry/icon-state.tsx",
+    type: "registry:lib",
+  },
+];
 const CHECK = process.argv.includes("--check");
 
 // Sorted by file name, as the index always has been (`archive-box-x-mark`
@@ -35,7 +52,21 @@ const names = readdirSync(SPECS_DIR)
   .toSorted()
   .map((file) => file.replace(/\.json$/u, ""));
 
-const items = await Promise.all(
+const shared = SHARED.map(({ description, file, type }) => {
+  const content = readFileSync(path.join(REACT_SRC, file), "utf-8");
+  const { base, name } = path.parse(file);
+  return {
+    name,
+    title: name,
+    description,
+    type,
+    registryDependencies: [] as string[],
+    dependencies: content.includes('from "motion/react"') ? ["motion"] : [],
+    files: [{ path: base, content, type }],
+  };
+});
+
+const icons = await Promise.all(
   names.map(async (name) => {
     // "Infinity" stays a string here; the generator writes it as the number.
     const spec = JSON.parse(
@@ -46,7 +77,11 @@ const items = await Promise.all(
       title: name,
       description: `Animated ${name} icon for React`,
       type: "registry:ui",
-      registryDependencies: [],
+      // Full URLs, so they resolve however the item itself was added.
+      registryDependencies: [
+        "use-icon-trigger",
+        ...(spec.states ? ["icon-state"] : []),
+      ].map((dependency) => `${HOMEPAGE}/r/${dependency}.json`),
       dependencies: ["motion"],
       files: [
         {
@@ -58,6 +93,8 @@ const items = await Promise.all(
     };
   })
 );
+
+const items = [...shared, ...icons];
 
 // Indented first: the formatter keeps objects that start expanded expanded.
 const json = (value: unknown) =>
@@ -79,7 +116,7 @@ const outputs = new Map<string, string>(
 const index = await json({
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "heroicons-animated",
-  homepage: "https://www.heroicons-animated.com",
+  homepage: HOMEPAGE,
   items: items.map(({ files, ...item }) => ({
     ...item,
     files: files.map(({ content: _, ...file }) => file),

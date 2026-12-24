@@ -16,7 +16,7 @@ const AnimatedPath = Animated.createAnimatedComponent(Path);
 export type FaceFrownIconHandle = IconHandle;
 
 const FaceFrownIcon = forwardRef<FaceFrownIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const faceScale = useSharedValue(1);
     const faceRotate = useSharedValue(0);
     const mouthPhase = useSharedValue(0);
@@ -136,6 +136,7 @@ const FaceFrownIcon = forwardRef<FaceFrownIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

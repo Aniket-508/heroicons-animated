@@ -3,7 +3,10 @@
  * server rendering. Both give the same tree, the spec's, in its order, so a
  * player can find each animated node by walking it.
  */
+import { initialValues, MOTION_STYLE_KEYS, TRANSFORM_REST } from "./initial";
 import type { IconSpec, SpecNode } from "./spec";
+import { dashesOf, notchOf, variantOf } from "./states";
+import type { IconState } from "./states";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -23,12 +26,6 @@ export interface DrawOptions {
 }
 
 let drawings = 0;
-
-/**
- * Style keys Motion reads as its own values rather than CSS; the player sets
- * them (see play.ts), so markup leaves them out.
- */
-export const MOTION_STYLE_KEYS = new Set(["originX", "originY", "originZ"]);
 
 /** A motion node's inline CSS, as React writes it: `transform-origin: …`. */
 const attrsOf = (node: SpecNode) => {
@@ -118,6 +115,79 @@ const childMarkup = (node: SpecNode, unique: (value: string) => string) =>
     .map((child) => write(child, attrsOf(child), unique))
     .join("");
 
+/** Motion's order: it moves, then scales, then turns. */
+const TRANSFORMS = [
+  "x",
+  "y",
+  "translateX",
+  "translateY",
+  "scale",
+  "scaleX",
+  "scaleY",
+  "rotate",
+];
+
+const cssLength = (value: unknown) =>
+  typeof value === "number" ? `${value}px` : String(value);
+
+/** One transform value as CSS, in Motion's units. */
+const transformOf = (key: string, value: unknown) => {
+  if (key.startsWith("scale")) {
+    return `${key}(${value})`;
+  }
+  if (key.startsWith("rotate") || key.startsWith("skew")) {
+    return `${key}(${value}deg)`;
+  }
+  const axis = key.at(-1)?.toUpperCase();
+  return `translate${axis}(${cssLength(value)})`;
+};
+
+/** The node drawn as `state` first shows it, for markup without a player. */
+const inState = (
+  spec: IconSpec,
+  node: SpecNode,
+  state: IconState
+): SpecNode => {
+  const values = initialValues({ node }, variantOf(state)) ?? {};
+  const transform = TRANSFORMS.filter(
+    (key) => values[key] !== undefined && values[key] !== TRANSFORM_REST[key]
+  )
+    .map((key) => transformOf(key, values[key]))
+    .join(" ");
+  const attrs = { ...node.attrs };
+  for (const [key, value] of Object.entries(values)) {
+    if (key === "d" || key === "opacity") {
+      attrs[key] = String(value);
+    }
+  }
+  const mask = notchOf(spec, node.id, state);
+  if (mask) {
+    attrs.mask = mask;
+  }
+  const dashes = dashesOf(spec, node.id, state);
+  if (dashes) {
+    // The dashes are fractions of the whole path.
+    attrs.pathLength = "1";
+  }
+  const style = {
+    ...node.motion?.style,
+    ...(transform
+      ? {
+          transform,
+          transformBox: "fill-box",
+          transformOrigin: "50% 50%",
+        }
+      : {}),
+    ...(dashes ? { strokeDasharray: dashes } : {}),
+  };
+  return {
+    ...node,
+    attrs,
+    children: node.children?.map((child) => inState(spec, child, state)),
+    motion: { ...node.motion, style },
+  };
+};
+
 /** The icon as `<svg>` markup. */
 export const svgMarkup = (spec: IconSpec, options: DrawOptions = {}) => {
   const { root, unique } = prepare(spec, options);
@@ -126,9 +196,16 @@ export const svgMarkup = (spec: IconSpec, options: DrawOptions = {}) => {
 
 /**
  * The markup inside the `<svg>`, for renderers that draw the `<svg>` element
- * themselves; only `ids` applies.
+ * themselves; only `ids` applies. `state` draws an icon with states in it.
  */
 export const innerMarkup = (
   spec: IconSpec,
-  options: Pick<DrawOptions, "ids"> = {}
-) => childMarkup(spec.svg, uniqueIds(options));
+  {
+    state = "idle",
+    ...options
+  }: Pick<DrawOptions, "ids"> & { state?: IconState } = {}
+) =>
+  childMarkup(
+    state === "idle" ? spec.svg : inState(spec, spec.svg, state),
+    uniqueIds(options)
+  );

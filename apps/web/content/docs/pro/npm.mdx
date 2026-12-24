@@ -1,0 +1,208 @@
+---
+title: Private npm registry
+description: Install the Pro icons as npm packages for React, Vue, Svelte, Solid, Preact, Astro, plain JavaScript or static SVG, with your licence key as the registry token.
+---
+
+Every Pro icon, in every style and corner, is published as a set of `-pro` packages on a private npm registry. Your licence key is the token, so installing works like any other package once `.npmrc` points at the registry.
+
+## Set up the registry
+
+Add these two lines to `.npmrc` at the project root:
+
+```ini .npmrc
+@heroicons-animated:registry=https://www.heroicons-animated.com/api/npm/
+//www.heroicons-animated.com/api/npm/:_authToken=${HEROICONS_ANIMATED_KEY}
+```
+
+Then set `HEROICONS_ANIMATED_KEY` to your licence key wherever you install, and install a package:
+
+```package-install
+npm i @heroicons-animated/react-pro
+```
+
+npm, pnpm and Bun read `.npmrc`. Yarn 2 and later use `.yarnrc.yml` instead:
+
+```yaml .yarnrc.yml
+npmScopes:
+  heroicons-animated:
+    npmRegistryServer: "https://www.heroicons-animated.com/api/npm/"
+    npmAuthToken: "${HEROICONS_ANIMATED_KEY}"
+```
+
+Both files name the variable rather than holding the key, so they can be committed.
+
+## Packages
+
+All packages share one version and hold all 2,740 icons. Each icon has its own file, so bundlers keep only the icons you import.
+
+| Package | For |
+| --- | --- |
+| `@heroicons-animated/core-pro` | Icon data and a framework-free runtime. The other packages build on it. |
+| `@heroicons-animated/react-pro` | React components |
+| `@heroicons-animated/preact-pro` | Preact components |
+| `@heroicons-animated/vue-pro` | Vue 3.5+ components |
+| `@heroicons-animated/svelte-pro` | Svelte 5.20+ components |
+| `@heroicons-animated/solid-pro` | Solid 2 components (`solid-js` and `@solidjs/web` 2.x) |
+| `@heroicons-animated/astro-pro` | An Astro component that renders any icon |
+| `@heroicons-animated/static-pro` | Plain SVG files |
+
+For Angular, React Native, Hono, SwiftUI, Jetpack Compose and Flutter, use the [CLI](/docs/pro/cli) or the offline archives on [your account](/account).
+
+The framework packages depend on `@heroicons-animated/core-pro`, which npm installs with them. Icons animate with the browser's Web Animations API, so there is no Motion dependency, and they stay still for people who prefer reduced motion.
+
+## Imports
+
+Every package has an entry point per style, and per style with sharp corners:
+
+```text
+@heroicons-animated/<package>/<style>
+@heroicons-animated/<package>/sharp/<style>
+```
+
+The styles are `outline`, `solid`, `duostroke`, `duosolid`, `contrast` and `glass`. Each entry point exports one component (or, in `core-pro`, one data object) per icon, named like the free packages: `beaker` is `BeakerIcon`, `cog-6-tooth` is `Cog6ToothIcon`. Moving from a free package is an import change. Import the same icon from two entry points under different names to use two styles side by side.
+
+<Tabs syncKey="framework">
+  <Tab title="React">
+
+```tsx
+import { BeakerIcon } from "@heroicons-animated/react-pro/duostroke";
+import { BellIcon } from "@heroicons-animated/react-pro/sharp/glass";
+
+export function Example() {
+  return (
+    <>
+      <BeakerIcon size={24} />
+      <BellIcon className="text-amber-500" size={32} sound />
+    </>
+  );
+}
+```
+
+Components render a `div` around the SVG and play on hover. Props: `size` (default 24), `className`, `sound` (default `false`), `state` and any other `div` attribute. A ref gives `startAnimation()` and `stopAnimation()` through `BeakerIconHandle`, as in the [free package](/docs/frameworks/react#ref-handle). The components are client components.
+
+  </Tab>
+  <Tab title="Vue">
+
+```vue App.vue
+<script setup lang="ts">
+import { BeakerIcon } from "@heroicons-animated/vue-pro/duostroke";
+</script>
+
+<template>
+  <BeakerIcon :size="24" sound />
+</template>
+```
+
+Props: `size`, `class`, `sound` and other attributes. A template ref exposes `startAnimation()` and `stopAnimation()`.
+
+  </Tab>
+  <Tab title="Svelte">
+
+```svelte App.svelte
+<script lang="ts">
+  import { BeakerIcon } from "@heroicons-animated/svelte-pro/duostroke";
+</script>
+
+<BeakerIcon size={24} sound />
+```
+
+Each icon is its own `.svelte` component. The package root also exports a generic `Icon` that takes data from `core-pro`: `<Icon icon={BeakerIcon} />`.
+
+  </Tab>
+  <Tab title="Solid">
+
+```tsx
+import { BeakerIcon } from "@heroicons-animated/solid-pro/duostroke";
+
+export function Example() {
+  return <BeakerIcon size={24} sound />;
+}
+```
+
+Props: `size`, `class`, `sound` and other attributes.
+
+  </Tab>
+  <Tab title="Preact">
+
+```tsx
+import { BeakerIcon } from "@heroicons-animated/preact-pro/duostroke";
+
+export function Example() {
+  return <BeakerIcon size={24} sound />;
+}
+```
+
+Props and the ref handle match the React package.
+
+  </Tab>
+  <Tab title="Astro">
+
+```astro
+---
+import Icon from "@heroicons-animated/astro-pro/Icon.astro";
+import { BeakerIcon } from "@heroicons-animated/core-pro/duostroke";
+---
+
+<Icon icon={BeakerIcon} size={24} sound class="text-sky-600" />
+```
+
+The SVG is rendered on the server; a small script plays it on hover. `import { Icon } from "@heroicons-animated/astro-pro"` works too.
+
+  </Tab>
+  <Tab title="JavaScript">
+
+```ts
+import { createIcon, renderSvg } from "@heroicons-animated/core-pro";
+import { BeakerIcon } from "@heroicons-animated/core-pro/duostroke";
+
+// An <svg> element that plays on hover.
+document.querySelector("#beaker")?.append(createIcon(BeakerIcon, { size: 24, sound: true }));
+
+// Or a string of SVG markup, safe to render on the server.
+const markup = renderSvg(BeakerIcon, { id: "beaker", size: 24 });
+```
+
+`playIcon(element, data, { sound })` and `stopIcon(element)` play and stop an icon from code. The sound synthesiser is loaded only when an icon plays with sound.
+
+  </Tab>
+  <Tab title="Static SVG">
+
+```ts
+import beakerUrl from "@heroicons-animated/static-pro/svg/standard/duostroke/beaker.svg";
+```
+
+Files are at `svg/<variant>/<style>/<name>.svg`, where the variant is `standard` or `sharp`, at 24 × 24. They are plain drawings with no animation, for places that only take an image.
+
+  </Tab>
+</Tabs>
+
+## Why one scope
+
+The free and Pro packages share the `@heroicons-animated` scope, and npm sends every request in a scope to one registry. The Pro registry answers for the `-pro` packages itself and passes every other `@heroicons-animated/*` package through from the public npm registry unchanged, and free package files still download from npm directly. So the two lines in `.npmrc` are all the setup there is, and `@heroicons-animated/react` and `@heroicons-animated/react-pro` install side by side.
+
+## States
+
+An icon with states takes `state` in every package: `idle` (the default), `waiting`, `working`, `failed` or `done`. The state plays by itself, in every style:
+
+```tsx
+import { WrenchIcon } from "@heroicons-animated/react-pro/duostroke";
+
+<WrenchIcon state={isDone ? "done" : "working"} />
+```
+
+In `core-pro`, pass it to `createIcon` or `renderSvg`. An icon without states ignores it. See [Icon states](/docs/guides/states#pro-icons).
+
+## Lockfiles and CI
+
+- The lockfile records the Pro packages' download addresses on `www.heroicons-animated.com` and their integrity hashes. Commit it as usual; every install, CI included, needs `HEROICONS_ANIMATED_KEY`.
+- In CI, store the key as a secret and pass it to the install step:
+
+  ```yaml .github/workflows/ci.yml
+  - run: npm ci
+    env:
+      HEROICONS_ANIMATED_KEY: ${{ secrets.HEROICONS_ANIMATED_KEY }}
+  ```
+
+- Keep all the `-pro` packages on the same version. Updates come through `npm update`, and every version stays installable, so an old lockfile keeps working.
+- **Change key** on [your account](/account) rotates the token: the lockfile doesn't change, but update the secret and your local variable before the next install. See [Licence keys](/docs/pro/licence-keys#changing-your-key).
+- `npm whoami --registry https://www.heroicons-animated.com/api/npm/` shows the member the key belongs to, which helps when an install answers `401`.

@@ -18,6 +18,9 @@ export const FolderIcon = createIcon("FolderIcon", {
       },
     ],
   ],
+  states: {
+    mark: [12, 15],
+  },
   stop: [
     [
       {
@@ -54,6 +57,23 @@ export const FolderIcon = createIcon("FolderIcon", {
             },
             animate: {
               y: [0, -2, 0],
+            },
+            waiting: {
+              y: 0,
+            },
+            working: {
+              y: [0, -2, 0],
+              transition: {
+                duration: 1,
+                ease: "easeInOut",
+                repeat: Infinity,
+              },
+            },
+            failed: {
+              y: 0,
+            },
+            done: {
+              y: 0,
             },
           },
         },

@@ -16,24 +16,20 @@ const SITE = {
   },
   KEYWORDS: [
     "animated icons",
-    "react icons",
-    "motion icons",
-    "heroicons",
-    "heroicons animated",
     "animated heroicons",
-    "heroicons react",
+    "heroicons animated",
+    "heroicons",
+    "motion icons",
+    "icons with sound",
     "svg icons",
     "animated svg",
-    "react components",
+    "icon components",
     "icon library",
     "open source icons",
-    "framer motion icons",
-    "animated react components",
     "free icons",
     "MIT license icons",
     "copy paste icons",
     "tailwind icons",
-    "nextjs icons",
   ],
 } as const;
 
@@ -57,17 +53,17 @@ const PACKAGE_MANAGER = {
 
 // Launch prices, in USD, one payment: what Dodo charges.
 const PRICING = {
-  PERSONAL: 79,
-  TEAM: 199,
+  PERSONAL: 49,
+  TEAM: 119,
   TEAM_SEATS: 5,
-  EXTRA_SEAT: 29,
+  EXTRA_SEAT: 19,
 } as const;
 
 // The prices after launch, shown struck through beside the launch ones.
 // Extra seats cost the same either way.
 const REGULAR_PRICING = {
-  PERSONAL: 99,
-  TEAM: 249,
+  PERSONAL: 79,
+  TEAM: 199,
 } as const;
 
 /**
@@ -148,11 +144,12 @@ const SPONSOR = {
   ],
 } as const;
 
-// Vercel Web Analytics, read by /api/stats for the sponsor page.
-const VERCEL_PROJECT = {
-  ID: "prj_ebfPadE2OjgJbLaUKFXeDy5hfIid",
-  TEAM_ID: "team_1Eu3uQveMlBXY6vdEvP3yBvY",
-} as const;
+// The site in Umami Cloud: its tracking script (blume.config.ts), and its
+// public share link, which the sponsor page links to and reads pageviews
+// through (/api/stats).
+const UMAMI_WEBSITE_ID = "44fee883-c580-4bb0-a818-5df02b4b4005";
+const UMAMI_SHARE_ID = "4vyJRb5JUjXBTa18";
+const UMAMI_SHARE_URL = `https://cloud.umami.is/share/${UMAMI_SHARE_ID}`;
 
 // What Pro holds, for the landing and pricing copy. The art itself is never
 // in this repo; these are its counts.
@@ -196,5 +193,7 @@ export {
   REGULAR_PRICING,
   SITE,
   SPONSOR,
-  VERCEL_PROJECT,
+  UMAMI_SHARE_ID,
+  UMAMI_SHARE_URL,
+  UMAMI_WEBSITE_ID,
 };

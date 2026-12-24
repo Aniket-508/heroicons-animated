@@ -16,7 +16,10 @@
     transform-box: fill-box;
     transform-origin: center;
   }
-  .heroicon-plus:hover {
+  .heroicon-plus[data-playing]:not([data-state]),
+  .heroicon-plus:hover:not([data-trigger], [data-state]),
+  [data-heroicon-trigger]:is(:hover, :focus-visible) .heroicon-plus:not([data-trigger], [data-state]),
+  .heroicon-plus[data-trigger="mount"]:not([data-state]) {
     animation: heroicon-plus 0.4s ease-in-out;
   }
   @keyframes heroicon-plus {
@@ -24,6 +27,7 @@
     50% { transform: scale(1.06); }
     100% { transform: scale(1); }
   }
+  @media (prefers-reduced-motion: reduce) { .heroicon-plus { animation: none !important; } }
   </style>
     <path d="M5 12h14" />
     <path d="M12 5v14" />

@@ -1,6 +1,6 @@
 {
   "name": "@heroicons-animated/solid",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Beautifully animated Heroicons for SolidJS",
   "keywords": [
     "animated",
@@ -11,13 +11,13 @@
   ],
   "homepage": "https://solid.heroicons-animated.com",
   "bugs": {
-    "url": "https://github.com/heroicons-animated/heroicons-animated/issues"
+    "url": "https://github.com/Aniket-508/heroicons-animated/issues"
   },
   "license": "MIT",
   "author": "Aniket-508",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/heroicons-animated/heroicons-animated.git",
+    "url": "git+https://github.com/Aniket-508/heroicons-animated.git",
     "directory": "packages/solid"
   },
   "files": [
@@ -52,10 +52,12 @@
   "scripts": {
     "build": "vite build",
     "dev": "vite build --watch",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "prepack": "cp ../../LICENSE . 2>/dev/null || true",
+    "postpack": "rm -f LICENSE 2>/dev/null || true"
   },
   "devDependencies": {
-    "solid-js": "^2.0.5",
+    "solid-js": "^1.9.5",
     "solid-motionone": "^1.0.4",
     "typescript": "^5.9.3",
     "vite": "^8.4.2",

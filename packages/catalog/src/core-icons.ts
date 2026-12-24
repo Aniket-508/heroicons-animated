@@ -399,7 +399,11 @@ export const CORE_ICONS: readonly CoreIconEntry[] = [
     category: "communication",
     keywords: ["bell", "snooze", "bell snooze"],
   },
-  { name: "bell", category: "communication", keywords: ["bell"] },
+  {
+    name: "bell",
+    category: "communication",
+    keywords: ["christmas", "easter", "bell"],
+  },
   { name: "bold", category: "text-editing", keywords: ["bold"] },
   {
     name: "bolt-slash",
@@ -902,7 +906,11 @@ export const CORE_ICONS: readonly CoreIconEntry[] = [
     category: "commerce",
     keywords: ["gift", "top", "gift top"],
   },
-  { name: "gift", category: "commerce", keywords: ["gift"] },
+  {
+    name: "gift",
+    category: "commerce",
+    keywords: ["christmas", "lunar new year", "easter", "gift"],
+  },
   {
     name: "globe-alt",
     category: "places",
@@ -942,7 +950,7 @@ export const CORE_ICONS: readonly CoreIconEntry[] = [
     keywords: ["hand", "thumb", "up", "hand thumb up"],
   },
   { name: "hashtag", category: "text-editing", keywords: ["hashtag"] },
-  { name: "heart", category: "interface", keywords: ["heart"] },
+  { name: "heart", category: "interface", keywords: ["thanksgiving", "heart"] },
   {
     name: "home-modern",
     category: "places",
@@ -1021,11 +1029,15 @@ export const CORE_ICONS: readonly CoreIconEntry[] = [
     keywords: ["minus", "circle", "minus circle"],
   },
   { name: "minus", category: "interface", keywords: ["minus"] },
-  { name: "moon", category: "weather", keywords: ["moon"] },
+  {
+    name: "moon",
+    category: "weather",
+    keywords: ["halloween", "lunar new year", "moon"],
+  },
   {
     name: "musical-note",
     category: "media",
-    keywords: ["musical", "note", "musical note"],
+    keywords: ["christmas", "musical", "note", "musical note"],
   },
   { name: "newspaper", category: "files", keywords: ["newspaper"] },
   {
@@ -1188,7 +1200,11 @@ export const CORE_ICONS: readonly CoreIconEntry[] = [
     keywords: ["signal", "slash", "signal slash"],
   },
   { name: "signal", category: "devices", keywords: ["signal"] },
-  { name: "sparkles", category: "weather", keywords: ["sparkles"] },
+  {
+    name: "sparkles",
+    category: "weather",
+    keywords: ["halloween", "christmas", "lunar new year", "sparkles"],
+  },
   {
     name: "speaker-wave",
     category: "media",
@@ -1219,7 +1235,7 @@ export const CORE_ICONS: readonly CoreIconEntry[] = [
     category: "layout",
     keywords: ["squares", "plus", "squares plus"],
   },
-  { name: "star", category: "interface", keywords: ["star"] },
+  { name: "star", category: "interface", keywords: ["christmas", "star"] },
   {
     name: "stop-circle",
     category: "media",

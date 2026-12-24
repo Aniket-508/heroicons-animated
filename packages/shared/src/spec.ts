@@ -67,6 +67,24 @@ export type StartCall = { controls: string; transition?: MotionTarget } & (
 /** Calls made together; the next step starts when they have all finished. */
 export type Step = StartCall[];
 
+/**
+ * What an icon with states needs beside its drawing. The nodes bound to its
+ * controls have a variant per state (`waiting`, `working`, `failed`, `done`;
+ * `normal` is idle), each setting the same values, and a loop's last keyframe
+ * is its rest pose. See states.ts for what every such icon shares.
+ */
+export interface IconStates {
+  /** The centre of the check and cross, on the 24 grid. */
+  mark: [number, number];
+  /** Nodes a gap around the mark is cut from, while it shows. */
+  notched?: string[];
+  /**
+   * The waiting outline's dashes for nodes that animate `pathLength`: Motion
+   * draws those with dashes in fractions of the path's length.
+   */
+  dashes?: Record<string, string>;
+}
+
 export interface IconSpec {
   name: string;
   /** Width and height the component renders at unless told otherwise. */
@@ -79,4 +97,5 @@ export interface IconSpec {
   start: Step[];
   /** What leaving (or `stopAnimation`) plays. */
   stop: Step[];
+  states?: IconStates;
 }

@@ -14,7 +14,7 @@ const AnimatedG = Animated.createAnimatedComponent(G);
 export type CakeIconHandle = IconHandle;
 
 const CakeIcon = forwardRef<CakeIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const p0TranslateY = useSharedValue(0);
     const p0Opacity = useSharedValue(1);
     const p1Scale = useSharedValue(1);
@@ -106,6 +106,7 @@ const CakeIcon = forwardRef<CakeIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

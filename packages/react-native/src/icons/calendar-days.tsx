@@ -31,7 +31,7 @@ const DOTS = [
 ] as const;
 
 const CalendarDaysIcon = forwardRef<CalendarDaysIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const d0 = useSharedValue(1);
     const d1 = useSharedValue(1);
     const d2 = useSharedValue(1);
@@ -90,6 +90,7 @@ const CalendarDaysIcon = forwardRef<CalendarDaysIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

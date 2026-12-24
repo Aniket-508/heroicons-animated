@@ -4,6 +4,8 @@ import { useState } from "react";
 
 import { CliBlock } from "@/components/cli-block";
 import { IconGlyph, IconTileGrid } from "@/components/icon-glyph";
+import { useIconPreviewState } from "@/components/icon-inspector";
+import { IconStatePicker } from "@/components/icon-state-picker";
 import { JsonLd } from "@/components/json-ld";
 import { ProPrice } from "@/components/pro-price";
 import { SiteFooter } from "@/components/site-footer";
@@ -38,9 +40,7 @@ const Section = ({
   children: ReactNode;
 }) => (
   <section className="mt-16">
-    <h2 className="mb-5 font-sans text-xl font-semibold tracking-[-0.02em]">
-      {title}
-    </h2>
+    <h2 className="mb-5 font-sans text-xl font-semibold">{title}</h2>
     {children}
   </section>
 );
@@ -53,6 +53,7 @@ const Section = ({
 const IconDetailPage = ({ data }: { data: IconDetail }) => {
   const { name, title, pro, keywords, category, related, more } = data;
   const [hovered, setHovered] = useState(false);
+  const [state, setState] = useIconPreviewState(name);
   const words = name.replaceAll("-", " ");
   const component = reactComponentName(name);
   const aliases = keywords.filter((keyword) => keyword !== words);
@@ -65,7 +66,7 @@ const IconDetailPage = ({ data }: { data: IconDetail }) => {
             "@context": "https://schema.org",
             "@type": "SoftwareSourceCode",
             codeRepository: LINK.GITHUB,
-            description: `Animated ${words} icon component for React`,
+            description: `Animated ${words} icon, free for every major framework`,
             isPartOf: {
               "@type": "SoftwareSourceCode",
               name: SITE.NAME,
@@ -74,7 +75,7 @@ const IconDetailPage = ({ data }: { data: IconDetail }) => {
             keywords: keywords.join(", "),
             license: LINK.LICENSE,
             name: component,
-            programmingLanguage: ["TypeScript", "React"],
+            programmingLanguage: ["TypeScript", "JavaScript"],
           }}
         />
       )}
@@ -99,7 +100,7 @@ const IconDetailPage = ({ data }: { data: IconDetail }) => {
 
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-16">
           <div className="flex min-w-0 flex-col items-start">
-            <h1 className="flex items-center gap-3 font-sans text-[36px] leading-tight font-semibold tracking-[-0.035em] sm:text-[44px]">
+            <h1 className="flex items-center gap-3 font-sans text-4xl font-semibold sm:text-5xl">
               {title} icon
               {pro && (
                 <Badge className="bg-primary/10 text-primary h-6 px-2.5">
@@ -107,7 +108,7 @@ const IconDetailPage = ({ data }: { data: IconDetail }) => {
                 </Badge>
               )}
             </h1>
-            <p className="text-muted-foreground mt-4 max-w-[560px] font-sans text-[17px] leading-relaxed">
+            <p className="text-muted-foreground mt-4 max-w-[560px] font-sans text-lg text-balance">
               An animated {words} icon
               {pro
                 ? " drawn in Heroicons' style, in six styles with standard or sharp corners."
@@ -190,32 +191,40 @@ const IconDetailPage = ({ data }: { data: IconDetail }) => {
             </div>
           </div>
 
-          <Raised
-            caption={
-              <span>{pro ? "outline, standard corners" : "hover to play"}</span>
-            }
-            captionClassName="justify-center"
-            panelClassName="aspect-square items-center justify-center"
-          >
-            <div
-              className="flex size-full items-center justify-center"
-              onMouseEnter={() => setHovered(true)}
-              onMouseLeave={() => setHovered(false)}
+          <div className="flex min-w-0 flex-col gap-3">
+            <Raised
+              caption={
+                <span>
+                  {pro ? "outline, standard corners" : "hover to play"}
+                </span>
+              }
+              captionClassName="justify-center"
+              panelClassName="aspect-square items-center justify-center"
             >
-              <IconGlyph
-                className="size-32"
-                icon={{ name, pro }}
-                playing={hovered}
-              />
-            </div>
-          </Raised>
+              <div
+                className="flex size-full items-center justify-center"
+                onMouseEnter={() => setHovered(true)}
+                onMouseLeave={() => setHovered(false)}
+              >
+                <IconGlyph
+                  className="size-32"
+                  icon={{ name, pro }}
+                  playing={hovered}
+                  state={state}
+                />
+              </div>
+            </Raised>
+            {state && (
+              <IconStatePicker name={name} onChange={setState} value={state} />
+            )}
+          </div>
         </div>
 
         {!pro && (
           <Section title="Install">
             <div className="flex max-w-[720px] flex-col gap-3">
               <CliBlock name={name} />
-              <pre className="bg-muted overflow-x-auto rounded-xl px-4 py-3 font-mono text-[13px]">
+              <pre className="bg-muted overflow-x-auto rounded-xl px-4 py-3 font-mono text-sm">
                 <code>
                   {`import { ${component} } from "@heroicons-animated/react";\n\n<${component} size={24} />`}
                 </code>

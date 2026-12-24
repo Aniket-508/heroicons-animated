@@ -9,7 +9,7 @@ const AnimatedPath = Animated.createAnimatedComponent(Path);
 export type ClipboardDocumentCheckIconHandle = IconHandle;
 
 const ClipboardDocumentCheckIcon = forwardRef<ClipboardDocumentCheckIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const checkOpacity = useSharedValue(1);
     const checkLength = useSharedValue(1);
 
@@ -38,6 +38,7 @@ const ClipboardDocumentCheckIcon = forwardRef<ClipboardDocumentCheckIconHandle, 
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

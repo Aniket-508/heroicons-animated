@@ -4,7 +4,9 @@ import {
   computed,
   input,
   signal,
+  viewChild,
 } from "@angular/core";
+import type { ElementRef } from "@angular/core";
 import {
   animate,
   keyframes,
@@ -13,6 +15,12 @@ import {
   trigger,
 } from "@angular/animations";
 
+import { injectStateDrawing } from "../inject-state-drawing.js";
+import type { IconState } from "../icon-state.js";
+import { injectIconTrigger } from "../inject-icon-trigger.js";
+import type { IconTrigger } from "../icon-trigger.js";
+import { states } from "../states/credit-card.js";
+
 @Component({
   selector: "ha-credit-card",
   standalone: true,
@@ -20,8 +28,6 @@ import {
   host: {
     "[attr.aria-label]": "'credit-card'",
     role: "img",
-    "(mouseenter)": "onMouseEnter()",
-    "(mouseleave)": "onMouseLeave()",
   },
   animations: [
     trigger("heroicon", [
@@ -37,9 +43,23 @@ import {
       ]),
     ]),
   ],
-  template: `@if (mode() === "motion") {
+  template: `@if (state() !== "idle") {
   <svg
-    [@heroicon]="state()"
+    xmlns="http://www.w3.org/2000/svg"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      viewBox="0 0 24 24"
+      fill="none"
+      [attr.stroke]="color()"
+      [attr.stroke-width]="strokeWidth()"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+  >
+    <g #drawing></g>
+  </svg>
+} @else if (mode() === "motion") {
+  <svg
+    [@heroicon]="motionState()"
     xmlns="http://www.w3.org/2000/svg"
       [attr.width]="size()"
       [attr.height]="size()"
@@ -52,7 +72,8 @@ import {
     class="icon-svg"
   >
       <path d="M2.25 8.25h19.5M2.25 9h19.5M4.5 19.5h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" />
-      <path  />
+      <path d="M5.25 14.25h6" />
+      <path d="M5.25 16.5h3" />
   </svg>
 } @else {
   <svg
@@ -69,7 +90,8 @@ import {
     [class.animate]="shouldAnimate()"
   >
       <path d="M2.25 8.25h19.5M2.25 9h19.5M4.5 19.5h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" />
-      <path  />
+      <path d="M5.25 14.25h6" />
+      <path d="M5.25 16.5h3" />
   </svg>
 }`,
   styles: [
@@ -101,22 +123,32 @@ export class CreditCardIcon {
   readonly strokeWidth = input(1.5);
   readonly animate = input(false);
   readonly mode = input<"css" | "motion">("css");
+  /** What plays the icon by itself. */
+  readonly trigger = input<IconTrigger>("hover");
+  /** What the icon shows; while it isn't idle, nothing else plays the icon. */
+  readonly state = input<IconState>("idle");
 
-  protected isHovered = signal(false);
-  protected state = computed(() =>
-    this.mode() === "motion" && (this.animate() || this.isHovered())
+  private readonly drawing = viewChild<ElementRef<SVGGElement>>("drawing");
+
+  protected isPlaying = signal(false);
+  protected motionState = computed(() =>
+    this.mode() === "motion" && (this.animate() || this.isPlaying())
       ? "animate"
       : "normal"
   );
   protected shouldAnimate = computed(() =>
-    this.mode() === "css" && (this.animate() || this.isHovered())
+    this.mode() === "css" && (this.animate() || this.isPlaying())
   );
 
-  onMouseEnter() {
-    this.isHovered.set(true);
-  }
-
-  onMouseLeave() {
-    this.isHovered.set(false);
+  constructor() {
+    injectIconTrigger(
+      this.trigger,
+      {
+        start: () => this.isPlaying.set(true),
+        stop: () => this.isPlaying.set(false),
+      },
+      () => this.state() !== "idle"
+    );
+    injectStateDrawing(this.drawing, states, this.state);
   }
 }

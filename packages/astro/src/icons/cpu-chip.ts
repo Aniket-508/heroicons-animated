@@ -1,4 +1,5 @@
 import { createIcon } from '../create-icon';
+import { states } from '../states/cpu-chip';
 
 const CpuChipIcon = createIcon({
   name: 'cpu-chip',
@@ -18,6 +19,7 @@ const CpuChipIcon = createIcon({
   ['path', { d: 'M15.75 19.5V21' }],
   ['path', { d: 'M6.75 19.5H17.25C18.4926 19.5 19.5 18.4926 19.5 17.25V6.75C19.5 5.50736 18.4926 4.5 17.25 4.5H6.75C5.50736 4.5 4.5 5.50736 4.5 6.75V17.25C4.5 18.4926 5.50736 19.5 6.75 19.5ZM7.5 7.5H16.5V16.5H7.5V7.5Z' }],
   ],
+  states,
 });
 
 export default CpuChipIcon;

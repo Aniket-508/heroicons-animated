@@ -6,10 +6,11 @@
  * computed presentation is compared frame by frame (to two decimals, ids
  * aside, within one frame).
  *
- *   pnpm icons:compare [--registry] [names…]
+ *   pnpm icons:compare [--registry | --states] [names…]
  *
  * `--registry` checks the shadcn registry's standalone components
- * (apps/web/public/r) instead of the React package's.
+ * (apps/web/public/r) instead of the React package's. `--states` moves the
+ * icons with states through every state, the package's against the registry's.
  *
  * Needs Google Chrome installed (playwright-core drives it, nothing is
  * downloaded).
@@ -37,13 +38,17 @@ const STOP_MS = 1000;
 const TABS = 6;
 
 const REGISTRY = process.argv.includes("--registry");
-const picked = process.argv.slice(2).filter((arg) => arg !== "--registry");
-const names = picked.length
-  ? picked
-  : readdirSync(path.join(ROOT, "icons"))
-      .filter((file) => file.endsWith(".json"))
-      .map((file) => file.replace(/\.json$/u, ""))
-      .toSorted();
+const STATES = process.argv.includes("--states");
+const picked = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
+const allNames = readdirSync(path.join(ROOT, "icons"))
+  .filter((file) => file.endsWith(".json"))
+  .map((file) => file.replace(/\.json$/u, ""))
+  .toSorted();
+const hasStates = (name: string) =>
+  "states" in
+  JSON.parse(readFileSync(path.join(ROOT, "icons", `${name}.json`), "utf-8"));
+const chosen = picked.length ? picked : allNames;
+const names = STATES ? chosen.filter(hasStates) : chosen;
 
 const pascal = (name: string) =>
   name
@@ -51,43 +56,47 @@ const pascal = (name: string) =>
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join("");
 
-// One Motion for the page, the one the React package is built against, so
-// both drawings run on its frame loop; React DOM from the site.
+// One Motion for the page, so both drawings run on its frame loop: the one the
+// React package is built against, and the site's for the states, as Motion for
+// React 12.23 draws `code-bracket` without its waiting dashes. React DOM is the
+// site's.
 const motion = realpathSync(
-  path.join(ROOT, "packages/react/node_modules/motion")
+  path.join(ROOT, STATES ? "apps/web" : "packages/react", "node_modules/motion")
 );
 const dir = mkdtempSync(path.join(tmpdir(), "compare-motion-"));
 
 // The registry's components, written out as the shadcn CLI would install
-// them, stand in for the package's icon index.
+// them. They stand in for the package's icon index, or beside it.
+// esbuild runs the filter in Go, which takes no `u` flag.
+/* oxlint-disable require-unicode-regexp */
+const REPLACED = STATES
+  ? /^registry-icons$/
+  : /packages\/react\/src\/icons\/index$/;
+/* oxlint-enable require-unicode-regexp */
 const registry: Plugin = {
   name: "registry-icons",
   setup: (builder) => {
-    builder.onResolve(
-      // oxlint-disable-next-line require-unicode-regexp
-      { filter: /packages\/react\/src\/icons\/index$/ },
-      () => {
-        const icons = path.join(dir, "registry");
-        mkdirSync(icons);
-        for (const name of names) {
-          const item = JSON.parse(
-            readFileSync(
-              path.join(ROOT, "apps/web/public/r", `${name}.json`),
-              "utf-8"
-            )
-          ) as { files: { content: string }[] };
-          writeFileSync(
-            path.join(icons, `${name}.tsx`),
-            item.files[0]?.content ?? ""
-          );
-        }
+    builder.onResolve({ filter: REPLACED }, () => {
+      const icons = path.join(dir, "registry");
+      mkdirSync(icons);
+      for (const name of names) {
+        const item = JSON.parse(
+          readFileSync(
+            path.join(ROOT, "apps/web/public/r", `${name}.json`),
+            "utf-8"
+          )
+        ) as { files: { content: string }[] };
         writeFileSync(
-          path.join(icons, "index.ts"),
-          names.map((name) => `export * from "./${name}";`).join("\n")
+          path.join(icons, `${name}.tsx`),
+          item.files[0]?.content ?? ""
         );
-        return { path: path.join(icons, "index.ts") };
       }
-    );
+      writeFileSync(
+        path.join(icons, "index.ts"),
+        names.map((name) => `export * from "./${name}";`).join("\n")
+      );
+      return { path: path.join(icons, "index.ts") };
+    });
   },
 };
 
@@ -97,20 +106,33 @@ const bundle = await build({
       ROOT,
       "packages/react/src/lib/create-icon.tsx"
     ),
+    "@/hooks/use-icon-trigger": path.join(
+      ROOT,
+      "packages/react/src/hooks/use-icon-trigger.ts"
+    ),
+    "@/lib/icon-state": path.join(
+      ROOT,
+      "packages/react/src/registry/icon-state.tsx"
+    ),
     "@/lib/types": path.join(ROOT, "packages/react/src/lib/types.ts"),
     "@/lib/utils": path.join(ROOT, "packages/react/src/lib/utils.ts"),
     motion,
   },
   bundle: true,
   define: { "process.env.NODE_ENV": '"production"' },
-  entryPoints: [path.join(ROOT, "scripts/motion-spec/compare-page.ts")],
+  entryPoints: [
+    path.join(
+      ROOT,
+      `scripts/motion-spec/${STATES ? "compare-states-page" : "compare-page"}.ts`
+    ),
+  ],
   format: "iife",
   jsx: "automatic",
   nodePaths: [
     path.join(ROOT, "apps/web/node_modules"),
     path.join(ROOT, "packages/react/node_modules"),
   ],
-  plugins: REGISTRY ? [registry] : [],
+  plugins: REGISTRY || STATES ? [registry] : [],
   write: false,
 });
 writeFileSync(
@@ -169,11 +191,18 @@ const worker = async () => {
     );
     // One icon at a time per tab: each owns the frame loop while it plays.
     // oxlint-disable-next-line no-await-in-loop
-    const result = await page.evaluate(
-      ([component, text, start, stop]) =>
-        window.compare(component, text, start, stop),
-      [`${pascal(name)}Icon`, spec, START_MS, STOP_MS] as const
-    );
+    const result = STATES
+      ? // oxlint-disable-next-line no-await-in-loop
+        await page.evaluate(
+          (component) => window.compareStates(component),
+          `${pascal(name)}Icon`
+        )
+      : // oxlint-disable-next-line no-await-in-loop
+        await page.evaluate(
+          ([component, text, start, stop]) =>
+            window.compare(component, text, start, stop),
+          [`${pascal(name)}Icon`, spec, START_MS, STOP_MS] as const
+        );
     checked += 1;
     if (result.first) {
       failures.push(`${name}: ${result.first}`);

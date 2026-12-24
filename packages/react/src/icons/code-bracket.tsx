@@ -18,6 +18,12 @@ export const CodeBracketIcon = createIcon("CodeBracketIcon", {
       },
     ],
   ],
+  states: {
+    mark: [12, 12],
+    dashes: {
+      n1: "0.032 0.064",
+    },
+  },
   stop: [
     [
       {
@@ -50,6 +56,7 @@ export const CodeBracketIcon = createIcon("CodeBracketIcon", {
           initial: "normal",
           variants: {
             normal: {
+              d: "M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5",
               opacity: 1,
               pathLength: 1,
               pathOffset: 0,
@@ -71,6 +78,35 @@ export const CodeBracketIcon = createIcon("CodeBracketIcon", {
                   duration: 0.1,
                 },
               },
+            },
+            waiting: {
+              d: "M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5",
+              opacity: 1,
+              pathLength: 1,
+              pathOffset: 0,
+            },
+            working: {
+              d: "M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5",
+              opacity: 1,
+              pathLength: [1, 0.1, 1],
+              pathOffset: 0,
+              transition: {
+                duration: 1.6,
+                ease: "easeInOut",
+                repeat: Infinity,
+              },
+            },
+            failed: {
+              d: "M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m0 0 0 0",
+              opacity: 1,
+              pathLength: 1,
+              pathOffset: 0,
+            },
+            done: {
+              d: "M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m0 0 0 0",
+              opacity: 1,
+              pathLength: 1,
+              pathOffset: 0,
             },
           },
         },

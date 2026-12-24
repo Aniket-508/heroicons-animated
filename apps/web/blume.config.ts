@@ -3,16 +3,21 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { defineConfig } from "blume";
-import { script, vercel as vercelAnalytics } from "blume/analytics";
+import { script } from "blume/analytics";
 import { vercel } from "blume/deploy";
 import { custom, filesystem } from "blume/sources";
 
-import { LINK, SITE } from "./constants";
+import { LINK, SITE, UMAMI_WEBSITE_ID } from "./constants";
 import { heroiconsIntegration } from "./integration";
-import { categoriesSource, iconsSource } from "./lib/icons-source";
+import {
+  categoriesSource,
+  collectionsSource,
+  iconsSource,
+} from "./lib/icons-source";
 import {
   categoriesMarkdown,
   categoryMarkdown,
+  collectionMarkdown,
   homeMarkdown,
   iconMarkdown,
   LLMS_DETAILS,
@@ -89,16 +94,20 @@ export default defineConfig({
   },
   content: {
     // Pages written by hand live in content/ (the library is
-    // content/icons/index.mdx); each icon's page and the category pages are
-    // built from the icon catalog by custom sources.
+    // content/icons/index.mdx); each icon's page, the category pages and the
+    // collection pages are built from the icon catalog by custom sources.
     sources: [
       filesystem({ root: "content" }),
       custom(iconsSource()),
       custom(categoriesSource()),
+      custom(collectionsSource()),
     ],
   },
-  // The site's own icon search (the /icons library) replaces Blume's search.
-  search: false,
+  // Blume's index (Orama, the default) powers the header's ⌘K menu
+  // (components/command-menu.tsx) for docs and site pages; its own search
+  // button lives in the header this site replaces. Icon and category pages
+  // stay out of the index: the menu finds icons by name from the catalog.
+
   // Each tab owns its section: `/docs` lists only the docs pages in its
   // sidebar, and changelog entries, posts and comparisons stay out of it.
   navigation: {
@@ -114,14 +123,14 @@ export default defineConfig({
     description:
       "Every heroicons-animated release, newest first, from the packages to the site and Pro.",
   },
+  // Umami: pageviews and the custom events in lib/analytics.ts; also feeds
+  // the sponsor page's live pageviews (/api/stats).
   analytics: [
     script({
       src: "https://cloud.umami.is/script.js",
       strategy: "defer",
-      attributes: { "data-website-id": "44fee883-c580-4bb0-a818-5df02b4b4005" },
+      attributes: { "data-website-id": UMAMI_WEBSITE_ID },
     }),
-    // Also feeds the sponsor page's live pageviews (/api/stats).
-    vercelAnalytics(),
   ],
   agents: {
     llmsTxt: { details: LLMS_DETAILS },
@@ -131,6 +140,8 @@ export default defineConfig({
       IconDetailPage: ({ props }) => iconMarkdown(String(props.name)),
       CategoryPage: ({ props }) => categoryMarkdown(String(props.category)),
       CategoriesPage: categoriesMarkdown,
+      CollectionPage: ({ props }) =>
+        collectionMarkdown(String(props.collection)),
       PricingPage: pricingMarkdown,
       SponsorPage: sponsorMarkdown,
       ContactPage: contactMarkdown,

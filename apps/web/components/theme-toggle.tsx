@@ -1,11 +1,14 @@
 import {
   ComputerDesktopIcon,
   MoonIcon,
+  SpeakerWaveIcon,
+  SpeakerXMarkIcon,
   SunIcon,
 } from "@heroicons/react/24/outline";
 import { useEffect, useSyncExternalStore } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 
+import { setSoundMuted, useSoundMuted } from "@/components/ui/sound";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   Tooltip,
@@ -22,11 +25,13 @@ const THEME_STORAGE_KEY = "blume-theme";
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 const CHANGE_EVENT = "ha-theme-preference";
 
-// The track and options, as the inspector's segmented pickers draw them.
-const TRACK =
-  "bg-card shadow-edge dark:bg-input/30 h-8 gap-0.5 rounded-lg p-0.5";
+// A grey track with the chosen option raised on a card, in the foreground
+// colour: settings stay neutral and leave the brand purple to actions.
+const TRACK = "bg-secondary h-8 gap-0.5 rounded-lg p-0.5";
 const OPTION =
-  "text-muted-foreground hover:text-foreground aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary/90 aria-pressed:hover:text-primary-foreground h-7 min-w-0 rounded-md p-0";
+  "text-muted-foreground hover:text-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.08)] dark:aria-pressed:bg-input h-7 min-w-0 w-7 rounded-md p-0";
+
+const SOUNDS = ["on", "off"] as const;
 
 const THEMES = ["system", "light", "dark"] as const;
 
@@ -128,9 +133,9 @@ const ThemePicker = ({ value }: { value: ThemePreference }) => (
     aria-keyshortcuts="D"
     aria-label="Theme"
     className={TRACK}
-    onValueChange={(next: ThemePreference[]) => {
+    onValueChange={(next) => {
       // Pressing the chosen option again keeps it: one is always chosen.
-      const [chosen] = next;
+      const [chosen] = next as ThemePreference[];
       if (chosen) {
         setThemePreference(chosen);
       }
@@ -146,7 +151,7 @@ const ThemePicker = ({ value }: { value: ThemePreference }) => (
             render={
               <ToggleGroupItem
                 aria-label={option}
-                className={cn(OPTION, "w-7")}
+                className={OPTION}
                 value={option}
               />
             }
@@ -163,5 +168,48 @@ const ThemePicker = ({ value }: { value: ThemePreference }) => (
   </ToggleGroup>
 );
 
-export { setThemePreference, ThemePicker, useThemePreference };
+/** Interface sounds on and off. */
+const SoundPicker = () => {
+  const muted = useSoundMuted();
+  return (
+    <ToggleGroup
+      aria-label="Interface sounds"
+      className={TRACK}
+      onValueChange={(next) => {
+        // Pressing the chosen option again keeps it: one is always chosen.
+        const [chosen] = next;
+        if (chosen) {
+          setSoundMuted(chosen === "off");
+        }
+      }}
+      spacing={0}
+      value={[muted ? "off" : "on"]}
+    >
+      {SOUNDS.map((option) => (
+        <Tooltip key={option}>
+          <TooltipTrigger
+            render={
+              <ToggleGroupItem
+                aria-label={option}
+                className={OPTION}
+                value={option}
+              />
+            }
+          >
+            {option === "on" ? (
+              <SpeakerWaveIcon aria-hidden="true" className="size-4" />
+            ) : (
+              <SpeakerXMarkIcon aria-hidden="true" className="size-4" />
+            )}
+          </TooltipTrigger>
+          <TooltipContent className="data-instant:animate-none">
+            {`Sound ${option}`}
+          </TooltipContent>
+        </Tooltip>
+      ))}
+    </ToggleGroup>
+  );
+};
+
+export { setThemePreference, SoundPicker, ThemePicker, useThemePreference };
 export type { ThemePreference };

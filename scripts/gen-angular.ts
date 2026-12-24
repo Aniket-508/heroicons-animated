@@ -8,6 +8,7 @@ import path from "node:path";
 
 import { cssProp, isTransformProp, loadIcons } from "./lib/gen";
 import type { Node } from "./lib/gen";
+import { hasStates } from "./lib/states";
 
 const PKG_DIR = path.join(process.cwd(), "packages/angular");
 const ICONS_DIR = path.join(PKG_DIR, "src/icons");
@@ -122,6 +123,7 @@ const iconFile = (
   anim: { prop: string; keyframes: number[]; duration: number }
 ): string => {
   const children = nodeToTemplate(nodes);
+  const states = hasStates(name);
   const svgAttrs = `xmlns="http://www.w3.org/2000/svg"
       [attr.width]="size()"
       [attr.height]="size()"
@@ -137,8 +139,8 @@ const iconFile = (
   Component,
   computed,
   input,
-  signal,
-} from "@angular/core";
+  signal,${states ? "\n  viewChild," : ""}
+} from "@angular/core";${states ? '\nimport type { ElementRef } from "@angular/core";' : ""}
 import {
   animate,
   keyframes,
@@ -147,6 +149,9 @@ import {
   trigger,
 } from "@angular/animations";
 
+${states ? 'import { injectStateDrawing } from "../inject-state-drawing.js";\nimport type { IconState } from "../icon-state.js";\n' : ""}import { injectIconTrigger } from "../inject-icon-trigger.js";
+import type { IconTrigger } from "../icon-trigger.js";
+${states ? `import { states } from "../states/${name}.js";\n` : ""}
 @Component({
   selector: "ha-${name}",
   standalone: true,
@@ -154,17 +159,25 @@ import {
   host: {
     "[attr.aria-label]": "'${name}'",
     role: "img",
-    "(mouseenter)": "onMouseEnter()",
-    "(mouseleave)": "onMouseLeave()",
   },
   animations: [
     trigger("heroicon", [
 ${motionKeyframes(anim)}
     ]),
   ],
-  template: \`@if (mode() === "motion") {
+  template: \`${
+    states
+      ? `@if (state() !== "idle") {
   <svg
-    [@heroicon]="state()"
+    ${svgAttrs}
+  >
+    <g #drawing></g>
+  </svg>
+} @else if (mode() === "motion") {`
+      : '@if (mode() === "motion") {'
+  }
+  <svg
+    [@heroicon]="motionState()"
     ${svgAttrs}
     class="icon-svg"
   >
@@ -191,23 +204,35 @@ export class ${pascal}Icon {
   readonly strokeWidth = input(1.5);
   readonly animate = input(false);
   readonly mode = input<"css" | "motion">("css");
+  /** What plays the icon by itself. */
+  readonly trigger = input<IconTrigger>("hover");
+${
+  states
+    ? `  /** What the icon shows; while it isn't idle, nothing else plays the icon. */
+  readonly state = input<IconState>("idle");
 
-  protected isHovered = signal(false);
-  protected state = computed(() =>
-    this.mode() === "motion" && (this.animate() || this.isHovered())
+  private readonly drawing = viewChild<ElementRef<SVGGElement>>("drawing");
+`
+    : ""
+}
+  protected isPlaying = signal(false);
+  protected motionState = computed(() =>
+    this.mode() === "motion" && (this.animate() || this.isPlaying())
       ? "animate"
       : "normal"
   );
   protected shouldAnimate = computed(() =>
-    this.mode() === "css" && (this.animate() || this.isHovered())
+    this.mode() === "css" && (this.animate() || this.isPlaying())
   );
 
-  onMouseEnter() {
-    this.isHovered.set(true);
-  }
-
-  onMouseLeave() {
-    this.isHovered.set(false);
+  constructor() {
+    injectIconTrigger(
+      this.trigger,
+      {
+        start: () => this.isPlaying.set(true),
+        stop: () => this.isPlaying.set(false),
+      }${states ? ',\n      () => this.state() !== "idle"' : ""}
+    );${states ? "\n    injectStateDrawing(this.drawing, states, this.state);" : ""}
   }
 }
 `;
@@ -229,7 +254,7 @@ const main = () => {
   const barrel = icons
     .map(
       (i) =>
-        `export { ${i.pascal}Icon, ${i.pascal}Icon as ${i.pascal} } from "./icons/${i.name}";`
+        `export { ${i.pascal}Icon, ${i.pascal}Icon as ${i.pascal} } from "./icons/${i.name}.js";`
     )
     .join("\n");
 
@@ -240,6 +265,8 @@ const main = () => {
 
 // Icons
 ${barrel}
+export type { IconState } from "./icon-state.js";
+export type { IconTrigger } from "./icon-trigger.js";
 `
   );
 
@@ -252,8 +279,8 @@ ${barrel}
   };
   pkg.peerDependenciesMeta = { "@angular/animations": { optional: true } };
   pkg.devDependencies = {
-    ...pkg.devDependencies,
     "@angular/animations": "^19.2.0",
+    ...pkg.devDependencies,
   };
   writeFileSync(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`);
 

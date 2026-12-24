@@ -12,7 +12,7 @@ import type { IconHandle, IconProps } from "../types";
 export type BackwardIconHandle = IconHandle;
 
 const BackwardIcon = forwardRef<BackwardIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const rotate = useSharedValue(0);
     const translateX = useSharedValue(0);
 
@@ -48,6 +48,7 @@ const BackwardIcon = forwardRef<BackwardIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

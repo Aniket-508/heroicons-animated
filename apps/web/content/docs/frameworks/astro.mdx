@@ -3,10 +3,6 @@ title: Astro
 description: Animated Heroicons for Astro, rendered at build time and animated on hover with CSS only.
 ---
 
-:::warning[Not published yet]
-`@heroicons-animated/astro` is in the [repository](https://github.com/Aniket-508/heroicons-animated/tree/main/packages/astro) but not on npm yet. This page describes the API in the source, which may still change. Until it's released, use the [static SVGs](/docs/frameworks/static-svg) or copy icons from the [icon library](/icons).
-:::
-
 `@heroicons-animated/astro` renders icons as plain HTML and SVG with no client JavaScript. The hover animation is CSS, so you don't need a `client:*` directive.
 
 ## Install
@@ -68,6 +64,31 @@ import Beaker from "@heroicons-animated/astro/icons/beaker";
 />
 
 Any other attribute goes on the wrapper `div`. Note the default size here is 24, not 28 as in the other web packages.
+
+## Triggers
+
+`trigger` sets what plays the icon by itself: `hover` (the default), `mount` or `none`. The icons run no script, so there is no `click`.
+
+```astro
+<SparklesIcon trigger="mount" />
+
+<button data-heroicon-trigger type="button">
+  <BellIcon aria-hidden="true" size={20} />
+  Notifications
+</button>
+```
+
+To have a button, link or card play the icon inside it, add `data-heroicon-trigger` to that element. The icon then also plays on keyboard focus. Triggers don't play for people who prefer reduced motion.
+
+## States
+
+24 icons, such as `wrench` and `lock-closed`, can show what the thing they stand for is doing:
+
+```astro
+<LockClosedIcon state="working" />
+```
+
+See [Icon states](/docs/guides/states) for the states and the icons.
 
 ## Animation
 

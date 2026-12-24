@@ -12,7 +12,7 @@ import type { IconHandle, IconProps } from "../types";
 export type ComputerDesktopIconHandle = IconHandle;
 
 const ComputerDesktopIcon = forwardRef<ComputerDesktopIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const fillOpacity = useSharedValue(0);
 
     const startAnimation = useCallback(() => {
@@ -41,6 +41,7 @@ const ComputerDesktopIcon = forwardRef<ComputerDesktopIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

@@ -1,4 +1,4 @@
-import Icon from "./icon.astro";
+import Icon from "./Icon.astro";
 import type { IconData } from "./types";
 
 export const createIcon = (iconData: IconData) => {

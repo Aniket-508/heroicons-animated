@@ -10,6 +10,8 @@ import { fileURLToPath } from "node:url";
 
 import { CATEGORIES, ICONS } from "@heroicons-animated/catalog";
 
+import type { Collection } from "./collections";
+
 /** An icon a page links to: its name, and whether it needs Pro. */
 interface IconRef {
   name: string;
@@ -42,6 +44,14 @@ interface IconDetail {
 
 /** What a category's page shows: every icon in it, free first. */
 interface CategoryDetail extends SiteCategory {
+  icons: IconRef[];
+}
+
+/** What a collection's page shows: its icons in the collection's order. */
+interface CollectionDetail extends Pick<
+  Collection,
+  "id" | "label" | "uses" | "gestures"
+> {
   icons: IconRef[];
 }
 
@@ -90,6 +100,8 @@ const freeFirst = (icons: SiteIcon[]) => [
 
 /** The catalog, indexed for the page builders below. */
 interface SiteData {
+  /** Whether the Pro index was pulled, so every icon is in it. */
+  pro: boolean;
   icons: SiteIcon[];
   categories: SiteCategory[];
   byName: Map<string, SiteIcon>;
@@ -149,6 +161,7 @@ const build = (): SiteData => {
   }
 
   return {
+    pro: pro !== undefined,
     byCategory,
     byKeyword,
     byName: new Map(icons.map((icon) => [icon.name, icon])),
@@ -220,6 +233,30 @@ const categoryDetail = (id: string): CategoryDetail | undefined => {
     : undefined;
 };
 
+/**
+ * A collection's icons, in its order. Without the Pro index only the free
+ * ones exist; with it, a name the catalog lacks is a typo and fails the build.
+ */
+const collectionDetail = (collection: Collection): CollectionDetail => {
+  const { byName, pro } = site();
+  const missing = collection.icons.filter((name) => !byName.has(name));
+  if (missing.length > 0 && pro) {
+    throw new Error(
+      `Collection "${collection.id}" lists icons the catalog doesn't have: ${missing.join(", ")}`
+    );
+  }
+  return {
+    icons: collection.icons.flatMap((name) => {
+      const icon = byName.get(name);
+      return icon ? [ref(icon)] : [];
+    }),
+    gestures: collection.gestures,
+    id: collection.id,
+    label: collection.label,
+    uses: collection.uses,
+  };
+};
+
 const categoriesOverview = (): CategoryOverview[] => {
   const { byCategory, categories } = site();
   return categories.map((category) => ({
@@ -233,6 +270,7 @@ const categoriesOverview = (): CategoryOverview[] => {
 export {
   categoriesOverview,
   categoryDetail,
+  collectionDetail,
   iconDetail,
   siteCategories,
   siteIcons,
@@ -241,6 +279,7 @@ export {
 export type {
   CategoryDetail,
   CategoryOverview,
+  CollectionDetail,
   IconDetail,
   IconRef,
   SiteCategory,

@@ -26,7 +26,7 @@ const DOTS = [
 ] as const;
 
 const CalendarDateRangeIcon = forwardRef<CalendarDateRangeIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const firstDot = useSharedValue(1);
     const l0Opacity = useSharedValue(1);
     const l1Opacity = useSharedValue(1);
@@ -115,6 +115,7 @@ const CalendarDateRangeIcon = forwardRef<CalendarDateRangeIconHandle, IconProps>
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

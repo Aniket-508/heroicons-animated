@@ -30,6 +30,28 @@ export default defineConfig({
   },
   overrides: [
     {
+      // React Bits' Lanyard, vendored close to upstream so updates diff
+      // cleanly: its physics loops and colour parsing are written in its own
+      // style (++, bit shifts, `!` on refs set before use). Its image loads
+      // never reject, and it mirrors props into a ref during render on purpose.
+      files: ["apps/web/components/ui/lanyard.tsx"],
+      rules: {
+        complexity: "off",
+        "no-bitwise": "off",
+        "no-plusplus": "off",
+        "no-shadow": "off",
+        "require-unicode-regexp": "off",
+        "promise/always-return": "off",
+        "promise/catch-or-return": "off",
+        "react/refs": "off",
+        "typescript/method-signature-style": "off",
+        "typescript/no-non-null-assertion": "off",
+        "unicorn/consistent-function-scoping": "off",
+        "unicorn/prefer-add-event-listener": "off",
+        "unicorn/prefer-dom-node-remove": "off",
+      },
+    },
+    {
       // Blume names each island's MDX tag after its file: PascalCase.
       files: ["apps/web/islands/**"],
       rules: { "unicorn/filename-case": "off" },
@@ -49,7 +71,22 @@ export default defineConfig({
       // `Animated.createAnimatedComponent` is the only spelling every
       // supported Reanimated (>=3) exports.
       files: ["packages/react-native/**"],
-      rules: { "import/no-named-as-default-member": "off" },
+      rules: {
+        "import/no-named-as-default-member": "off",
+        // Assigning a shared value's `value` is how Reanimated animates.
+        "react/immutability": "off",
+        // The React Compiler twin of `rules-of-hooks`, off for the project.
+        "react/hooks": "off",
+      },
+    },
+    {
+      // Generated: an icon's states are SVG markup this repo ships, and an
+      // idle drawing sits in a fragment however many paths it has.
+      files: ["packages/preact/src/icons/**", "packages/hono/src/icon.tsx"],
+      rules: {
+        "react/jsx-no-useless-fragment": "off",
+        "react/no-danger": "off",
+      },
     },
     {
       // `class` is optional with no default: a default would render an empty

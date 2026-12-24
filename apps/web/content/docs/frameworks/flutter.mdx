@@ -102,6 +102,19 @@ Every icon is a top-level constant named in camelCase: `heart`, `arrowPath`, `co
 | `AnimationTrigger.loop` | Plays continuously. |
 | `AnimationTrigger.manual` | Plays only when you call the controller. |
 
+## States
+
+24 icons, such as `wrench` and `lockClosed`, can show what the thing they stand for is doing. While a state other than idle is set, nothing else plays the icon:
+
+```dart
+HeroiconAnimatedIcon(
+  icon: lockClosed,
+  state: isDone ? HeroiconState.done : HeroiconState.working,
+)
+```
+
+`trigger: AnimationTrigger.onMount` plays an icon once, as it appears. See [Icon states](/docs/guides/states) for the states and the icons.
+
 ## Controller
 
 ```dart

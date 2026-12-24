@@ -25,13 +25,13 @@
   ],
   "homepage": "https://heroicons-animated.com",
   "bugs": {
-    "url": "https://github.com/heroicons-animated/heroicons-animated/issues"
+    "url": "https://github.com/Aniket-508/heroicons-animated/issues"
   },
   "license": "MIT",
   "author": "Aniket-508",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/heroicons-animated/heroicons-animated.git"
+    "url": "git+https://github.com/Aniket-508/heroicons-animated.git"
   },
   "scripts": {
     "build": "pnpm -r --filter './packages/**' build",
@@ -50,7 +50,7 @@
     "hono": "pnpm --filter @heroicons-animated/hono",
     "core": "pnpm --filter @heroicons-animated/core",
     "static": "pnpm --filter @heroicons-animated/static",
-    "generate": "node --import tsx scripts/gen-react.ts && node --import tsx scripts/registry-build.mts && node --import tsx scripts/extract-icons.ts && node --import tsx scripts/gen-static.ts && node --import tsx scripts/gen-core.ts && node --import tsx scripts/gen-hono.ts && node --import tsx scripts/gen-svelte.ts && node --import tsx scripts/gen-angular.ts && node --import tsx scripts/gen-preact.ts && node --import tsx scripts/gen-swiftui.ts && node --import tsx scripts/gen-compose.ts && oxfmt packages",
+    "generate": "node --import tsx scripts/gen-react.ts && node --import tsx scripts/registry-build.mts && node --import tsx scripts/extract-icons.ts && node --import tsx scripts/gen-static.ts && node --import tsx scripts/gen-core.ts && node --import tsx scripts/gen-hono.ts && node --import tsx scripts/gen-svelte.ts && node --import tsx scripts/gen-angular.ts && node --import tsx scripts/gen-preact.ts && node --import tsx scripts/gen-swiftui.ts && node --import tsx scripts/gen-compose.ts && node --import tsx scripts/gen-states.ts && oxfmt packages",
     "web": "pnpm --filter @heroicons-animated/web",
     "web:dev": "pnpm --filter @heroicons-animated/web dev",
     "web:build": "pnpm --filter @heroicons-animated/web build",

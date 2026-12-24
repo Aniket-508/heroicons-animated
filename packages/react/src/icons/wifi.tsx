@@ -18,6 +18,9 @@ export const WifiIcon = createIcon("WifiIcon", {
       },
     ],
   ],
+  states: {
+    mark: [18.5, 18.75],
+  },
   stop: [
     [
       {
@@ -82,6 +85,28 @@ export const WifiIcon = createIcon("WifiIcon", {
                 },
               },
             },
+            waiting: {
+              opacity: 1,
+              scale: 1,
+            },
+            working: {
+              opacity: [1, 0.2, 1],
+              scale: 1,
+              transition: {
+                duration: 1.2,
+                ease: "easeInOut",
+                repeat: Infinity,
+                delay: 0.2,
+              },
+            },
+            failed: {
+              opacity: 1,
+              scale: 1,
+            },
+            done: {
+              opacity: 1,
+              scale: 1,
+            },
           },
         },
       },
@@ -121,6 +146,28 @@ export const WifiIcon = createIcon("WifiIcon", {
                 },
               },
             },
+            waiting: {
+              opacity: 1,
+              scale: 1,
+            },
+            working: {
+              opacity: [1, 0.2, 1],
+              scale: 1,
+              transition: {
+                duration: 1.2,
+                ease: "easeInOut",
+                repeat: Infinity,
+                delay: 0.4,
+              },
+            },
+            failed: {
+              opacity: 1,
+              scale: 1,
+            },
+            done: {
+              opacity: 1,
+              scale: 1,
+            },
           },
         },
       },
@@ -159,6 +206,28 @@ export const WifiIcon = createIcon("WifiIcon", {
                   delay: 0.4,
                 },
               },
+            },
+            waiting: {
+              opacity: 1,
+              scale: 1,
+            },
+            working: {
+              opacity: [1, 0.2, 1],
+              scale: 1,
+              transition: {
+                duration: 1.2,
+                ease: "easeInOut",
+                repeat: Infinity,
+                delay: 0.6000000000000001,
+              },
+            },
+            failed: {
+              opacity: 1,
+              scale: 1,
+            },
+            done: {
+              opacity: 1,
+              scale: 1,
             },
           },
         },

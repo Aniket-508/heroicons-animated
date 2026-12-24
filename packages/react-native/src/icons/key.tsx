@@ -12,7 +12,7 @@ import type { IconHandle, IconProps } from "../types";
 export type KeyIconHandle = IconHandle;
 
 const KeyIcon = forwardRef<KeyIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const rotate = useSharedValue(0);
     const translateY = useSharedValue(0);
 
@@ -49,6 +49,7 @@ const KeyIcon = forwardRef<KeyIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

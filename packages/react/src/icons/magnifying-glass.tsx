@@ -18,6 +18,9 @@ export const MagnifyingGlassIcon = createIcon("MagnifyingGlassIcon", {
       },
     ],
   ],
+  states: {
+    mark: [10.5, 10.5],
+  },
   stop: [
     [
       {
@@ -53,6 +56,27 @@ export const MagnifyingGlassIcon = createIcon("MagnifyingGlassIcon", {
             duration: 1,
             bounce: 0.3,
           },
+        },
+        waiting: {
+          x: 0,
+          y: 0,
+        },
+        working: {
+          x: [0, 1.5, 0, -1.5, 0],
+          y: [0, 1.5, 3, 1.5, 0],
+          transition: {
+            duration: 1.4,
+            ease: "linear",
+            repeat: Infinity,
+          },
+        },
+        failed: {
+          x: 0,
+          y: 0,
+        },
+        done: {
+          x: 0,
+          y: 0,
         },
       },
     },

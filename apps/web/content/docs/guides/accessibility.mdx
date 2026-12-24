@@ -40,11 +40,11 @@ For inline SVG from the [static package](/docs/frameworks/static-svg), put `role
 
 ## Keyboard focus
 
-Hover animations don't run for keyboard users. If the animation is part of the feedback on a button or link, play it on `focus` as well as on hover. [Controlling animation](/docs/guides/animation#play-on-a-parents-hover-and-focus) has examples for each package.
+If the animation is part of the feedback on a button or link, add `data-heroicon-trigger` to it: the icon then plays on keyboard focus as well as on hover. [Controlling animation](/docs/guides/animation#play-on-a-parents-hover-and-focus) has examples for each package.
 
 ## Reduced motion
 
-None of the web packages read `prefers-reduced-motion` themselves. The animations are short and play only on interaction, but if your product honours the setting, turn them off as follows.
+On the web, triggers don't play for people who prefer reduced motion, and [states](/docs/guides/states#reduced-motion) change without movement. What you play from code still does; turn that off as follows.
 
 ### CSS-animated packages
 
@@ -63,7 +63,9 @@ The static SVGs, the shared stylesheet, Astro, and the CSS mode of Svelte, Angul
 
 ### React
 
-Wrap your app in Motion's `MotionConfig`. With `reducedMotion="user"`, Motion skips transform animations (rotation, scale, movement) for people who ask for less motion. Opacity and line-drawing animations, which many icons use for parts of the drawing, still play.
+Triggers (hover, click and mount) don't play, and [states](/docs/guides/states#reduced-motion) change without movement. Only your own `startAnimation()` calls still play.
+
+To tone those down everywhere, wrap your app in Motion's `MotionConfig`. With `reducedMotion="user"`, Motion skips transform animations (rotation, scale, movement) for people who ask for less motion. Opacity and line-drawing animations, which many icons use for parts of the drawing, still play.
 
 ```tsx
 import { MotionConfig } from "motion/react";
@@ -73,7 +75,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 }
 ```
 
-To stop every animation, attach a ref to the icon, which turns off its own hover animation, and only call `startAnimation()` when Motion's `useReducedMotion()` hook returns `false`. The [shadcn registry](/docs/getting-started/shadcn-registry) components work the same way.
+To stop them, only call `startAnimation()` when Motion's `useReducedMotion()` hook returns `false`. The [shadcn registry](/docs/getting-started/shadcn-registry) components work the same way.
 
 ### Vue and Solid
 

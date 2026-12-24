@@ -18,6 +18,9 @@ export const PaperAirplaneIcon = createIcon("PaperAirplaneIcon", {
       },
     ],
   ],
+  states: {
+    mark: [18.25, 18.5],
+  },
   stop: [
     [
       {
@@ -50,6 +53,7 @@ export const PaperAirplaneIcon = createIcon("PaperAirplaneIcon", {
             normal: {
               scale: 1,
               x: 0,
+              y: 0,
             },
             animate: {
               scale: [1, 0.8, 1, 1, 1],
@@ -65,6 +69,31 @@ export const PaperAirplaneIcon = createIcon("PaperAirplaneIcon", {
                   times: [0, 0.25, 0.5, 0.5, 1],
                 },
               },
+            },
+            waiting: {
+              scale: 1,
+              x: 0,
+              y: 0,
+            },
+            working: {
+              scale: 1,
+              x: [0, 1.5, 0, -1, 0],
+              y: [0, -1.25, 0, 1, 0],
+              transition: {
+                duration: 1.6,
+                ease: "easeInOut",
+                repeat: Infinity,
+              },
+            },
+            failed: {
+              scale: 0.85,
+              x: -1.5,
+              y: -1.5,
+            },
+            done: {
+              scale: 0.85,
+              x: -1.5,
+              y: -1.5,
             },
           },
         },

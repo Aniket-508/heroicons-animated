@@ -12,7 +12,7 @@ import type { IconHandle, IconProps } from "../types";
 export type TableCellsIconHandle = IconHandle;
 
 const TableCellsIcon = forwardRef<TableCellsIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const scale = useSharedValue(1);
     const opacity = useSharedValue(1);
 
@@ -49,6 +49,7 @@ const TableCellsIcon = forwardRef<TableCellsIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

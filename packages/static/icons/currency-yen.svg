@@ -16,7 +16,10 @@
     transform-box: fill-box;
     transform-origin: center;
   }
-  .heroicon-currency-yen:hover {
+  .heroicon-currency-yen[data-playing]:not([data-state]),
+  .heroicon-currency-yen:hover:not([data-trigger], [data-state]),
+  [data-heroicon-trigger]:is(:hover, :focus-visible) .heroicon-currency-yen:not([data-trigger], [data-state]),
+  .heroicon-currency-yen[data-trigger="mount"]:not([data-state]) {
     animation: heroicon-currency-yen 0.4s ease-in-out;
   }
   @keyframes heroicon-currency-yen {
@@ -24,6 +27,7 @@
     50% { transform: scale(1.06); }
     100% { transform: scale(1); }
   }
+  @media (prefers-reduced-motion: reduce) { .heroicon-currency-yen { animation: none !important; } }
   </style>
     <path d="M9 7.5L12 12M12 12L15 7.5M12 12V17.25M15 12H9M15 15H9M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" />
 </svg>

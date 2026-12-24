@@ -12,7 +12,7 @@ import type { IconHandle, IconProps } from "../types";
 export type PhoneIconHandle = IconHandle;
 
 const PhoneIcon = forwardRef<PhoneIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const rotate = useSharedValue(0);
 
     const startAnimation = useCallback(() => {
@@ -44,6 +44,7 @@ const PhoneIcon = forwardRef<PhoneIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

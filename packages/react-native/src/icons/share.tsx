@@ -16,7 +16,7 @@ const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 export type ShareIconHandle = IconHandle;
 
 const ShareIcon = forwardRef<ShareIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const lineOpacity = useSharedValue(1);
     const lineLength = useSharedValue(1);
     const node0Scale = useSharedValue(1);
@@ -83,6 +83,7 @@ const ShareIcon = forwardRef<ShareIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

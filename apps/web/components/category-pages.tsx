@@ -37,10 +37,10 @@ const CategoryPage = ({ data }: { data: CategoryDetail }) => {
         </Breadcrumb>
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <h1 className="font-sans text-[36px] leading-tight font-semibold tracking-[-0.035em] sm:text-[44px]">
+            <h1 className="font-sans text-4xl font-semibold sm:text-5xl">
               {label} icons
             </h1>
-            <p className="text-muted-foreground mt-3 font-sans text-[17px]">
+            <p className="text-muted-foreground mt-3 font-sans text-lg text-balance">
               <Digits>{count}</Digits> animated {label.toLowerCase()} icons
               {free > 0 && free < count && (
                 <>
@@ -104,10 +104,10 @@ const CategoriesPage = ({ data }: { data: CategoryOverview[] }) => {
     <div className="not-prose" data-site-page>
       <section className="view-container pt-10 pb-16 sm:pt-14">
         <div className="mb-10">
-          <h1 className="font-sans text-[36px] leading-tight font-semibold tracking-[-0.035em] sm:text-[44px]">
+          <h1 className="font-sans text-4xl font-semibold sm:text-5xl">
             Icon categories
           </h1>
-          <p className="text-muted-foreground mt-3 font-sans text-[17px]">
+          <p className="text-muted-foreground mt-3 font-sans text-lg text-balance">
             <Digits>{total.toLocaleString("en-US")}</Digits> animated icons in{" "}
             <Digits>{data.length}</Digits> categories, from interface and arrows
             to weather, food and finance.

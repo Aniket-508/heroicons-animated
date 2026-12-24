@@ -18,6 +18,9 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
       },
     ],
   ],
+  states: {
+    mark: [12, 12],
+  },
   stop: [
     [
       {
@@ -47,6 +50,7 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
         tag: "path",
         motion: {
           controls: "c0",
+          initial: "normal",
           transition: {
             duration: 0.5,
             ease: "easeInOut",
@@ -55,12 +59,43 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
           variants: {
             normal: {
               scale: 1,
+              scaleY: 1,
               rotate: 0,
               opacity: 1,
             },
             animate: {
               scaleY: [1, 1.5, 1],
               opacity: [1, 0.8, 1],
+            },
+            waiting: {
+              scaleY: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            working: {
+              scaleY: [1, 1.5, 1],
+              opacity: [1, 0.5, 1],
+              transition: {
+                duration: 0.9,
+                ease: "easeInOut",
+                repeat: Infinity,
+              },
+            },
+            failed: {
+              scaleY: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            done: {
+              scaleY: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
             },
           },
         },
@@ -73,6 +108,7 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
         tag: "path",
         motion: {
           controls: "c0",
+          initial: "normal",
           transition: {
             duration: 0.5,
             ease: "easeInOut",
@@ -81,12 +117,43 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
           variants: {
             normal: {
               scale: 1,
+              scaleY: 1,
               rotate: 0,
               opacity: 1,
             },
             animate: {
               scaleY: [1, 1.5, 1],
               opacity: [1, 0.8, 1],
+            },
+            waiting: {
+              scaleY: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            working: {
+              scaleY: [1, 1.5, 1],
+              opacity: [1, 0.5, 1],
+              transition: {
+                duration: 0.9,
+                ease: "easeInOut",
+                repeat: Infinity,
+              },
+            },
+            failed: {
+              scaleY: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            done: {
+              scaleY: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
             },
           },
         },
@@ -99,6 +166,7 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
         tag: "path",
         motion: {
           controls: "c0",
+          initial: "normal",
           transition: {
             duration: 0.5,
             ease: "easeInOut",
@@ -107,12 +175,43 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
           variants: {
             normal: {
               scale: 1,
+              scaleY: 1,
               rotate: 0,
               opacity: 1,
             },
             animate: {
               scaleY: [1, 1.5, 1],
               opacity: [1, 0.8, 1],
+            },
+            waiting: {
+              scaleY: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            working: {
+              scaleY: [1, 1.5, 1],
+              opacity: [1, 0.5, 1],
+              transition: {
+                duration: 0.9,
+                ease: "easeInOut",
+                repeat: Infinity,
+              },
+            },
+            failed: {
+              scaleY: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            done: {
+              scaleY: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
             },
           },
         },
@@ -125,6 +224,7 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
         tag: "path",
         motion: {
           controls: "c0",
+          initial: "normal",
           transition: {
             duration: 0.5,
             ease: "easeInOut",
@@ -133,12 +233,43 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
           variants: {
             normal: {
               scale: 1,
+              scaleX: 1,
               rotate: 0,
               opacity: 1,
             },
             animate: {
               scaleX: [1, 1.5, 1],
               opacity: [1, 0.8, 1],
+            },
+            waiting: {
+              scaleX: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            working: {
+              scaleX: [1, 1.5, 1],
+              opacity: [1, 0.5, 1],
+              transition: {
+                duration: 0.9,
+                ease: "easeInOut",
+                repeat: Infinity,
+              },
+            },
+            failed: {
+              scaleX: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            done: {
+              scaleX: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
             },
           },
         },
@@ -151,6 +282,7 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
         tag: "path",
         motion: {
           controls: "c0",
+          initial: "normal",
           transition: {
             duration: 0.5,
             ease: "easeInOut",
@@ -159,12 +291,43 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
           variants: {
             normal: {
               scale: 1,
+              scaleX: 1,
               rotate: 0,
               opacity: 1,
             },
             animate: {
               scaleX: [1, 1.5, 1],
               opacity: [1, 0.8, 1],
+            },
+            waiting: {
+              scaleX: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            working: {
+              scaleX: [1, 1.5, 1],
+              opacity: [1, 0.5, 1],
+              transition: {
+                duration: 0.9,
+                ease: "easeInOut",
+                repeat: Infinity,
+              },
+            },
+            failed: {
+              scaleX: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            done: {
+              scaleX: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
             },
           },
         },
@@ -177,6 +340,7 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
         tag: "path",
         motion: {
           controls: "c0",
+          initial: "normal",
           transition: {
             duration: 0.5,
             ease: "easeInOut",
@@ -185,12 +349,43 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
           variants: {
             normal: {
               scale: 1,
+              scaleX: 1,
               rotate: 0,
               opacity: 1,
             },
             animate: {
               scaleX: [1, 1.5, 1],
               opacity: [1, 0.8, 1],
+            },
+            waiting: {
+              scaleX: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            working: {
+              scaleX: [1, 1.5, 1],
+              opacity: [1, 0.5, 1],
+              transition: {
+                duration: 0.9,
+                ease: "easeInOut",
+                repeat: Infinity,
+              },
+            },
+            failed: {
+              scaleX: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            done: {
+              scaleX: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
             },
           },
         },
@@ -203,6 +398,7 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
         tag: "path",
         motion: {
           controls: "c0",
+          initial: "normal",
           transition: {
             duration: 0.5,
             ease: "easeInOut",
@@ -211,12 +407,43 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
           variants: {
             normal: {
               scale: 1,
+              scaleX: 1,
               rotate: 0,
               opacity: 1,
             },
             animate: {
               scaleX: [1, 1.5, 1],
               opacity: [1, 0.8, 1],
+            },
+            waiting: {
+              scaleX: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            working: {
+              scaleX: [1, 1.5, 1],
+              opacity: [1, 0.5, 1],
+              transition: {
+                duration: 0.9,
+                ease: "easeInOut",
+                repeat: Infinity,
+              },
+            },
+            failed: {
+              scaleX: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            done: {
+              scaleX: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
             },
           },
         },
@@ -229,6 +456,7 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
         tag: "path",
         motion: {
           controls: "c0",
+          initial: "normal",
           transition: {
             duration: 0.5,
             ease: "easeInOut",
@@ -237,12 +465,43 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
           variants: {
             normal: {
               scale: 1,
+              scaleX: 1,
               rotate: 0,
               opacity: 1,
             },
             animate: {
               scaleX: [1, 1.5, 1],
               opacity: [1, 0.8, 1],
+            },
+            waiting: {
+              scaleX: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            working: {
+              scaleX: [1, 1.5, 1],
+              opacity: [1, 0.5, 1],
+              transition: {
+                duration: 0.9,
+                ease: "easeInOut",
+                repeat: Infinity,
+              },
+            },
+            failed: {
+              scaleX: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            done: {
+              scaleX: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
             },
           },
         },
@@ -255,6 +514,7 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
         tag: "path",
         motion: {
           controls: "c0",
+          initial: "normal",
           transition: {
             duration: 0.5,
             ease: "easeInOut",
@@ -263,12 +523,43 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
           variants: {
             normal: {
               scale: 1,
+              scaleX: 1,
               rotate: 0,
               opacity: 1,
             },
             animate: {
               scaleX: [1, 1.5, 1],
               opacity: [1, 0.8, 1],
+            },
+            waiting: {
+              scaleX: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            working: {
+              scaleX: [1, 1.5, 1],
+              opacity: [1, 0.5, 1],
+              transition: {
+                duration: 0.9,
+                ease: "easeInOut",
+                repeat: Infinity,
+              },
+            },
+            failed: {
+              scaleX: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            done: {
+              scaleX: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
             },
           },
         },
@@ -281,6 +572,7 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
         tag: "path",
         motion: {
           controls: "c0",
+          initial: "normal",
           transition: {
             duration: 0.5,
             ease: "easeInOut",
@@ -289,12 +581,43 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
           variants: {
             normal: {
               scale: 1,
+              scaleY: 1,
               rotate: 0,
               opacity: 1,
             },
             animate: {
               scaleY: [1, 1.5, 1],
               opacity: [1, 0.8, 1],
+            },
+            waiting: {
+              scaleY: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            working: {
+              scaleY: [1, 1.5, 1],
+              opacity: [1, 0.5, 1],
+              transition: {
+                duration: 0.9,
+                ease: "easeInOut",
+                repeat: Infinity,
+              },
+            },
+            failed: {
+              scaleY: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            done: {
+              scaleY: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
             },
           },
         },
@@ -307,6 +630,7 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
         tag: "path",
         motion: {
           controls: "c0",
+          initial: "normal",
           transition: {
             duration: 0.5,
             ease: "easeInOut",
@@ -315,12 +639,43 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
           variants: {
             normal: {
               scale: 1,
+              scaleY: 1,
               rotate: 0,
               opacity: 1,
             },
             animate: {
               scaleY: [1, 1.5, 1],
               opacity: [1, 0.8, 1],
+            },
+            waiting: {
+              scaleY: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            working: {
+              scaleY: [1, 1.5, 1],
+              opacity: [1, 0.5, 1],
+              transition: {
+                duration: 0.9,
+                ease: "easeInOut",
+                repeat: Infinity,
+              },
+            },
+            failed: {
+              scaleY: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            done: {
+              scaleY: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
             },
           },
         },
@@ -333,6 +688,7 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
         tag: "path",
         motion: {
           controls: "c0",
+          initial: "normal",
           transition: {
             duration: 0.5,
             ease: "easeInOut",
@@ -341,12 +697,43 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
           variants: {
             normal: {
               scale: 1,
+              scaleY: 1,
               rotate: 0,
               opacity: 1,
             },
             animate: {
               scaleY: [1, 1.5, 1],
               opacity: [1, 0.8, 1],
+            },
+            waiting: {
+              scaleY: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            working: {
+              scaleY: [1, 1.5, 1],
+              opacity: [1, 0.5, 1],
+              transition: {
+                duration: 0.9,
+                ease: "easeInOut",
+                repeat: Infinity,
+              },
+            },
+            failed: {
+              scaleY: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
+            },
+            done: {
+              scaleY: 1,
+              opacity: 1,
+              transition: {
+                duration: 0.2,
+              },
             },
           },
         },
@@ -357,6 +744,27 @@ export const CpuChipIcon = createIcon("CpuChipIcon", {
         },
         id: "n13",
         tag: "path",
+        motion: {
+          controls: "c0",
+          initial: "normal",
+          variants: {
+            normal: {
+              d: "M6.75 19.5H17.25C18.4926 19.5 19.5 18.4926 19.5 17.25V6.75C19.5 5.50736 18.4926 4.5 17.25 4.5H6.75C5.50736 4.5 4.5 5.50736 4.5 6.75V17.25C4.5 18.4926 5.50736 19.5 6.75 19.5ZM7.5 7.5H16.5V16.5H7.5V7.5Z",
+            },
+            waiting: {
+              d: "M6.75 19.5H17.25C18.4926 19.5 19.5 18.4926 19.5 17.25V6.75C19.5 5.50736 18.4926 4.5 17.25 4.5H6.75C5.50736 4.5 4.5 5.50736 4.5 6.75V17.25C4.5 18.4926 5.50736 19.5 6.75 19.5ZM7.5 7.5H16.5V16.5H7.5V7.5Z",
+            },
+            working: {
+              d: "M6.75 19.5H17.25C18.4926 19.5 19.5 18.4926 19.5 17.25V6.75C19.5 5.50736 18.4926 4.5 17.25 4.5H6.75C5.50736 4.5 4.5 5.50736 4.5 6.75V17.25C4.5 18.4926 5.50736 19.5 6.75 19.5ZM7.5 7.5H16.5V16.5H7.5V7.5Z",
+            },
+            failed: {
+              d: "M6.75 19.5H17.25C18.4926 19.5 19.5 18.4926 19.5 17.25V6.75C19.5 5.50736 18.4926 4.5 17.25 4.5H6.75C5.50736 4.5 4.5 5.50736 4.5 6.75V17.25C4.5 18.4926 5.50736 19.5 6.75 19.5ZM12 4.5H12V4.5H12V4.5Z",
+            },
+            done: {
+              d: "M6.75 19.5H17.25C18.4926 19.5 19.5 18.4926 19.5 17.25V6.75C19.5 5.50736 18.4926 4.5 17.25 4.5H6.75C5.50736 4.5 4.5 5.50736 4.5 6.75V17.25C4.5 18.4926 5.50736 19.5 6.75 19.5ZM12 4.5H12V4.5H12V4.5Z",
+            },
+          },
+        },
       },
     ],
   },

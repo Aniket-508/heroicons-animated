@@ -12,7 +12,7 @@ import type { IconHandle, IconProps } from "../types";
 export type PresentationChartBarIconHandle = IconHandle;
 
 const PresentationChartBarIcon = forwardRef<PresentationChartBarIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const scale = useSharedValue(1);
 
     const startAnimation = useCallback(() => {
@@ -39,6 +39,7 @@ const PresentationChartBarIcon = forwardRef<PresentationChartBarIconHandle, Icon
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

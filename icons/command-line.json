@@ -10,6 +10,9 @@
       }
     ]
   ],
+  "states": {
+    "mark": [15.25, 9.75]
+  },
   "stop": [
     [
       {
@@ -56,7 +59,8 @@
           "initial": "normal",
           "variants": {
             "normal": {
-              "opacity": 1
+              "opacity": 1,
+              "x": 0
             },
             "animate": {
               "opacity": [1, 0, 1],
@@ -65,6 +69,28 @@
                 "ease": "linear",
                 "repeat": "Infinity"
               }
+            },
+            "waiting": {
+              "opacity": 1,
+              "x": 0
+            },
+            "working": {
+              "opacity": 1,
+              "x": [0, 0, 1.5, 1.5, 3, 3, 0],
+              "transition": {
+                "duration": 1.4,
+                "times": [0, 0.2, 0.25, 0.5, 0.55, 0.9, 1],
+                "ease": "easeInOut",
+                "repeat": "Infinity"
+              }
+            },
+            "failed": {
+              "opacity": 0,
+              "x": 0
+            },
+            "done": {
+              "opacity": 0,
+              "x": 0
             }
           }
         }

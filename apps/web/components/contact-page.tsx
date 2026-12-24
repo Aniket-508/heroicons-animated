@@ -118,14 +118,14 @@ const ContactPage = () => {
     <div className="not-prose" data-site-page>
       <section className="view-container pt-16 pb-16 sm:pt-24">
         <div className="mx-auto mb-12 flex max-w-[640px] flex-col items-center text-center">
-          <h1 className="font-sans text-[40px] leading-[1.05] font-semibold tracking-[-0.04em] sm:text-[56px]">
+          <h1 className="font-sans text-4xl font-semibold sm:text-6xl">
             Get in touch.
             <span className="text-neutral-400 dark:text-neutral-500">
               {" "}
               We read everything.
             </span>
           </h1>
-          <p className="text-muted-foreground mt-5 font-sans text-[17px] leading-relaxed">
+          <p className="text-muted-foreground mt-5 font-sans text-lg text-balance">
             Ask a question, request an icon, or talk about Pro, sponsorship or
             press. Send the form and your email app opens with the message
             ready.

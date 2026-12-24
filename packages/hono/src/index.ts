@@ -2,6 +2,8 @@ export { default as createHeroicon } from "./create-heroicon";
 export { default as Icon } from "./icon";
 export * from "./types";
 export * from "./animate";
+export type { IconState } from "./icon-state";
+export type { IconTrigger } from "./icon-trigger";
 
 export { default as AcademicCap } from "./icons/academic-cap";
 export { default as AdjustmentsHorizontal } from "./icons/adjustments-horizontal";

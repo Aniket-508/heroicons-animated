@@ -8,6 +8,7 @@ import type { IconStatus } from "@/components/ui/icon-state";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PACKAGE_MANAGER } from "@/constants";
+import { ANALYTIC_EVENT, track } from "@/lib/analytics";
 import { getCLICommand, getRegistryPathPrefix, getShadcnCLI } from "@/lib/cli";
 import { getPackageManagerPrefix } from "@/lib/get-package-manager-prefix";
 import { usePackageManager } from "@/lib/package-manager";
@@ -28,6 +29,7 @@ const CliBlock = ({ name, className }: CliBlockProps) => {
     try {
       await navigator.clipboard.writeText(getCLICommand(packageManager, name));
       setState("done");
+      track(ANALYTIC_EVENT.ICON_COPY_TERMINAL, { icon: name, packageManager });
     } catch {
       toast.error("Couldn't copy to the clipboard");
       setState("error");

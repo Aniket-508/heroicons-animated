@@ -10,6 +10,7 @@ import path from "node:path";
 
 import { cssProp, isTransformProp, loadIcons, neutralValue } from "./lib/gen";
 import type { Node } from "./lib/gen";
+import { hasStates } from "./lib/states";
 
 const PKG_DIR = path.join(process.cwd(), "packages/svelte");
 const ICONS_DIR = path.join(PKG_DIR, "src/lib/icons");
@@ -55,9 +56,13 @@ const iconFile = (
 ): string => {
   const keyframes = JSON.stringify(anim.keyframes);
   const neutral = neutralValue(anim.prop);
+  const states = hasStates(name);
+  const drawing = nodeToSvelte(nodes);
 
   return `<script lang="ts">
-  import type { IconProps } from "./types.js";
+  import { untrack } from "svelte";
+${states ? '  import type { IconState } from "../icon-state.js";\n' : ""}  import { attachTrigger } from "../icon-trigger.js";
+${states ? `  import { states } from "../states/${name}.js";\n` : ""}  import type { IconProps } from "./types.js";
 
   let {
     color = "currentColor",
@@ -65,18 +70,20 @@ const iconFile = (
     strokeWidth = 1.5,
     animate: animateProp = false,
     mode = "css",
+    trigger = "hover",${states ? '\n    state: iconState = "idle",' : ""}
     class: className = "",
     ...restProps
-  }: IconProps = $props();
+  }: IconProps${states ? " & { state?: IconState }" : ""} = $props();
 
-  let isHovered = $state(false);
-  let shouldAnimate = $derived(animateProp || isHovered);
+  let isPlaying = $state(false);
+  let shouldAnimate = $derived(${states ? 'iconState === "idle" && ' : ""}(animateProp || isPlaying));
 
   const PROP = ${JSON.stringify(anim.prop)};
   const KEYFRAMES = ${keyframes};
   const DURATION = ${anim.duration};
   const NEUTRAL = ${neutral};
 
+  let root: HTMLDivElement;
   let svgElement: SVGSVGElement;
 
   const run = async (state: "animate" | "normal") => {
@@ -89,26 +96,39 @@ const iconFile = (
     animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
   };
 
-  const handleMouseEnter = () => {
-    isHovered = true;
-    run("animate");
-  };
-
-  const handleMouseLeave = () => {
-    isHovered = false;
-    run("normal");
+  const icon = {
+    start: () => {
+      isPlaying = true;
+      run("animate");
+    },
+    stop: () => {
+      isPlaying = false;
+      run("normal");
+    },
   };
 
   $effect(() => {
-    if (animateProp) run("animate");
+    const chosen = trigger;
+    return untrack(() => attachTrigger(root, chosen, icon${states ? ', () => iconState !== "idle"' : ""}));
   });
+
+  $effect(() => {
+    if (animateProp${states ? ' && iconState === "idle"' : ""}) run("animate");
+  });${
+    states
+      ? `
+
+  $effect(() => {
+    if (iconState !== "idle") untrack(icon.stop);
+  });`
+      : ""
+  }
 </script>
 
 <div
   {...restProps}
   class={className}
-  onmouseenter={handleMouseEnter}
-  onmouseleave={handleMouseLeave}
+  bind:this={root}
   aria-label="${name}"
   role="img"
 >
@@ -128,7 +148,15 @@ const iconFile = (
     style:transform-box="fill-box"
     style:transform-origin="center"
   >
-${nodeToSvelte(nodes)}
+${
+  states
+    ? `    {#if iconState === "idle"}
+${drawing}
+    {:else}
+      <g>{@html states[iconState]}</g>
+    {/if}`
+    : drawing
+}
   </svg>
 </div>
 
@@ -164,12 +192,16 @@ const main = () => {
     path.join(ICONS_DIR, "types.ts"),
     `import type { HTMLAttributes } from "svelte/elements";
 
+import type { IconTrigger } from "../icon-trigger.js";
+
 export interface IconProps extends HTMLAttributes<HTMLDivElement> {
   color?: string;
   size?: number;
   strokeWidth?: number;
   animate?: boolean;
   mode?: "css" | "motion";
+  /** What plays the icon by itself. */
+  trigger?: IconTrigger;
 }
 `
   );
@@ -187,6 +219,8 @@ export interface IconProps extends HTMLAttributes<HTMLDivElement> {
   writeFileSync(
     path.join(PKG_DIR, "src/lib/index.ts"),
     `${named}
+export type { IconState } from "./icon-state.js";
+export type { IconTrigger } from "./icon-trigger.js";
 export type { IconProps } from "./icons/types.js";
 export type IconName =
 ${iconNames};
@@ -214,8 +248,8 @@ interface HTMLWebViewElement extends HTMLElement {}
     "type-check": "svelte-check --tsconfig ./tsconfig.json",
   };
   pkg.devDependencies = {
-    ...pkg.devDependencies,
     motion: "^12.0.0",
+    ...pkg.devDependencies,
   };
   writeFileSync(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`);
 

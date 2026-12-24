@@ -4,11 +4,41 @@
   "homepage": "https://www.heroicons-animated.com",
   "items": [
     {
+      "name": "use-icon-trigger",
+      "title": "use-icon-trigger",
+      "description": "Plays an animated icon on hover, click or mount",
+      "type": "registry:hook",
+      "registryDependencies": [],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "use-icon-trigger.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "icon-state",
+      "title": "icon-state",
+      "description": "Shows an animated icon as waiting, working, failed or done",
+      "type": "registry:lib",
+      "registryDependencies": [],
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "icon-state.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "academic-cap",
       "title": "academic-cap",
       "description": "Animated academic-cap icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -22,7 +52,9 @@
       "title": "adjustments-horizontal",
       "description": "Animated adjustments-horizontal icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -36,7 +68,9 @@
       "title": "adjustments-vertical",
       "description": "Animated adjustments-vertical icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -50,7 +84,9 @@
       "title": "archive-box-arrow-down",
       "description": "Animated archive-box-arrow-down icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -64,7 +100,9 @@
       "title": "archive-box-x-mark",
       "description": "Animated archive-box-x-mark icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -78,7 +116,9 @@
       "title": "archive-box",
       "description": "Animated archive-box icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -92,7 +132,9 @@
       "title": "arrow-down-circle",
       "description": "Animated arrow-down-circle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -106,7 +148,9 @@
       "title": "arrow-down-left",
       "description": "Animated arrow-down-left icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -120,7 +164,9 @@
       "title": "arrow-down-on-square-stack",
       "description": "Animated arrow-down-on-square-stack icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -134,7 +180,9 @@
       "title": "arrow-down-on-square",
       "description": "Animated arrow-down-on-square icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -148,7 +196,9 @@
       "title": "arrow-down-right",
       "description": "Animated arrow-down-right icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -162,7 +212,10 @@
       "title": "arrow-down-tray",
       "description": "Animated arrow-down-tray icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -176,7 +229,9 @@
       "title": "arrow-down",
       "description": "Animated arrow-down icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -190,7 +245,9 @@
       "title": "arrow-left-circle",
       "description": "Animated arrow-left-circle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -204,7 +261,9 @@
       "title": "arrow-left-end-on-rectangle",
       "description": "Animated arrow-left-end-on-rectangle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -218,7 +277,9 @@
       "title": "arrow-left-start-on-rectangle",
       "description": "Animated arrow-left-start-on-rectangle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -232,7 +293,9 @@
       "title": "arrow-left",
       "description": "Animated arrow-left icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -246,7 +309,9 @@
       "title": "arrow-long-down",
       "description": "Animated arrow-long-down icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -260,7 +325,9 @@
       "title": "arrow-long-left",
       "description": "Animated arrow-long-left icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -274,7 +341,9 @@
       "title": "arrow-long-right",
       "description": "Animated arrow-long-right icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -288,7 +357,9 @@
       "title": "arrow-long-up",
       "description": "Animated arrow-long-up icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -302,7 +373,9 @@
       "title": "arrow-path-rounded-square",
       "description": "Animated arrow-path-rounded-square icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -316,7 +389,9 @@
       "title": "arrow-path",
       "description": "Animated arrow-path icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -330,7 +405,9 @@
       "title": "arrow-right-circle",
       "description": "Animated arrow-right-circle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -344,7 +421,9 @@
       "title": "arrow-right-end-on-rectangle",
       "description": "Animated arrow-right-end-on-rectangle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -358,7 +437,9 @@
       "title": "arrow-right-start-on-rectangle",
       "description": "Animated arrow-right-start-on-rectangle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -372,7 +453,9 @@
       "title": "arrow-right",
       "description": "Animated arrow-right icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -386,7 +469,9 @@
       "title": "arrow-top-right-on-square",
       "description": "Animated arrow-top-right-on-square icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -400,7 +485,9 @@
       "title": "arrow-trending-down",
       "description": "Animated arrow-trending-down icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -414,7 +501,9 @@
       "title": "arrow-trending-up",
       "description": "Animated arrow-trending-up icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -428,7 +517,9 @@
       "title": "arrow-turn-down-left",
       "description": "Animated arrow-turn-down-left icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -442,7 +533,9 @@
       "title": "arrow-turn-down-right",
       "description": "Animated arrow-turn-down-right icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -456,7 +549,9 @@
       "title": "arrow-turn-left-down",
       "description": "Animated arrow-turn-left-down icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -470,7 +565,9 @@
       "title": "arrow-turn-left-up",
       "description": "Animated arrow-turn-left-up icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -484,7 +581,9 @@
       "title": "arrow-turn-right-down",
       "description": "Animated arrow-turn-right-down icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -498,7 +597,9 @@
       "title": "arrow-turn-right-up",
       "description": "Animated arrow-turn-right-up icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -512,7 +613,9 @@
       "title": "arrow-turn-up-left",
       "description": "Animated arrow-turn-up-left icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -526,7 +629,9 @@
       "title": "arrow-turn-up-right",
       "description": "Animated arrow-turn-up-right icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -540,7 +645,9 @@
       "title": "arrow-up-circle",
       "description": "Animated arrow-up-circle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -554,7 +661,9 @@
       "title": "arrow-up-left",
       "description": "Animated arrow-up-left icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -568,7 +677,9 @@
       "title": "arrow-up-on-square-stack",
       "description": "Animated arrow-up-on-square-stack icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -582,7 +693,9 @@
       "title": "arrow-up-on-square",
       "description": "Animated arrow-up-on-square icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -596,7 +709,9 @@
       "title": "arrow-up-right",
       "description": "Animated arrow-up-right icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -610,7 +725,10 @@
       "title": "arrow-up-tray",
       "description": "Animated arrow-up-tray icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -624,7 +742,9 @@
       "title": "arrow-up",
       "description": "Animated arrow-up icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -638,7 +758,9 @@
       "title": "arrow-uturn-down",
       "description": "Animated arrow-uturn-down icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -652,7 +774,9 @@
       "title": "arrow-uturn-left",
       "description": "Animated arrow-uturn-left icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -666,7 +790,9 @@
       "title": "arrow-uturn-right",
       "description": "Animated arrow-uturn-right icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -680,7 +806,9 @@
       "title": "arrow-uturn-up",
       "description": "Animated arrow-uturn-up icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -694,7 +822,9 @@
       "title": "arrows-pointing-in",
       "description": "Animated arrows-pointing-in icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -708,7 +838,9 @@
       "title": "arrows-pointing-out",
       "description": "Animated arrows-pointing-out icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -722,7 +854,9 @@
       "title": "arrows-right-left",
       "description": "Animated arrows-right-left icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -736,7 +870,9 @@
       "title": "arrows-up-down",
       "description": "Animated arrows-up-down icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -750,7 +886,9 @@
       "title": "at-symbol",
       "description": "Animated at-symbol icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -764,7 +902,9 @@
       "title": "backspace",
       "description": "Animated backspace icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -778,7 +918,9 @@
       "title": "backward",
       "description": "Animated backward icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -792,7 +934,9 @@
       "title": "banknotes",
       "description": "Animated banknotes icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -806,7 +950,9 @@
       "title": "bars-2",
       "description": "Animated bars-2 icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -820,7 +966,9 @@
       "title": "bars-3-bottom-left",
       "description": "Animated bars-3-bottom-left icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -834,7 +982,9 @@
       "title": "bars-3-bottom-right",
       "description": "Animated bars-3-bottom-right icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -848,7 +998,9 @@
       "title": "bars-3-center-left",
       "description": "Animated bars-3-center-left icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -862,7 +1014,9 @@
       "title": "bars-3",
       "description": "Animated bars-3 icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -876,7 +1030,9 @@
       "title": "bars-4",
       "description": "Animated bars-4 icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -890,7 +1046,9 @@
       "title": "bars-arrow-down",
       "description": "Animated bars-arrow-down icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -904,7 +1062,9 @@
       "title": "bars-arrow-up",
       "description": "Animated bars-arrow-up icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -918,7 +1078,9 @@
       "title": "battery-0",
       "description": "Animated battery-0 icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -932,7 +1094,9 @@
       "title": "battery-100",
       "description": "Animated battery-100 icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -946,7 +1110,9 @@
       "title": "battery-50",
       "description": "Animated battery-50 icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -960,7 +1126,9 @@
       "title": "beaker",
       "description": "Animated beaker icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -974,7 +1142,9 @@
       "title": "bell-alert",
       "description": "Animated bell-alert icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -988,7 +1158,9 @@
       "title": "bell-slash",
       "description": "Animated bell-slash icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1002,7 +1174,9 @@
       "title": "bell-snooze",
       "description": "Animated bell-snooze icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1016,7 +1190,9 @@
       "title": "bell",
       "description": "Animated bell icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1030,7 +1206,9 @@
       "title": "bold",
       "description": "Animated bold icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1044,7 +1222,9 @@
       "title": "bolt-slash",
       "description": "Animated bolt-slash icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1058,7 +1238,9 @@
       "title": "bolt",
       "description": "Animated bolt icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1072,7 +1254,9 @@
       "title": "book-open",
       "description": "Animated book-open icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1086,7 +1270,9 @@
       "title": "bookmark-slash",
       "description": "Animated bookmark-slash icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1100,7 +1286,9 @@
       "title": "bookmark-square",
       "description": "Animated bookmark-square icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1114,7 +1302,9 @@
       "title": "bookmark",
       "description": "Animated bookmark icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1128,7 +1318,9 @@
       "title": "briefcase",
       "description": "Animated briefcase icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1142,7 +1334,9 @@
       "title": "bug-ant",
       "description": "Animated bug-ant icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1156,7 +1350,9 @@
       "title": "building-library",
       "description": "Animated building-library icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1170,7 +1366,9 @@
       "title": "building-office-2",
       "description": "Animated building-office-2 icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1184,7 +1382,9 @@
       "title": "building-office",
       "description": "Animated building-office icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1198,7 +1398,9 @@
       "title": "building-storefront",
       "description": "Animated building-storefront icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1212,7 +1414,9 @@
       "title": "cake",
       "description": "Animated cake icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1226,7 +1430,9 @@
       "title": "calculator",
       "description": "Animated calculator icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1240,7 +1446,9 @@
       "title": "calendar-date-range",
       "description": "Animated calendar-date-range icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1254,7 +1462,9 @@
       "title": "calendar-days",
       "description": "Animated calendar-days icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1268,7 +1478,9 @@
       "title": "calendar",
       "description": "Animated calendar icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1282,7 +1494,9 @@
       "title": "camera",
       "description": "Animated camera icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1296,7 +1510,9 @@
       "title": "chart-bar-square",
       "description": "Animated chart-bar-square icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1310,7 +1526,9 @@
       "title": "chart-bar",
       "description": "Animated chart-bar icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1324,7 +1542,9 @@
       "title": "chart-pie",
       "description": "Animated chart-pie icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1338,7 +1558,9 @@
       "title": "chat-bubble-bottom-center-text",
       "description": "Animated chat-bubble-bottom-center-text icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1352,7 +1574,9 @@
       "title": "chat-bubble-bottom-center",
       "description": "Animated chat-bubble-bottom-center icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1366,7 +1590,10 @@
       "title": "chat-bubble-left-ellipsis",
       "description": "Animated chat-bubble-left-ellipsis icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1380,7 +1607,9 @@
       "title": "chat-bubble-left-right",
       "description": "Animated chat-bubble-left-right icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1394,7 +1623,9 @@
       "title": "chat-bubble-left",
       "description": "Animated chat-bubble-left icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1408,7 +1639,9 @@
       "title": "chat-bubble-oval-left-ellipsis",
       "description": "Animated chat-bubble-oval-left-ellipsis icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1422,7 +1655,9 @@
       "title": "chat-bubble-oval-left",
       "description": "Animated chat-bubble-oval-left icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1436,7 +1671,9 @@
       "title": "check-badge",
       "description": "Animated check-badge icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1450,7 +1687,9 @@
       "title": "check-circle",
       "description": "Animated check-circle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1464,7 +1703,9 @@
       "title": "check",
       "description": "Animated check icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1478,7 +1719,9 @@
       "title": "chevron-double-down",
       "description": "Animated chevron-double-down icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1492,7 +1735,9 @@
       "title": "chevron-double-left",
       "description": "Animated chevron-double-left icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1506,7 +1751,9 @@
       "title": "chevron-double-right",
       "description": "Animated chevron-double-right icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1520,7 +1767,9 @@
       "title": "chevron-double-up",
       "description": "Animated chevron-double-up icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1534,7 +1783,9 @@
       "title": "chevron-down",
       "description": "Animated chevron-down icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1548,7 +1799,9 @@
       "title": "chevron-left",
       "description": "Animated chevron-left icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1562,7 +1815,9 @@
       "title": "chevron-right",
       "description": "Animated chevron-right icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1576,7 +1831,9 @@
       "title": "chevron-up-down",
       "description": "Animated chevron-up-down icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1590,7 +1847,9 @@
       "title": "chevron-up",
       "description": "Animated chevron-up icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1604,7 +1863,10 @@
       "title": "circle-stack",
       "description": "Animated circle-stack icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1618,7 +1880,9 @@
       "title": "clipboard-document-check",
       "description": "Animated clipboard-document-check icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1632,7 +1896,9 @@
       "title": "clipboard-document-list",
       "description": "Animated clipboard-document-list icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1646,7 +1912,9 @@
       "title": "clipboard-document",
       "description": "Animated clipboard-document icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1660,7 +1928,9 @@
       "title": "clipboard",
       "description": "Animated clipboard icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1674,7 +1944,10 @@
       "title": "clock",
       "description": "Animated clock icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1688,7 +1961,10 @@
       "title": "cloud-arrow-down",
       "description": "Animated cloud-arrow-down icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1702,7 +1978,10 @@
       "title": "cloud-arrow-up",
       "description": "Animated cloud-arrow-up icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1716,7 +1995,9 @@
       "title": "cloud",
       "description": "Animated cloud icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1730,7 +2011,9 @@
       "title": "code-bracket-square",
       "description": "Animated code-bracket-square icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1744,7 +2027,10 @@
       "title": "code-bracket",
       "description": "Animated code-bracket icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1758,7 +2044,9 @@
       "title": "cog-6-tooth",
       "description": "Animated cog-6-tooth icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1772,7 +2060,9 @@
       "title": "cog-8-tooth",
       "description": "Animated cog-8-tooth icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1786,7 +2076,9 @@
       "title": "cog",
       "description": "Animated cog icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1800,7 +2092,10 @@
       "title": "command-line",
       "description": "Animated command-line icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1814,7 +2109,9 @@
       "title": "computer-desktop",
       "description": "Animated computer-desktop icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1828,7 +2125,10 @@
       "title": "cpu-chip",
       "description": "Animated cpu-chip icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1842,7 +2142,10 @@
       "title": "credit-card",
       "description": "Animated credit-card icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1856,7 +2159,9 @@
       "title": "cube-transparent",
       "description": "Animated cube-transparent icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1870,7 +2175,9 @@
       "title": "cube",
       "description": "Animated cube icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1884,7 +2191,9 @@
       "title": "currency-bangladeshi",
       "description": "Animated currency-bangladeshi icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1898,7 +2207,9 @@
       "title": "currency-dollar",
       "description": "Animated currency-dollar icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1912,7 +2223,9 @@
       "title": "currency-euro",
       "description": "Animated currency-euro icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1926,7 +2239,9 @@
       "title": "currency-pound",
       "description": "Animated currency-pound icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1940,7 +2255,9 @@
       "title": "currency-rupee",
       "description": "Animated currency-rupee icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1954,7 +2271,9 @@
       "title": "currency-yen",
       "description": "Animated currency-yen icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1968,7 +2287,9 @@
       "title": "cursor-arrow-rays",
       "description": "Animated cursor-arrow-rays icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1982,7 +2303,9 @@
       "title": "cursor-arrow-ripple",
       "description": "Animated cursor-arrow-ripple icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -1996,7 +2319,9 @@
       "title": "device-phone-mobile",
       "description": "Animated device-phone-mobile icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2010,7 +2335,9 @@
       "title": "device-tablet",
       "description": "Animated device-tablet icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2024,7 +2351,9 @@
       "title": "divide",
       "description": "Animated divide icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2038,7 +2367,9 @@
       "title": "document-arrow-down",
       "description": "Animated document-arrow-down icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2052,7 +2383,9 @@
       "title": "document-arrow-up",
       "description": "Animated document-arrow-up icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2066,7 +2399,9 @@
       "title": "document-chart-bar",
       "description": "Animated document-chart-bar icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2080,7 +2415,9 @@
       "title": "document-check",
       "description": "Animated document-check icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2094,7 +2431,9 @@
       "title": "document-currency-bangladeshi",
       "description": "Animated document-currency-bangladeshi icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2108,7 +2447,9 @@
       "title": "document-currency-dollar",
       "description": "Animated document-currency-dollar icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2122,7 +2463,9 @@
       "title": "document-currency-euro",
       "description": "Animated document-currency-euro icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2136,7 +2479,9 @@
       "title": "document-currency-pound",
       "description": "Animated document-currency-pound icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2150,7 +2495,9 @@
       "title": "document-currency-rupee",
       "description": "Animated document-currency-rupee icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2164,7 +2511,9 @@
       "title": "document-currency-yen",
       "description": "Animated document-currency-yen icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2178,7 +2527,9 @@
       "title": "document-duplicate",
       "description": "Animated document-duplicate icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2192,7 +2543,9 @@
       "title": "document-magnifying-glass",
       "description": "Animated document-magnifying-glass icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2206,7 +2559,9 @@
       "title": "document-minus",
       "description": "Animated document-minus icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2220,7 +2575,9 @@
       "title": "document-plus",
       "description": "Animated document-plus icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2234,7 +2591,10 @@
       "title": "document-text",
       "description": "Animated document-text icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2248,7 +2608,9 @@
       "title": "document",
       "description": "Animated document icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2262,7 +2624,9 @@
       "title": "ellipsis-horizontal-circle",
       "description": "Animated ellipsis-horizontal-circle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2276,7 +2640,9 @@
       "title": "ellipsis-horizontal",
       "description": "Animated ellipsis-horizontal icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2290,7 +2656,9 @@
       "title": "ellipsis-vertical",
       "description": "Animated ellipsis-vertical icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2304,7 +2672,9 @@
       "title": "envelope-open",
       "description": "Animated envelope-open icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2318,7 +2688,10 @@
       "title": "envelope",
       "description": "Animated envelope icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2332,7 +2705,9 @@
       "title": "equals",
       "description": "Animated equals icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2346,7 +2721,9 @@
       "title": "exclamation-circle",
       "description": "Animated exclamation-circle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2360,7 +2737,9 @@
       "title": "exclamation-triangle",
       "description": "Animated exclamation-triangle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2374,7 +2753,9 @@
       "title": "eye-dropper",
       "description": "Animated eye-dropper icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2388,7 +2769,9 @@
       "title": "eye-slash",
       "description": "Animated eye-slash icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2402,7 +2785,9 @@
       "title": "eye",
       "description": "Animated eye icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2416,7 +2801,9 @@
       "title": "face-frown",
       "description": "Animated face-frown icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2430,7 +2817,9 @@
       "title": "face-smile",
       "description": "Animated face-smile icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2444,7 +2833,9 @@
       "title": "film",
       "description": "Animated film icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2458,7 +2849,9 @@
       "title": "finger-print",
       "description": "Animated finger-print icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2472,7 +2865,9 @@
       "title": "fire",
       "description": "Animated fire icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2486,7 +2881,9 @@
       "title": "flag",
       "description": "Animated flag icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2500,7 +2897,9 @@
       "title": "folder-arrow-down",
       "description": "Animated folder-arrow-down icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2514,7 +2913,9 @@
       "title": "folder-minus",
       "description": "Animated folder-minus icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2528,7 +2929,9 @@
       "title": "folder-open",
       "description": "Animated folder-open icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2542,7 +2945,9 @@
       "title": "folder-plus",
       "description": "Animated folder-plus icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2556,7 +2961,10 @@
       "title": "folder",
       "description": "Animated folder icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2570,7 +2978,9 @@
       "title": "forward",
       "description": "Animated forward icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2584,7 +2994,9 @@
       "title": "funnel",
       "description": "Animated funnel icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2598,7 +3010,9 @@
       "title": "gif",
       "description": "Animated gif icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2612,7 +3026,9 @@
       "title": "gift-top",
       "description": "Animated gift-top icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2626,7 +3042,9 @@
       "title": "gift",
       "description": "Animated gift icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2640,7 +3058,10 @@
       "title": "globe-alt",
       "description": "Animated globe-alt icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2654,7 +3075,9 @@
       "title": "globe-americas",
       "description": "Animated globe-americas icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2668,7 +3091,9 @@
       "title": "globe-asia-australia",
       "description": "Animated globe-asia-australia icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2682,7 +3107,9 @@
       "title": "globe-europe-africa",
       "description": "Animated globe-europe-africa icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2696,7 +3123,9 @@
       "title": "h1",
       "description": "Animated h1 icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2710,7 +3139,9 @@
       "title": "h2",
       "description": "Animated h2 icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2724,7 +3155,9 @@
       "title": "h3",
       "description": "Animated h3 icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2738,7 +3171,9 @@
       "title": "hand-raised",
       "description": "Animated hand-raised icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2752,7 +3187,9 @@
       "title": "hand-thumb-down",
       "description": "Animated hand-thumb-down icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2766,7 +3203,9 @@
       "title": "hand-thumb-up",
       "description": "Animated hand-thumb-up icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2780,7 +3219,9 @@
       "title": "hashtag",
       "description": "Animated hashtag icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2794,7 +3235,9 @@
       "title": "heart",
       "description": "Animated heart icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2808,7 +3251,9 @@
       "title": "home-modern",
       "description": "Animated home-modern icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2822,7 +3267,9 @@
       "title": "home",
       "description": "Animated home icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2836,7 +3283,9 @@
       "title": "identification",
       "description": "Animated identification icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2850,7 +3299,9 @@
       "title": "inbox-arrow-down",
       "description": "Animated inbox-arrow-down icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2864,7 +3315,9 @@
       "title": "inbox-stack",
       "description": "Animated inbox-stack icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2878,7 +3331,9 @@
       "title": "inbox",
       "description": "Animated inbox icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2892,7 +3347,9 @@
       "title": "information-circle",
       "description": "Animated information-circle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2906,7 +3363,9 @@
       "title": "italic",
       "description": "Animated italic icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2920,7 +3379,9 @@
       "title": "key",
       "description": "Animated key icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2934,7 +3395,9 @@
       "title": "language",
       "description": "Animated language icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2948,7 +3411,9 @@
       "title": "lifebuoy",
       "description": "Animated lifebuoy icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2962,7 +3427,9 @@
       "title": "light-bulb",
       "description": "Animated light-bulb icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2976,7 +3443,9 @@
       "title": "link-slash",
       "description": "Animated link-slash icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -2990,7 +3459,9 @@
       "title": "link",
       "description": "Animated link icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3004,7 +3475,9 @@
       "title": "list-bullet",
       "description": "Animated list-bullet icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3018,7 +3491,10 @@
       "title": "lock-closed",
       "description": "Animated lock-closed icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3032,7 +3508,9 @@
       "title": "lock-open",
       "description": "Animated lock-open icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3046,7 +3524,9 @@
       "title": "magnifying-glass-circle",
       "description": "Animated magnifying-glass-circle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3060,7 +3540,9 @@
       "title": "magnifying-glass-minus",
       "description": "Animated magnifying-glass-minus icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3074,7 +3556,9 @@
       "title": "magnifying-glass-plus",
       "description": "Animated magnifying-glass-plus icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3088,7 +3572,10 @@
       "title": "magnifying-glass",
       "description": "Animated magnifying-glass icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3102,7 +3589,9 @@
       "title": "map-pin",
       "description": "Animated map-pin icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3116,7 +3605,9 @@
       "title": "map",
       "description": "Animated map icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3130,7 +3621,9 @@
       "title": "megaphone",
       "description": "Animated megaphone icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3144,7 +3637,10 @@
       "title": "microphone",
       "description": "Animated microphone icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3158,7 +3654,9 @@
       "title": "minus-circle",
       "description": "Animated minus-circle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3172,7 +3670,9 @@
       "title": "minus",
       "description": "Animated minus icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3186,7 +3686,9 @@
       "title": "moon",
       "description": "Animated moon icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3200,7 +3702,9 @@
       "title": "musical-note",
       "description": "Animated musical-note icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3214,7 +3718,9 @@
       "title": "newspaper",
       "description": "Animated newspaper icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3228,7 +3734,9 @@
       "title": "no-symbol",
       "description": "Animated no-symbol icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3242,7 +3750,9 @@
       "title": "numbered-list",
       "description": "Animated numbered-list icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3256,7 +3766,9 @@
       "title": "paint-brush",
       "description": "Animated paint-brush icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3270,7 +3782,10 @@
       "title": "paper-airplane",
       "description": "Animated paper-airplane icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3284,7 +3799,9 @@
       "title": "paper-clip",
       "description": "Animated paper-clip icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3298,7 +3815,9 @@
       "title": "pause-circle",
       "description": "Animated pause-circle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3312,7 +3831,9 @@
       "title": "pause",
       "description": "Animated pause icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3326,7 +3847,9 @@
       "title": "pencil-square",
       "description": "Animated pencil-square icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3340,7 +3863,9 @@
       "title": "pencil",
       "description": "Animated pencil icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3354,7 +3879,9 @@
       "title": "percent-badge",
       "description": "Animated percent-badge icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3368,7 +3895,9 @@
       "title": "phone-arrow-down-left",
       "description": "Animated phone-arrow-down-left icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3382,7 +3911,9 @@
       "title": "phone-arrow-up-right",
       "description": "Animated phone-arrow-up-right icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3396,7 +3927,9 @@
       "title": "phone-x-mark",
       "description": "Animated phone-x-mark icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3410,7 +3943,9 @@
       "title": "phone",
       "description": "Animated phone icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3424,7 +3959,10 @@
       "title": "photo",
       "description": "Animated photo icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3438,7 +3976,9 @@
       "title": "play-circle",
       "description": "Animated play-circle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3452,7 +3992,9 @@
       "title": "play-pause",
       "description": "Animated play-pause icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3466,7 +4008,9 @@
       "title": "play",
       "description": "Animated play icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3480,7 +4024,9 @@
       "title": "plus-circle",
       "description": "Animated plus-circle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3494,7 +4040,9 @@
       "title": "plus",
       "description": "Animated plus icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3508,7 +4056,9 @@
       "title": "power",
       "description": "Animated power icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3522,7 +4072,9 @@
       "title": "presentation-chart-bar",
       "description": "Animated presentation-chart-bar icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3536,7 +4088,9 @@
       "title": "presentation-chart-line",
       "description": "Animated presentation-chart-line icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3550,7 +4104,9 @@
       "title": "printer",
       "description": "Animated printer icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3564,7 +4120,9 @@
       "title": "puzzle-piece",
       "description": "Animated puzzle-piece icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3578,7 +4136,9 @@
       "title": "qr-code",
       "description": "Animated qr-code icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3592,7 +4152,9 @@
       "title": "question-mark-circle",
       "description": "Animated question-mark-circle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3606,7 +4168,9 @@
       "title": "queue-list",
       "description": "Animated queue-list icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3620,7 +4184,9 @@
       "title": "radio",
       "description": "Animated radio icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3634,7 +4200,9 @@
       "title": "receipt-percent",
       "description": "Animated receipt-percent icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3648,7 +4216,9 @@
       "title": "receipt-refund",
       "description": "Animated receipt-refund icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3662,7 +4232,9 @@
       "title": "rectangle-group",
       "description": "Animated rectangle-group icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3676,7 +4248,9 @@
       "title": "rectangle-stack",
       "description": "Animated rectangle-stack icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3690,7 +4264,9 @@
       "title": "rocket-launch",
       "description": "Animated rocket-launch icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3704,7 +4280,9 @@
       "title": "rss",
       "description": "Animated rss icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3718,7 +4296,9 @@
       "title": "scale",
       "description": "Animated scale icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3732,7 +4312,9 @@
       "title": "scissors",
       "description": "Animated scissors icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3746,7 +4328,9 @@
       "title": "server-stack",
       "description": "Animated server-stack icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3760,7 +4344,9 @@
       "title": "server",
       "description": "Animated server icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3774,7 +4360,9 @@
       "title": "share",
       "description": "Animated share icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3788,7 +4376,10 @@
       "title": "shield-check",
       "description": "Animated shield-check icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3802,7 +4393,9 @@
       "title": "shield-exclamation",
       "description": "Animated shield-exclamation icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3816,7 +4409,9 @@
       "title": "shopping-bag",
       "description": "Animated shopping-bag icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3830,7 +4425,9 @@
       "title": "shopping-cart",
       "description": "Animated shopping-cart icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3844,7 +4441,9 @@
       "title": "signal-slash",
       "description": "Animated signal-slash icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3858,7 +4457,9 @@
       "title": "signal",
       "description": "Animated signal icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3872,7 +4473,9 @@
       "title": "slash",
       "description": "Animated slash icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3886,7 +4489,10 @@
       "title": "sparkles",
       "description": "Animated sparkles icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3900,7 +4506,9 @@
       "title": "speaker-wave",
       "description": "Animated speaker-wave icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3914,7 +4522,9 @@
       "title": "speaker-x-mark",
       "description": "Animated speaker-x-mark icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3928,7 +4538,9 @@
       "title": "square-2-stack",
       "description": "Animated square-2-stack icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3942,7 +4554,9 @@
       "title": "square-3-stack-3d",
       "description": "Animated square-3-stack-3d icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3956,7 +4570,9 @@
       "title": "squares-2x2",
       "description": "Animated squares-2x2 icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3970,7 +4586,9 @@
       "title": "squares-plus",
       "description": "Animated squares-plus icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3984,7 +4602,9 @@
       "title": "star",
       "description": "Animated star icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -3998,7 +4618,9 @@
       "title": "stop-circle",
       "description": "Animated stop-circle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4012,7 +4634,9 @@
       "title": "stop",
       "description": "Animated stop icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4026,7 +4650,9 @@
       "title": "strikethrough",
       "description": "Animated strikethrough icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4040,7 +4666,9 @@
       "title": "sun",
       "description": "Animated sun icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4054,7 +4682,9 @@
       "title": "swatch",
       "description": "Animated swatch icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4068,7 +4698,9 @@
       "title": "table-cells",
       "description": "Animated table-cells icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4082,7 +4714,9 @@
       "title": "tag",
       "description": "Animated tag icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4096,7 +4730,9 @@
       "title": "ticket",
       "description": "Animated ticket icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4110,7 +4746,9 @@
       "title": "trash",
       "description": "Animated trash icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4124,7 +4762,9 @@
       "title": "trophy",
       "description": "Animated trophy icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4138,7 +4778,9 @@
       "title": "truck",
       "description": "Animated truck icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4152,7 +4794,9 @@
       "title": "tv",
       "description": "Animated tv icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4166,7 +4810,9 @@
       "title": "underline",
       "description": "Animated underline icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4180,7 +4826,9 @@
       "title": "user-circle",
       "description": "Animated user-circle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4194,7 +4842,9 @@
       "title": "user-group",
       "description": "Animated user-group icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4208,7 +4858,9 @@
       "title": "user-minus",
       "description": "Animated user-minus icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4222,7 +4874,9 @@
       "title": "user-plus",
       "description": "Animated user-plus icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4236,7 +4890,9 @@
       "title": "user",
       "description": "Animated user icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4250,7 +4906,9 @@
       "title": "users",
       "description": "Animated users icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4264,7 +4922,9 @@
       "title": "variable",
       "description": "Animated variable icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4278,7 +4938,9 @@
       "title": "video-camera-slash",
       "description": "Animated video-camera-slash icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4292,7 +4954,9 @@
       "title": "video-camera",
       "description": "Animated video-camera icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4306,7 +4970,9 @@
       "title": "view-columns",
       "description": "Animated view-columns icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4320,7 +4986,9 @@
       "title": "viewfinder-circle",
       "description": "Animated viewfinder-circle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4334,7 +5002,9 @@
       "title": "wallet",
       "description": "Animated wallet icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4348,7 +5018,10 @@
       "title": "wifi",
       "description": "Animated wifi icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4362,7 +5035,9 @@
       "title": "window",
       "description": "Animated window icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4376,7 +5051,9 @@
       "title": "wrench-screwdriver",
       "description": "Animated wrench-screwdriver icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4390,7 +5067,10 @@
       "title": "wrench",
       "description": "Animated wrench icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json",
+        "https://www.heroicons-animated.com/r/icon-state.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4404,7 +5084,9 @@
       "title": "x-circle",
       "description": "Animated x-circle icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {
@@ -4418,7 +5100,9 @@
       "title": "x-mark",
       "description": "Animated x-mark icon for React",
       "type": "registry:ui",
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://www.heroicons-animated.com/r/use-icon-trigger.json"
+      ],
       "dependencies": ["motion"],
       "files": [
         {

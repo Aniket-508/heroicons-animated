@@ -12,7 +12,7 @@ import type { IconHandle, IconProps } from "../types";
 export type Square3Stack3dIconHandle = IconHandle;
 
 const Square3Stack3dIcon = forwardRef<Square3Stack3dIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const scaleY = useSharedValue(1);
 
     const startAnimation = useCallback(() => {
@@ -39,6 +39,7 @@ const Square3Stack3dIcon = forwardRef<Square3Stack3dIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

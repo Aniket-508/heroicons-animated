@@ -15,7 +15,7 @@ const AnimatedPath = Animated.createAnimatedComponent(Path);
 export type Bars3IconHandle = IconHandle;
 
 const Bars3Icon = forwardRef<Bars3IconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const b0 = useSharedValue(0);
     const b1 = useSharedValue(0);
     const b2 = useSharedValue(0);
@@ -65,6 +65,7 @@ const Bars3Icon = forwardRef<Bars3IconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

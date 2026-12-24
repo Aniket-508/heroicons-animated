@@ -18,6 +18,9 @@ export const ClockIcon = createIcon("ClockIcon", {
       },
     ],
   ],
+  states: {
+    mark: [12, 12],
+  },
   stop: [
     [
       {
@@ -54,6 +57,7 @@ export const ClockIcon = createIcon("ClockIcon", {
           },
           variants: {
             normal: {
+              d: "M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
               rotate: 0,
               originX: "50%",
               originY: "50%",
@@ -62,6 +66,35 @@ export const ClockIcon = createIcon("ClockIcon", {
               rotate: 360,
               originX: "50%",
               originY: "50%",
+            },
+            waiting: {
+              rotate: 0,
+              originX: "50%",
+              originY: "50%",
+              d: "M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
+            },
+            working: {
+              rotate: 360,
+              originX: "50%",
+              originY: "50%",
+              d: "M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
+              transition: {
+                duration: 2,
+                ease: "linear",
+                repeat: Infinity,
+              },
+            },
+            failed: {
+              rotate: 0,
+              originX: "50%",
+              originY: "50%",
+              d: "M21 12v0h0m0 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
+            },
+            done: {
+              rotate: 0,
+              originX: "50%",
+              originY: "50%",
+              d: "M21 12v0h0m0 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
             },
           },
         },

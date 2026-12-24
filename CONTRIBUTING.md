@@ -7,7 +7,7 @@ We welcome contributions to our project! Please follow these steps to contribute
 2. Clone your forked repository to your local machine:
 
    ```bash
-   git clone https://github.com/heroicons-animated/heroicons-animated.git
+   git clone https://github.com/Aniket-508/heroicons-animated.git
    ```
 
 3. Navigate to the project directory:
@@ -65,7 +65,9 @@ We welcome contributions to our project! Please follow these steps to contribute
 Each icon is one spec, `icons/<name>.json`: its drawing and its animation as Motion values (see `packages/shared/src/spec.ts`). Two React outputs are generated from the specs:
 
 - the npm package's icons, played by the shared player (`packages/shared`);
-- the shadcn registry's items (`apps/web/public/r`), each one standalone Motion for React component that installs as a single file.
+- the shadcn registry's items (`apps/web/public/r`), each one a standalone Motion for React component. They share two modules, written by hand: `packages/react/src/hooks/use-icon-trigger.ts`, which the npm package uses too, and `packages/react/src/registry/icon-state.tsx`.
+
+An icon with [states](https://www.heroicons-animated.com/docs/guides/states) also has a `states` entry in its spec, and a `waiting`, `working`, `failed` and `done` variant on each animated part.
 
 ```bash
 pnpm icons:react                # regenerate packages/react/src/icons after editing a spec
@@ -73,6 +75,7 @@ pnpm build-registry             # regenerate the shadcn registry
 pnpm icons:check                # both are current
 pnpm icons:compare              # check, in Chrome, that each plays as Motion for React would
 pnpm icons:compare --registry   # the same for the registry's components
+pnpm icons:compare --states     # move the icons with states through each state
 pnpm icons:bench                # time mounting every React icon
 ```
 

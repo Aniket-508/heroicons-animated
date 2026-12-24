@@ -1,0 +1,40 @@
+---
+title: Triggers and states
+type: changelog
+date: 2026-12-24
+mode: center
+description: Choose what plays an icon, and show it waiting, working, failed or done, in every package.
+changelog:
+  category: Release
+pagination: false
+---
+
+Icons can now follow what your app is doing, not only the pointer.
+
+## Every package on npm
+
+Solid, Angular, Preact, Astro, React Native, Hono, Vanilla JS and static SVG join React, Vue and Svelte on npm. See [Installation](/docs/getting-started/installation).
+
+## Triggers
+
+- **`trigger`** plays an icon on hover, on click, as it appears, or only from code.
+- **`data-heroicon-trigger`** on a button, link or card has it play the icon inside, on hover and keyboard focus.
+- On the web, triggers respect reduced motion.
+
+## States
+
+- **24 free icons**, such as `wrench`, `lock-closed` and `cloud-arrow-up`, show what the thing they stand for is doing: `waiting`, `working`, `failed` or `done`. See [Icon states](/docs/guides/states).
+- **Pro** has them on 78 icons, in every style and with sharp corners.
+- Browse them under [Agent states](/icons?category=agent-states), and copy them with the state you pick.
+
+## 1,465 new Pro icons
+
+[Pro](/docs/pro) grows to 4,293 icons, with four new categories: AI, Transport, Home & furniture, and Shapes & math.
+
+## Fixes
+
+- Icons drawn from a list, such as `bars-3` and `calendar-days`, were missing strokes in several packages.
+- **SwiftUI** compiles again, draws curves correctly and scales icons to `size`.
+- **Jetpack Compose** compiles again, and icons take their size, stroke width and color as set.
+- **Flutter** icons that draw themselves in are no longer blank until tapped.
+- **Astro** works on Linux.

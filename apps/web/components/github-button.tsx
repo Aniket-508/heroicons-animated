@@ -4,6 +4,7 @@ import { Skeleton } from "skullet/react";
 import { GithubIcon } from "@/components/icons";
 import { buttonVariants } from "@/components/ui/button";
 import { LINK } from "@/constants";
+import { ANALYTIC_EVENT, track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 const GITHUB_API = "https://api.github.com/repos/Aniket-508/heroicons-animated";
@@ -48,6 +49,7 @@ const GithubStarsButton = () => {
         "group/github-stars px-3"
       )}
       href={LINK.GITHUB}
+      onClick={() => track(ANALYTIC_EVENT.HEADER_GITHUB)}
       rel="noopener noreferrer"
       target="_blank"
     >
@@ -57,7 +59,7 @@ const GithubStarsButton = () => {
           `ch`, so the web font's arrival doesn't change it). A failed
           request shows a dash. */}
       <Skeleton
-        className="w-7 text-center font-mono text-sm tracking-[-0.4px] tabular-nums"
+        className="w-7 text-center font-mono text-sm tabular-nums"
         data={typeof stars === "number" ? stars : undefined}
         error={stars === null ? <span aria-hidden="true">–</span> : undefined}
         label="Loading star count"

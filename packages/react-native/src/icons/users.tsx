@@ -13,7 +13,7 @@ import type { IconHandle, IconProps } from "../types";
 export type UsersIconHandle = IconHandle;
 
 const UsersIcon = forwardRef<UsersIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const translateX = useSharedValue(0);
     const opacity = useSharedValue(1);
 
@@ -47,6 +47,7 @@ const UsersIcon = forwardRef<UsersIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

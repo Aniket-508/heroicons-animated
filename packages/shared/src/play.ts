@@ -9,7 +9,8 @@
 import { animate } from "motion";
 import type { AnimationPlaybackControls, DOMKeyframesDefinition } from "motion";
 
-import { MOTION_STYLE_KEYS } from "./render";
+import { inherits, initialValues, MOTION_STYLE_KEYS } from "./initial";
+import type { Animated } from "./initial";
 import type {
   IconSpec,
   MotionTarget,
@@ -18,6 +19,8 @@ import type {
   StartCall,
   Step,
 } from "./spec";
+import { dashesOf, notchOf, variantOf } from "./states";
+import type { IconState } from "./states";
 
 export interface IconPlayer {
   /** Plays the hover: what `startAnimation` plays in the React icons. */
@@ -29,12 +32,11 @@ export interface IconPlayer {
    * removed (a repeating animation would otherwise run on forever).
    */
   cancel: () => void;
-}
-
-interface Animated {
-  node: SpecNode;
-  /** The nearest animated ancestor, for variant inheritance. */
-  parent?: Animated;
+  /**
+   * Moves an icon with states to `state`, dropping the steps still to come.
+   * `still` goes straight to the state's rest pose, for reduced motion.
+   */
+  show: (state: IconState, still?: boolean) => void;
 }
 
 interface Bound extends Animated {
@@ -53,10 +55,12 @@ const valuesOf = (target: MotionTarget) => {
   };
 };
 
-/** Every animated node with its element, walking spec and drawing together. */
+/** Every node, and every animated one, with its element in the drawing. */
 const bind = (spec: IconSpec, svg: Element) => {
+  const nodes: { element: Element; id: string }[] = [];
   const bound: Bound[] = [];
   const walk = (node: SpecNode, element: Element, parent?: Bound) => {
+    nodes.push({ element, id: node.id });
     let owner = parent;
     if (node.motion) {
       owner = { element, node, parent };
@@ -70,20 +74,8 @@ const bind = (spec: IconSpec, svg: Element) => {
     }
   };
   walk(spec.svg, svg);
-  return bound;
+  return { bound, nodes };
 };
-
-/**
- * Whether a node takes its parent's variant labels: it has variants, and no
- * controls or label of its own (Motion's `isControllingVariants`: a node with
- * its own `initial` label controls its variants and inherits nothing).
- */
-const inherits = (item: Animated) =>
-  item.node.motion?.controls === undefined &&
-  item.node.motion?.variants !== undefined &&
-  typeof item.node.motion.initial !== "string" &&
-  typeof item.node.motion.animate !== "string" &&
-  item.parent !== undefined;
 
 /** The nodes a call reaches: its controls' nodes and, for a label, their heirs. */
 const reached = (all: Bound[], call: StartCall) => {
@@ -110,141 +102,79 @@ const targetFor = (item: Bound, call: StartCall): MotionTarget | undefined => {
   return call.targets[item.node.id];
 };
 
-/**
- * What a node's `initial` sets: its own or, inheriting, its parent's label,
- * each value's first keyframe, then its `transitionEnd`.
- */
-const initialValues = (
-  item: Animated
-): Record<string, MotionValue> | undefined => {
-  const own = item.node.motion?.initial;
-  const initial =
-    own ?? (inherits(item) ? item.parent?.node.motion?.initial : undefined);
-  if (initial === undefined || initial === false || initial === null) {
-    return undefined;
-  }
-  const target =
-    typeof initial === "string"
-      ? item.node.motion?.variants?.[initial]
-      : (initial as MotionTarget);
-  if (!target) {
-    return undefined;
-  }
-  const { transition: _, transitionEnd, ...values } = target;
-  return {
-    ...Object.fromEntries(
-      Object.entries(values).map(([key, value]) => [
-        key,
-        Array.isArray(value) ? (value[0] ?? null) : value,
-      ])
-    ),
-    ...(transitionEnd as MotionTarget | undefined),
-  };
-};
-
-/** Transform values that leave an element where it's drawn. */
-const TRANSFORM_REST: Record<string, number> = {
-  rotate: 0,
-  rotateX: 0,
-  rotateY: 0,
-  rotateZ: 0,
-  scale: 1,
-  scaleX: 1,
-  scaleY: 1,
-  skew: 0,
-  skewX: 0,
-  skewY: 0,
-  translateX: 0,
-  translateY: 0,
-  translateZ: 0,
-  x: 0,
-  y: 0,
-  z: 0,
-};
-
-/** Values that look as no value does, on an element without the attribute. */
-const STYLE_REST: Record<string, number> = {
-  opacity: 1,
-  // The whole path drawn.
-  pathLength: 1,
-  pathOffset: 0,
-};
-
-/** Whether Motion setting `key` to `value` on a node leaves it looking as drawn. */
-const looksDrawn = (node: SpecNode, key: string, value: MotionValue) => {
-  if (Object.hasOwn(TRANSFORM_REST, key)) {
-    return value === TRANSFORM_REST[key];
-  }
-  // A transform origin moves nothing while every transform rests.
-  if (MOTION_STYLE_KEYS.has(key)) {
-    return true;
-  }
-  const attr =
-    node.attrs[
-      key.replaceAll(/[A-Z]/gu, (letter) => `-${letter.toLowerCase()}`)
-    ] ?? node.attrs[key];
-  if (attr !== undefined) {
-    return String(value) === attr;
-  }
-  return STYLE_REST[key] === value;
-};
-
-/**
- * Whether a drawing of `spec` already looks as its player's initial state
- * leaves it: every initial value rests (no offset, full scale and opacity, the
- * whole path) or is the node's own attribute. Its player can then wait until
- * it's first played, and drawing the icon costs no Motion work.
- */
-export const drawnAsInitial = (spec: IconSpec) => {
-  const walk = (node: SpecNode, parent?: Animated): boolean => {
-    let owner = parent;
-    if (node.motion) {
-      owner = { node, parent };
-      const values = initialValues(owner) ?? {};
-      if (
-        !Object.entries(values).every(([key, value]) =>
-          looksDrawn(node, key, value)
-        )
-      ) {
-        return false;
-      }
-    }
-    return (node.children ?? []).every((child) => walk(child, owner));
-  };
-  return walk(spec.svg);
+const setNow = (element: Element, values: DOMKeyframesDefinition) => {
+  animate(element, values, { duration: 0 });
 };
 
 /**
  * Each node's `initial` variant, and the Motion values its style holds
- * (`originX`...), set at once, as Motion does on mount.
+ * (`originX`...), set at once, as Motion does on mount. Returns the values
+ * set, which are what each node first animates from.
  */
-const applyInitial = (all: Bound[]) => {
+const applyInitial = (all: Bound[], variant: string) => {
+  const origins = new Map<Element, Map<string, MotionValue>>();
   for (const item of all) {
     const styleValues = Object.entries(item.node.motion?.style ?? {}).filter(
       ([key]) => MOTION_STYLE_KEYS.has(key)
     );
     if (styleValues.length > 0) {
-      animate(
+      setNow(
         item.element,
-        Object.fromEntries(styleValues) as DOMKeyframesDefinition,
-        { duration: 0 }
+        Object.fromEntries(styleValues) as DOMKeyframesDefinition
       );
     }
-    const values = initialValues(item);
+    const values = initialValues(item, variant);
     if (values) {
-      animate(item.element, values as DOMKeyframesDefinition, {
-        duration: 0,
-      });
+      setNow(item.element, values as DOMKeyframesDefinition);
+      origins.set(item.element, new Map(Object.entries(values)));
     }
   }
+  return origins;
 };
 
-/** A player for a drawing of `spec` (see render.ts), at its initial state. */
-export const createPlayer = (svg: Element, spec: IconSpec): IconPlayer => {
-  const all = bind(spec, svg);
-  applyInitial(all);
+/**
+ * A target's values, each starting from its origin the first time it plays.
+ * Motion sets initial values on its next frame, so one played before that has
+ * nothing to start from and would jump to its end.
+ */
+const fromOrigins = (
+  target: MotionTarget,
+  origins = new Map<string, MotionValue>()
+): MotionTarget =>
+  Object.fromEntries(
+    Object.entries(target).map(([key, value]) => {
+      const origin = origins.get(key);
+      origins.delete(key);
+      return [
+        key,
+        origin === undefined || Array.isArray(value) ? value : [origin, value],
+      ];
+    })
+  );
+
+/** A target's last keyframes: where its animation comes to rest. */
+const restOf = (target: MotionTarget) =>
+  Object.fromEntries(
+    Object.entries(valuesOf(target).values).map(([key, value]) => [
+      key,
+      Array.isArray(value) ? value.at(-1) : value,
+    ])
+  ) as DOMKeyframesDefinition;
+
+/**
+ * A player for a drawing of `spec` (see render.ts), at its initial state; for
+ * an icon that shows its mark, `spec` is the one `withMark` gives.
+ */
+export const createPlayer = (
+  svg: Element,
+  spec: IconSpec,
+  initialState: IconState = "idle"
+): IconPlayer => {
+  const { bound: all, nodes } = bind(spec, svg);
+  const origins = applyInitial(all, variantOf(initialState));
   const playing = new Set<AnimationPlaybackControls>();
-  let cancelled = false;
+  // Moves on when the steps still to come no longer apply.
+  let program = 0;
 
   const play = (call: StartCall): AnimationPlaybackControls[] =>
     reached(all, call).flatMap((item) => {
@@ -252,7 +182,9 @@ export const createPlayer = (svg: Element, spec: IconSpec): IconPlayer => {
       if (!target) {
         return [];
       }
-      const { transition, transitionEnd, values } = valuesOf(target);
+      const { transition, transitionEnd, values } = valuesOf(
+        fromOrigins(target, origins.get(item.element))
+      );
       const options = (call.transition ??
         transition ??
         item.node.motion?.transition) as Options;
@@ -276,8 +208,9 @@ export const createPlayer = (svg: Element, spec: IconSpec): IconPlayer => {
     });
 
   const run = async (steps: Step[]) => {
+    const own = program;
     for (const step of steps) {
-      if (cancelled) {
+      if (own !== program) {
         return;
       }
       // A step's calls play together; the next waits for all of them.
@@ -286,14 +219,54 @@ export const createPlayer = (svg: Element, spec: IconSpec): IconPlayer => {
     }
   };
 
-  return {
-    cancel: () => {
-      cancelled = true;
-      for (const animation of playing) {
-        animation.stop();
+  const cancel = () => {
+    program += 1;
+    for (const animation of playing) {
+      animation.stop();
+    }
+    playing.clear();
+  };
+
+  // The notch and the dashes, which switch rather than animate.
+  const dress = (state: IconState) => {
+    const maskId = svg.querySelector("mask")?.id;
+    for (const { element, id } of nodes) {
+      const mask = notchOf(spec, id, state);
+      if (mask && maskId) {
+        element.setAttribute("mask", `url(#${maskId})`);
+      } else if (spec.states?.notched?.includes(id)) {
+        element.removeAttribute("mask");
       }
-      playing.clear();
-    },
+      if (spec.states?.dashes?.[id]) {
+        (element as SVGElement).style.strokeDasharray =
+          dashesOf(spec, id, state) ?? "";
+      }
+    }
+  };
+
+  const show = (state: IconState, still = false) => {
+    const variant = variantOf(state);
+    dress(state);
+    if (!still) {
+      program += 1;
+      for (const controls of spec.controls) {
+        play({ controls, label: variant });
+      }
+      return;
+    }
+    cancel();
+    origins.clear();
+    for (const { element, node } of all) {
+      const target = node.motion?.variants?.[variant];
+      if (target) {
+        setNow(element, restOf(target));
+      }
+    }
+  };
+
+  return {
+    cancel,
+    show,
     start: () => run(spec.start),
     stop: () => run(spec.stop),
   };

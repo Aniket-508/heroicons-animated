@@ -13,7 +13,8 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # A run cut off halfway could leave only some packages published.
+  cancel-in-progress: false
 
 jobs:
   release:
@@ -37,8 +38,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          registry-url: "https://registry.npmjs.org"
           cache: "pnpm"
+
+      # Node 22 ships npm 10; trusted publishing needs 11.5.1 or later.
+      - name: Update npm
+        run: npm install -g npm@^11.15.0
 
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
@@ -46,27 +50,22 @@ jobs:
       - name: Build Library
         run: pnpm run build:lib
 
+      # npm trusts this workflow file for each package (`npm trust github`), so
+      # there is no npm token. A new package has to exist on npm before it can:
+      # publish its first version by hand, then add the trust.
       - name: Create Release Pull Request or Publish to npm
         if: ${{ github.event_name != 'workflow_dispatch' || !inputs['dry-run'] }}
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
-          version: pnpm run version
-          publish: pnpm run release
-          title: "chore(release): version packages"
-          commit: "chore(release): version packages"
-          createGithubReleases: true
+          version-script: pnpm run version
+          publish-script: pnpm run release
+          pr-title: "chore(release): version packages"
+          commit-message: "chore(release): version packages"
+          create-github-releases: true
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           # Signed provenance on npm, from this workflow's OIDC token.
           NPM_CONFIG_PROVENANCE: "true"
 
       - name: Dry Run - Changeset Status
         if: ${{ github.event_name == 'workflow_dispatch' && inputs['dry-run'] }}
         run: pnpm changeset status
-
-      - name: Dry Run - Publish
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs['dry-run'] }}
-        run: pnpm run release --dry-run
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
