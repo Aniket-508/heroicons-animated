@@ -15,7 +15,7 @@ const AnimatedPath = Animated.createAnimatedComponent(Path);
 export type LockOpenIconHandle = IconHandle;
 
 const LockOpenIcon = forwardRef<LockOpenIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const scale = useSharedValue(1);
     const shackleY = useSharedValue(0);
 
@@ -53,6 +53,7 @@ const LockOpenIcon = forwardRef<LockOpenIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

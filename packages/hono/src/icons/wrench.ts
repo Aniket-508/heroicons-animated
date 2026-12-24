@@ -1,4 +1,5 @@
 import createHeroicon from "../create-heroicon";
+import { states } from "../states/wrench";
 import type { HeroiconData } from "../types";
 
 export const __iconData: HeroiconData = {
@@ -8,6 +9,7 @@ export const __iconData: HeroiconData = {
     ["path", { "d": "M4.867 19.125h.008v.008h-.008v-.008Z", "stroke-linecap": "round", "stroke-linejoin": "round" }],
   ],
   animation: {"prop":"rotate","keyframes":[0,12,-14,4,0],"duration":1.05},
+  states,
 };
 
 /**

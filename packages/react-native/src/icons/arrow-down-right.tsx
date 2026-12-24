@@ -12,7 +12,7 @@ import type { IconHandle, IconProps } from "../types";
 export type ArrowDownRightIconHandle = IconHandle;
 
 const ArrowDownRightIcon = forwardRef<ArrowDownRightIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const translateX = useSharedValue(0);
     const translateY = useSharedValue(0);
 
@@ -46,6 +46,7 @@ const ArrowDownRightIcon = forwardRef<ArrowDownRightIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

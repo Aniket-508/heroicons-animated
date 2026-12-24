@@ -3,7 +3,12 @@
 import type { Variants } from "motion/react";
 import { motion, useAnimation } from "motion/react";
 import type { HTMLAttributes } from "react";
-import { forwardRef, useCallback, useImperativeHandle, useRef } from "react";
+import { forwardRef } from "react";
+
+import { useIconTrigger } from "@/hooks/use-icon-trigger";
+import type { IconTrigger } from "@/hooks/use-icon-trigger";
+import { IconStateMark, useIconState } from "@/lib/icon-state";
+import type { IconState } from "@/lib/icon-state";
 import { cn } from "@/lib/utils";
 
 export interface MicrophoneIconHandle {
@@ -13,6 +18,9 @@ export interface MicrophoneIconHandle {
 
 interface MicrophoneIconProps extends HTMLAttributes<HTMLDivElement> {
   size?: number;
+  /** What the icon shows; while it isn't idle, nothing else plays the icon. */
+  state?: IconState;
+  trigger?: IconTrigger;
 }
 
 const CAPSULE_VARIANTS: Variants = {
@@ -24,56 +32,46 @@ const CAPSULE_VARIANTS: Variants = {
       ease: "easeInOut",
     },
   },
+  waiting: { y: 0 },
+  working: {
+    y: [0, -2, 0, -1, 0],
+    transition: {
+      duration: 1,
+      ease: "easeInOut",
+      repeat: Number.POSITIVE_INFINITY,
+    },
+  },
+  failed: { y: 0 },
+  done: { y: 0 },
 };
 
 const MicrophoneIcon = forwardRef<MicrophoneIconHandle, MicrophoneIconProps>(
-  ({ onMouseEnter, onMouseLeave, className, size = 28, ...props }, ref) => {
+  ({ className, size = 28, state = "idle", trigger, ...props }, ref) => {
     const controls = useAnimation();
-    const isControlledRef = useRef(false);
 
-    useImperativeHandle(ref, () => {
-      isControlledRef.current = true;
-
-      return {
+    const rootRef = useIconTrigger(
+      ref,
+      trigger,
+      {
         startAnimation: () => controls.start("animate"),
         stopAnimation: () => controls.start("normal"),
-      };
-    });
-
-    const handleMouseEnter = useCallback(
-      (e: React.MouseEvent<HTMLDivElement>) => {
-        if (isControlledRef.current) {
-          onMouseEnter?.(e);
-        } else {
-          controls.start("animate");
-        }
       },
-      [controls, onMouseEnter]
+      state !== "idle"
     );
-
-    const handleMouseLeave = useCallback(
-      (e: React.MouseEvent<HTMLDivElement>) => {
-        if (isControlledRef.current) {
-          onMouseLeave?.(e);
-        } else {
-          controls.start("normal");
-        }
-      },
-      [controls, onMouseLeave]
+    const { initial, mark, strokeDasharray } = useIconState(
+      rootRef,
+      controls,
+      state
     );
 
     return (
-      <div
-        className={cn(className)}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        {...props}
-      >
+      <div className={cn(className)} ref={rootRef} {...props}>
         <svg
           fill="none"
           height={size}
           overflow="visible"
           stroke="currentColor"
+          strokeDasharray={strokeDasharray}
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth="1.5"
@@ -84,11 +82,12 @@ const MicrophoneIcon = forwardRef<MicrophoneIconHandle, MicrophoneIconProps>(
           <path d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5" />
           <motion.g
             animate={controls}
-            initial="normal"
+            initial={initial}
             variants={CAPSULE_VARIANTS}
           >
             <path d="M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" />
           </motion.g>
+          <IconStateMark cx={20} cy={5} mark={mark} />
         </svg>
       </div>
     );

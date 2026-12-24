@@ -99,14 +99,72 @@ const loadStaticSvg = (name: string) => {
   return load();
 };
 
-/** The icon's standalone React component, from its shadcn registry item. */
-const fetchComponentSource = async (name: string) => {
+interface RegistryItem {
+  registryDependencies: string[];
+  files: { content: string }[];
+}
+
+const fetchRegistryItem = async (name: string) => {
   const response = await fetch(`/r/${name}.json`);
   if (!response.ok) {
     throw new Error(`Registry item ${name} not found`);
   }
-  const item = (await response.json()) as { files: { content: string }[] };
-  return item.files[0].content;
+  return (await response.json()) as RegistryItem;
+};
+
+const IMPORT =
+  /^import (?<type>type )?\{(?<names>[^}]*)\} from "(?<from>[^"]+)";\n/gmu;
+const DIRECTIVE = '"use client";\n';
+
+/** Joins modules that import each other into one, with their imports merged. */
+const joinModules = (sources: string[]) => {
+  const values = new Map<string, Set<string>>();
+  const types = new Map<string, Set<string>>();
+  for (const source of sources) {
+    for (const { groups } of source.matchAll(IMPORT)) {
+      const { from, names, type } = groups as Record<string, string>;
+      // The modules being joined; `cn` stays an import.
+      if (from.startsWith("@/") && from !== "@/lib/utils") continue;
+      const imports = type ? types : values;
+      const merged = imports.get(from) ?? new Set();
+      for (const name of names.split(",")) {
+        if (name.trim()) merged.add(name.trim());
+      }
+      imports.set(from, merged);
+    }
+  }
+  const lines = [
+    ...[...types].flatMap(([from, names]) => {
+      // A value import already brings its type.
+      const only = [...names].filter((name) => !values.get(from)?.has(name));
+      return only.length > 0
+        ? [`import type { ${only.join(", ")} } from "${from}";`]
+        : [];
+    }),
+    ...[...values].map(
+      ([from, names]) => `import { ${[...names].join(", ")} } from "${from}";`
+    ),
+  ];
+  const bodies = sources.map((source) =>
+    source.replace(DIRECTIVE, "").replaceAll(IMPORT, "").trim()
+  );
+  return `${DIRECTIVE}\n${lines.join("\n")}\n\n${bodies.join("\n\n")}\n`;
+};
+
+/** The icon's React component as one file, with what it shares with others. */
+const fetchComponentSource = async (name: string) => {
+  const item = await fetchRegistryItem(name);
+  const shared = await Promise.all(
+    item.registryDependencies.map((url) =>
+      fetchRegistryItem(url.slice(url.lastIndexOf("/") + 1, -".json".length))
+    )
+  );
+  return joinModules([
+    ...shared.map(({ files }) =>
+      files[0].content.replaceAll(/^export /gmu, "")
+    ),
+    item.files[0].content,
+  ]);
 };
 
 const ROOT_TAG = /<svg\b[^>]*>/u;

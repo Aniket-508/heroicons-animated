@@ -2,6 +2,8 @@ import type { JSX } from "solid-js";
 import { createSignal, mergeProps, splitProps } from "solid-js";
 import { Motion } from "solid-motionone";
 import { resolveTransition, resolveValues } from "@/lib/motion-compat";
+import type { IconTrigger } from "@/icon-trigger";
+import { useIconTrigger } from "@/lib/use-icon-trigger";
 import { cn } from "@/lib/utils";
 
 export interface CloudIconHandle {
@@ -13,6 +15,8 @@ interface CloudIconProps
   extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "ref"> {
   size?: number;
   ref?: (handle: CloudIconHandle) => void;
+  /** What plays the icon by itself; without it, hover, or only code with a ref. */
+  trigger?: IconTrigger;
 }
 
 const PATH_VARIANTS = {
@@ -22,52 +26,27 @@ const PATH_VARIANTS = {
 const CloudIcon = (rawProps: CloudIconProps) => {
   const props = mergeProps({ size: 28 }, rawProps);
   const [local, others] = splitProps(props, [
-    "onMouseEnter",
-    "onMouseLeave",
     "class",
     "size",
     "ref",
+    "trigger",
   ]);
   const [variant, setVariant] = createSignal("normal");
-  let isControlled = false;
 
-  if (local.ref) {
-    isControlled = true;
-    local.ref({
-      startAnimation: () => setVariant("animate"),
-      stopAnimation: () => setVariant("normal"),
-    });
-  }
-
-  const handleMouseEnter: JSX.EventHandler<HTMLDivElement, MouseEvent> = (
-    e
-  ) => {
-    if (isControlled) {
-      if (typeof local.onMouseEnter === "function") {
-        local.onMouseEnter(e);
-      }
-    } else {
-      setVariant("animate");
-    }
+  const icon = {
+    startAnimation: () => setVariant("animate"),
+    stopAnimation: () => setVariant("normal"),
   };
-
-  const handleMouseLeave: JSX.EventHandler<HTMLDivElement, MouseEvent> = (
-    e
-  ) => {
-    if (isControlled) {
-      if (typeof local.onMouseLeave === "function") {
-        local.onMouseLeave(e);
-      }
-    } else {
-      setVariant("normal");
-    }
-  };
+  local.ref?.(icon);
+  const setRoot = useIconTrigger(
+    () => local.trigger ?? (local.ref ? "none" : "hover"),
+    icon
+  );
 
   return (
     <div
       class={cn(local.class)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      ref={setRoot}
       {...others}
     >
       <svg

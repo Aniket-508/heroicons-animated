@@ -4,7 +4,9 @@ import type { HeroiconData } from "../types";
 export const __iconData: HeroiconData = {
   name: "bars-3",
   node: [
-    ["path", {}],
+    ["path", { "d": "M3.75 6.75h16.5" }],
+    ["path", { "d": "M3.75 12h16.5" }],
+    ["path", { "d": "M3.75 17.25h16.5" }],
   ],
   animation: {"prop":"scale","keyframes":[1,1.06,1],"duration":0.4},
 };

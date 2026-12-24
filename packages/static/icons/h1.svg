@@ -16,7 +16,10 @@
     transform-box: fill-box;
     transform-origin: center;
   }
-  .heroicon-h1:hover {
+  .heroicon-h1[data-playing]:not([data-state]),
+  .heroicon-h1:hover:not([data-trigger], [data-state]),
+  [data-heroicon-trigger]:is(:hover, :focus-visible) .heroicon-h1:not([data-trigger], [data-state]),
+  .heroicon-h1[data-trigger="mount"]:not([data-state]) {
     animation: heroicon-h1 0.4s ease-in-out;
   }
   @keyframes heroicon-h1 {
@@ -24,6 +27,7 @@
     50% { transform: scale(1.06); }
     100% { transform: scale(1); }
   }
+  @media (prefers-reduced-motion: reduce) { .heroicon-h1 { animation: none !important; } }
   </style>
     <path d="M2.243 4.493v7.5m0 0v7.502m0-7.501h10.5m0-7.5v7.5m0 0v7.501" />
     <path d="M17.244 10.868l2.25-1.5v10.126h-2.25m2.25 0h2.25" />

@@ -14,7 +14,7 @@ const AnimatedG = Animated.createAnimatedComponent(G);
 export type PowerIconHandle = IconHandle;
 
 const PowerIcon = forwardRef<PowerIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const p0Scale = useSharedValue(1);
     const p0Opacity = useSharedValue(1);
     const p1TranslateY = useSharedValue(0);
@@ -61,6 +61,7 @@ const PowerIcon = forwardRef<PowerIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

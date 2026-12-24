@@ -16,7 +16,7 @@ const AnimatedG = Animated.createAnimatedComponent(G);
 export type Squares2x2IconHandle = IconHandle;
 
 const Squares2x2Icon = forwardRef<Squares2x2IconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const s0Scale = useSharedValue(1);
     const s0Opacity = useSharedValue(1);
     const s1Scale = useSharedValue(1);
@@ -100,6 +100,7 @@ const Squares2x2Icon = forwardRef<Squares2x2IconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

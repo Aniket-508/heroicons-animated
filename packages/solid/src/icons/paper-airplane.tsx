@@ -1,8 +1,12 @@
 import type { JSX } from "solid-js";
-import { createSignal, mergeProps, splitProps } from "solid-js";
+import { createEffect, createSignal, mergeProps, Show, splitProps } from "solid-js";
 import { Motion } from "solid-motionone";
 import { resolveTransition, resolveValues } from "@/lib/motion-compat";
+import type { IconTrigger } from "@/icon-trigger";
+import { useIconTrigger } from "@/lib/use-icon-trigger";
 import { cn } from "@/lib/utils";
+import type { IconState } from "@/icon-state";
+import { states } from "@/states/paper-airplane";
 
 export interface PaperAirplaneIconHandle {
   startAnimation: () => void;
@@ -13,6 +17,10 @@ interface PaperAirplaneIconProps
   extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "ref"> {
   size?: number;
   ref?: (handle: PaperAirplaneIconHandle) => void;
+  /** What plays the icon by itself; without it, hover, or only code with a ref. */
+  trigger?: IconTrigger;
+  /** What the icon shows; while it isn't idle, nothing else plays the icon. */
+  state?: IconState;
 }
 
 const AIRPLANE_VARIANTS = {
@@ -34,54 +42,35 @@ const AIRPLANE_VARIANTS = {
   },
 };
 const PaperAirplaneIcon = (rawProps: PaperAirplaneIconProps) => {
-  const props = mergeProps({ size: 28 }, rawProps);
+  const props = mergeProps({ size: 28, state: "idle" as IconState }, rawProps);
   const [local, others] = splitProps(props, [
-    "onMouseEnter",
-    "onMouseLeave",
     "class",
     "size",
     "ref",
+    "trigger",
+    "state",
   ]);
   const [variant, setVariant] = createSignal("normal");
-  let isControlled = false;
 
-  if (local.ref) {
-    isControlled = true;
-    local.ref({
-      startAnimation: () => setVariant("animate"),
-      stopAnimation: () => setVariant("normal"),
-    });
-  }
-
-  const handleMouseEnter: JSX.EventHandler<HTMLDivElement, MouseEvent> = (
-    e
-  ) => {
-    if (isControlled) {
-      if (typeof local.onMouseEnter === "function") {
-        local.onMouseEnter(e);
-      }
-    } else {
-      setVariant("animate");
-    }
+  const icon = {
+    startAnimation: () => {
+      if (local.state === "idle") setVariant("animate");
+    },
+    stopAnimation: () => setVariant("normal"),
   };
-
-  const handleMouseLeave: JSX.EventHandler<HTMLDivElement, MouseEvent> = (
-    e
-  ) => {
-    if (isControlled) {
-      if (typeof local.onMouseLeave === "function") {
-        local.onMouseLeave(e);
-      }
-    } else {
-      setVariant("normal");
-    }
-  };
+  local.ref?.(icon);
+  const setRoot = useIconTrigger(
+    () => local.trigger ?? (local.ref ? "none" : "hover"),
+    icon
+  );
+  createEffect(() => {
+    if (local.state !== "idle") icon.stopAnimation();
+  });
 
   return (
     <div
       class={cn(local.class)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      ref={setRoot}
       {...others}
     >
       <svg
@@ -95,12 +84,19 @@ const PaperAirplaneIcon = (rawProps: PaperAirplaneIconProps) => {
         width={local.size}
         xmlns="http://www.w3.org/2000/svg"
       >
-        <Motion.g
-          animate={resolveValues(AIRPLANE_VARIANTS, variant())}
-          transition={resolveTransition(AIRPLANE_VARIANTS, variant())}
+        <Show
+          fallback={
+            <g innerHTML={local.state === "idle" ? "" : states[local.state]} />
+          }
+          when={local.state === "idle"}
         >
-          <path d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
-        </Motion.g>
+          <Motion.g
+            animate={resolveValues(AIRPLANE_VARIANTS, variant())}
+            transition={resolveTransition(AIRPLANE_VARIANTS, variant())}
+          >
+            <path d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
+          </Motion.g>
+        </Show>
       </svg>
     </div>
   );

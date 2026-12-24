@@ -9,7 +9,7 @@ const AnimatedPath = Animated.createAnimatedComponent(Path);
 export type GlobeEuropeAfricaIconHandle = IconHandle;
 
 const GlobeEuropeAfricaIcon = forwardRef<GlobeEuropeAfricaIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const landOpacity = useSharedValue(1);
     const landPathLength = useSharedValue(1);
     const landPathOffset = useSharedValue(0);
@@ -44,6 +44,7 @@ const GlobeEuropeAfricaIcon = forwardRef<GlobeEuropeAfricaIconHandle, IconProps>
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

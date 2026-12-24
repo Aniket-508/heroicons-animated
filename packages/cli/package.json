@@ -17,13 +17,13 @@
   ],
   "homepage": "https://www.heroicons-animated.com/docs/pro/cli",
   "bugs": {
-    "url": "https://github.com/heroicons-animated/heroicons-animated/issues"
+    "url": "https://github.com/Aniket-508/heroicons-animated/issues"
   },
   "license": "MIT",
   "author": "Aniket-508",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/heroicons-animated/heroicons-animated.git",
+    "url": "git+https://github.com/Aniket-508/heroicons-animated.git",
     "directory": "packages/cli"
   },
   "bin": {

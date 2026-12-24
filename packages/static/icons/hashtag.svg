@@ -14,13 +14,17 @@
   .heroicon-hashtag { display: inline-block; }
   .heroicon-hashtag {
   }
-  .heroicon-hashtag:hover {
+  .heroicon-hashtag[data-playing]:not([data-state]),
+  .heroicon-hashtag:hover:not([data-trigger], [data-state]),
+  [data-heroicon-trigger]:is(:hover, :focus-visible) .heroicon-hashtag:not([data-trigger], [data-state]),
+  .heroicon-hashtag[data-trigger="mount"]:not([data-state]) {
     animation: heroicon-hashtag 0.6s ease-in-out;
   }
   @keyframes heroicon-hashtag {
     0% { opacity: 0; }
     100% { opacity: 1; }
   }
+  @media (prefers-reduced-motion: reduce) { .heroicon-hashtag { animation: none !important; } }
   </style>
     <path d="M5.25 8.25h15m-16.5 7.5h15m-1.8-13.5-3.9 19.5m-2.1-19.5-3.9 19.5" />
 </svg>

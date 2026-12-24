@@ -630,6 +630,8 @@ export { default as XCircle } from "./icons/x-circle.svelte";
 export { default as XCircleIcon } from "./icons/x-circle.svelte";
 export { default as XMark } from "./icons/x-mark.svelte";
 export { default as XMarkIcon } from "./icons/x-mark.svelte";
+export type { IconState } from "./icon-state.js";
+export type { IconTrigger } from "./icon-trigger.js";
 export type { IconProps } from "./icons/types.js";
 export type IconName =
   | "academic-cap"

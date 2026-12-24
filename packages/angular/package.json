@@ -10,13 +10,13 @@
   ],
   "homepage": "https://angular.heroicons-animated.com",
   "bugs": {
-    "url": "https://github.com/heroicons-animated/heroicons-animated/issues"
+    "url": "https://github.com/Aniket-508/heroicons-animated/issues"
   },
   "license": "MIT",
   "author": "Aniket-508",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/heroicons-animated/heroicons-animated.git",
+    "url": "git+https://github.com/Aniket-508/heroicons-animated.git",
     "directory": "packages/angular"
   },
   "files": [
@@ -40,7 +40,9 @@
   "scripts": {
     "build": "ngc -p tsconfig.lib.json",
     "dev": "ngc -p tsconfig.lib.json --watch",
-    "type-check": "ngc -p tsconfig.lib.json --noEmit"
+    "type-check": "ngc -p tsconfig.lib.json --noEmit",
+    "prepack": "cp ../../LICENSE . 2>/dev/null || true",
+    "postpack": "rm -f LICENSE 2>/dev/null || true"
   },
   "dependencies": {
     "tslib": "^2.9.1"

@@ -3,10 +3,15 @@
  * a framework-agnostic runtime that replaces `[data-heroicon]` placeholders
  * and animates them on hover via Motion's DOM `animate()`.
  */
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-import { cssStylesheet, loadIcons } from "./lib/gen";
+import {
+  clearPackage,
+  cssStylesheet,
+  loadIcons,
+  writeManifest,
+} from "./lib/gen";
 import type { Node, SimpleAnimation } from "./lib/gen";
 
 const PKG_DIR = path.join(process.cwd(), "packages/core");
@@ -38,7 +43,7 @@ export const ${pascal}Animation: IconAnimation = ${JSON.stringify(anim)};
 const main = () => {
   const icons = loadIcons();
 
-  rmSync(PKG_DIR, { recursive: true, force: true });
+  clearPackage(PKG_DIR);
   mkdirSync(ICONS_DIR, { recursive: true });
   mkdirSync(PUBLIC_DIR, { recursive: true });
 
@@ -230,6 +235,8 @@ export const replaceElement = (
   writeFileSync(
     path.join(SRC_DIR, "animate.ts"),
     `import { animate } from "motion";
+import { attachTrigger } from "./icon-trigger";
+import type { IconTrigger } from "./icon-trigger";
 import { animations } from "./icons";
 import { toPascalCase } from "./replace-element";
 import type { IconAnimation } from "./types";
@@ -262,14 +269,23 @@ export const revertIcon = (element: Element, name: string) => {
 };
 
 /**
- * Attaches hover animations to every \`[data-heroicon]\` element under \`root\`.
+ * Attaches the animations of every \`[data-heroicon]\` element under \`root\`.
+ * Each plays on its \`data-trigger\` (hover without one), on the closest
+ * \`[data-heroicon-trigger]\` around it or on itself.
  */
 export const attachAnimations = (root: Element | Document = document): void => {
   root.querySelectorAll<HTMLElement | SVGElement>("[data-heroicon]").forEach((element) => {
     const name = element.dataset.heroicon;
     if (!name) return;
-    element.addEventListener("mouseenter", () => animateIcon(element, name));
-    element.addEventListener("mouseleave", () => revertIcon(element, name));
+    attachTrigger(
+      element,
+      (element.dataset.trigger as IconTrigger | undefined) ?? "hover",
+      {
+        start: () => animateIcon(element, name),
+        stop: () => revertIcon(element, name),
+      },
+      () => "state" in element.dataset
+    );
   });
 };
 `
@@ -322,6 +338,10 @@ export const createIcons = ({
 export { createIcons } from "./create-icons";
 export { replaceElement, toPascalCase } from "./replace-element";
 export { attachAnimations, animateIcon, revertIcon } from "./animate";
+export { attachTrigger } from "./icon-trigger";
+export type { IconTrigger } from "./icon-trigger";
+export type { IconState } from "./icon-state";
+export { setIconState } from "./set-icon-state";
 export * from "./icons";
 export type {
   IconAnimation,
@@ -404,66 +424,59 @@ export default defineConfig({
 `
   );
 
-  writeFileSync(
-    path.join(PKG_DIR, "package.json"),
-    `${JSON.stringify(
-      {
-        name: "@heroicons-animated/core",
-        version: "0.1.0",
-        description:
-          "Framework-agnostic animated Heroicons runtime for web and vanilla JavaScript.",
-        author: "Aniket-508",
-        license: "MIT",
-        homepage: "https://www.heroicons-animated.com",
-        repository: {
-          type: "git",
-          url: "git+https://github.com/heroicons-animated/heroicons-animated.git",
-          directory: "packages/core",
-        },
-        bugs: {
-          url: "https://github.com/heroicons-animated/heroicons-animated/issues",
-        },
-        keywords: ["heroicons", "vanilla", "icons", "animated", "motion"],
-        sideEffects: false,
-        type: "module",
-        main: "./dist/index.js",
-        module: "./dist/index.js",
+  writeManifest(PKG_DIR, {
+    name: "@heroicons-animated/core",
+    version: "0.1.0",
+    description:
+      "Framework-agnostic animated Heroicons runtime for web and vanilla JavaScript.",
+    author: "Aniket-508",
+    license: "MIT",
+    homepage: "https://www.heroicons-animated.com",
+    repository: {
+      type: "git",
+      url: "git+https://github.com/Aniket-508/heroicons-animated.git",
+      directory: "packages/core",
+    },
+    bugs: {
+      url: "https://github.com/Aniket-508/heroicons-animated/issues",
+    },
+    keywords: ["heroicons", "vanilla", "icons", "animated", "motion"],
+    sideEffects: false,
+    type: "module",
+    main: "./dist/index.js",
+    module: "./dist/index.js",
+    types: "./dist/index.d.ts",
+    exports: {
+      ".": {
         types: "./dist/index.d.ts",
-        exports: {
-          ".": {
-            types: "./dist/index.d.ts",
-            import: "./dist/index.js",
-            default: "./dist/index.js",
-          },
-          "./heroicons-animated.css": "./dist/heroicons-animated.css",
-          "./*": {
-            types: "./dist/icons/*.d.ts",
-            import: "./dist/icons/*.js",
-            default: "./dist/icons/*.js",
-          },
-        },
-        files: ["dist", "README.md", "LICENSE"],
-        scripts: {
-          build: "vite build",
-          dev: "vite build --watch",
-          "type-check": "tsc --noEmit",
-          prepack: "cp ../../LICENSE . 2>/dev/null || true",
-          postpack: "rm -f LICENSE 2>/dev/null || true",
-        },
-        peerDependencies: {
-          motion: "^11.0.0 || ^12.0.0",
-        },
-        devDependencies: {
-          motion: "^12.0.0",
-          typescript: "^5.9.3",
-          vite: "^6.0.0",
-          "vite-plugin-dts": "^4.0.0",
-        },
+        import: "./dist/index.js",
+        default: "./dist/index.js",
       },
-      null,
-      2
-    )}\n`
-  );
+      "./heroicons-animated.css": "./dist/heroicons-animated.css",
+      "./*": {
+        types: "./dist/icons/*.d.ts",
+        import: "./dist/icons/*.js",
+        default: "./dist/icons/*.js",
+      },
+    },
+    files: ["dist", "README.md", "LICENSE"],
+    scripts: {
+      build: "vite build",
+      dev: "vite build --watch",
+      "type-check": "tsc --noEmit",
+      prepack: "cp ../../LICENSE . 2>/dev/null || true",
+      postpack: "rm -f LICENSE 2>/dev/null || true",
+    },
+    peerDependencies: {
+      motion: "^11.0.0 || ^12.0.0",
+    },
+    devDependencies: {
+      motion: "^12.0.0",
+      typescript: "^5.9.3",
+      vite: "^6.0.0",
+      "vite-plugin-dts": "^4.0.0",
+    },
+  });
 
   writeFileSync(
     path.join(PKG_DIR, "README.md"),

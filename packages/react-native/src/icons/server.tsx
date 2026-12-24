@@ -15,7 +15,7 @@ const AnimatedPath = Animated.createAnimatedComponent(Path);
 export type ServerIconHandle = IconHandle;
 
 const ServerIcon = forwardRef<ServerIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const translateY = useSharedValue(0);
     const lightOpacity = useSharedValue(1);
 
@@ -53,6 +53,7 @@ const ServerIcon = forwardRef<ServerIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

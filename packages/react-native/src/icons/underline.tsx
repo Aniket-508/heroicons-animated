@@ -14,7 +14,7 @@ const AnimatedPath = Animated.createAnimatedComponent(Path);
 export type UnderlineIconHandle = IconHandle;
 
 const UnderlineIcon = forwardRef<UnderlineIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const uOpacity = useSharedValue(1);
     const uLength = useSharedValue(1);
     const uOffset = useSharedValue(0);
@@ -64,6 +64,7 @@ const UnderlineIcon = forwardRef<UnderlineIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

@@ -897,3 +897,5 @@ export {
 export { WrenchIcon, WrenchIcon as Wrench } from "./icons/wrench";
 export { XCircleIcon, XCircleIcon as XCircle } from "./icons/x-circle";
 export { XMarkIcon, XMarkIcon as XMark } from "./icons/x-mark";
+export type { IconState } from "./icon-state";
+export type { IconTrigger } from "./icon-trigger";

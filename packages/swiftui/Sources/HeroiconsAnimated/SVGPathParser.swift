@@ -7,7 +7,7 @@ import SwiftUI
 public enum SVGPathParser {
   public static func path(from data: String) -> Path {
     var path = Path()
-    var tokens = tokenize(data)
+    let tokens = tokenize(data)
     var index = 0
 
     var current = CGPoint.zero
@@ -51,9 +51,14 @@ public enum SVGPathParser {
           guard n.count == 2 else { break }
           var point = CGPoint(x: n[0], y: n[1])
           if command == "m" { point = CGPoint(x: current.x + n[0], y: current.y + n[1]) }
-          if isFirst { path.move(to: point); isFirst = false } else { path.addLine(to: point) }
+          if isFirst {
+            path.move(to: point)
+            start = point
+            isFirst = false
+          } else {
+            path.addLine(to: point)
+          }
           current = point
-          start = current
         }
       case "L", "l":
         while index < tokens.count, let _ = Double(tokens[index]) {
@@ -161,6 +166,10 @@ public enum SVGPathParser {
       default:
         break
       }
+
+      // S and T only mirror the control point of a curve right before them.
+      if !"CcSs".contains(command) { lastCubicControl = nil }
+      if !"QqTt".contains(command) { lastQuadControl = nil }
     }
 
     return path
@@ -169,20 +178,28 @@ public enum SVGPathParser {
   private static func tokenize(_ data: String) -> [String] {
     var tokens: [String] = []
     var current = ""
+    var isArc = false
+    var argument = 0
     func flush() {
       if !current.isEmpty {
         tokens.append(current)
         current = ""
+        argument += 1
       }
     }
     for ch in data {
       if ch.isLetter {
         flush()
         tokens.append(String(ch))
+        isArc = ch == "a" || ch == "A"
+        argument = 0
       } else if ch == "-" || ch == "." || ch.isNumber {
-        if ch == "-" { flush() }
+        // A minus sign, or a second decimal point, starts a new number.
+        if ch == "-" || (ch == "." && current.contains(".")) { flush() }
         current.append(ch)
-      } else if ch == " " || ch == "," || ch == "\n" || ch == "\t" {
+        // An arc's flags are one digit each, with nothing required between them.
+        if isArc, argument % 7 == 3 || argument % 7 == 4 { flush() }
+      } else {
         flush()
       }
     }
@@ -192,9 +209,9 @@ public enum SVGPathParser {
 }
 
 private extension Path {
-  mutating func addArc(from: CGPoint, to: CGPoint, rx: CGFloat, ry: CGFloat, rotation: CGFloat, largeArc: Bool, sweep: Bool) {
+  mutating func addArc(from: CGPoint, to: CGPoint, rx radiusX: CGFloat, ry radiusY: CGFloat, rotation: CGFloat, largeArc: Bool, sweep: Bool) {
     // Convert endpoint arc to center parameterization, then to cubic curves.
-    guard rx > 0, ry > 0 else {
+    guard radiusX > 0, radiusY > 0 else {
       addLine(to: to)
       return
     }
@@ -208,17 +225,15 @@ private extension Path {
     let x1p = cosPhi * dx + sinPhi * dy
     let y1p = -sinPhi * dx + cosPhi * dy
 
-    var rxs = rx * rx
-    var rys = ry * ry
     let x1ps = x1p * x1p
     let y1ps = y1p * y1p
 
-    var lambda = x1ps / rxs + y1ps / rys
-    if lambda > 1 {
-      let scale = sqrt(lambda)
-      rxs *= scale
-      rys *= scale
-    }
+    // Radii too small to reach both ends grow until they do.
+    let grow = max(1, sqrt(x1ps / (radiusX * radiusX) + y1ps / (radiusY * radiusY)))
+    let rx = radiusX * grow
+    let ry = radiusY * grow
+    let rxs = rx * rx
+    let rys = ry * ry
 
     let sign = largeArc != sweep ? 1.0 : -1.0
     let numerator = rxs * rys - rxs * y1ps - rys * x1ps
@@ -240,7 +255,7 @@ private extension Path {
     let u = CGPoint(x: (x1p - cxp) / rx, y: (y1p - cyp) / ry)
     let v = CGPoint(x: (-x1p - cxp) / rx, y: (-y1p - cyp) / ry)
 
-    var startAngle = angle(CGPoint(x: 1, y: 0), u)
+    let startAngle = angle(CGPoint(x: 1, y: 0), u)
     var deltaAngle = angle(u, v)
     if !sweep && deltaAngle > 0 { deltaAngle -= 2 * .pi }
     if sweep && deltaAngle < 0 { deltaAngle += 2 * .pi }

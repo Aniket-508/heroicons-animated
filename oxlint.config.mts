@@ -71,7 +71,22 @@ export default defineConfig({
       // `Animated.createAnimatedComponent` is the only spelling every
       // supported Reanimated (>=3) exports.
       files: ["packages/react-native/**"],
-      rules: { "import/no-named-as-default-member": "off" },
+      rules: {
+        "import/no-named-as-default-member": "off",
+        // Assigning a shared value's `value` is how Reanimated animates.
+        "react/immutability": "off",
+        // The React Compiler twin of `rules-of-hooks`, off for the project.
+        "react/hooks": "off",
+      },
+    },
+    {
+      // Generated: an icon's states are SVG markup this repo ships, and an
+      // idle drawing sits in a fragment however many paths it has.
+      files: ["packages/preact/src/icons/**", "packages/hono/src/icon.tsx"],
+      rules: {
+        "react/jsx-no-useless-fragment": "off",
+        "react/no-danger": "off",
+      },
     },
     {
       // `class` is optional with no default: a default would render an empty

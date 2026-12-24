@@ -1,4 +1,5 @@
 import createHeroicon from "../create-heroicon";
+import { states } from "../states/sparkles";
 import type { HeroiconData } from "../types";
 
 export const __iconData: HeroiconData = {
@@ -9,6 +10,7 @@ export const __iconData: HeroiconData = {
     ["path", { "d": "M16.8942 20.5673L16.5 21.75L16.1058 20.5673C15.8818 19.8954 15.3546 19.3682 14.6827 19.1442L13.5 18.75L14.6827 18.3558C15.3546 18.1318 15.8818 17.6046 16.1058 16.9327L16.5 15.75L16.8942 16.9327C17.1182 17.6046 17.6454 18.1318 18.3173 18.3558L19.5 18.75L18.3173 19.1442C17.6454 19.3682 17.1182 19.8954 16.8942 20.5673Z" }],
   ],
   animation: {"prop":"scale","keyframes":[1,1.2,1,1.1,1],"duration":1.5},
+  states,
 };
 
 /**

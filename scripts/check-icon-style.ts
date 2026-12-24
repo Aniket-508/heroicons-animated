@@ -12,12 +12,6 @@ const REQUIRED_PATTERNS = [
   },
   { pattern: /from\s+["']react["']/u, message: "Missing react import" },
   { pattern: /forwardRef/u, message: "Missing forwardRef import" },
-  { pattern: /useCallback/u, message: "Missing useCallback import" },
-  {
-    pattern: /useImperativeHandle/u,
-    message: "Missing useImperativeHandle import",
-  },
-  { pattern: /useRef/u, message: "Missing useRef import" },
   {
     pattern: /export\s+interface\s+\w+IconHandle/u,
     message: "Missing IconHandle interface",
@@ -32,10 +26,9 @@ const REQUIRED_PATTERNS = [
   },
   { pattern: /forwardRef/u, message: "Missing forwardRef usage" },
   {
-    pattern: /useImperativeHandle/u,
-    message: "Missing useImperativeHandle usage",
+    pattern: /useIconTrigger\(/u,
+    message: "Missing useIconTrigger usage",
   },
-  { pattern: /useCallback/u, message: "Missing useCallback usage" },
 ];
 
 const checkIconStyle = () => {

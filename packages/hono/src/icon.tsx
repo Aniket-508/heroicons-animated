@@ -12,6 +12,8 @@ const Icon = ({
   color = "currentColor",
   size = 24,
   strokeWidth = 1.5,
+  trigger = "hover",
+  state = "idle",
   width,
   height,
   class: classes = "",
@@ -21,6 +23,7 @@ const Icon = ({
 }: IconComponentProps) => {
   const w = width ?? size;
   const h = height ?? size;
+  const drawing = state === "idle" ? undefined : icon.states?.[state];
   const classNames = mergeClassNames(
     "heroicon",
     `heroicon-${icon.name}`,
@@ -41,12 +44,16 @@ const Icon = ({
       stroke-linejoin="round"
       data-heroicon={icon.name}
       data-heroicon-animation={JSON.stringify(icon.animation)}
+      data-trigger={trigger === "hover" ? undefined : trigger}
+      data-state={drawing && state}
       class={classNames || undefined}
       {...rest}
     >
-      {icon.node.map(([Tag, attrs], index) => (
-        <Tag key={index} {...attrs} />
-      ))}
+      {drawing ? (
+        <g dangerouslySetInnerHTML={{ __html: drawing }} />
+      ) : (
+        icon.node.map(([Tag, attrs], index) => <Tag key={index} {...attrs} />)
+      )}
       {children}
     </svg>
   );

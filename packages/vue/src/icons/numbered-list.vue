@@ -1,8 +1,7 @@
 <template>
   <div
+    ref="rootRef"
     :class="className"
-    @mouseenter="handleMouseEnter"
-    @mouseleave="handleMouseLeave"
     v-bind="$attrs"
   >
     <svg
@@ -34,12 +33,16 @@
   import { useMotion } from "../motion";
   import type { MotionInstance } from "../motion";
   import { onMounted, ref } from "vue";
+  import { useIconTrigger } from "../use-icon-trigger";
+  import type { IconTrigger } from "../icon-trigger";
 
   export interface Props {
     size?: number;
     class?: string;
     color?: string;
     strokeWidth?: number | string;
+    /** What plays the icon by itself. */
+    trigger?: IconTrigger;
   }
 
   const {
@@ -47,7 +50,10 @@
     class: className,
     color = "currentColor",
     strokeWidth = 1.5,
+    trigger = "hover",
   } = defineProps<Props>();
+
+  const rootRef = ref<HTMLDivElement | null>(null);
 
   const NUMBER_DURATION = 0.2;
   const LINE_DURATION = 0.3;
@@ -89,7 +95,6 @@
     }
   });
 
-  let isControlled = false;
 
   const startAnimation = () => {
     for (const [index] of LIST_ITEMS.entries()) {
@@ -141,21 +146,10 @@
     }
   };
 
-  const handleMouseEnter = () => {
-    if (!isControlled) {
-      startAnimation();
-    }
-  };
-
-  const handleMouseLeave = () => {
-    if (!isControlled) {
-      stopAnimation();
-    }
-  };
-
-  const setControlled = (value: boolean) => {
-    isControlled = value;
-  };
+  const { setControlled } = useIconTrigger(rootRef, () => trigger, {
+    start: startAnimation,
+    stop: stopAnimation,
+  });
 
   defineExpose({
     startAnimation,

@@ -3,7 +3,12 @@
 import type { Variants } from "motion/react";
 import { motion, useAnimation } from "motion/react";
 import type { HTMLAttributes } from "react";
-import { forwardRef, useCallback, useImperativeHandle, useRef } from "react";
+import { forwardRef } from "react";
+
+import { useIconTrigger } from "@/hooks/use-icon-trigger";
+import type { IconTrigger } from "@/hooks/use-icon-trigger";
+import { IconStateMark, useIconState } from "@/lib/icon-state";
+import type { IconState } from "@/lib/icon-state";
 import { cn } from "@/lib/utils";
 
 export interface CommandLineIconHandle {
@@ -13,11 +18,15 @@ export interface CommandLineIconHandle {
 
 interface CommandLineIconProps extends HTMLAttributes<HTMLDivElement> {
   size?: number;
+  /** What the icon shows; while it isn't idle, nothing else plays the icon. */
+  state?: IconState;
+  trigger?: IconTrigger;
 }
 
 const TEXT_VARIANTS: Variants = {
   normal: {
     opacity: 1,
+    x: 0,
   },
   animate: {
     opacity: [1, 0, 1],
@@ -27,55 +36,48 @@ const TEXT_VARIANTS: Variants = {
       repeat: Number.POSITIVE_INFINITY,
     },
   },
+  waiting: { opacity: 1, x: 0 },
+  working: {
+    opacity: 1,
+    x: [0, 0, 1.5, 1.5, 3, 3, 0],
+    transition: {
+      duration: 1.4,
+      times: [0, 0.2, 0.25, 0.5, 0.55, 0.9, 1],
+      ease: "easeInOut",
+      repeat: Number.POSITIVE_INFINITY,
+    },
+  },
+  // The mark takes the cursor's place on the prompt's line.
+  failed: { opacity: 0, x: 0 },
+  done: { opacity: 0, x: 0 },
 };
 
 const CommandLineIcon = forwardRef<CommandLineIconHandle, CommandLineIconProps>(
-  ({ onMouseEnter, onMouseLeave, className, size = 28, ...props }, ref) => {
+  ({ className, size = 28, state = "idle", trigger, ...props }, ref) => {
     const controls = useAnimation();
-    const isControlledRef = useRef(false);
 
-    useImperativeHandle(ref, () => {
-      isControlledRef.current = true;
-
-      return {
+    const rootRef = useIconTrigger(
+      ref,
+      trigger,
+      {
         startAnimation: () => controls.start("animate"),
         stopAnimation: () => controls.start("normal"),
-      };
-    });
-
-    const handleMouseEnter = useCallback(
-      (e: React.MouseEvent<HTMLDivElement>) => {
-        if (isControlledRef.current) {
-          onMouseEnter?.(e);
-        } else {
-          controls.start("animate");
-        }
       },
-      [controls, onMouseEnter]
+      state !== "idle"
     );
-
-    const handleMouseLeave = useCallback(
-      (e: React.MouseEvent<HTMLDivElement>) => {
-        if (isControlledRef.current) {
-          onMouseLeave?.(e);
-        } else {
-          controls.start("normal");
-        }
-      },
-      [controls, onMouseLeave]
+    const { initial, mark, strokeDasharray } = useIconState(
+      rootRef,
+      controls,
+      state
     );
 
     return (
-      <div
-        className={cn(className)}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        {...props}
-      >
+      <div className={cn(className)} ref={rootRef} {...props}>
         <svg
           fill="none"
           height={size}
           stroke="currentColor"
+          strokeDasharray={strokeDasharray}
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth="1.5"
@@ -88,9 +90,10 @@ const CommandLineIcon = forwardRef<CommandLineIconHandle, CommandLineIconProps>(
           <motion.path
             animate={controls}
             d="M11.25 12H14.25"
-            initial="normal"
+            initial={initial}
             variants={TEXT_VARIANTS}
           />
+          <IconStateMark cx={15.25} cy={9.75} mark={mark} />
         </svg>
       </div>
     );

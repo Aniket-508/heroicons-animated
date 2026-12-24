@@ -61,3 +61,6 @@ AGENTS.md
 # local renders, not published
 /drawings/
 /videos/
+
+# swift
+.build/

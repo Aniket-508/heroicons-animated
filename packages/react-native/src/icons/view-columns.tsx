@@ -15,7 +15,7 @@ const AnimatedPath = Animated.createAnimatedComponent(Path);
 export type ViewColumnsIconHandle = IconHandle;
 
 const ViewColumnsIcon = forwardRef<ViewColumnsIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const l0Opacity = useSharedValue(1);
     const l1Opacity = useSharedValue(1);
     const l0Length = useSharedValue(1);
@@ -64,6 +64,7 @@ const ViewColumnsIcon = forwardRef<ViewColumnsIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

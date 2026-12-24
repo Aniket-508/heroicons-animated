@@ -14,7 +14,7 @@ const AnimatedG = Animated.createAnimatedComponent(G);
 export type NewspaperIconHandle = IconHandle;
 
 const NewspaperIcon = forwardRef<NewspaperIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const p0Opacity = useSharedValue(1);
     const p1Opacity = useSharedValue(1);
     const p2Opacity = useSharedValue(1);
@@ -80,6 +80,7 @@ const NewspaperIcon = forwardRef<NewspaperIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

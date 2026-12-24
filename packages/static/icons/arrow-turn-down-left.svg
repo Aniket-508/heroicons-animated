@@ -16,7 +16,10 @@
     transform-box: fill-box;
     transform-origin: center;
   }
-  .heroicon-arrow-turn-down-left:hover {
+  .heroicon-arrow-turn-down-left[data-playing]:not([data-state]),
+  .heroicon-arrow-turn-down-left:hover:not([data-trigger], [data-state]),
+  [data-heroicon-trigger]:is(:hover, :focus-visible) .heroicon-arrow-turn-down-left:not([data-trigger], [data-state]),
+  .heroicon-arrow-turn-down-left[data-trigger="mount"]:not([data-state]) {
     animation: heroicon-arrow-turn-down-left 0.45s ease-in-out;
   }
   @keyframes heroicon-arrow-turn-down-left {
@@ -24,6 +27,7 @@
     50% { transform: translateX(-2px); }
     100% { transform: translateX(0px); }
   }
+  @media (prefers-reduced-motion: reduce) { .heroicon-arrow-turn-down-left { animation: none !important; } }
   </style>
     <path d="m7.49 12-3.75 3.75m0 0 3.75 3.75m-3.75-3.75h16.5V4.499" />
 </svg>

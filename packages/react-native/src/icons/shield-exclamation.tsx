@@ -13,7 +13,7 @@ import type { IconHandle, IconProps } from "../types";
 export type ShieldExclamationIconHandle = IconHandle;
 
 const ShieldExclamationIcon = forwardRef<ShieldExclamationIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const scale = useSharedValue(1);
     const opacity = useSharedValue(1);
 
@@ -54,6 +54,7 @@ const ShieldExclamationIcon = forwardRef<ShieldExclamationIconHandle, IconProps>
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

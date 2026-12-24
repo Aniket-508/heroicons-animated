@@ -15,7 +15,7 @@ const AnimatedPath = Animated.createAnimatedComponent(Path);
 export type AtSymbolIconHandle = IconHandle;
 
 const AtSymbolIcon = forwardRef<AtSymbolIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const circleOpacity = useSharedValue(1);
     const circleLength = useSharedValue(1);
     const circleOffset = useSharedValue(0);
@@ -63,6 +63,7 @@ const AtSymbolIcon = forwardRef<AtSymbolIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

@@ -14,7 +14,7 @@ const AnimatedG = Animated.createAnimatedComponent(G);
 export type ArrowsRightLeftIconHandle = IconHandle;
 
 const ArrowsRightLeftIcon = forwardRef<ArrowsRightLeftIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const g0TranslateX = useSharedValue(0);
     const g1TranslateX = useSharedValue(0);
 
@@ -52,6 +52,7 @@ const ArrowsRightLeftIcon = forwardRef<ArrowsRightLeftIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

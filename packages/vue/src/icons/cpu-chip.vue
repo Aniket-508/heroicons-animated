@@ -1,8 +1,7 @@
 <template>
   <div
+    ref="rootRef"
     :class="className"
-    @mouseenter="handleMouseEnter"
-    @mouseleave="handleMouseLeave"
     v-bind="$attrs"
   >
     <svg
@@ -16,21 +15,24 @@
       stroke-linecap="round"
       stroke-linejoin="round"
     >
-      <path ref="p0" d="M8.25 3V4.5" />
-      <path ref="p1" d="M12 3V4.5" />
-      <path ref="p2" d="M15.75 3V4.5" />
-      <path ref="p3" d="M4.5 8.25H3" />
-      <path ref="p4" d="M4.5 12H3" />
-      <path ref="p5" d="M4.5 15.75H3" />
-      <path ref="p6" d="M21 8.25H19.5" />
-      <path ref="p7" d="M21 12H19.5" />
-      <path ref="p8" d="M21 15.75H19.5" />
-      <path ref="p9" d="M8.25 19.5V21" />
-      <path ref="p10" d="M12 19.5V21" />
-      <path ref="p11" d="M15.75 19.5V21" />
-      <path
-        d="M6.75 19.5H17.25C18.4926 19.5 19.5 18.4926 19.5 17.25V6.75C19.5 5.50736 18.4926 4.5 17.25 4.5H6.75C5.50736 4.5 4.5 5.50736 4.5 6.75V17.25C4.5 18.4926 5.50736 19.5 6.75 19.5ZM7.5 7.5H16.5V16.5H7.5V7.5Z"
-      />
+      <g v-if="state !== 'idle'" v-html="states[state]" />
+      <template v-else>
+        <path ref="p0" d="M8.25 3V4.5" />
+        <path ref="p1" d="M12 3V4.5" />
+        <path ref="p2" d="M15.75 3V4.5" />
+        <path ref="p3" d="M4.5 8.25H3" />
+        <path ref="p4" d="M4.5 12H3" />
+        <path ref="p5" d="M4.5 15.75H3" />
+        <path ref="p6" d="M21 8.25H19.5" />
+        <path ref="p7" d="M21 12H19.5" />
+        <path ref="p8" d="M21 15.75H19.5" />
+        <path ref="p9" d="M8.25 19.5V21" />
+        <path ref="p10" d="M12 19.5V21" />
+        <path ref="p11" d="M15.75 19.5V21" />
+        <path
+          d="M6.75 19.5H17.25C18.4926 19.5 19.5 18.4926 19.5 17.25V6.75C19.5 5.50736 18.4926 4.5 17.25 4.5H6.75C5.50736 4.5 4.5 5.50736 4.5 6.75V17.25C4.5 18.4926 5.50736 19.5 6.75 19.5ZM7.5 7.5H16.5V16.5H7.5V7.5Z"
+        />
+      </template>
     </svg>
   </div>
 </template>
@@ -43,13 +45,21 @@
 
 <script setup lang="ts">
   import { useMotion } from "../motion";
-  import { ref } from "vue";
+  import { ref, watch } from "vue";
+  import { useIconTrigger } from "../use-icon-trigger";
+  import type { IconTrigger } from "../icon-trigger";
+  import type { IconState } from "../icon-state";
+  import { states } from "../states/cpu-chip";
 
   export interface Props {
     size?: number;
     class?: string;
     color?: string;
     strokeWidth?: number | string;
+    /** What plays the icon by itself. */
+    trigger?: IconTrigger;
+    /** What the icon shows; while it isn't idle, nothing else plays the icon. */
+    state?: IconState;
   }
 
   const {
@@ -57,7 +67,11 @@
     class: className,
     color = "currentColor",
     strokeWidth = 1.5,
+    trigger = "hover",
+    state = "idle",
   } = defineProps<Props>();
+
+  const rootRef = ref<HTMLDivElement | null>(null);
 
   const transition = { duration: 0.5, ease: "easeInOut", repeat: 1 };
   const yVariants = {
@@ -97,9 +111,9 @@
     useMotion(p11, { initial: yVariants.normal, enter: yVariants.normal }),
   ];
 
-  let isControlled = false;
 
   const startAnimation = () => {
+    if (state !== "idle") return;
     for (const i of [0, 1, 2, 9, 10, 11]) {
       motions[i].apply(yVariants.animate);
     }
@@ -116,21 +130,17 @@
     }
   };
 
-  const handleMouseEnter = () => {
-    if (!isControlled) {
-      startAnimation();
-    }
-  };
+  const { setControlled } = useIconTrigger(rootRef, () => trigger, {
+    start: startAnimation,
+    stop: stopAnimation,
+  });
 
-  const handleMouseLeave = () => {
-    if (!isControlled) {
-      stopAnimation();
+  watch(
+    () => state,
+    (shown) => {
+      if (shown !== "idle") stopAnimation();
     }
-  };
-
-  const setControlled = (value: boolean) => {
-    isControlled = value;
-  };
+  );
 
   defineExpose({ startAnimation, stopAnimation, setControlled });
 </script>

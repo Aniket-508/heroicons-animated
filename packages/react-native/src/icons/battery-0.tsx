@@ -12,7 +12,7 @@ import type { IconHandle, IconProps } from "../types";
 export type Battery0IconHandle = IconHandle;
 
 const Battery0Icon = forwardRef<Battery0IconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const opacity = useSharedValue(1);
 
     const startAnimation = useCallback(() => {
@@ -41,6 +41,7 @@ const Battery0Icon = forwardRef<Battery0IconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

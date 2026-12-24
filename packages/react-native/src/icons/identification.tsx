@@ -14,7 +14,7 @@ const AnimatedPath = Animated.createAnimatedComponent(Path);
 export type IdentificationIconHandle = IconHandle;
 
 const IdentificationIcon = forwardRef<IdentificationIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const lineOpacity = useSharedValue(1);
     const lineLength = useSharedValue(1);
     const profileOpacity = useSharedValue(1);
@@ -72,6 +72,7 @@ const IdentificationIcon = forwardRef<IdentificationIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

@@ -16,7 +16,10 @@
     transform-box: fill-box;
     transform-origin: center;
   }
-  .heroicon-share:hover {
+  .heroicon-share[data-playing]:not([data-state]),
+  .heroicon-share:hover:not([data-trigger], [data-state]),
+  [data-heroicon-trigger]:is(:hover, :focus-visible) .heroicon-share:not([data-trigger], [data-state]),
+  .heroicon-share[data-trigger="mount"]:not([data-state]) {
     animation: heroicon-share 0.4s ease-in-out;
   }
   @keyframes heroicon-share {
@@ -24,6 +27,7 @@
     50% { transform: scale(1.3); }
     100% { transform: scale(1); }
   }
+  @media (prefers-reduced-motion: reduce) { .heroicon-share { animation: none !important; } }
   </style>
     <path d="M7.21721 10.9071C7.39737 11.2307 7.5 11.6034 7.5 12C7.5 12.3966 7.39737 12.7693 7.21721 13.0929M7.21721 10.9071L16.7828 5.5929M7.21721 13.0929L16.7828 18.4071" />
     <circle cx="5.25" cy="12" r="2.25" />

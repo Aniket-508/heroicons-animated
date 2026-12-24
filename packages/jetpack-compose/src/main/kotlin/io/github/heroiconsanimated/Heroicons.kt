@@ -533,7 +533,8 @@ object Heroicons {
   val bars_2: HeroiconData = HeroiconData(
     name = "bars-2",
     elements = listOf(
-      HeroiconElement.Path("")
+      HeroiconElement.Path("M3.75 9h16.5"),
+      HeroiconElement.Path("M3.75 15.75h16.5")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Scale, listOf(1f, 1.06f, 1f), 0.4f),
   )
@@ -571,7 +572,9 @@ object Heroicons {
   val bars_3: HeroiconData = HeroiconData(
     name = "bars-3",
     elements = listOf(
-      HeroiconElement.Path("")
+      HeroiconElement.Path("M3.75 6.75h16.5"),
+      HeroiconElement.Path("M3.75 12h16.5"),
+      HeroiconElement.Path("M3.75 17.25h16.5")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Scale, listOf(1f, 1.06f, 1f), 0.4f),
   )
@@ -579,7 +582,10 @@ object Heroicons {
   val bars_4: HeroiconData = HeroiconData(
     name = "bars-4",
     elements = listOf(
-      HeroiconElement.Path("")
+      HeroiconElement.Path("M3.75 5.25h16.5"),
+      HeroiconElement.Path("M3.75 9.75h16.5"),
+      HeroiconElement.Path("M3.75 14.25h16.5"),
+      HeroiconElement.Path("M3.75 18.75h16.5")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Scale, listOf(1f, 1.06f, 1f), 0.4f),
   )
@@ -616,7 +622,7 @@ object Heroicons {
       HeroiconElement.Path("M21 10.5h.375c.621 0 1.125.504 1.125 1.125v2.25c0 .621-.504 1.125-1.125 1.125H21"),
       HeroiconElement.Path("M3.75 18h15A2.25 2.25 0 0 0 21 15.75v-6a2.25 2.25 0 0 0-2.25-2.25h-15A2.25 2.25 0 0 0 1.5 9.75v6A2.25 2.25 0 0 0 3.75 18Z"),
       HeroiconElement.Path("M4.5 10.5H18V15H4.5v-4.5Z"),
-      HeroiconElement.Path("M4.5 10.5H18V15H4.5v-4.5Z")
+      HeroiconElement.Filled("M4.5 10.5H18V15H4.5v-4.5Z")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Scale, listOf(1f, 1.06f, 1f), 0.4f),
   )
@@ -627,7 +633,7 @@ object Heroicons {
       HeroiconElement.Path("M21 10.5h.375c.621 0 1.125.504 1.125 1.125v2.25c0 .621-.504 1.125-1.125 1.125H21"),
       HeroiconElement.Path("M3.75 18h15A2.25 2.25 0 0 0 21 15.75v-6a2.25 2.25 0 0 0-2.25-2.25h-15A2.25 2.25 0 0 0 1.5 9.75v6A2.25 2.25 0 0 0 3.75 18Z"),
       HeroiconElement.Path("M4.5 10.5h6.75V15H4.5v-4.5Z"),
-      HeroiconElement.Path("M4.5 10.5h6.75V15H4.5v-4.5Z")
+      HeroiconElement.Filled("M4.5 10.5h6.75V15H4.5v-4.5Z")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Scale, listOf(1f, 1.06f, 1f), 0.4f),
   )
@@ -759,7 +765,9 @@ object Heroicons {
     elements = listOf(
       HeroiconElement.Path("M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18"),
       HeroiconElement.Path("M12 6.75h.008v.008H12V6.75Z"),
-      HeroiconElement.Path("")
+      HeroiconElement.Path("M8.25 12.75v8.25"),
+      HeroiconElement.Path("M12 12.75v8.25"),
+      HeroiconElement.Path("M15.75 12.75v8.25")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Opacity, listOf(0f, 1f), 0.3f),
   )
@@ -768,7 +776,15 @@ object Heroicons {
     name = "building-office-2",
     elements = listOf(
       HeroiconElement.Path("M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21"),
-      HeroiconElement.Path("")
+      HeroiconElement.Path("M6.75 12.75h.75"),
+      HeroiconElement.Path("M6.75 9.75h.75"),
+      HeroiconElement.Path("M6.75 6.75h.75"),
+      HeroiconElement.Path("M10.5 12.75h.75"),
+      HeroiconElement.Path("M10.5 9.75h.75"),
+      HeroiconElement.Path("M10.5 6.75h.75"),
+      HeroiconElement.Path("M17.25 17h.008v.008h-.008v-.008Z"),
+      HeroiconElement.Path("M17.25 14h.008v.008h-.008v-.008Z"),
+      HeroiconElement.Path("M17.25 11h.008v.008h-.008v-.008Z")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Opacity, listOf(0f, 1f), 0.3f),
   )
@@ -777,7 +793,12 @@ object Heroicons {
     name = "building-office",
     elements = listOf(
       HeroiconElement.Path("M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"),
-      HeroiconElement.Path("")
+      HeroiconElement.Path("M9 12.75h1.5"),
+      HeroiconElement.Path("M13.5 12.75H15"),
+      HeroiconElement.Path("M9 9.75h1.5"),
+      HeroiconElement.Path("M13.5 9.75H15"),
+      HeroiconElement.Path("M9 6.75h1.5"),
+      HeroiconElement.Path("M13.5 6.75H15")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Opacity, listOf(0f, 1f), 0.3f),
   )
@@ -832,9 +853,15 @@ object Heroicons {
     name = "calendar-date-range",
     elements = listOf(
       HeroiconElement.Path("M6.75 2.994v2.25m10.5-2.25v2.25m-14.252 13.5V7.491a2.25 2.25 0 0 1 2.25-2.25h13.5a2.25 2.25 0 0 1 2.25 2.25v11.251m-18 0a2.25 2.25 0 0 0 2.25 2.25h13.5a2.25 2.25 0 0 0 2.25-2.25m-18 0v-7.5a2.25 2.25 0 0 1 2.25-2.25h13.5a2.25 2.25 0 0 1 2.25 2.25v7.5"),
-      HeroiconElement.Path(""),
-      HeroiconElement.Path(""),
-      HeroiconElement.Path("")
+      HeroiconElement.Path("M12 12.75h.005v.006H12v-.006Z"),
+      HeroiconElement.Path("M14.25 12.75h2.25"),
+      HeroiconElement.Path("M7.5 15h4.5"),
+      HeroiconElement.Path("M14.25 15h.005v.005h-.005v-.005Z"),
+      HeroiconElement.Path("M16.5 15h.006v.005H16.5v-.005Z"),
+      HeroiconElement.Path("M7.5 17.25h.005v.005h-.006v-.005Z"),
+      HeroiconElement.Path("M9.75 17.25h.005v.006H9.75v-.006Z"),
+      HeroiconElement.Path("M12 17.25h.006v.006h-.006v-.005Z"),
+      HeroiconElement.Path("M14.25 17.25h.006v.006h-.006v-.006Z")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Opacity, listOf(1f, 0.3f, 1f), 0.4f),
   )
@@ -843,7 +870,18 @@ object Heroicons {
     name = "calendar-days",
     elements = listOf(
       HeroiconElement.Path("M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"),
-      HeroiconElement.Path("")
+      HeroiconElement.Path("M12 12.75h.008v.008H12v-.008Z"),
+      HeroiconElement.Path("M14.25 12.75h.008v.008h-.008v-.008Z"),
+      HeroiconElement.Path("M16.5 12.75h.008v.008H16.5v-.008Z"),
+      HeroiconElement.Path("M7.5 15h.008v.008H7.5V15Z"),
+      HeroiconElement.Path("M9.75 15h.008v.008H9.75V15Z"),
+      HeroiconElement.Path("M12 15h.008v.008H12V15Z"),
+      HeroiconElement.Path("M14.25 15h.008v.008h-.008V15Z"),
+      HeroiconElement.Path("M16.5 15h.008v.008H16.5V15Z"),
+      HeroiconElement.Path("M7.5 17.25h.008v.008H7.5v-.008Z"),
+      HeroiconElement.Path("M9.75 17.25h.008v.008H9.75v-.008Z"),
+      HeroiconElement.Path("M12 17.25h.008v.008H12v-.008Z"),
+      HeroiconElement.Path("M14.25 17.25h.008v.008h-.008v-.008Z")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Opacity, listOf(1f, 0.3f, 1f), 0.4f),
   )
@@ -899,7 +937,8 @@ object Heroicons {
   val chat_bubble_bottom_center_text: HeroiconData = HeroiconData(
     name = "chat-bubble-bottom-center-text",
     elements = listOf(
-      HeroiconElement.Path(""),
+      HeroiconElement.Path("M7.5 8.25h9"),
+      HeroiconElement.Path("M7.5 11.25H12"),
       HeroiconElement.Path("M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Scale, listOf(1f, 1.06f, 1f), 0.4f),
@@ -916,7 +955,9 @@ object Heroicons {
   val chat_bubble_left_ellipsis: HeroiconData = HeroiconData(
     name = "chat-bubble-left-ellipsis",
     elements = listOf(
-      HeroiconElement.Path(""),
+      HeroiconElement.Path("M8.625 9.75a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0"),
+      HeroiconElement.Path("M12.75 9.75a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0"),
+      HeroiconElement.Path("M16.875 9.75a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0"),
       HeroiconElement.Path("M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 0 1 .778-.332 48.294 48.294 0 0 0 5.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Opacity, listOf(1f, 0f, 0f, 1f, 1f, 0f, 0f, 1f), 1.5f),
@@ -941,7 +982,9 @@ object Heroicons {
   val chat_bubble_oval_left_ellipsis: HeroiconData = HeroiconData(
     name = "chat-bubble-oval-left-ellipsis",
     elements = listOf(
-      HeroiconElement.Path(""),
+      HeroiconElement.Path("M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0"),
+      HeroiconElement.Path("M12.75 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0"),
+      HeroiconElement.Path("M16.875 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0"),
       HeroiconElement.Path("M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Opacity, listOf(1f, 0f, 0f, 1f, 1f, 0f, 0f, 1f), 1.5f),
@@ -1076,8 +1119,12 @@ object Heroicons {
     name = "clipboard-document-list",
     elements = listOf(
       HeroiconElement.Path("M15.75 18.75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z"),
-      HeroiconElement.Path(""),
-      HeroiconElement.Path("")
+      HeroiconElement.Path("M6.75 12h.008v.008H6.75V12Z"),
+      HeroiconElement.Path("M9 12h3.75"),
+      HeroiconElement.Path("M6.75 15h.008v.008H6.75V15Z"),
+      HeroiconElement.Path("M9 15h3.75"),
+      HeroiconElement.Path("M6.75 18h.008v.008H6.75V18Z"),
+      HeroiconElement.Path("M9 18h3.75")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Scale, listOf(1f, 1.06f, 1f), 0.4f),
   )
@@ -1222,7 +1269,8 @@ object Heroicons {
     name = "credit-card",
     elements = listOf(
       HeroiconElement.Path("M2.25 8.25h19.5M2.25 9h19.5M4.5 19.5h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"),
-      HeroiconElement.Path("")
+      HeroiconElement.Path("M5.25 14.25h6"),
+      HeroiconElement.Path("M5.25 16.5h3")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Scale, listOf(1f, 1.06f, 1f), 0.4f),
   )
@@ -1477,7 +1525,8 @@ object Heroicons {
     name = "document-text",
     elements = listOf(
       HeroiconElement.Path("M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"),
-      HeroiconElement.Path("")
+      HeroiconElement.Path("M8.25 12.75h7.5"),
+      HeroiconElement.Path("M8.25 15.75H12")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Scale, listOf(1f, 1.06f, 1f), 0.4f),
   )
@@ -1493,7 +1542,9 @@ object Heroicons {
   val ellipsis_horizontal_circle: HeroiconData = HeroiconData(
     name = "ellipsis-horizontal-circle",
     elements = listOf(
-      HeroiconElement.Path(""),
+      HeroiconElement.Path("M8.625 12C8.625 12.2071 8.45711 12.375 8.25 12.375C8.04289 12.375 7.875 12.2071 7.875 12C7.875 11.7929 8.04289 11.625 8.25 11.625C8.45711 11.625 8.625 11.7929 8.625 12ZM8.625 12H8.25"),
+      HeroiconElement.Path("M12.375 12C12.375 12.2071 12.2071 12.375 12 12.375C11.7929 12.375 11.625 12.2071 11.625 12C11.625 11.7929 11.7929 11.625 12 11.625C12.2071 11.625 12.375 11.7929 12.375 12ZM12.375 12H12"),
+      HeroiconElement.Path("M16.125 12C16.125 12.2071 15.9571 12.375 15.75 12.375C15.5429 12.375 15.375 12.2071 15.375 12C15.375 11.7929 15.5429 11.625 15.75 11.625C15.9571 11.625 16.125 11.7929 16.125 12ZM16.125 12H15.75"),
       HeroiconElement.Path("M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Scale, listOf(1f, 1.2f, 1f), 0.4f),
@@ -1502,7 +1553,9 @@ object Heroicons {
   val ellipsis_horizontal: HeroiconData = HeroiconData(
     name = "ellipsis-horizontal",
     elements = listOf(
-      HeroiconElement.Path("")
+      HeroiconElement.Path("M6.75 12C6.75 12.4142 6.41421 12.75 6 12.75C5.58579 12.75 5.25 12.4142 5.25 12C5.25 11.5858 5.58579 11.25 6 11.25C6.41421 11.25 6.75 11.5858 6.75 12Z"),
+      HeroiconElement.Path("M12.75 12C12.75 12.4142 12.4142 12.75 12 12.75C11.5858 12.75 11.25 12.4142 11.25 12C11.25 11.5858 11.5858 11.25 12 11.25C12.4142 11.25 12.75 11.5858 12.75 12Z"),
+      HeroiconElement.Path("M18.75 12C18.75 12.4142 18.4142 12.75 18 12.75C17.5858 12.75 17.25 12.4142 17.25 12C17.25 11.5858 17.5858 11.25 18 11.25C18.4142 11.25 18.75 11.5858 18.75 12Z")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Scale, listOf(1f, 1.3f, 1f), 0.4f),
   )
@@ -1510,7 +1563,9 @@ object Heroicons {
   val ellipsis_vertical: HeroiconData = HeroiconData(
     name = "ellipsis-vertical",
     elements = listOf(
-      HeroiconElement.Path("")
+      HeroiconElement.Path("M12 6.75C11.5858 6.75 11.25 6.41421 11.25 6C11.25 5.58579 11.5858 5.25 12 5.25C12.4142 5.25 12.75 5.58579 12.75 6C12.75 6.41421 12.4142 6.75 12 6.75Z"),
+      HeroiconElement.Path("M12 12.75C11.5858 12.75 11.25 12.4142 11.25 12C11.25 11.5858 11.5858 11.25 12 11.25C12.4142 11.25 12.75 11.5858 12.75 12C12.75 12.4142 12.4142 12.75 12 12.75Z"),
+      HeroiconElement.Path("M12 18.75C11.5858 18.75 11.25 18.4142 11.25 18C11.25 17.5858 11.5858 17.25 12 17.25C12.4142 17.25 12.75 17.5858 12.75 18C12.75 18.4142 12.4142 18.75 12 18.75Z")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Scale, listOf(1f, 1.3f, 1f), 0.4f),
   )
@@ -1966,8 +2021,12 @@ object Heroicons {
   val list_bullet: HeroiconData = HeroiconData(
     name = "list-bullet",
     elements = listOf(
-      HeroiconElement.Path(""),
-      HeroiconElement.Path("")
+      HeroiconElement.Path("M3.75 6.75H3.7575V6.7575H3.75V6.75ZM4.125 6.75C4.125 6.95711 3.95711 7.125 3.75 7.125C3.54289 7.125 3.375 6.95711 3.375 6.75C3.375 6.54289 3.54289 6.375 3.75 6.375C3.95711 6.375 4.125 6.54289 4.125 6.75Z"),
+      HeroiconElement.Path("M8.25 6.75H20.25"),
+      HeroiconElement.Path("M3.75 12H3.7575V12.0075H3.75V12ZM4.125 12C4.125 12.2071 3.95711 12.375 3.75 12.375C3.54289 12.375 3.375 12.2071 3.375 12C3.375 11.7929 3.54289 11.625 3.75 11.625C3.95711 11.625 4.125 11.7929 4.125 12Z"),
+      HeroiconElement.Path("M8.25 12H20.25"),
+      HeroiconElement.Path("M3.75 17.25H3.7575V17.2575H3.75V17.25ZM4.125 17.25C4.125 17.4571 3.95711 17.625 3.75 17.625C3.54289 17.625 3.375 17.4571 3.375 17.25C3.375 17.0429 3.54289 16.875 3.75 16.875C3.95711 16.875 4.125 17.0429 4.125 17.25Z"),
+      HeroiconElement.Path("M8.25 17.25H20.25")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Scale, listOf(1f, 1.06f, 1f), 0.4f),
   )
@@ -2118,8 +2177,12 @@ object Heroicons {
   val numbered_list: HeroiconData = HeroiconData(
     name = "numbered-list",
     elements = listOf(
-      HeroiconElement.Path(""),
-      HeroiconElement.Path("")
+      HeroiconElement.Path("M4.1157 7.49548V3.74512H2.99072M4.1157 7.49548H2.99072M4.1157 7.49548H5.24068"),
+      HeroiconElement.Path("M8.24185 5.99179H20.2416"),
+      HeroiconElement.Path("M3.32128 10.0715C3.76061 9.63214 4.4729 9.63214 4.91223 10.0715C5.35157 10.5109 5.35157 11.2233 4.91223 11.6627L3.08285 13.4923L5.24182 13.4925"),
+      HeroiconElement.Path("M8.24118 11.9945H20.2409"),
+      HeroiconElement.Path("M2.99072 15.7446H4.1156C4.73696 15.7446 5.24068 16.2484 5.24068 16.8697C5.24068 17.4911 4.73696 17.9949 4.1156 17.9949H3.74071M3.74071 17.9928H4.1156C4.73696 17.9928 5.24068 18.4966 5.24068 19.1179C5.24068 19.7393 4.73696 20.243 4.1156 20.243H2.99072"),
+      HeroiconElement.Path("M8.24185 17.9936H20.2416")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Scale, listOf(1f, 1.06f, 1f), 0.4f),
   )
@@ -2361,7 +2424,9 @@ object Heroicons {
     name = "queue-list",
     elements = listOf(
       HeroiconElement.Path("M5.625 4.5H18.375C19.4105 4.5 20.25 5.33947 20.25 6.375C20.25 7.41053 19.4105 8.25 18.375 8.25H5.625C4.58947 8.25 3.75 7.41053 3.75 6.375C3.75 5.33947 4.58947 4.5 5.625 4.5Z"),
-      HeroiconElement.Path("")
+      HeroiconElement.Path("M3.75 19.5H20.25"),
+      HeroiconElement.Path("M3.75 15.75H20.25"),
+      HeroiconElement.Path("M3.75 12H20.25")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Scale, listOf(1f, 1.06f, 1f), 0.4f),
   )
@@ -2730,7 +2795,6 @@ object Heroicons {
   val truck: HeroiconData = HeroiconData(
     name = "truck",
     elements = listOf(
-      HeroiconElement.Line(x1 = 0f, y1 = 0f, x2 = 0f, y2 = 0f),
       HeroiconElement.Path("M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.TranslateX, listOf(0f, -4f, -10f, -16f), 0.5f),
@@ -2828,8 +2892,7 @@ object Heroicons {
   val video_camera: HeroiconData = HeroiconData(
     name = "video-camera",
     elements = listOf(
-      HeroiconElement.Path("M15.75 10.5L20.4697 5.78033C20.9421 5.30786 21.75 5.64248 21.75 6.31066V17.6893C21.75 18.3575 20.9421 18.6921 20.4697 18.2197L15.75 13.5M4.5 18.75H13.5C14.7426 18.75 15.75 17.7426 15.75 16.5V7.5C15.75 6.25736 14.7426 5.25 13.5 5.25H4.5C3.25736 5.25 2.25 6.25736 2.25 7.5V16.5C2.25 17.7426 3.25736 18.75 4.5 18.75Z"),
-      HeroiconElement.Circle(cx = 5f, cy = 7.5f, r = 1f)
+      HeroiconElement.Path("M15.75 10.5L20.4697 5.78033C20.9421 5.30786 21.75 5.64248 21.75 6.31066V17.6893C21.75 18.3575 20.9421 18.6921 20.4697 18.2197L15.75 13.5M4.5 18.75H13.5C14.7426 18.75 15.75 17.7426 15.75 16.5V7.5C15.75 6.25736 14.7426 5.25 13.5 5.25H4.5C3.25736 5.25 2.25 6.25736 2.25 7.5V16.5C2.25 17.7426 3.25736 18.75 4.5 18.75Z")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Scale, listOf(1f, 1.05f, 1f), 0.8f),
   )
@@ -2838,7 +2901,8 @@ object Heroicons {
     name = "view-columns",
     elements = listOf(
       HeroiconElement.Path("M4.125 19.5h15.75c.621 0 1.125-.504 1.125-1.125V5.625c0-.621-.504-1.125-1.125-1.125H4.125C3.504 4.5 3 5.004 3 5.625v12.75c0 .621.504 1.125 1.125 1.125Z"),
-      HeroiconElement.Path("")
+      HeroiconElement.Path("M9 4.5v15"),
+      HeroiconElement.Path("M15 4.5v15")
     ),
     animation = HeroiconAnimation(HeroiconAnimationProperty.Opacity, listOf(0f, 1f), 0.3f),
   )

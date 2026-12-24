@@ -16,7 +16,10 @@
     transform-box: fill-box;
     transform-origin: center;
   }
-  .heroicon-face-smile:hover {
+  .heroicon-face-smile[data-playing]:not([data-state]),
+  .heroicon-face-smile:hover:not([data-trigger], [data-state]),
+  [data-heroicon-trigger]:is(:hover, :focus-visible) .heroicon-face-smile:not([data-trigger], [data-state]),
+  .heroicon-face-smile[data-trigger="mount"]:not([data-state]) {
     animation: heroicon-face-smile 0.5s ease-in-out;
   }
   @keyframes heroicon-face-smile {
@@ -25,6 +28,7 @@
     67% { transform: rotate(3deg); }
     100% { transform: rotate(0deg); }
   }
+  @media (prefers-reduced-motion: reduce) { .heroicon-face-smile { animation: none !important; } }
   </style>
     <circle cx="12" cy="12" r="9" />
     <path d="M15.182 15.182C13.4246 16.9393 10.5754 16.9393 8.81802 15.182" />
