@@ -1,5 +1,13 @@
 # @heroicons-animated/angular
 
+## 0.2.1
+
+### Patch Changes
+
+- [#23](https://github.com/Aniket-508/heroicons-animated/pull/23) [`babefd6`](https://github.com/Aniket-508/heroicons-animated/commit/babefd66050764c0580cff1a0c69c4b4545dcddf) Thanks [@Aniket-508](https://github.com/Aniket-508)! - Fix imports failing outside esbuild: webpack builds, server rendering, and test runners that load the package in Node.
+
+  Render `state` drawings on the server too, instead of leaving them blank until the app starts.
+
 ## 0.2.0
 
 ### Minor Changes
