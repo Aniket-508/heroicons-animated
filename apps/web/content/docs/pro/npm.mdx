@@ -80,6 +80,16 @@ export function Example() {
 
 Components render a `div` around the SVG and play on hover. Props: `size` (default 24), `className`, `sound` (default `false`), `state` and any other `div` attribute. A ref gives `startAnimation()` and `stopAnimation()` through `BeakerIconHandle`, as in the [free package](/docs/frameworks/react#ref-handle). The components are client components.
 
+In a Next.js app built with webpack, list the styles you use. Without this, an icon in a Server Component sends its whole style to the browser. Turbopack, the default since Next.js 16, needs nothing.
+
+```js next.config.mjs
+export default {
+  experimental: {
+    optimizePackageImports: ["@heroicons-animated/react-pro/duostroke"],
+  },
+};
+```
+
   </Tab>
   <Tab title="Vue">
 
@@ -106,7 +116,7 @@ Props: `size`, `class`, `sound` and other attributes. A template ref exposes `st
 <BeakerIcon size={24} sound />
 ```
 
-Each icon is its own `.svelte` component. The package root also exports a generic `Icon` that takes data from `core-pro`: `<Icon icon={BeakerIcon} />`.
+The package root also exports a generic `Icon` that takes data from `core-pro`: `<Icon icon={BeakerIcon} />`.
 
   </Tab>
   <Tab title="Solid">
