@@ -13,8 +13,8 @@ import {
   trigger,
 } from "@angular/animations";
 
-import { injectIconTrigger } from "../inject-icon-trigger";
-import type { IconTrigger } from "../icon-trigger";
+import { injectIconTrigger } from "../inject-icon-trigger.js";
+import type { IconTrigger } from "../icon-trigger.js";
 
 @Component({
   selector: "ha-plus-circle",
