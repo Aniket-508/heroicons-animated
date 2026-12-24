@@ -16,13 +16,17 @@
     transform-box: fill-box;
     transform-origin: center;
   }
-  .heroicon-receipt-refund:hover {
+  .heroicon-receipt-refund[data-playing]:not([data-state]),
+  .heroicon-receipt-refund:hover:not([data-trigger], [data-state]),
+  [data-heroicon-trigger]:is(:hover, :focus-visible) .heroicon-receipt-refund:not([data-trigger], [data-state]),
+  .heroicon-receipt-refund[data-trigger="mount"]:not([data-state]) {
     animation: heroicon-receipt-refund 0.4s ease-in-out;
   }
   @keyframes heroicon-receipt-refund {
     0% { transform: translateX(4px); }
     100% { transform: translateX(0px); }
   }
+  @media (prefers-reduced-motion: reduce) { .heroicon-receipt-refund { animation: none !important; } }
   </style>
     <path d="M19.5 4.75699V21.75L15.75 20.25L12 21.75L8.25 20.25L4.5 21.75V4.75699C4.5 3.649 5.30608 2.70014 6.40668 2.57241C8.24156 2.35947 10.108 2.25 12 2.25C13.892 2.25 15.7584 2.35947 17.5933 2.57241C18.6939 2.70014 19.5 3.649 19.5 4.75699Z" />
     <path d="M8.25 9.75H13.125C14.5747 9.75 15.75 10.9253 15.75 12.375C15.75 13.8247 14.5747 15 13.125 15H12" />

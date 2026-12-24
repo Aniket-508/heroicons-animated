@@ -7,13 +7,16 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import Svg, { Path } from "react-native-svg";
+import type { IconState } from "../icon-state";
+import { IconStateDrawing } from "../icon-state-drawing";
 import { IconWrapper } from "../icon-wrapper";
+import { states } from "../states/command-line";
 import type { IconHandle, IconProps } from "../types";
 
 export type CommandLineIconHandle = IconHandle;
 
-const CommandLineIcon = forwardRef<CommandLineIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+const CommandLineIcon = forwardRef<CommandLineIconHandle, IconProps & { state?: IconState }>(
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger, state = "idle" }, ref) => {
     const opacity = useSharedValue(1);
 
     const startAnimation = useCallback(() => {
@@ -40,9 +43,25 @@ const CommandLineIcon = forwardRef<CommandLineIconHandle, IconProps>(
       opacity: opacity.value,
     }));
 
+    if (state !== "idle") {
+      return (
+        <IconWrapper onPress={onPress} trigger="none">
+          <IconStateDrawing
+            color={color}
+            drawing={states[state]}
+            key={state}
+            size={size}
+            strokeWidth={strokeWidth}
+            style={style}
+          />
+        </IconWrapper>
+      );
+    }
+
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

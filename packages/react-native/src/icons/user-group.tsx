@@ -15,7 +15,7 @@ const AnimatedG = Animated.createAnimatedComponent(G);
 export type UserGroupIconHandle = IconHandle;
 
 const UserGroupIcon = forwardRef<UserGroupIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const p0TranslateX = useSharedValue(0);
     const p0Opacity = useSharedValue(1);
     const p1TranslateX = useSharedValue(0);
@@ -67,6 +67,7 @@ const UserGroupIcon = forwardRef<UserGroupIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

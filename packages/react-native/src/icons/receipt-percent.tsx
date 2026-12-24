@@ -15,7 +15,7 @@ const AnimatedPath = Animated.createAnimatedComponent(Path);
 export type ReceiptPercentIconHandle = IconHandle;
 
 const ReceiptPercentIcon = forwardRef<ReceiptPercentIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const lineOpacity = useSharedValue(1);
     const lineLength = useSharedValue(1);
 
@@ -90,6 +90,7 @@ const ReceiptPercentIcon = forwardRef<ReceiptPercentIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

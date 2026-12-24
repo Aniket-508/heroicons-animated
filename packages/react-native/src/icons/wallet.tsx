@@ -15,7 +15,7 @@ const AnimatedG = Animated.createAnimatedComponent(G);
 export type WalletIconHandle = IconHandle;
 
 const WalletIcon = forwardRef<WalletIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const s0TranslateY = useSharedValue(0);
     const s0Opacity = useSharedValue(1);
     const s1TranslateY = useSharedValue(0);
@@ -65,6 +65,7 @@ const WalletIcon = forwardRef<WalletIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

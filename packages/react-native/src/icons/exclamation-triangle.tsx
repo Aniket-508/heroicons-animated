@@ -13,7 +13,7 @@ import type { IconHandle, IconProps } from "../types";
 export type ExclamationTriangleIconHandle = IconHandle;
 
 const ExclamationTriangleIcon = forwardRef<ExclamationTriangleIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const scale = useSharedValue(1);
     const opacity = useSharedValue(1);
 
@@ -54,6 +54,7 @@ const ExclamationTriangleIcon = forwardRef<ExclamationTriangleIconHandle, IconPr
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

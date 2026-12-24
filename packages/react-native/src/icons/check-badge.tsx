@@ -9,7 +9,7 @@ const AnimatedPath = Animated.createAnimatedComponent(Path);
 export type CheckBadgeIconHandle = IconHandle;
 
 const CheckBadgeIcon = forwardRef<CheckBadgeIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const checkOpacity = useSharedValue(1);
     const checkLength = useSharedValue(1);
 
@@ -38,6 +38,7 @@ const CheckBadgeIcon = forwardRef<CheckBadgeIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

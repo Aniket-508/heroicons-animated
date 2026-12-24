@@ -13,7 +13,7 @@ import type { IconHandle, IconProps } from "../types";
 export type HeartIconHandle = IconHandle;
 
 const HeartIcon = forwardRef<HeartIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const scale = useSharedValue(1);
 
     const startAnimation = useCallback(() => {
@@ -43,6 +43,7 @@ const HeartIcon = forwardRef<HeartIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

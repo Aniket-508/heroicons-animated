@@ -2,8 +2,8 @@ name: heroicons_animated
 description: Beautifully animated Heroicons for Flutter.
 version: 0.1.0
 homepage: https://heroicons-animated.com
-repository: https://github.com/heroicons-animated/heroicons-animated.git
-issue_tracker: https://github.com/heroicons-animated/heroicons-animated/issues
+repository: https://github.com/Aniket-508/heroicons-animated.git
+issue_tracker: https://github.com/Aniket-508/heroicons-animated/issues
 topics:
   - icons
   - animation

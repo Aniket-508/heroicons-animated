@@ -9,7 +9,7 @@ const AnimatedPath = Animated.createAnimatedComponent(Path);
 export type DocumentCurrencyYenIconHandle = IconHandle;
 
 const DocumentCurrencyYenIcon = forwardRef<DocumentCurrencyYenIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const opacity = useSharedValue(1);
     const drawLength = useSharedValue(1);
     const drawOffset = useSharedValue(0);
@@ -43,6 +43,7 @@ const DocumentCurrencyYenIcon = forwardRef<DocumentCurrencyYenIconHandle, IconPr
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

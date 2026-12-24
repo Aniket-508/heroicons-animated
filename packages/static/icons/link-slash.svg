@@ -16,7 +16,10 @@
     transform-box: fill-box;
     transform-origin: center;
   }
-  .heroicon-link-slash:hover {
+  .heroicon-link-slash[data-playing]:not([data-state]),
+  .heroicon-link-slash:hover:not([data-trigger], [data-state]),
+  [data-heroicon-trigger]:is(:hover, :focus-visible) .heroicon-link-slash:not([data-trigger], [data-state]),
+  .heroicon-link-slash[data-trigger="mount"]:not([data-state]) {
     animation: heroicon-link-slash 0.6s ease-in-out;
   }
   @keyframes heroicon-link-slash {
@@ -27,6 +30,7 @@
     80% { transform: translateX(1.68px); }
     100% { transform: translateX(0px); }
   }
+  @media (prefers-reduced-motion: reduce) { .heroicon-link-slash { animation: none !important; } }
   </style>
     <path d="M13.181 8.68a4.503 4.503 0 0 1 1.903 6.405m-9.768-2.782L3.56 14.06a4.5 4.5 0 0 0 6.364 6.365l3.129-3.129m5.614-5.615 1.757-1.757a4.5 4.5 0 0 0-6.364-6.365l-4.5 4.5c-.258.26-.479.541-.661.84m1.903 6.405a4.495 4.495 0 0 1-1.242-.88 4.483 4.483 0 0 1-1.062-1.683m6.587 2.345 5.907 5.907m-5.907-5.907L8.898 8.898M2.991 2.99 8.898 8.9" />
 </svg>

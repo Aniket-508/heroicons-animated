@@ -1,5 +1,7 @@
 import type { JSX } from "preact";
-import { useRef } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
+import { attachTrigger } from "@/icon-trigger";
+import type { IconTrigger } from "@/icon-trigger";
 import { cn } from "@/lib/utils";
 
 export interface BuildingOfficeIconHandle {
@@ -10,6 +12,10 @@ export interface BuildingOfficeIconHandle {
 interface BuildingOfficeIconProps extends JSX.HTMLAttributes<HTMLDivElement> {
   size?: number;
   mode?: "css" | "motion";
+  /** Plays the icon while true. */
+  animate?: boolean;
+  /** What plays the icon by itself. */
+  trigger?: IconTrigger;
 }
 
 const PROP = "opacity";
@@ -31,32 +37,40 @@ const BuildingOfficeIcon = ({
   className,
   size = 28,
   mode = "css",
-  onMouseEnter,
-  onMouseLeave,
+  animate = false,
+  trigger = "hover",
   ...props
 }: BuildingOfficeIconProps) => {
+  const rootRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const plays = animate || isPlaying;
 
-  const run = (state: "animate" | "normal") => {
-    if (mode !== "motion" || !svgRef.current) return;
-    runMotion(svgRef.current, state);
-  };
+  // In CSS mode the stylesheet plays hover and mount by itself.
+  const isStyled = mode === "css" && trigger !== "click";
+  useEffect(() => {
+    if (isStyled || !rootRef.current) return;
+    return attachTrigger(rootRef.current, trigger, {
+      start: () => setIsPlaying(true),
+      stop: () => setIsPlaying(false),
+    });
+  }, [isStyled, trigger]);
 
-  const handleMouseEnter = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
-    run("animate");
-    onMouseEnter?.(event);
-  };
-
-  const handleMouseLeave = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
-    run("normal");
-    onMouseLeave?.(event);
-  };
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (mode !== "motion" || !plays || !svg) return;
+    runMotion(svg, "animate");
+    return () => {
+      runMotion(svg, "normal");
+    };
+  }, [mode, plays]);
 
   return (
     <div
-      className={cn("heroicon", `heroicon-building-office`, className)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      ref={rootRef}
+      className={cn("heroicon", mode === "css" && "heroicon-building-office", className)}
+      data-playing={plays ? "" : undefined}
+      data-trigger={trigger === "hover" ? undefined : trigger}
       {...props}
     >
       <svg
@@ -72,7 +86,12 @@ const BuildingOfficeIcon = ({
         xmlns="http://www.w3.org/2000/svg"
       >
         <path d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
-        <path  />
+        <path d="M9 12.75h1.5" />
+        <path d="M13.5 12.75H15" />
+        <path d="M9 9.75h1.5" />
+        <path d="M13.5 9.75H15" />
+        <path d="M9 6.75h1.5" />
+        <path d="M13.5 6.75H15" />
       </svg>
     </div>
   );

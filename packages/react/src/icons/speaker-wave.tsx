@@ -3,7 +3,9 @@
 import type { Variants } from "motion/react";
 import { motion, useAnimation } from "motion/react";
 import type { HTMLAttributes } from "react";
-import { forwardRef, useCallback, useImperativeHandle, useRef } from "react";
+import { forwardRef } from "react";
+import { useIconTrigger } from "@/hooks/use-icon-trigger";
+import type { IconTrigger } from "@/hooks/use-icon-trigger";
 import { cn } from "@/lib/utils";
 
 export interface SpeakerWaveIconHandle {
@@ -13,6 +15,7 @@ export interface SpeakerWaveIconHandle {
 
 interface SpeakerWaveIconProps extends HTMLAttributes<HTMLDivElement> {
   size?: number;
+  trigger?: IconTrigger;
 }
 
 const WAVE_VARIANTS: Variants = {
@@ -42,52 +45,18 @@ const WAVE_VARIANTS: Variants = {
 };
 
 const SpeakerWaveIcon = forwardRef<SpeakerWaveIconHandle, SpeakerWaveIconProps>(
-  ({ onMouseEnter, onMouseLeave, className, size = 28, ...props }, ref) => {
+  ({ className, size = 28, trigger, ...props }, ref) => {
     const waveControls = useAnimation();
-    const isControlledRef = useRef(false);
 
-    useImperativeHandle(ref, () => {
-      isControlledRef.current = true;
-
-      return {
-        startAnimation: () => {
-          waveControls.start("animate");
-        },
-        stopAnimation: () => {
-          waveControls.start("normal");
-        },
-      };
+    const rootRef = useIconTrigger(ref, trigger, {
+      startAnimation: () => waveControls.start("animate"),
+      stopAnimation: () => {
+        waveControls.start("normal");
+      },
     });
 
-    const handleMouseEnter = useCallback(
-      (e: React.MouseEvent<HTMLDivElement>) => {
-        if (isControlledRef.current) {
-          onMouseEnter?.(e);
-        } else {
-          waveControls.start("animate");
-        }
-      },
-      [waveControls, onMouseEnter]
-    );
-
-    const handleMouseLeave = useCallback(
-      (e: React.MouseEvent<HTMLDivElement>) => {
-        if (isControlledRef.current) {
-          onMouseLeave?.(e);
-        } else {
-          waveControls.start("normal");
-        }
-      },
-      [waveControls, onMouseLeave]
-    );
-
     return (
-      <div
-        className={cn(className)}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        {...props}
-      >
+      <div className={cn(className)} ref={rootRef} {...props}>
         <svg
           fill="none"
           height={size}

@@ -13,6 +13,9 @@ import {
   trigger,
 } from "@angular/animations";
 
+import { injectIconTrigger } from "../inject-icon-trigger";
+import type { IconTrigger } from "../icon-trigger";
+
 @Component({
   selector: "ha-building-office",
   standalone: true,
@@ -20,8 +23,6 @@ import {
   host: {
     "[attr.aria-label]": "'building-office'",
     role: "img",
-    "(mouseenter)": "onMouseEnter()",
-    "(mouseleave)": "onMouseLeave()",
   },
   animations: [
     trigger("heroicon", [
@@ -38,7 +39,7 @@ import {
   ],
   template: `@if (mode() === "motion") {
   <svg
-    [@heroicon]="state()"
+    [@heroicon]="motionState()"
     xmlns="http://www.w3.org/2000/svg"
       [attr.width]="size()"
       [attr.height]="size()"
@@ -50,10 +51,13 @@ import {
       stroke-linejoin="round"
     class="icon-svg"
   >
-      <div  />
-      <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" view-box="0 0 24 24" xmlns="http://www.w3.org/2000/svg" />
       <path d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
-      <path  />
+      <path d="M9 12.75h1.5" />
+      <path d="M13.5 12.75H15" />
+      <path d="M9 9.75h1.5" />
+      <path d="M13.5 9.75H15" />
+      <path d="M9 6.75h1.5" />
+      <path d="M13.5 6.75H15" />
   </svg>
 } @else {
   <svg
@@ -69,10 +73,13 @@ import {
     class="icon-svg"
     [class.animate]="shouldAnimate()"
   >
-      <div  />
-      <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" view-box="0 0 24 24" xmlns="http://www.w3.org/2000/svg" />
       <path d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
-      <path  />
+      <path d="M9 12.75h1.5" />
+      <path d="M13.5 12.75H15" />
+      <path d="M9 9.75h1.5" />
+      <path d="M13.5 9.75H15" />
+      <path d="M9 6.75h1.5" />
+      <path d="M13.5 6.75H15" />
   </svg>
 }`,
   styles: [
@@ -103,22 +110,26 @@ export class BuildingOfficeIcon {
   readonly strokeWidth = input(1.5);
   readonly animate = input(false);
   readonly mode = input<"css" | "motion">("css");
+  /** What plays the icon by itself. */
+  readonly trigger = input<IconTrigger>("hover");
 
-  protected isHovered = signal(false);
-  protected state = computed(() =>
-    this.mode() === "motion" && (this.animate() || this.isHovered())
+  protected isPlaying = signal(false);
+  protected motionState = computed(() =>
+    this.mode() === "motion" && (this.animate() || this.isPlaying())
       ? "animate"
       : "normal"
   );
   protected shouldAnimate = computed(() =>
-    this.mode() === "css" && (this.animate() || this.isHovered())
+    this.mode() === "css" && (this.animate() || this.isPlaying())
   );
 
-  onMouseEnter() {
-    this.isHovered.set(true);
-  }
-
-  onMouseLeave() {
-    this.isHovered.set(false);
+  constructor() {
+    injectIconTrigger(
+      this.trigger,
+      {
+        start: () => this.isPlaying.set(true),
+        stop: () => this.isPlaying.set(false),
+      }
+    );
   }
 }

@@ -1,4 +1,8 @@
 <script lang="ts">
+  import { untrack } from "svelte";
+  import type { IconState } from "../icon-state.js";
+  import { attachTrigger } from "../icon-trigger.js";
+  import { states } from "../states/code-bracket.js";
   import type { IconProps } from "./types.js";
 
   let {
@@ -7,18 +11,21 @@
     strokeWidth = 1.5,
     animate: animateProp = false,
     mode = "css",
+    trigger = "hover",
+    state: iconState = "idle",
     class: className = "",
     ...restProps
-  }: IconProps = $props();
+  }: IconProps & { state?: IconState } = $props();
 
-  let isHovered = $state(false);
-  let shouldAnimate = $derived(animateProp || isHovered);
+  let isPlaying = $state(false);
+  let shouldAnimate = $derived(iconState === "idle" && (animateProp || isPlaying));
 
   const PROP = "opacity";
   const KEYFRAMES = [0,1];
   const DURATION = 0.6;
   const NEUTRAL = 1;
 
+  let root: HTMLDivElement;
   let svgElement: SVGSVGElement;
 
   const run = async (state: "animate" | "normal") => {
@@ -31,26 +38,35 @@
     animate(svgElement, values, { duration: state === "animate" ? DURATION : 0.2 });
   };
 
-  const handleMouseEnter = () => {
-    isHovered = true;
-    run("animate");
-  };
-
-  const handleMouseLeave = () => {
-    isHovered = false;
-    run("normal");
+  const icon = {
+    start: () => {
+      isPlaying = true;
+      run("animate");
+    },
+    stop: () => {
+      isPlaying = false;
+      run("normal");
+    },
   };
 
   $effect(() => {
-    if (animateProp) run("animate");
+    const chosen = trigger;
+    return untrack(() => attachTrigger(root, chosen, icon, () => iconState !== "idle"));
+  });
+
+  $effect(() => {
+    if (animateProp && iconState === "idle") run("animate");
+  });
+
+  $effect(() => {
+    if (iconState !== "idle") untrack(icon.stop);
   });
 </script>
 
 <div
   {...restProps}
   class={className}
-  onmouseenter={handleMouseEnter}
-  onmouseleave={handleMouseLeave}
+  bind:this={root}
   aria-label="code-bracket"
   role="img"
 >
@@ -70,7 +86,11 @@
     style:transform-box="fill-box"
     style:transform-origin="center"
   >
+    {#if iconState === "idle"}
     <path d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
+    {:else}
+      <g>{@html states[iconState]}</g>
+    {/if}
   </svg>
 </div>
 

@@ -9,6 +9,7 @@ import path from "node:path";
 
 import { cssStylesheet, loadIcons, neutralValue } from "./lib/gen";
 import type { Node } from "./lib/gen";
+import { hasStates } from "./lib/states";
 
 const PKG_DIR = path.join(process.cwd(), "packages/preact");
 const SRC_DIR = path.join(PKG_DIR, "src");
@@ -37,11 +38,14 @@ const iconFile = (
   const keyframes = JSON.stringify(anim.keyframes);
   const neutral = neutralValue(anim.prop);
   const component = `${pascal}Icon`;
+  const states = hasStates(name);
 
   return `import type { JSX } from "preact";
-import { useRef } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
+${states ? 'import type { IconState } from "@/icon-state";\n' : ""}import { attachTrigger } from "@/icon-trigger";
+import type { IconTrigger } from "@/icon-trigger";
 import { cn } from "@/lib/utils";
-
+${states ? `import { states } from "@/states/${name}";\n` : ""}
 export interface ${component}Handle {
   startAnimation: () => void;
   stopAnimation: () => void;
@@ -50,6 +54,16 @@ export interface ${component}Handle {
 interface ${component}Props extends JSX.HTMLAttributes<HTMLDivElement> {
   size?: number;
   mode?: "css" | "motion";
+  /** Plays the icon while true. */
+  animate?: boolean;
+  /** What plays the icon by itself. */
+  trigger?: IconTrigger;${
+    states
+      ? `
+  /** What the icon shows; while it isn't idle, nothing else plays the icon. */
+  state?: IconState;`
+      : ""
+  }
 }
 
 const PROP = ${JSON.stringify(anim.prop)};
@@ -71,32 +85,40 @@ const ${component} = ({
   className,
   size = 28,
   mode = "css",
-  onMouseEnter,
-  onMouseLeave,
+  animate = false,
+  trigger = "hover",${states ? '\n  state = "idle",' : ""}
   ...props
 }: ${component}Props) => {
+  const rootRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+${states ? '  const isActive = state !== "idle";\n  const plays = !isActive && (animate || isPlaying);' : "  const plays = animate || isPlaying;"}
 
-  const run = (state: "animate" | "normal") => {
-    if (mode !== "motion" || !svgRef.current) return;
-    runMotion(svgRef.current, state);
-  };
+  // In CSS mode the stylesheet plays hover and mount by itself.
+  const isStyled = mode === "css" && trigger !== "click";
+  useEffect(() => {
+    if (${states ? "isActive || " : ""}isStyled || !rootRef.current) return;
+    return attachTrigger(rootRef.current, trigger, {
+      start: () => setIsPlaying(true),
+      stop: () => setIsPlaying(false),
+    });
+  }, [${states ? "isActive, " : ""}isStyled, trigger]);
 
-  const handleMouseEnter = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
-    run("animate");
-    onMouseEnter?.(event);
-  };
-
-  const handleMouseLeave = (event: JSX.TargetedMouseEvent<HTMLDivElement>) => {
-    run("normal");
-    onMouseLeave?.(event);
-  };
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (mode !== "motion" || !plays || !svg) return;
+    runMotion(svg, "animate");
+    return () => {
+      runMotion(svg, "normal");
+    };
+  }, [mode, plays]);
 
   return (
     <div
-      className={cn("heroicon", \`heroicon-${name}\`, className)}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      ref={rootRef}
+      className={cn("heroicon", mode === "css" && "heroicon-${name}", className)}
+      data-playing={plays ? "" : undefined}
+${states ? "      data-state={isActive ? state : undefined}\n" : ""}      data-trigger={trigger === "hover" ? undefined : trigger}
       {...props}
     >
       <svg
@@ -111,7 +133,17 @@ const ${component} = ({
         width={size}
         xmlns="http://www.w3.org/2000/svg"
       >
+${
+  states
+    ? `        {state === "idle" ? (
+          <>
 ${nodeToPreact(nodes)}
+          </>
+        ) : (
+          <g dangerouslySetInnerHTML={{ __html: states[state] }} />
+        )}`
+    : nodeToPreact(nodes)
+}
       </svg>
     </div>
   );
@@ -145,7 +177,10 @@ const main = () => {
   const barrel = icons
     .map((i) => `export { ${i.pascal}Icon } from "./icons/${i.name}";`)
     .join("\n");
-  writeFileSync(path.join(SRC_DIR, "index.ts"), `${barrel}\n`);
+  writeFileSync(
+    path.join(SRC_DIR, "index.ts"),
+    `${barrel}\nexport type { IconState } from "./icon-state";\nexport type { IconTrigger } from "./icon-trigger";\n`
+  );
 
   // Keep the shared cn util.
   mkdirSync(path.join(SRC_DIR, "lib"), { recursive: true });

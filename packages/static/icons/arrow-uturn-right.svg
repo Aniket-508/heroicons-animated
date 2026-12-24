@@ -16,7 +16,10 @@
     transform-box: fill-box;
     transform-origin: center;
   }
-  .heroicon-arrow-uturn-right:hover {
+  .heroicon-arrow-uturn-right[data-playing]:not([data-state]),
+  .heroicon-arrow-uturn-right:hover:not([data-trigger], [data-state]),
+  [data-heroicon-trigger]:is(:hover, :focus-visible) .heroicon-arrow-uturn-right:not([data-trigger], [data-state]),
+  .heroicon-arrow-uturn-right[data-trigger="mount"]:not([data-state]) {
     animation: heroicon-arrow-uturn-right 0.45s ease-in-out;
   }
   @keyframes heroicon-arrow-uturn-right {
@@ -24,6 +27,7 @@
     50% { transform: translateX(1.5px); }
     100% { transform: translateX(0px); }
   }
+  @media (prefers-reduced-motion: reduce) { .heroicon-arrow-uturn-right { animation: none !important; } }
   </style>
     <path d="M21 9H9a6 6 0 0 0 0 12h3" />
     <path d="m15 15 6-6m0 0-6-6m6 6" />

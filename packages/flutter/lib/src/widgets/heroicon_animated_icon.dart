@@ -1,17 +1,21 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:heroicons_animated/src/icons/icon_states.dart';
 import 'package:heroicons_animated/src/models/animation.dart';
 import 'package:heroicons_animated/src/models/element.dart';
 import 'package:heroicons_animated/src/models/icon_data.dart';
+import 'package:heroicons_animated/src/models/icon_state.dart';
 import 'package:heroicons_animated/src/painters/animated_path_painter.dart';
 import 'package:heroicons_animated/src/widgets/controller.dart';
+import 'package:heroicons_animated/src/widgets/state_drawing.dart';
 
 /// Renders an animated Heroicon.
 ///
 /// The icon animates based on the [trigger] parameter:
 /// - [AnimationTrigger.onTap]: animate on tap (default)
 /// - [AnimationTrigger.onHover]: animate on mouse enter
+/// - [AnimationTrigger.onMount]: animate once as it appears
 /// - [AnimationTrigger.loop]: continuously loop
 /// - [AnimationTrigger.manual]: controlled via [controller]
 ///
@@ -35,6 +39,7 @@ class HeroiconAnimatedIcon extends StatefulWidget {
     this.duration,
     this.curve,
     this.strokeWidth,
+    this.state = HeroiconState.idle,
   });
 
   /// The icon data containing paths and animation definitions.
@@ -64,6 +69,10 @@ class HeroiconAnimatedIcon extends StatefulWidget {
   /// Override the icon's default stroke width.
   final double? strokeWidth;
 
+  /// What the icon shows. While it isn't [HeroiconState.idle], nothing else
+  /// plays the icon. Only the icons in [heroiconStates] have more than idle.
+  final HeroiconState state;
+
   @override
   State<HeroiconAnimatedIcon> createState() => _HeroiconAnimatedIconState();
 }
@@ -91,6 +100,50 @@ class _HeroiconAnimatedIconState extends State<HeroiconAnimatedIcon>
         : maxDuration;
   }
 
+  /// Where the animation rests: 1 when it ends on the plain drawing but doesn't
+  /// start on it, like an icon that draws itself in, and 0 otherwise.
+  late double _rest = _restOf(widget.icon);
+
+  double _restOf(HeroiconAnimatedIconData icon) {
+    final animations = [
+      icon.animation,
+      for (final element in icon.elements) element.animation,
+    ];
+    final startsPlain = animations.every((anim) => _isPlain(anim, 0));
+    final endsPlain = animations.every((anim) => _isPlain(anim, 1));
+    return endsPlain && !startsPlain ? 1 : 0;
+  }
+
+  /// Whether [anim] leaves the drawing as it is at progress [t].
+  bool _isPlain(ElementAnimation? anim, double t) {
+    if (anim == null) return true;
+    return (_getPathLengthValues(anim, t)?.progress ?? 1) == 1 &&
+        _getOpacityValue(anim, t) == 1 &&
+        (_getScaleValues(anim, t) ?? const Offset(1, 1)) ==
+            const Offset(1, 1) &&
+        (_getSkewXValue(anim, t) ?? 0) == 0 &&
+        (_getRotateXValue(anim, t) ?? 0) == 0 &&
+        (_getRotateYValue(anim, t) ?? 0) == 0 &&
+        (_getRotateValue(anim, t) ?? 0) == 0 &&
+        (_getTranslateValue(anim, t) ?? Offset.zero) == Offset.zero;
+  }
+
+  /// Whether [anim] shows the whole drawing at progress [t].
+  bool _isDrawn(ElementAnimation? anim, double t) =>
+      (_getPathLengthValues(anim, t)?.progress ?? 1) == 1 &&
+      _getOpacityValue(anim, t) == 1;
+
+  /// How [element] moves; null while the icon rests at the start, for a part
+  /// that only its motion draws in.
+  ElementAnimation? _animationOf(IconElement element) {
+    final anim = element.animation;
+    final showsWhole =
+        _animationController.isDismissed &&
+        !_isDrawn(anim, 0) &&
+        _isDrawn(anim, 1);
+    return showsWhole ? null : anim;
+  }
+
   double get _scaleFactor => widget.size / widget.icon.viewBoxWidth;
 
   double get _effectiveStrokeWidth =>
@@ -102,6 +155,7 @@ class _HeroiconAnimatedIconState extends State<HeroiconAnimatedIcon>
     _animationController = AnimationController(
       vsync: this,
       duration: _effectiveDuration,
+      value: _rest,
     );
 
     _animationController.addStatusListener(_onAnimationStatus);
@@ -110,6 +164,8 @@ class _HeroiconAnimatedIconState extends State<HeroiconAnimatedIcon>
 
     if (widget.trigger == AnimationTrigger.loop) {
       _animationController.repeat();
+    } else if (widget.trigger == AnimationTrigger.onMount) {
+      _triggerAnimation();
     }
   }
 
@@ -127,11 +183,19 @@ class _HeroiconAnimatedIconState extends State<HeroiconAnimatedIcon>
       _animationController.duration = _effectiveDuration;
     }
 
+    if (oldWidget.icon != widget.icon) {
+      _rest = _restOf(widget.icon);
+      _isForward = true;
+      if (!_animationController.isAnimating) {
+        _animationController.value = _rest;
+      }
+    }
+
     if (oldWidget.trigger != widget.trigger) {
       if (widget.trigger == AnimationTrigger.loop) {
         _animationController.repeat();
       } else {
-        _animationController.stop();
+        _animationController.value = _rest;
       }
     }
   }
@@ -164,20 +228,25 @@ class _HeroiconAnimatedIconState extends State<HeroiconAnimatedIcon>
     } else if (ctrl.shouldReverse) {
       ctrl
         ..consumeRequests()
-        ..isAnimating = true;
-      _animationController.reverse();
+        ..isAnimating = _rest == 0;
+      // An icon that rests at the end would vanish if it played backwards.
+      if (_rest == 0) {
+        _animationController.reverse();
+      } else {
+        _animationController.value = _rest;
+      }
     } else if (ctrl.shouldReset) {
       ctrl
         ..consumeRequests()
         ..isAnimating = false;
-      _animationController.reset();
+      _animationController.value = _rest;
     }
   }
 
   void _triggerAnimation() {
     if (_animationController.isAnimating) return;
 
-    if (_isForward) {
+    if (_isForward || _rest == 1) {
       _animationController
         ..reset()
         ..forward();
@@ -189,6 +258,19 @@ class _HeroiconAnimatedIconState extends State<HeroiconAnimatedIcon>
 
   @override
   Widget build(BuildContext context) {
+    final drawing = heroiconStates[widget.icon.name]?[widget.state];
+    if (drawing != null) {
+      return GestureDetector(
+        onTap: widget.onTap,
+        child: HeroiconStateView(
+          drawing: drawing,
+          size: widget.size,
+          color: widget.color,
+          strokeWidth: _effectiveStrokeWidth,
+        ),
+      );
+    }
+
     Widget icon = RepaintBoundary(
       child: AnimatedBuilder(
         animation: _animationController,
@@ -226,6 +308,7 @@ class _HeroiconAnimatedIconState extends State<HeroiconAnimatedIcon>
           onEnter: (_) => _triggerAnimation(),
           child: GestureDetector(onTap: widget.onTap, child: icon),
         );
+      case AnimationTrigger.onMount:
       case AnimationTrigger.loop:
       case AnimationTrigger.manual:
         return GestureDetector(onTap: widget.onTap, child: icon);
@@ -260,7 +343,7 @@ class _HeroiconAnimatedIconState extends State<HeroiconAnimatedIcon>
   }
 
   Widget _buildPathElement(PathElement element) {
-    final anim = element.animation;
+    final anim = _animationOf(element);
     final t = _getAnimationValue(anim);
     final strokeWidth = _getStrokeWidthValue(anim, t) ?? _effectiveStrokeWidth;
 
@@ -313,7 +396,7 @@ class _HeroiconAnimatedIconState extends State<HeroiconAnimatedIcon>
   }
 
   Widget _buildCircleElement(CircleElement element) {
-    final anim = element.animation;
+    final anim = _animationOf(element);
     final t = _getAnimationValue(anim);
     final strokeWidth = _getStrokeWidthValue(anim, t) ?? _effectiveStrokeWidth;
 
@@ -380,7 +463,7 @@ class _HeroiconAnimatedIconState extends State<HeroiconAnimatedIcon>
                 'L${element.x + element.width},${element.y + element.height}'
                 'L${element.x},${element.y + element.height}Z';
 
-    final anim = element.animation;
+    final anim = _animationOf(element);
     final t = _getAnimationValue(anim);
     final opacity = _getOpacityValue(anim, t);
     final strokeWidth = _getStrokeWidthValue(anim, t) ?? _effectiveStrokeWidth;
@@ -421,7 +504,7 @@ class _HeroiconAnimatedIconState extends State<HeroiconAnimatedIcon>
         'M${element.x1},${element.y1}'
         'L${element.x2},${element.y2}';
 
-    final anim = element.animation;
+    final anim = _animationOf(element);
     final t = _getAnimationValue(anim);
     final opacity = _getOpacityValue(anim, t);
     final strokeWidth = _getStrokeWidthValue(anim, t) ?? _effectiveStrokeWidth;
@@ -468,7 +551,7 @@ class _HeroiconAnimatedIconState extends State<HeroiconAnimatedIcon>
     }
     final pathData = buffer.toString();
 
-    final anim = element.animation;
+    final anim = _animationOf(element);
     final t = _getAnimationValue(anim);
     final opacity = _getOpacityValue(anim, t);
     final strokeWidth = _getStrokeWidthValue(anim, t) ?? _effectiveStrokeWidth;

@@ -14,14 +14,26 @@
   .heroicon-building-office-2 { display: inline-block; }
   .heroicon-building-office-2 {
   }
-  .heroicon-building-office-2:hover {
+  .heroicon-building-office-2[data-playing]:not([data-state]),
+  .heroicon-building-office-2:hover:not([data-trigger], [data-state]),
+  [data-heroicon-trigger]:is(:hover, :focus-visible) .heroicon-building-office-2:not([data-trigger], [data-state]),
+  .heroicon-building-office-2[data-trigger="mount"]:not([data-state]) {
     animation: heroicon-building-office-2 0.3s ease-in-out;
   }
   @keyframes heroicon-building-office-2 {
     0% { opacity: 0; }
     100% { opacity: 1; }
   }
+  @media (prefers-reduced-motion: reduce) { .heroicon-building-office-2 { animation: none !important; } }
   </style>
     <path d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21" />
-    <path  />
+    <path d="M6.75 12.75h.75" />
+    <path d="M6.75 9.75h.75" />
+    <path d="M6.75 6.75h.75" />
+    <path d="M10.5 12.75h.75" />
+    <path d="M10.5 9.75h.75" />
+    <path d="M10.5 6.75h.75" />
+    <path d="M17.25 17h.008v.008h-.008v-.008Z" />
+    <path d="M17.25 14h.008v.008h-.008v-.008Z" />
+    <path d="M17.25 11h.008v.008h-.008v-.008Z" />
 </svg>

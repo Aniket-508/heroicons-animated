@@ -1,4 +1,5 @@
 import createHeroicon from "../create-heroicon";
+import { states } from "../states/cloud-arrow-down";
 import type { HeroiconData } from "../types";
 
 export const __iconData: HeroiconData = {
@@ -8,6 +9,7 @@ export const __iconData: HeroiconData = {
     ["path", { "d": "M12 9.75v6.75m0 0-3-3m3 3 3-3" }],
   ],
   animation: {"prop":"translateY","keyframes":[0,2,0],"duration":0.5},
+  states,
 };
 
 /**

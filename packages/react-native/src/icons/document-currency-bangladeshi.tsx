@@ -11,7 +11,7 @@ export type DocumentCurrencyBangladeshiIconHandle = IconHandle;
 const DocumentCurrencyBangladeshiIcon = forwardRef<
   DocumentCurrencyBangladeshiIconHandle,
   IconProps
->(({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+>(({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
   const opacity = useSharedValue(1);
   const drawLength = useSharedValue(1);
   const drawOffset = useSharedValue(0);
@@ -45,6 +45,7 @@ const DocumentCurrencyBangladeshiIcon = forwardRef<
   return (
     <IconWrapper
       controlled={controlled}
+      trigger={trigger}
       onPress={onPress}
       onPressIn={startAnimation}
       onPressOut={stopAnimation}

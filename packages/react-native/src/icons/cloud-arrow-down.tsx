@@ -6,13 +6,16 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import Svg, { Path } from "react-native-svg";
+import type { IconState } from "../icon-state";
+import { IconStateDrawing } from "../icon-state-drawing";
 import { IconWrapper } from "../icon-wrapper";
+import { states } from "../states/cloud-arrow-down";
 import type { IconHandle, IconProps } from "../types";
 
 export type CloudArrowDownIconHandle = IconHandle;
 
-const CloudArrowDownIcon = forwardRef<CloudArrowDownIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+const CloudArrowDownIcon = forwardRef<CloudArrowDownIconHandle, IconProps & { state?: IconState }>(
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger, state = "idle" }, ref) => {
     const translateY = useSharedValue(0);
 
     const startAnimation = useCallback(() => {
@@ -36,9 +39,25 @@ const CloudArrowDownIcon = forwardRef<CloudArrowDownIconHandle, IconProps>(
       transform: [{ translateY: translateY.value }],
     }));
 
+    if (state !== "idle") {
+      return (
+        <IconWrapper onPress={onPress} trigger="none">
+          <IconStateDrawing
+            color={color}
+            drawing={states[state]}
+            key={state}
+            size={size}
+            strokeWidth={strokeWidth}
+            style={style}
+          />
+        </IconWrapper>
+      );
+    }
+
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

@@ -15,7 +15,7 @@ const AnimatedG = Animated.createAnimatedComponent(G);
 export type NoSymbolIconHandle = IconHandle;
 
 const NoSymbolIcon = forwardRef<NoSymbolIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const circleScale = useSharedValue(1);
     const lineOpacity = useSharedValue(1);
     const lineLength = useSharedValue(1);
@@ -63,6 +63,7 @@ const NoSymbolIcon = forwardRef<NoSymbolIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

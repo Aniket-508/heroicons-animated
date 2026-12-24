@@ -14,7 +14,7 @@ const AnimatedPath = Animated.createAnimatedComponent(Path);
 export type BuildingLibraryIconHandle = IconHandle;
 
 const BuildingLibraryIcon = forwardRef<BuildingLibraryIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const dotOpacity = useSharedValue(1);
     const p0Opacity = useSharedValue(1);
     const p1Opacity = useSharedValue(1);
@@ -75,6 +75,7 @@ const BuildingLibraryIcon = forwardRef<BuildingLibraryIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

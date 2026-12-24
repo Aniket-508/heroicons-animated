@@ -12,7 +12,7 @@ import type { IconHandle, IconProps } from "../types";
 export type MagnifyingGlassCircleIconHandle = IconHandle;
 
 const MagnifyingGlassCircleIcon = forwardRef<MagnifyingGlassCircleIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const translateX = useSharedValue(0);
     const translateY = useSharedValue(0);
 
@@ -48,6 +48,7 @@ const MagnifyingGlassCircleIcon = forwardRef<MagnifyingGlassCircleIconHandle, Ic
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

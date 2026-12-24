@@ -1,5 +1,7 @@
 import { animate } from "motion";
 
+import { attachTrigger } from "./icon-trigger";
+import type { IconTrigger } from "./icon-trigger";
 import { animations } from "./icons";
 import { toPascalCase } from "./replace-element";
 import type { IconAnimation } from "./types";
@@ -35,7 +37,9 @@ export const revertIcon = (element: Element, name: string) => {
 };
 
 /**
- * Attaches hover animations to every `[data-heroicon]` element under `root`.
+ * Attaches the animations of every `[data-heroicon]` element under `root`.
+ * Each plays on its `data-trigger` (hover without one), on the closest
+ * `[data-heroicon-trigger]` around it or on itself.
  */
 export const attachAnimations = (root: Element | Document = document): void => {
   root
@@ -43,7 +47,14 @@ export const attachAnimations = (root: Element | Document = document): void => {
     .forEach((element) => {
       const name = element.dataset.heroicon;
       if (!name) return;
-      element.addEventListener("mouseenter", () => animateIcon(element, name));
-      element.addEventListener("mouseleave", () => revertIcon(element, name));
+      attachTrigger(
+        element,
+        (element.dataset.trigger as IconTrigger | undefined) ?? "hover",
+        {
+          start: () => animateIcon(element, name),
+          stop: () => revertIcon(element, name),
+        },
+        () => "state" in element.dataset
+      );
     });
 };

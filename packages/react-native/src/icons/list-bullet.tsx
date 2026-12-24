@@ -32,7 +32,7 @@ const LIST_ITEMS = [
 ] as const;
 
 const ListBulletIcon = forwardRef<ListBulletIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const b0Opacity = useSharedValue(1);
     const b1Opacity = useSharedValue(1);
     const b2Opacity = useSharedValue(1);
@@ -123,6 +123,7 @@ const ListBulletIcon = forwardRef<ListBulletIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

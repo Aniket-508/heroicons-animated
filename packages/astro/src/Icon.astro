@@ -12,13 +12,21 @@ const {
   strokeWidth = 1.5,
   class: className = "",
   title,
+  trigger = "hover",
+  state = "idle",
   ...rest
 } = Astro.props;
 
+const drawing = state === "idle" ? undefined : icon.states?.[state];
 const animationClass = `heroicon-animate-${icon.animation}`;
 ---
 
-<div class:list={["heroicon-animated", animationClass, className]} {...rest}>
+<div
+  class:list={["heroicon-animated", animationClass, className]}
+  data-state={drawing && state}
+  data-trigger={trigger === "hover" ? undefined : trigger}
+  {...rest}
+>
   {title && <title>{title}</title>}
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -31,13 +39,17 @@ const animationClass = `heroicon-animate-${icon.animation}`;
     stroke-linecap="round"
     stroke-linejoin="round"
   >
-    {icon.node.map(([tag, attrs]) => {
-      const Tag = tag;
-      return <Tag {...attrs} />;
-    })}
+    {drawing ? (
+      <g set:html={drawing} />
+    ) : (
+      icon.node.map(([tag, attrs]) => {
+        const Tag = tag;
+        return <Tag {...attrs} />;
+      })
+    )}
   </svg>
 </div>
 
-<style>
+<style is:global>
   @import "./animations.css";
 </style>

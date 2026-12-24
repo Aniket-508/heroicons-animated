@@ -7,7 +7,7 @@ import type { IconHandle, IconProps } from "../types";
 export type Cog6ToothIconHandle = IconHandle;
 
 const Cog6ToothIcon = forwardRef<Cog6ToothIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const rotate = useSharedValue(0);
 
     const startAnimation = useCallback(() => {
@@ -30,6 +30,7 @@ const Cog6ToothIcon = forwardRef<Cog6ToothIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

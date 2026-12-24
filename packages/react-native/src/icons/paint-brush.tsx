@@ -12,7 +12,7 @@ import type { IconHandle, IconProps } from "../types";
 export type PaintBrushIconHandle = IconHandle;
 
 const PaintBrushIcon = forwardRef<PaintBrushIconHandle, IconProps>(
-  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress }, ref) => {
+  ({ size = 28, color = "currentColor", strokeWidth = 1.5, style, controlled, onPress, trigger }, ref) => {
     const rotate = useSharedValue(0);
 
     const startAnimation = useCallback(() => {
@@ -40,6 +40,7 @@ const PaintBrushIcon = forwardRef<PaintBrushIconHandle, IconProps>(
     return (
       <IconWrapper
         controlled={controlled}
+        trigger={trigger}
         onPress={onPress}
         onPressIn={startAnimation}
         onPressOut={stopAnimation}

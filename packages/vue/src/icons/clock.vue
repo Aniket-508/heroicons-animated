@@ -1,8 +1,7 @@
 <template>
   <div
+    ref="rootRef"
     :class="className"
-    @mouseenter="handleMouseEnter"
-    @mouseleave="handleMouseLeave"
     v-bind="$attrs"
   >
     <svg
@@ -16,11 +15,14 @@
       stroke-linecap="round"
       stroke-linejoin="round"
     >
-      <path
-        ref="pathRef"
-        d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
-        style="transform-origin: 50% 50%"
-      />
+      <g v-if="state !== 'idle'" v-html="states[state]" />
+      <template v-else>
+        <path
+          ref="pathRef"
+          d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+          style="transform-origin: 50% 50%"
+        />
+      </template>
     </svg>
   </div>
 </template>
@@ -33,13 +35,21 @@
 
 <script setup lang="ts">
   import { useMotion } from "../motion";
-  import { ref } from "vue";
+  import { ref, watch } from "vue";
+  import { useIconTrigger } from "../use-icon-trigger";
+  import type { IconTrigger } from "../icon-trigger";
+  import type { IconState } from "../icon-state";
+  import { states } from "../states/clock";
 
   export interface Props {
     size?: number;
     class?: string;
     color?: string;
     strokeWidth?: number | string;
+    /** What plays the icon by itself. */
+    trigger?: IconTrigger;
+    /** What the icon shows; while it isn't idle, nothing else plays the icon. */
+    state?: IconState;
   }
 
   const {
@@ -47,7 +57,11 @@
     class: className,
     color = "currentColor",
     strokeWidth = 1.5,
+    trigger = "hover",
+    state = "idle",
   } = defineProps<Props>();
+
+  const rootRef = ref<HTMLDivElement | null>(null);
 
   const handTransition = {
     duration: 0.6,
@@ -75,26 +89,23 @@
     enter: variants.normal,
   });
 
-  let isControlled = false;
 
-  const startAnimation = () => motionInstance.apply(variants.animate);
+  const startAnimation = () => {
+    if (state === "idle") motionInstance.apply(variants.animate);
+  };
   const stopAnimation = () => motionInstance.apply(variants.normal);
 
-  const handleMouseEnter = () => {
-    if (!isControlled) {
-      startAnimation();
-    }
-  };
+  const { setControlled } = useIconTrigger(rootRef, () => trigger, {
+    start: startAnimation,
+    stop: stopAnimation,
+  });
 
-  const handleMouseLeave = () => {
-    if (!isControlled) {
-      stopAnimation();
+  watch(
+    () => state,
+    (shown) => {
+      if (shown !== "idle") stopAnimation();
     }
-  };
-
-  const setControlled = (value: boolean) => {
-    isControlled = value;
-  };
+  );
 
   defineExpose({ startAnimation, stopAnimation, setControlled });
 </script>

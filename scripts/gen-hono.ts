@@ -3,11 +3,17 @@
  * (the `@lucide/hono` equivalent) that render animated Heroicons. Animation
  * runs on the client via a small Motion-powered helper.
  */
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-import { cssStylesheet, loadIcons } from "./lib/gen";
+import {
+  clearPackage,
+  cssStylesheet,
+  loadIcons,
+  writeManifest,
+} from "./lib/gen";
 import type { Node } from "./lib/gen";
+import { hasStates } from "./lib/states";
 
 const PKG_DIR = path.join(process.cwd(), "packages/hono");
 const SRC_DIR = path.join(PKG_DIR, "src");
@@ -26,7 +32,7 @@ const nodeToTs = (nodes: Node[]): string =>
 const main = () => {
   const icons = loadIcons();
 
-  rmSync(PKG_DIR, { recursive: true, force: true });
+  clearPackage(PKG_DIR);
   mkdirSync(ICONS_DIR, { recursive: true });
   mkdirSync(PUBLIC_DIR, { recursive: true });
 
@@ -41,12 +47,12 @@ const main = () => {
     writeFileSync(
       path.join(ICONS_DIR, `${icon.name}.ts`),
       `import createHeroicon from "../create-heroicon";
-import type { HeroiconData } from "../types";
+${hasStates(icon.name) ? `import { states } from "../states/${icon.name}";\n` : ""}import type { HeroiconData } from "../types";
 
 export const __iconData: HeroiconData = {
   name: "${icon.name}",
   node: ${nodeToTs(icon.node)},
-  animation: ${JSON.stringify(icon.animation)},
+  animation: ${JSON.stringify(icon.animation)},${hasStates(icon.name) ? "\n  states," : ""}
 };
 
 /**
@@ -70,6 +76,8 @@ export default ${icon.pascal};
 export { default as Icon } from "./icon";
 export * from "./types";
 export * from "./animate";
+export type { IconState } from "./icon-state";
+export type { IconTrigger } from "./icon-trigger";
 
 ${barrel}
 `
@@ -78,6 +86,9 @@ ${barrel}
   writeFileSync(
     path.join(SRC_DIR, "types.ts"),
     `import type { DOMAttributes, FC, PropsWithChildren } from "hono/jsx";
+
+import type { IconState, IconStateDrawings } from "./icon-state";
+import type { IconTrigger } from "./icon-trigger";
 
 export type HeroiconNode = [tag: string, attrs: Record<string, string>][];
 
@@ -91,6 +102,8 @@ export interface HeroiconData {
   name: string;
   node: HeroiconNode;
   animation: HeroiconAnimation;
+  /** Its drawing in each state, for an icon that has them. */
+  states?: IconStateDrawings;
 }
 
 export interface HeroiconProps
@@ -100,6 +113,10 @@ export interface HeroiconProps
   width?: string | number;
   height?: string | number;
   strokeWidth?: string | number;
+  /** What plays the icon by itself. \`click\` needs \`attachAnimations()\`. */
+  trigger?: IconTrigger;
+  /** What the icon shows; only the icons with states have more than idle. */
+  state?: IconState;
   class?: string | Promise<string>;
   className?: string | Promise<string>;
 }
@@ -132,6 +149,8 @@ const Icon = ({
   color = "currentColor",
   size = 24,
   strokeWidth = 1.5,
+  trigger = "hover",
+  state = "idle",
   width,
   height,
   class: classes = "",
@@ -141,6 +160,7 @@ const Icon = ({
 }: IconComponentProps) => {
   const w = width ?? size;
   const h = height ?? size;
+  const drawing = state === "idle" ? undefined : icon.states?.[state];
   const classNames = mergeClassNames("heroicon", \`heroicon-\${icon.name}\`, classes, className);
 
   return (
@@ -156,12 +176,16 @@ const Icon = ({
       stroke-linejoin="round"
       data-heroicon={icon.name}
       data-heroicon-animation={JSON.stringify(icon.animation)}
+      data-trigger={trigger === "hover" ? undefined : trigger}
+      data-state={drawing && state}
       class={classNames || undefined}
       {...rest}
     >
-      {icon.node.map(([Tag, attrs], index) => (
-        <Tag key={index} {...attrs} />
-      ))}
+      {drawing ? (
+        <g dangerouslySetInnerHTML={{ __html: drawing }} />
+      ) : (
+        icon.node.map(([Tag, attrs], index) => <Tag key={index} {...attrs} />)
+      )}
       {children}
     </svg>
   );
@@ -212,6 +236,8 @@ export default createHeroicon;
   writeFileSync(
     path.join(SRC_DIR, "animate.ts"),
     `import { animate } from "motion";
+import { attachTrigger } from "./icon-trigger";
+import type { IconTrigger } from "./icon-trigger";
 import type { HeroiconAnimation } from "./types";
 
 const neutralValue = (prop: string): number =>
@@ -256,13 +282,19 @@ export const revertIcon = (element: Element) => {
 };
 
 /**
- * Attaches hover animations to every \`[data-heroicon]\` element under \`root\`.
+ * Attaches the animations of every \`[data-heroicon]\` element under \`root\`,
+ * each on its \`trigger\`.
  * Call this once on the client after hydration.
  */
 export const attachAnimations = (root: Element | Document = document): void => {
   root.querySelectorAll("[data-heroicon]").forEach((element) => {
-    element.addEventListener("mouseenter", () => animateIcon(element));
-    element.addEventListener("mouseleave", () => revertIcon(element));
+    const { state, trigger } = hasDataset(element) ? element.dataset : {};
+    // A state plays on its own, and nothing else plays the icon meanwhile.
+    if (state) return;
+    attachTrigger(element, (trigger as IconTrigger | undefined) ?? "hover", {
+      start: () => animateIcon(element),
+      stop: () => revertIcon(element),
+    });
   });
 };
 `
@@ -345,71 +377,64 @@ export default defineConfig({
 `
   );
 
-  writeFileSync(
-    path.join(PKG_DIR, "package.json"),
-    `${JSON.stringify(
-      {
-        name: "@heroicons-animated/hono",
-        version: "0.1.0",
-        description:
-          "Animated Heroicons for Hono applications (server-rendered JSX).",
-        author: "Aniket-508",
-        license: "MIT",
-        homepage: "https://www.heroicons-animated.com",
-        repository: {
-          type: "git",
-          url: "git+https://github.com/heroicons-animated/heroicons-animated.git",
-          directory: "packages/hono",
-        },
-        bugs: {
-          url: "https://github.com/heroicons-animated/heroicons-animated/issues",
-        },
-        keywords: ["heroicons", "hono", "jsx", "icons", "animated", "motion"],
-        sideEffects: false,
-        type: "module",
-        main: "./dist/index.js",
-        module: "./dist/index.js",
+  writeManifest(PKG_DIR, {
+    name: "@heroicons-animated/hono",
+    version: "0.1.0",
+    description:
+      "Animated Heroicons for Hono applications (server-rendered JSX).",
+    author: "Aniket-508",
+    license: "MIT",
+    homepage: "https://www.heroicons-animated.com",
+    repository: {
+      type: "git",
+      url: "git+https://github.com/Aniket-508/heroicons-animated.git",
+      directory: "packages/hono",
+    },
+    bugs: {
+      url: "https://github.com/Aniket-508/heroicons-animated/issues",
+    },
+    keywords: ["heroicons", "hono", "jsx", "icons", "animated", "motion"],
+    sideEffects: false,
+    type: "module",
+    main: "./dist/index.js",
+    module: "./dist/index.js",
+    types: "./dist/index.d.ts",
+    exports: {
+      ".": {
         types: "./dist/index.d.ts",
-        exports: {
-          ".": {
-            types: "./dist/index.d.ts",
-            import: "./dist/index.js",
-            default: "./dist/index.js",
-          },
-          "./heroicons-animated.css": "./dist/heroicons-animated.css",
-          "./*": {
-            types: "./dist/icons/*.d.ts",
-            import: "./dist/icons/*.js",
-            default: "./dist/icons/*.js",
-          },
-        },
-        files: ["dist", "README.md", "LICENSE"],
-        scripts: {
-          build: "vite build",
-          dev: "vite build --watch",
-          "type-check": "tsc --noEmit",
-          prepack: "cp ../../LICENSE . 2>/dev/null || true",
-          postpack: "rm -f LICENSE 2>/dev/null || true",
-        },
-        peerDependencies: {
-          hono: "^4.0.0",
-          motion: "^11.0.0 || ^12.0.0",
-        },
-        peerDependenciesMeta: {
-          motion: { optional: true },
-        },
-        devDependencies: {
-          hono: "^4.0.0",
-          motion: "^12.0.0",
-          typescript: "^5.9.3",
-          vite: "^6.0.0",
-          "vite-plugin-dts": "^4.0.0",
-        },
+        import: "./dist/index.js",
+        default: "./dist/index.js",
       },
-      null,
-      2
-    )}\n`
-  );
+      "./heroicons-animated.css": "./dist/heroicons-animated.css",
+      "./*": {
+        types: "./dist/icons/*.d.ts",
+        import: "./dist/icons/*.js",
+        default: "./dist/icons/*.js",
+      },
+    },
+    files: ["dist", "README.md", "LICENSE"],
+    scripts: {
+      build: "vite build",
+      dev: "vite build --watch",
+      "type-check": "tsc --noEmit",
+      prepack: "cp ../../LICENSE . 2>/dev/null || true",
+      postpack: "rm -f LICENSE 2>/dev/null || true",
+    },
+    peerDependencies: {
+      hono: "^4.0.0",
+      motion: "^11.0.0 || ^12.0.0",
+    },
+    peerDependenciesMeta: {
+      motion: { optional: true },
+    },
+    devDependencies: {
+      hono: "^4.0.0",
+      motion: "^12.0.0",
+      typescript: "^5.9.3",
+      vite: "^6.0.0",
+      "vite-plugin-dts": "^4.0.0",
+    },
+  });
 
   writeFileSync(
     path.join(PKG_DIR, "README.md"),
