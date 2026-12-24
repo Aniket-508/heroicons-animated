@@ -1,6 +1,6 @@
 {
   "name": "@heroicons-animated/hono",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Animated Heroicons for Hono applications (server-rendered JSX).",
   "keywords": [
     "animated",
