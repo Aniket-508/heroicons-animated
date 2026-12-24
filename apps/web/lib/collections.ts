@@ -24,7 +24,7 @@ interface Collection {
   icons: readonly string[];
 }
 
-/** In calendar order, as the footer lists them. */
+/** In calendar order. */
 const COLLECTIONS: readonly Collection[] = [
   {
     gestures: "the fan opens, the gong rings, the lantern swings",
