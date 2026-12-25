@@ -379,9 +379,9 @@ const PricingTable = () => {
 };
 
 const PricingSection = () => (
-  <section className="view-container py-24" id="pricing">
+  <section className="view-container scroll-mt-16 py-20" id="pricing">
     <div className="mb-10 max-w-[600px]">
-      <h2 className="font-sans text-3xl font-semibold sm:text-4xl">
+      <h2 className="font-sans text-3xl font-semibold sm:text-5xl">
         Free forever.{" "}
         <span className="text-neutral-400 dark:text-neutral-500">
           Pro, once.
