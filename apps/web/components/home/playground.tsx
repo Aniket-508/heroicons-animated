@@ -68,9 +68,6 @@ const FEATURED = [
   "user",
   "wifi",
 ];
-/** Five rows: 8 columns, or on phones 5, where CSS hides the rest. */
-const LIMIT = 40;
-
 const FREE_STYLES: ReadonlySet<string> = new Set(["outline", "solid"]);
 const STYLES: readonly ProStyle[] = HAS_PRO ? PRO.STYLES : ["outline", "solid"];
 
@@ -215,7 +212,6 @@ const Playground = () => {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState("bell");
   const matches = useMemo(() => search(query), [query]);
-  const shown = matches.slice(0, LIMIT);
 
   return (
     <Raised
@@ -268,17 +264,19 @@ const Playground = () => {
             </InputGroupAddon>
           )}
         </InputGroup>
-        {shown.length > 0 ? (
-          <div className="grid min-h-0 flex-1 grid-cols-5 content-start gap-1 sm:grid-cols-8">
-            {shown.map(({ name }) => (
+        {matches.length > 0 ? (
+          // Five rows tall; a longer list of matches scrolls.
+          <div className="grid max-h-[336px] flex-1 grid-cols-5 content-start gap-1 overflow-y-auto sm:max-h-[396px] sm:grid-cols-8">
+            {matches.map(({ name }) => (
               <button
                 aria-label={name.replaceAll("-", " ")}
                 aria-pressed={name === selected}
                 className={cn(
-                  "focus-visible:ring-ring/50 flex h-16 items-center justify-center rounded-xl transition-colors outline-none focus-visible:ring-3 max-sm:nth-[n+26]:hidden sm:h-[76px]",
+                  "focus-visible:ring-ring/50 flex h-16 items-center justify-center rounded-xl transition-colors outline-none focus-visible:ring-3 focus-visible:ring-inset sm:h-[76px]",
                   name === selected
                     ? "bg-primary/10 text-primary dark:bg-primary/20"
-                    : "hover:bg-muted"
+                    : "hover:bg-muted",
+                  !query && "max-sm:nth-[n+26]:hidden"
                 )}
                 key={name}
                 onClick={() => setSelected(name)}
