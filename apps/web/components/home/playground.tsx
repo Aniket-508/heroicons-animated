@@ -69,7 +69,10 @@ const FEATURED = [
   "wifi",
 ];
 const FREE_STYLES: ReadonlySet<string> = new Set(["outline", "solid"]);
-const STYLES: readonly ProStyle[] = HAS_PRO ? PRO.STYLES : ["outline", "solid"];
+// The library without the Pro set can only copy the outline.
+const STYLES: readonly ProStyle[] = HAS_PRO ? PRO.STYLES : ["outline"];
+/** The query parameter each library, Pro and free, reads its search from. */
+const SEARCH_PARAM = HAS_PRO ? "q" : "search";
 
 const DEFAULT_ICONS = FEATURED.flatMap((name) => {
   const icon = ICONS.find((candidate) => candidate.name === name);
@@ -229,7 +232,7 @@ const Playground = () => {
   const [selected, setSelected] = useState("bell");
   const matches = useMemo(() => search(query), [query]);
   const libraryUrl = query.trim()
-    ? `/icons?q=${encodeURIComponent(query.trim())}`
+    ? `/icons?${SEARCH_PARAM}=${encodeURIComponent(query.trim())}`
     : "/icons";
 
   return (
