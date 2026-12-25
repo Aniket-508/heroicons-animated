@@ -187,9 +187,25 @@ const Inspector = ({ name }: { name: string }) => {
           </button>
         ))}
       </div>
-      {isFree ? (
-        <CliBlock className="mt-auto" name={name} />
-      ) : (
+      {style === "outline" && <CliBlock className="mt-auto" name={name} />}
+      {/* The registry's command adds the outline, so solid is copied in the library. */}
+      {style === "solid" && (
+        <div className="mt-auto flex flex-col gap-3">
+          <p className="text-muted-foreground font-sans text-sm">
+            Solid is free too. Copy it as SVG or code from the library.
+          </p>
+          <a
+            className={cn(
+              buttonVariants({ size: "lg", variant: "outline" }),
+              "h-11"
+            )}
+            href={`/icons?icon=${name}&style=solid`}
+          >
+            Copy from the library
+          </a>
+        </div>
+      )}
+      {!isFree && (
         <div className="mt-auto flex flex-col gap-3">
           <p className="text-muted-foreground font-sans text-sm">
             <span className="text-foreground capitalize">{style}</span> comes
@@ -212,6 +228,9 @@ const Playground = () => {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState("bell");
   const matches = useMemo(() => search(query), [query]);
+  const libraryUrl = query.trim()
+    ? `/icons?q=${encodeURIComponent(query.trim())}`
+    : "/icons";
 
   return (
     <Raised
@@ -229,7 +248,7 @@ const Playground = () => {
           )}
           <a
             className="text-foreground hover:text-primary flex shrink-0 items-center gap-1.5 transition-colors"
-            href="/icons"
+            href={libraryUrl}
           >
             Open the library
             <ArrowRightIcon aria-hidden="true" className="size-3" />
@@ -296,7 +315,7 @@ const Playground = () => {
               <Button onClick={() => setQuery("")} variant="outline">
                 Clear search
               </Button>
-              <a className={buttonVariants()} href="/icons">
+              <a className={buttonVariants()} href={libraryUrl}>
                 Search every icon
               </a>
             </div>
