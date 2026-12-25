@@ -3,12 +3,18 @@
 // callers show the free styles alone.
 import type { CSSProperties } from "react";
 
+import type { PRO } from "@/constants";
 import { cn } from "@/lib/utils";
-import type * as ProIconsModule from "@/pro/icons";
-import type { ProStyle } from "@/pro/icons";
+
+type ProStyle = (typeof PRO.STYLES)[number];
+
+/** What this file uses of the Pro module, typed here so it checks without it. */
+interface ProPreviews {
+  previewUrl: (variant: "standard", style: ProStyle, name: string) => string;
+}
 
 const [proIcons] = Object.values(
-  import.meta.glob<typeof ProIconsModule>("../../pro/icons.ts", { eager: true })
+  import.meta.glob<ProPreviews>("../../pro/icons.ts", { eager: true })
 );
 
 const HAS_PRO = proIcons !== undefined;
@@ -37,3 +43,4 @@ const ProPreview = ({
 };
 
 export { HAS_PRO, ProPreview };
+export type { ProStyle };

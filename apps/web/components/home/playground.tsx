@@ -11,6 +11,7 @@ import { CliBlock } from "@/components/cli-block";
 import { StyleGlyph } from "@/components/home/glyph";
 import { HoverIcon } from "@/components/home/hover-icon";
 import { HAS_PRO, ProPreview } from "@/components/home/pro-preview";
+import type { ProStyle } from "@/components/home/pro-preview";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Digits } from "@/components/ui/digits";
@@ -23,7 +24,6 @@ import {
 import { Raised } from "@/components/ui/raised";
 import { PRO } from "@/constants";
 import { cn } from "@/lib/utils";
-import type { ProStyle } from "@/pro/icons";
 
 /** What the grid opens on: icons whose motion reads at a glance. */
 const FEATURED = [
