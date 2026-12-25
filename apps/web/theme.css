@@ -1,7 +1,9 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/* Blume sets `data-theme` before first paint; the `.dark` class comes only once
+   the theme is toggled. */
+@custom-variant dark (&:is([data-theme="dark"] *));
 
 /* The Pro library pulled by scripts/pull-pro.mjs is gitignored, which
    Tailwind's source detection skips: scan it explicitly. */
@@ -372,7 +374,7 @@
   line-height: 1.5;
 }
 
-.dark {
+:root[data-theme="dark"] {
   --shell-fg-muted: #d4d4d4;
   --shell-fg-faint: #8e8e8e;
 }

@@ -7,14 +7,14 @@ import { Card } from "@/components/ui/card";
 import { Digits } from "@/components/ui/digits";
 import { cn } from "@/lib/utils";
 
-const WALL = ICONS.filter((_, index) => index % 4 === 1).slice(0, 72);
+const WALL = ICONS.filter((_, index) => index % 2 === 1).slice(0, 140);
 
 const FinalCta = () => (
   <section className="view-container py-24">
-    <Card className="relative rounded-3xl px-6 py-20 text-center">
+    <Card className="bg-primary text-primary-foreground relative rounded-4xl px-6 py-20 text-center shadow-none sm:py-24">
       <div
         aria-hidden="true"
-        className="absolute inset-0 grid grid-cols-[repeat(auto-fill,minmax(56px,1fr))] content-center gap-y-6 [mask-image:radial-gradient(ellipse_at_center,transparent_25%,black_75%)] text-neutral-300 dark:text-neutral-700"
+        className="absolute inset-0 grid grid-cols-[repeat(auto-fill,minmax(56px,1fr))] content-center gap-y-6 [mask-image:radial-gradient(ellipse_at_center,transparent_25%,black_75%)] text-white/30"
       >
         {WALL.map((icon) => (
           <HoverIcon
@@ -25,37 +25,37 @@ const FinalCta = () => (
         ))}
       </div>
       <div className="pointer-events-none relative flex flex-col items-center">
-        <h2 className="font-sans text-3xl font-semibold sm:text-5xl">
+        <h2 className="font-sans text-3xl font-semibold sm:text-6xl">
           Make your interface
           <br />
-          <span className="text-primary">feel alive.</span>
+          feel alive.
         </h2>
-        <p className="text-muted-foreground mt-4 max-w-[420px] font-sans text-base text-balance">
+        <p className="mt-4 max-w-[420px] font-sans text-base text-balance">
           <Digits>{ICONS.length}</Digits> animated icons with sound, free and
           MIT licensed. Pro adds every style and corner.
         </p>
-        <div className="pointer-events-auto mt-8 flex justify-center gap-3">
+        <div className="pointer-events-auto mt-8 flex flex-wrap justify-center gap-3">
           <a
             className={cn(
               buttonVariants({ size: "lg" }),
-              "h-12 px-6 text-base"
-            )}
-            href="/pricing"
-          >
-            Get Pro
-          </a>
-          <a
-            className={cn(
-              buttonVariants({ variant: "outline", size: "lg" }),
-              "group h-12 pr-5 pl-6 text-base"
+              "group h-12 bg-white pr-5 pl-6 text-base text-black hover:bg-white/90"
             )}
             href="/icons"
           >
-            Browse
+            Browse free icons
             <ArrowRightIcon
               aria-hidden="true"
               className="transition-transform group-hover:translate-x-0.5"
             />
+          </a>
+          <a
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "h-12 bg-white/15 px-6 text-base hover:bg-white/25"
+            )}
+            href="/pricing"
+          >
+            Get Pro
           </a>
         </div>
       </div>

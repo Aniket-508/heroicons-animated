@@ -1,34 +1,16 @@
 // The landing page's style art. With the Pro set pulled in (see
-// scripts/pull-pro.mjs), the bento stack and corner pair show every Pro style
-// from its showcase; the hero matrix lives in style-matrix.tsx.
+// scripts/pull-pro.mjs), the corner pair shows the sharp
+// drawing from its showcase; the style matrix lives in style-matrix.tsx.
 import type { ComponentType } from "react";
 
-import { StyleGlyph } from "@/components/home/glyph";
 import { cn } from "@/lib/utils";
 
 export { StyleMatrix } from "@/components/home/style-matrix";
 
 const pulled = import.meta.glob<{
   CornerPair: ComponentType<{ name?: string }>;
-  StyleStack: ComponentType<{ name?: string }>;
 }>("../../pro/showcase.tsx", { eager: true });
 const [pro] = Object.values(pulled);
-
-const FREE_STYLES = ["outline", "solid"] as const;
-
-/** The free stack: one icon in outline and solid. */
-const FreeStyleStack = ({ name = "heart" }: { name?: string }) => (
-  <div className="flex items-center text-neutral-900 dark:text-neutral-100">
-    {FREE_STYLES.map((style, index) => (
-      <StyleGlyph
-        className={cn("size-16", index > 0 && "-ml-5")}
-        key={style}
-        name={name}
-        variant={style}
-      />
-    ))}
-  </div>
-);
 
 /** Without the Pro art: a rounded corner beside a sharp one. */
 const FreeCornerPair = () => (
@@ -52,7 +34,6 @@ const FreeCornerPair = () => (
   </div>
 );
 
-const StyleStack = pro?.StyleStack ?? FreeStyleStack;
 const CornerPair = pro?.CornerPair ?? FreeCornerPair;
 
-export { CornerPair, StyleStack };
+export { CornerPair };

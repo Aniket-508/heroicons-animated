@@ -2,9 +2,12 @@ import { ICONS } from "@heroicons-animated/catalog";
 
 import { Faq } from "@/components/faq";
 import { Bento } from "@/components/home/bento";
+import { Compare } from "@/components/home/compare";
 import { FinalCta } from "@/components/home/final-cta";
+import { Frameworks } from "@/components/home/frameworks";
 import { Hero } from "@/components/home/hero";
 import { InUse } from "@/components/home/in-use";
+import { ProBand } from "@/components/home/pro-band";
 import { JsonLd } from "@/components/json-ld";
 import { PricingSection } from "@/components/pricing-table";
 import { SiteFooter } from "@/components/site-footer";
@@ -49,8 +52,11 @@ const HomePage = () => (
     <JsonLd data={SOFTWARE_SOURCE_CODE} />
     <JsonLd data={FAQ_PAGE} />
     <Hero />
-    <Bento />
+    <Frameworks />
     <InUse />
+    <Bento />
+    <ProBand />
+    <Compare />
     <PricingSection />
     <Faq />
     <FinalCta />

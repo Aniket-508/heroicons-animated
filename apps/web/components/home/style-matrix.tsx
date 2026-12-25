@@ -1,4 +1,4 @@
-// The hero's style matrix, as a carousel: the style names stay fixed on the
+// The style matrix, as a carousel: the style names stay fixed on the
 // left, the icon columns slide one step left at a time, and the centre column
 // is lit and plays. With the Pro set pulled in (see scripts/pull-pro.mjs) the
 // rows are all six Pro styles; without it, the free outline and solid.
