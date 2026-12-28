@@ -30,7 +30,11 @@ heroicons-animated/
 │   ├── static/                    # @heroicons-animated/static (raw SVG)
 │   ├── swiftui/                   # HeroiconsAnimated (Swift Package)
 │   ├── jetpack-compose/           # Jetpack Compose library
-│   └── flutter/                   # heroicons_animated
+│   ├── flutter/                   # heroicons_animated
+│   ├── rust/                      # heroicons-animated (Rust crate)
+│   ├── nsh/                       # heroicons-animated-nsh (Native Shell)
+│   ├── mygo/                      # MyGo package
+│   └── nsgo/                      # NSGo package
 ```
 
 ## Packages & animation engines
@@ -55,6 +59,10 @@ Every web package offers **two animation engines**, selectable per icon:
 | `HeroiconsAnimated` (SwiftUI) | — | SwiftUI keyframes |
 | Jetpack Compose | — | Compose `Animatable` + `keyframes` |
 | `heroicons_animated` (Flutter) | — | Flutter `AnimationController` |
+| [`heroicons-animated`](packages/rust) (Rust) | — | None: each frame as SVG or paths |
+| [`heroicons-animated-nsh`](packages/nsh) | — | NSH canvas |
+| [`packages/mygo/heroicons`](packages/mygo) | — | MyGo frames |
+| [`packages/nsgo/heroicons`](packages/nsgo) | — | NSGo frames |
 
 ¹ React, Vue and Solid default to Motion. For a CSS-only animation, import the shared `heroicons-animated.css` (from `@heroicons-animated/static`, `core`, `hono`, or `preact`) and add the `heroicon-<name>` class to the rendered SVG — it works with any framework (or plain HTML).
 
@@ -276,6 +284,29 @@ Heroicon(
   size = 32.dp,
   strokeWidth = 2.5.dp,
 )
+```
+
+### Rust
+
+```rust
+use heroicons_animated::{icons, Paint, State};
+
+let svg = icons::beaker().at(State::Idle, 120.0).svg(&Paint::default());
+```
+
+### NSH
+
+```tsx
+import { Heroicon } from "heroicons-animated-nsh";
+
+<Heroicon icon="beaker" size={32} />;
+```
+
+### MyGo and NSGo
+
+```go
+heroicons.Beaker.View(c, heroicons.Options{Size: 32}) // MyGo
+heroicons.Beaker.View(heroicons.Options{Size: 32})    // NSGo
 ```
 
 ## Star History

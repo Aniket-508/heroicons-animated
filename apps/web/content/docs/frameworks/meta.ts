@@ -19,5 +19,9 @@ export default defineMeta({
     "swiftui",
     "jetpack-compose",
     "flutter",
+    "rust",
+    "nsh",
+    "mygo",
+    "nsgo",
   ],
 });

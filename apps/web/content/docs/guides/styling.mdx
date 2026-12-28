@@ -17,6 +17,9 @@ All icons are drawn on Heroicons' 24 × 24 grid with round line caps and joins a
 | SwiftUI | `size` (points) | 28 |
 | Jetpack Compose | `size` (`Dp`), plus `Modifier.size` | 28.dp |
 | Flutter | `size` (logical pixels) | 24 |
+| Rust | `Paint.size` | 24 |
+| NSH | `size` (points) | 24 |
+| MyGo, NSGo | `Options.Size` (points) | 24 |
 
 On the web you can also size the inner `svg` with CSS. In the component packages the `className` or `class` goes on a wrapper `div`, so target the `svg` inside it:
 
@@ -41,7 +44,7 @@ Every web package strokes with `currentColor` by default, so icons take the text
 </span>
 ```
 
-Vue, Svelte, Angular, Astro and Hono also take a `color` prop; React, Solid and Preact don't, so use CSS there. In React Native, SwiftUI, Jetpack Compose and Flutter pass a colour explicitly: React Native has no inherited text colour, Compose defaults to `Color.Unspecified`, and Flutter defaults to white. SwiftUI defaults to `.primary`.
+Vue, Svelte, Angular, Astro and Hono also take a `color` prop; React, Solid and Preact don't, so use CSS there. In React Native, SwiftUI, Jetpack Compose and Flutter pass a colour explicitly: React Native has no inherited text colour, Compose defaults to `Color.Unspecified`, and Flutter defaults to white. SwiftUI defaults to `.primary`. NSH, MyGo and NSGo take the colour of the text around the icon unless you pass one, and Rust writes `currentColor`.
 
 ## Stroke width
 
@@ -52,6 +55,9 @@ The stroke width is measured in the icon's 24-unit grid, so it grows with the ic
 | Vue, Svelte, Angular, Astro, Hono, React Native | `strokeWidth` prop |
 | SwiftUI, Jetpack Compose | `strokeWidth` parameter (points or `Dp`, not grid units) |
 | Flutter | `strokeWidth` parameter |
+| Rust | `Paint.stroke_width` |
+| NSH | `strokeWidth` prop |
+| MyGo, NSGo | `Options.StrokeWidth` |
 | Vanilla JS | `stroke-width` attribute |
 | React, Solid, Preact | CSS on the inner `svg` |
 

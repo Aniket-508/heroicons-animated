@@ -10,7 +10,7 @@ const SITE = {
     GITHUB: "Aniket-508",
   },
   DESCRIPTION: {
-    LONG: "Free open-source library of beautifully animated icons for React, Vue, Svelte, Solid, Angular, React Native, Preact, Astro, Hono, vanilla JS, SwiftUI, Jetpack Compose, and Flutter. Built with Motion and Heroicons. Copy-paste ready, MIT licensed, fully customizable SVG icons with smooth animations.",
+    LONG: "Free open-source library of beautifully animated icons for React, Vue, Svelte, Solid, Angular, React Native, Preact, Astro, Hono, vanilla JS, SwiftUI, Jetpack Compose, Flutter, Rust, NSH, MyGo, and NSGo. Built with Motion and Heroicons. Copy-paste ready, MIT licensed, fully customizable SVG icons with smooth animations.",
     SHORT:
       "Free animated icons library. Smooth Motion-powered Heroicons across every major framework. MIT licensed, copy-paste ready.",
   },
@@ -179,6 +179,10 @@ const FRAMEWORKS = [
   "SwiftUI",
   "Jetpack Compose",
   "Flutter",
+  "Rust",
+  "NSH",
+  "MyGo",
+  "NSGo",
 ] as const;
 
 export {
