@@ -58,7 +58,7 @@ const Compare = () => {
           </TabsTrigger>
         </TabsList>
       </Tabs>
-      <div className="flex items-center gap-8">
+      <div className="flex flex-col items-center gap-6 sm:flex-row sm:gap-8">
         <span
           aria-hidden="true"
           className="text-foreground flex size-48 items-center justify-center rounded-2xl border bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-size-[8px_8px]"
@@ -73,7 +73,7 @@ const Compare = () => {
             <GenericGlyph className="size-48" />
           )}
         </span>
-        <ul className="hidden flex-col gap-2 font-mono text-xs sm:flex">
+        <ul className="flex flex-col gap-2 font-mono text-xs">
           {(view === "skill"
             ? [
                 ["grid", "24 × 24, 2px padding"],
