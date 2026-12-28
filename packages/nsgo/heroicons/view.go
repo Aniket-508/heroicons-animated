@@ -62,15 +62,10 @@ func (ic *Icon) View(o Options) core.Node {
 		if size <= 0 {
 			size = 24
 		}
-		resolved := func() Options {
-			at := o
-			at.Color = cx.ResolveColor(o.Color)
-			return at
-		}
+		look := o.paint()
 		mouse := core.NewSignal(cx, false)
-		shown := core.NewSignal(cx, core.Untracked(cx, func() *core.SVG { return ic.SVG(resolved()) }))
+		shown := core.NewSignal(cx, core.Untracked(cx, func() *core.SVG { return ic.SVG(o) }))
 		var p player
-		var look paint
 		var stop func()
 		var step func(time.Time)
 		step = func(now time.Time) {
@@ -84,7 +79,6 @@ func (ic *Icon) View(o Options) core.Node {
 		cx.Effect(func() {
 			hovered := !o.Still && mouse.Get() || o.Hovered != nil && o.Hovered()
 			now := cx.Now()
-			look = resolved().paint()
 			p.set(ic, o.state(), hovered, cx.Env().ReduceMotion(), now)
 			if stop != nil {
 				stop()
@@ -101,6 +95,7 @@ func (ic *Icon) View(o Options) core.Node {
 				SVGFunc: shown.Get,
 				Label:   o.Label,
 				Style: core.Style{
+					Color:    o.Color, // A theme's, which the drawing leaves to NSGo.
 					Position: core.Absolute, Left: core.Pt(-reach), Top: core.Pt(-reach),
 					Width: core.Pt(size + 2*reach), Height: core.Pt(size + 2*reach),
 					PointerEvents: core.PointerEventsNone,
