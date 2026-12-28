@@ -209,8 +209,8 @@ const STEPS = [
     title: "Get a key",
   },
   {
-    body: "Run it at your project's root. It asks for your key the first time, then installs the skill into .agents/skills, or .claude/skills when the project uses Claude Code.",
-    code: "npx heroicons-animated skill",
+    body: "Run both at your project's root. The skill goes into .agents/skills; for Claude Code, add --agent claude to the second command.",
+    code: "npx heroicons-animated login\nnpx heroicons-animated skill",
     title: "Install the skill",
   },
   {
@@ -225,7 +225,7 @@ const Install = () => (
       center
       description="Works with Claude Code, Codex, Cursor and every agent that reads skills."
       eyebrow="Installation"
-      muted="One command."
+      muted="Two commands."
       title="Install it in your project."
     />
     <ol className="mx-auto grid max-w-[960px] gap-3 md:grid-cols-3">
