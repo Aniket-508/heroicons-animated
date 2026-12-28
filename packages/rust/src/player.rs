@@ -11,6 +11,7 @@ pub struct Player {
     state: State,
     hovered: bool,
     started: Option<f64>,
+    calm: bool,
 }
 
 impl Player {
@@ -40,13 +41,22 @@ impl Player {
         }
     }
 
-    /// Ends the motion, leaving the icon at rest in its state.
-    pub fn rest(&mut self) {
-        self.started = None;
+    /// Sets whether to keep still, for people who ask for less motion. A
+    /// waiting or working icon then only fades in and out, and any other is at
+    /// rest.
+    pub fn set_calm(&mut self, calm: bool) {
+        self.calm = calm;
+    }
+
+    fn fades(&self) -> bool {
+        self.calm && matches!(self.state, State::Waiting | State::Working)
     }
 
     /// How far into its motion the icon is, or `None` when it is at rest.
     pub fn position(&self, icon: &Icon, now: f64) -> Option<f64> {
+        if self.calm && !self.fades() {
+            return None;
+        }
         let at = (now - self.started?).max(0.0);
         icon.duration(self.state)
             .is_none_or(|end| at < end)
@@ -56,6 +66,11 @@ impl Player {
     /// The frame at `now`, and whether another one follows it.
     pub fn frame(&self, icon: &Icon, now: f64) -> (Frame, bool) {
         match self.position(icon, now) {
+            Some(at) if self.fades() => {
+                let opacity = icon.at(State::Waiting, at).opacity;
+                let still = icon.still(self.state);
+                (Frame { opacity, ..still }, true)
+            }
             Some(at) => (icon.at(self.state, at), true),
             None => (icon.still(self.state), false),
         }

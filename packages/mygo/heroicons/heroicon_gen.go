@@ -189,9 +189,14 @@ func place(b *strings.Builder, m *motion, origin [2]float64, at time.Duration) {
 	}
 }
 
-// svg writes the icon at a time in its motion, with room around it for what moves out of the grid.
-func (ic *Icon) svg(state State, at time.Duration, p paint) []byte {
+// svg writes the icon at a time in its motion, with room around it for what moves out of the grid. When calm, it is at
+// rest but for the fade of a waiting icon.
+func (ic *Icon) svg(state State, at time.Duration, calm bool, p paint) []byte {
 	d := ic.drawing(state)
+	whole, wholeAt := d.motion, at
+	if calm && at != resting {
+		whole, at = ic.drawing(Waiting).motion, resting
+	}
 	centre := [2]float64{12, 12}
 	color := html.EscapeString(p.color)
 	var b strings.Builder
@@ -204,8 +209,8 @@ func (ic *Icon) svg(state State, at time.Duration, p paint) []byte {
 	}
 	b.WriteString("<g")
 	// An idle icon rests as it is drawn, wherever its motion ends.
-	if ic.shown(state) != Idle || at != resting {
-		place(&b, d.motion, centre, at)
+	if ic.shown(state) != Idle || wholeAt != resting {
+		place(&b, whole, centre, wholeAt)
 	}
 	b.WriteByte('>')
 	for i := range d.parts {
@@ -248,10 +253,12 @@ type player struct {
 	icon             *Icon
 	state            State
 	hovered, playing bool
-	started          time.Time
+	// calm is set for people who ask for less motion: a waiting or working icon only fades, and any other is at rest.
+	calm    bool
+	started time.Time
 }
 
-func (p *player) set(ic *Icon, state State, hovered, still bool, now time.Time) {
+func (p *player) set(ic *Icon, state State, hovered, calm bool, now time.Time) {
 	state = ic.shown(state)
 	if p.icon != ic || p.state != state {
 		p.icon, p.state = ic, state
@@ -260,15 +267,12 @@ func (p *player) set(ic *Icon, state State, hovered, still bool, now time.Time) 
 	if _, moving := p.position(now); state == Idle && hovered && !p.hovered && !moving {
 		p.playing, p.started = true, now
 	}
-	p.hovered = hovered
-	if still {
-		p.playing = false
-	}
+	p.hovered, p.calm = hovered, calm
 }
 
 // position is how far into its motion the icon is, and whether it still moves.
 func (p *player) position(now time.Time) (time.Duration, bool) {
-	if !p.playing {
+	if !p.playing || p.calm && p.state != Waiting && p.state != Working {
 		return resting, false
 	}
 	at := max(now.Sub(p.started), 0)

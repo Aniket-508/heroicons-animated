@@ -92,3 +92,27 @@ fn paint_is_escaped_and_ids_are_prefixed() {
     assert!(!svg.contains("<script"));
     assert!(svg.contains(r#"id="first-notch""#) && svg.contains("url(#first-notch)"));
 }
+
+#[test]
+fn less_motion_leaves_only_a_fade() {
+    let globe = icons::globe_alt();
+    let mut player = Player::default();
+    player.set_calm(true);
+    player.hover(globe, true, 0.0);
+    assert_eq!(
+        player.frame(globe, 100.0),
+        (globe.still(State::Idle), false)
+    );
+    for state in [State::Waiting, State::Working] {
+        player.set_state(globe, state, 0.0);
+        let (frame, more) = player.frame(globe, 900.0);
+        let still = globe.still(state);
+        assert!(more && frame.opacity < 0.5);
+        assert_eq!((frame.matrix, frame.shapes), (still.matrix, still.shapes));
+    }
+    player.set_state(globe, State::Done, 0.0);
+    assert_eq!(
+        player.frame(globe, 100.0),
+        (globe.still(State::Done), false)
+    );
+}

@@ -100,5 +100,5 @@ In CSS mode nothing animates unless you load the stylesheet, and the global rule
 - **React Native**: Reanimated 3.5 and later follow the device setting by default. See [React Native](/docs/frameworks/react-native#reduced-motion).
 - **Flutter**: use `AnimationTrigger.manual` when `MediaQuery.of(context).disableAnimations` is true.
 - **NSH**, **MyGo** and **NSGo**: icons follow the system setting.
-- **Rust**: call `rest` on the `Player` after each change when the system asks for less motion.
+- **Rust**: call `set_calm(true)` on the `Player` when the system asks for less motion.
 - **SwiftUI** and **Jetpack Compose**: the views don't check the system setting yet, and have no switch to turn the animation off.

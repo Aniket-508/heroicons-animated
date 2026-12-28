@@ -51,7 +51,7 @@ func (o Options) state() State {
 
 // SVG returns the icon at rest, for places that take an SVG, such as a menu.
 func (ic *Icon) SVG(o Options) *core.SVG {
-	return core.MustParseSVG(ic.svg(o.state(), resting, o.paint()))
+	return core.MustParseSVG(ic.svg(o.state(), resting, false, o.paint()))
 }
 
 // View shows the icon and plays its motion.
@@ -69,7 +69,7 @@ func (ic *Icon) View(o Options) core.Node {
 		var step func(time.Time)
 		step = func(now time.Time) {
 			at, moving := p.position(now)
-			shown.Set(core.MustParseSVG(ic.svg(p.state, at, look)))
+			shown.Set(core.MustParseSVG(ic.svg(p.state, at, p.calm, look)))
 			stop = nil
 			if moving {
 				stop = cx.RequestAnimationFrame(step)

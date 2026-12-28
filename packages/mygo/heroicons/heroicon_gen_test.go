@@ -21,13 +21,13 @@ func TestEveryFrameParses(t *testing.T) {
 		if ic.HasStates() {
 			withStates++
 		}
-		still, moves := ic.svg(Idle, resting, black), false
+		still, moves := ic.svg(Idle, resting, false, black), false
 		for state := Idle; state <= Done; state++ {
 			for _, at := range []time.Duration{resting, 0, 90, 210, 333, 5000} {
 				if at > 0 {
 					at *= time.Millisecond
 				}
-				svg := ic.svg(state, at, black)
+				svg := ic.svg(state, at, false, black)
 				if err := parses(svg); err != nil || bytes.Contains(svg, []byte("NaN")) {
 					t.Fatalf("%s: %v\n%s", ic.Name(), err, svg)
 				}
@@ -62,7 +62,21 @@ func TestPlayer(t *testing.T) {
 		t.Fatal("a working icon keeps moving")
 	}
 	p.set(GlobeAlt, Working, false, true, at(0))
+	if !moving(&p, 900) {
+		t.Fatal("a working icon fades when asked for less motion")
+	}
+	p.set(GlobeAlt, Done, true, true, at(0))
 	if moving(&p, 1) {
 		t.Fatal("moved while asked for less motion")
+	}
+}
+
+func TestLessMotionLeavesOnlyAFade(t *testing.T) {
+	still := GlobeAlt.svg(Working, resting, true, black)
+	faded := GlobeAlt.svg(Working, 900*time.Millisecond, true, black)
+	_, stillParts, _ := bytes.Cut(still, []byte("<path"))
+	_, fadedParts, _ := bytes.Cut(faded, []byte("<path"))
+	if !bytes.Contains(faded, []byte(`opacity="0.45"`)) || !bytes.Equal(stillParts, fadedParts) {
+		t.Fatalf("%s\n%s", still, faded)
 	}
 }

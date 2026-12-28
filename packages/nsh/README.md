@@ -45,7 +45,7 @@ fn Refresh() -> impl IntoElement {
 | `hover` | `hover` | Plays the motion when it turns `true`, for a button around the icon. Default: follows the mouse. |
 | `label` | `label` | What screen readers say. Without it the icon is hidden from them. |
 
-Icons don't move when the system asks for less motion.
+Icons don't move when the system asks for less motion. A waiting or working icon only fades in and out.
 
 ## License
 

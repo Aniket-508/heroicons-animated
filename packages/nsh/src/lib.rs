@@ -115,7 +115,7 @@ pub fn Heroicon(props: HeroiconProps) -> impl IntoElement {
         let source = icon.get();
         let state = state.get().into();
         let hovered = hover.get().unwrap_or_else(|| over.get());
-        let still = reduce_motion();
+        let calm = reduce_motion();
         // A display frame may have begun a little before what it brings.
         let at = since(time::now()).max(untracked(|| now.get()));
         if let Some(icon) = source.0 {
@@ -126,9 +126,7 @@ pub fn Heroicon(props: HeroiconProps) -> impl IntoElement {
             }
             player.set_state(icon, state, at);
             player.hover(icon, hovered, at);
-            if still {
-                player.rest();
-            }
+            player.set_calm(calm);
         }
         now.set(at);
     });

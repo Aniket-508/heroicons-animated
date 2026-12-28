@@ -40,7 +40,7 @@ func (ic *Icon) SVG(o Options) *ui.SVG {
 	if o.Color != (ui.Color{}) {
 		color = fmt.Sprintf("#%02X%02X%02X%02X", o.Color.R, o.Color.G, o.Color.B, o.Color.A)
 	}
-	return ui.MustParseSVG(ic.svg(o.State, resting, paint{color, o.stroke()}))
+	return ui.MustParseSVG(ic.svg(o.State, resting, false, paint{color, o.stroke()}))
 }
 
 // View shows the icon and plays its motion.
@@ -61,7 +61,7 @@ func (ic *Icon) View(c *ui.Context, o Options) ui.Element {
 	}
 	reach := size * margin / 24
 	box.Children(func() {
-		icon := ui.Icon(c, ui.MustParseSVG(ic.svg(o.State, at, paint{"currentColor", o.stroke()}))).
+		icon := ui.Icon(c, ui.MustParseSVG(ic.svg(o.State, at, p.calm, paint{"currentColor", o.stroke()}))).
 			Absolute().Left(-reach).Top(-reach).Size(size+2*reach, size+2*reach)
 		if o.Color != (ui.Color{}) {
 			icon.TextColor(o.Color)

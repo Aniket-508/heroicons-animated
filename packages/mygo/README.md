@@ -51,7 +51,7 @@ An icon plays once when the pointer enters it. `SVG` returns it at rest, for pla
 heroicons.Wrench.View(c, heroicons.Options{State: heroicons.Working})
 ```
 
-Icons don't move when the system asks for less motion.
+Icons don't move when the system asks for less motion. A waiting or working icon only fades in and out.
 
 ## License
 

@@ -54,7 +54,7 @@ heroicons.Wrench.View(heroicons.Options{
 })
 ```
 
-Icons don't move when the system asks for less motion.
+Icons don't move when the system asks for less motion. A waiting or working icon only fades in and out.
 
 ## License
 

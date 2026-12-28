@@ -43,7 +43,7 @@ let (frame, more) = player.frame(bell, 16.0);
 let svg = frame.svg(&Paint::default()); // draw it, and ask again if `more`
 ```
 
-`play` starts the motion without a hover. When the system asks for less motion, call `rest` after each change.
+`play` starts the motion without a hover. When the system asks for less motion, call `set_calm(true)`: a waiting or working icon then only fades in and out, and any other keeps still.
 
 ## States
 
