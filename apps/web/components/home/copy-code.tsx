@@ -76,7 +76,10 @@ const CopyCode = ({
       </ScrollArea>
       <Button
         aria-label="Copy to clipboard"
-        className={cn("absolute right-1.5", file ? "top-10" : "top-1.5")}
+        className={cn(
+          "bg-card absolute right-1.5",
+          file ? "top-10" : "top-1.5"
+        )}
         disabled={state !== "idle"}
         onClick={copy}
         size="icon"
