@@ -72,3 +72,11 @@ func TestState(t *testing.T) {
 		t.Fatal("a done icon has a drawing of its own")
 	}
 }
+
+func TestThemeColor(t *testing.T) {
+	plain := drawn(start(t, Heart, Options{}))
+	if drawn(start(t, Heart, Options{Color: core.ColorAccent})) == plain {
+		t.Fatal("the theme's color changed nothing")
+	}
+	Heart.SVG(Options{Color: core.ColorAccent})
+}

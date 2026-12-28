@@ -35,7 +35,7 @@ func (o Options) paint() paint {
 	if p.strokeWidth <= 0 {
 		p.strokeWidth = 1.5
 	}
-	if o.Color != 0 {
+	if o.Color != 0 && !o.Color.IsDeferred() {
 		r, g, b, a := o.Color.Components()
 		p.color = fmt.Sprintf("#%02X%02X%02X%02X", int(r*255+.5), int(g*255+.5), int(b*255+.5), int(a*255+.5))
 	}
@@ -49,7 +49,8 @@ func (o Options) state() State {
 	return o.State()
 }
 
-// SVG returns the icon at rest, for places that take an SVG, such as a menu.
+// SVG returns the icon at rest, for places that take an SVG, such as a menu. A theme's colour needs a view to resolve in,
+// so an icon in one takes the colour of the text around it.
 func (ic *Icon) SVG(o Options) *core.SVG {
 	return core.MustParseSVG(ic.svg(o.state(), resting, false, o.paint()))
 }
@@ -61,10 +62,15 @@ func (ic *Icon) View(o Options) core.Node {
 		if size <= 0 {
 			size = 24
 		}
-		look := o.paint()
+		resolved := func() Options {
+			at := o
+			at.Color = cx.ResolveColor(o.Color)
+			return at
+		}
 		mouse := core.NewSignal(cx, false)
-		shown := core.NewSignal(cx, core.Untracked(cx, func() *core.SVG { return ic.SVG(o) }))
+		shown := core.NewSignal(cx, core.Untracked(cx, func() *core.SVG { return ic.SVG(resolved()) }))
 		var p player
+		var look paint
 		var stop func()
 		var step func(time.Time)
 		step = func(now time.Time) {
@@ -78,6 +84,7 @@ func (ic *Icon) View(o Options) core.Node {
 		cx.Effect(func() {
 			hovered := !o.Still && mouse.Get() || o.Hovered != nil && o.Hovered()
 			now := cx.Now()
+			look = resolved().paint()
 			p.set(ic, o.state(), hovered, cx.Env().ReduceMotion(), now)
 			if stop != nil {
 				stop()
