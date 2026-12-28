@@ -34,7 +34,8 @@ export type SkillInstall = {
  * Writes the skill to `<skillsDir>/<name>`, replacing an earlier install
  * whole so files a newer version dropped go too. The files land in a sibling
  * folder first and take the skill's place only once every one is written, so
- * a failed download or write leaves the earlier install as it was.
+ * a failed download or write leaves the earlier install as it was. The earlier
+ * install is kept as `<name>.previous` until the new one is in place.
  */
 export const installSkill = async (
   skill: SkillBundle,
@@ -45,6 +46,7 @@ export const installSkill = async (
   }
   const dir = path.join(skillsDir, skill.name);
   const staging = `${dir}.download-${process.pid}`;
+  const backup = `${dir}.previous`;
   const targets = skill.files.map((file) => {
     const target = path.resolve(staging, file.path);
     if (
@@ -66,8 +68,19 @@ export const installSkill = async (
       })
     );
     const updated = await pathExists(dir);
-    await rm(dir, { force: true, recursive: true });
-    await rename(staging, dir);
+    if (updated) {
+      await rm(backup, { force: true, recursive: true });
+      await rename(dir, backup);
+    }
+    try {
+      await rename(staging, dir);
+    } catch (error) {
+      if (updated) {
+        await rename(backup, dir);
+      }
+      throw error;
+    }
+    await rm(backup, { force: true, recursive: true });
     return {
       dir,
       files: skill.files.length,
