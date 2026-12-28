@@ -25,8 +25,12 @@ Every package draws the same 316 icons from the same source. They differ in how 
 | [SwiftUI](/docs/frameworks/swiftui) | `HeroiconsAnimated` | SwiftUI keyframe animator | Tap, hover on macOS | Source only |
 | [Jetpack Compose](/docs/frameworks/jetpack-compose) | `io.github.heroiconsanimated` | Compose `Animatable` keyframes | Tap | Source only |
 | [Flutter](/docs/frameworks/flutter) | `heroicons_animated` | `AnimationController` | Tap, hover, loop, controller | Not on pub.dev yet |
+| [Rust](/docs/frameworks/rust) | `heroicons-animated` | None: gives each frame as SVG or paths | `Player` | Not on crates.io yet |
+| [NSH](/docs/frameworks/nsh) | `heroicons-animated-nsh` | NSH canvas | Hover, `hover` prop | Not on crates.io yet |
+| [MyGo](/docs/frameworks/mygo) | `packages/mygo/heroicons` | MyGo frames | Hover, `Hovered` | Go module |
+| [NSGo](/docs/frameworks/nsgo) | `packages/nsgo/heroicons` | NSGo frames | Hover, `Hovered` | Go module |
 
-The React, Vue and Solid packages, and the shadcn registry, carry each icon's full hand-made Motion animation, which can move several parts of the icon at once. React Native and Flutter have their own ports of those animations. Svelte, Angular, Preact, Hono, Vanilla JS, static SVG, SwiftUI and Jetpack Compose use a single-property version of the same animation (a rotation, a scale or a nudge), which is lighter and can run in plain CSS. The Astro package uses a smaller set of shared CSS animations.
+The React, Vue and Solid packages, and the shadcn registry, carry each icon's full hand-made Motion animation, which can move several parts of the icon at once. React Native and Flutter have their own ports of those animations. Svelte, Angular, Preact, Hono, Vanilla JS, static SVG, SwiftUI, Jetpack Compose, Rust, NSH, MyGo and NSGo use a single-property version of the same animation (a rotation, a scale or a nudge), which is lighter and, on the web, can run in plain CSS. The Astro package uses a smaller set of shared CSS animations.
 
 ## Icon names
 
@@ -43,6 +47,9 @@ Icons are named after their Heroicons names. The [icon library](/icons) shows th
 | Static SVG | `icons/arrow-path.svg` | `icons/square-3-stack-3d.svg` |
 | SwiftUI, Jetpack Compose | `Heroicons.arrow_path` | `Heroicons.square_3_stack_3d` |
 | Flutter | `arrowPath` | `square3Stack3d` |
+| Rust | `icons::arrow_path()` | `icons::square_3_stack_3d()` |
+| NSH | `"arrow-path"` in TSX, `icons::arrow_path()` in Rust | `"square-3-stack-3d"`, `icons::square_3_stack_3d()` |
+| MyGo, NSGo | `heroicons.ArrowPath` | `heroicons.Square3Stack3d` |
 
 ## Imports
 

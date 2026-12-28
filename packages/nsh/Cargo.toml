@@ -1,0 +1,20 @@
+[package]
+name = "heroicons-animated-nsh"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+description = "Animated Heroicons for Native Shell (NSH) apps, in Rust and TSX"
+license = "MIT"
+homepage = "https://www.heroicons-animated.com"
+repository = "https://github.com/Aniket-508/heroicons-animated"
+keywords = ["nsh", "nshm", "heroicons", "icons", "animation"]
+categories = ["gui"]
+include = ["/src/**/*.rs", "/README.md", "/LICENSE"]
+
+[dependencies]
+heroicons-animated = { path = "../rust", version = "0.1.0" }
+nsh-core = ">=0.11"
+
+[dev-dependencies]
+nsh-engine = { version = ">=0.11", default-features = false }
+nsh-testing = { version = ">=0.11", features = ["bundle"] }
