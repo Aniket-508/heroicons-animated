@@ -58,7 +58,7 @@ const CopyCode = ({
         </p>
       )}
       <ScrollArea className="min-w-0">
-        <pre className="py-3 pr-12 pl-4 font-mono text-sm whitespace-pre">
+        <div className="py-3 pr-12 pl-4 font-mono text-sm whitespace-pre">
           {command
             ? code.split("\n").map((line) => (
                 <span className="block" key={line}>
@@ -71,7 +71,7 @@ const CopyCode = ({
                 </span>
               ))
             : code}
-        </pre>
+        </div>
         <ScrollBar orientation="horizontal" />
       </ScrollArea>
       <Button

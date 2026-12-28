@@ -272,7 +272,7 @@ const AccountButton = ({ className }: { className?: string }) => {
   return (
     <a
       className={cn(buttonVariants(), "px-3", className)}
-      href={signedIn ? "/account" : "/login"}
+      href="/account"
       {...bind}
     >
       <HoverIcon

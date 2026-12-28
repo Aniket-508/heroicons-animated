@@ -27,8 +27,12 @@ There are three ways to get the icons into a project:
 | [SwiftUI](/docs/frameworks/swiftui) | `HeroiconsAnimated` | Local Swift package | Source only |
 | [Jetpack Compose](/docs/frameworks/jetpack-compose) | `io.github.heroiconsanimated` | Gradle module from source | Source only |
 | [Flutter](/docs/frameworks/flutter) | `heroicons_animated` | Git dependency | Not on pub.dev yet |
+| [Rust](/docs/frameworks/rust) | `heroicons-animated` | Git dependency | Not on crates.io yet |
+| [NSH](/docs/frameworks/nsh) | `heroicons-animated-nsh` | Git dependency | Not on crates.io yet |
+| [MyGo](/docs/frameworks/mygo) | `packages/mygo/heroicons` | `go get github.com/Aniket-508/heroicons-animated/packages/mygo/heroicons@main` | Go module |
+| [NSGo](/docs/frameworks/nsgo) | `packages/nsgo/heroicons` | `go get github.com/Aniket-508/heroicons-animated/packages/nsgo/heroicons@main` | Go module |
 
-Every command above works with pnpm, yarn and bun too; each framework page has a tab per package manager.
+Every `npm` command above works with pnpm, yarn and bun too; each framework page has a tab per package manager.
 
 ## Peer dependencies
 
@@ -51,17 +55,6 @@ The web packages keep their animation engine as a peer dependency, so you instal
 ## No install: copy from the website
 
 Open any icon in the [icon library](/icons), pick a format, adjust size, colour and stroke, and press **Copy**. The **SVG** format gives you a self-contained file that animates on hover with no JavaScript, and the **React** format gives you the full component source. See [Using the icon library](/docs/guides/icon-library) for every option.
-
-## Pro icons
-
-The 2,424 new icons in Pro, the duostroke, duosolid, contrast and glass styles and sharp corners need a [licence key](/docs/pro/licence-keys). They install the same ways:
-
-| Way | Frameworks |
-| --- | --- |
-| [Private npm registry](/docs/pro/npm): `@heroicons-animated/react-pro` and the other `-pro` packages | React, Preact, Vue, Svelte, Solid, Astro, vanilla JS, static SVG |
-| [CLI](/docs/pro/cli): `npx heroicons-animated add <names…>` | Every format the icon library copies, Angular, React Native and Hono included |
-| [Pro shadcn registry](/docs/getting-started/shadcn-registry#pro-icons) | React |
-| [Offline archives](/docs/pro/licence-keys#offline-archives) | SVG and JSON for anything else |
 
 ## Next steps
 

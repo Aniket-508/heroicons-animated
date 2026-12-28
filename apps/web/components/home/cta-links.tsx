@@ -91,7 +91,7 @@ const GetProLink = ({
       />
       Get Pro
       <span className="bg-primary-foreground/20 flex h-7 items-center rounded-md px-2 font-mono text-xs tabular-nums">
-        ${PRICING.PRO}
+        ${PRICING.PERSONAL}
       </span>
     </a>
   );

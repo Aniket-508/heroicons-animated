@@ -185,7 +185,7 @@ const IconDetailPage = ({ data }: { data: IconDetail }) => {
                 />
                 Get Pro
                 <Badge className="bg-primary-foreground/20 text-primary-foreground h-6 rounded-md px-2 font-mono tabular-nums">
-                  ${PRICING.PRO}
+                  ${PRICING.PERSONAL}
                 </Badge>
               </a>
               <a

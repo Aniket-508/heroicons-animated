@@ -10,7 +10,7 @@ const SITE = {
     GITHUB: "Aniket-508",
   },
   DESCRIPTION: {
-    LONG: "Free open-source library of beautifully animated icons for React, Vue, Svelte, Solid, Angular, React Native, Preact, Astro, Hono, vanilla JS, SwiftUI, Jetpack Compose, and Flutter. Built with Motion and Heroicons. Copy-paste ready, MIT licensed, fully customizable SVG icons with smooth animations.",
+    LONG: "Free open-source library of beautifully animated icons for React, Vue, Svelte, Solid, Angular, React Native, Preact, Astro, Hono, vanilla JS, SwiftUI, Jetpack Compose, Flutter, Rust, NSH, MyGo, and NSGo. Built with Motion and Heroicons. Copy-paste ready, MIT licensed, fully customizable SVG icons with smooth animations.",
     SHORT:
       "Free animated icons library. Smooth Motion-powered Heroicons across every major framework. MIT licensed, copy-paste ready.",
   },
@@ -51,22 +51,35 @@ const PACKAGE_MANAGER = {
   BUN: "bun",
 } as const;
 
-// Pro's price, in USD, one payment: what Dodo charges. One plan: every icon,
-// the skill, the MCP server, the CLI and the npm registry.
+// Launch prices, in USD, one payment: what Dodo charges.
 const PRICING = {
-  PRO: 49,
+  PERSONAL: 49,
+  TEAM: 119,
+  TEAM_SEATS: 5,
+  EXTRA_SEAT: 19,
 } as const;
 
-/** Where a Pro purchase starts: /api/checkout opens a Dodo checkout. */
-const PRO_CHECKOUT_URL = "/api/checkout";
+// The prices after launch, shown struck through beside the launch ones.
+// Extra seats cost the same either way.
+const REGULAR_PRICING = {
+  PERSONAL: 79,
+  TEAM: 199,
+} as const;
 
-// Dodo Payments products (brand "heroicons-animated"). PRO is the one Pro
-// product; LEGACY_TEAM is the retired Team product, kept so keys bought with it
-// still resolve as Pro. The sponsor tiers are monthly subscriptions opened
-// through static links.
+/**
+ * Where a Pro purchase starts: /api/checkout opens a Dodo checkout for the
+ * plan, with Team's price for its seats.
+ */
+const proCheckoutUrl = (plan: "personal" | "team", seats?: number) =>
+  `/api/checkout?plan=${plan}${seats === undefined ? "" : `&seats=${seats}`}`;
+
+// Dodo Payments products (brand "heroicons-animated"). Team is
+// pay-what-you-want with its 5-seat price as the minimum, so checkout passes
+// the price for the chosen seats. The sponsor tiers are monthly subscriptions
+// opened through static links.
 const CHECKOUT = {
-  PRO: "pdt_0Ntjakv4Z9Nu6aMuywkyL",
-  LEGACY_TEAM: "pdt_0Ntjakx7TivyRbZ4yQzEd",
+  PERSONAL: "pdt_0Ntjakv4Z9Nu6aMuywkyL",
+  TEAM: "pdt_0Ntjakx7TivyRbZ4yQzEd",
   SPONSOR_DIAMOND: "pdt_0NtmKqpyr1VrGHjwXsU7e",
   SPONSOR_GOLD: "pdt_0NtmKqrshxb6uOO9ktCgW",
   SPONSOR_SILVER: "pdt_0NtmKqtrrdoDE6KlLayK1",
@@ -166,6 +179,10 @@ const FRAMEWORKS = [
   "SwiftUI",
   "Jetpack Compose",
   "Flutter",
+  "Rust",
+  "NSH",
+  "MyGo",
+  "NSGo",
 ] as const;
 
 export {
@@ -176,7 +193,8 @@ export {
   PACKAGE_MANAGER,
   PRICING,
   PRO,
-  PRO_CHECKOUT_URL,
+  proCheckoutUrl,
+  REGULAR_PRICING,
   SITE,
   SPONSOR,
   UMAMI_SHARE_ID,

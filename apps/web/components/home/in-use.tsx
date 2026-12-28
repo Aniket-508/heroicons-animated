@@ -3,7 +3,6 @@
 // hover, as it would in a real product.
 import type { ReactNode } from "react";
 
-import { SectionHeading } from "@/components/home/section-heading";
 import { HoverIcon } from "@/components/hover-icon";
 import { CardDescription, CardTitle } from "@/components/ui/card";
 import { Raised } from "@/components/ui/raised";
@@ -26,14 +25,16 @@ const Mockup = ({
         <CardTitle className="font-normal">
           <h3>{title}</h3>
         </CardTitle>
-        <CardDescription className="mt-1.5 text-sm">{body}</CardDescription>
+        <CardDescription className="mt-1.5 text-sm/relaxed">
+          {body}
+        </CardDescription>
       </div>
     }
     captionClassName="text-foreground block px-5 pt-4 pb-3.5 font-sans text-sm"
     className={className}
     panelClassName="overflow-hidden"
   >
-    <div className="bg-muted/40 flex min-h-56 flex-1 items-center justify-center rounded-2xl p-6">
+    <div className="bg-muted/40 flex min-h-[220px] flex-1 items-center justify-center p-6">
       {children}
     </div>
   </Raised>
@@ -177,11 +178,14 @@ const Checkout = () => (
 
 const InUse = () => (
   <section className="view-container py-24">
-    <SectionHeading
-      description="Point at anything below: every icon plays its motion, as it would in your product."
-      muted="in your product."
-      title="Right at home"
-    />
+    <div className="mb-12 max-w-[560px]">
+      <h2 className="font-sans text-3xl font-semibold sm:text-4xl">
+        Right at home{" "}
+        <span className="text-neutral-400 dark:text-neutral-500">
+          in your product.
+        </span>
+      </h2>
+    </div>
     <div className="grid gap-3 md:grid-cols-3">
       <Mockup
         body="Nav icons that answer the pointer."

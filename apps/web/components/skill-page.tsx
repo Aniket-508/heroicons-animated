@@ -5,11 +5,11 @@ import { useState } from "react";
 
 import { CopyCode } from "@/components/home/copy-code";
 import { GetProLink, IconLink, useHovered } from "@/components/home/cta-links";
-import { FinalCta } from "@/components/home/final-cta";
 import { StyleGlyph } from "@/components/home/glyph";
 import { Prompts } from "@/components/home/prompts";
 import { SectionHeading } from "@/components/home/section-heading";
 import { HoverIcon } from "@/components/hover-icon";
+import { ProductCta } from "@/components/product-cta";
 import { SiteFooter } from "@/components/site-footer";
 import { Badge } from "@/components/ui/badge";
 import { Raised } from "@/components/ui/raised";
@@ -313,7 +313,7 @@ const SkillPage = () => (
         ))}
       </ul>
     </section>
-    <FinalCta
+    <ProductCta
       accent="drawn your way."
       body="The skill comes with Pro, with every icon, style and sharp corner, the MCP server and the CLI, for one payment."
       secondary={{ href: DOCS, icon: "book-open", label: "Read the docs" }}

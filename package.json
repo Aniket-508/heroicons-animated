@@ -2,7 +2,7 @@
   "name": "heroicons-animated",
   "version": "0.1.0",
   "private": true,
-  "description": "Beautifully animated Heroicons for React, Vue, Svelte, Solid, Angular, React Native, Preact, Astro, Hono, vanilla JS, SwiftUI, Jetpack Compose, and Flutter",
+  "description": "Beautifully animated Heroicons for React, Vue, Svelte, Solid, Angular, React Native, Preact, Astro, Hono, vanilla JS, SwiftUI, Jetpack Compose, Flutter, Rust, NSH, MyGo, and NSGo",
   "keywords": [
     "angular",
     "animated",
@@ -50,7 +50,7 @@
     "hono": "pnpm --filter @heroicons-animated/hono",
     "core": "pnpm --filter @heroicons-animated/core",
     "static": "pnpm --filter @heroicons-animated/static",
-    "generate": "node --import tsx scripts/extract-icons.ts && node --import tsx scripts/gen-static.ts && node --import tsx scripts/gen-core.ts && node --import tsx scripts/gen-hono.ts && node --import tsx scripts/gen-svelte.ts && node --import tsx scripts/gen-angular.ts && node --import tsx scripts/gen-preact.ts && node --import tsx scripts/gen-swiftui.ts && node --import tsx scripts/gen-compose.ts && node --import tsx scripts/gen-states.ts && oxfmt packages",
+    "generate": "node --import tsx scripts/extract-icons.ts && node --import tsx scripts/gen-static.ts && node --import tsx scripts/gen-core.ts && node --import tsx scripts/gen-hono.ts && node --import tsx scripts/gen-svelte.ts && node --import tsx scripts/gen-angular.ts && node --import tsx scripts/gen-preact.ts && node --import tsx scripts/gen-swiftui.ts && node --import tsx scripts/gen-compose.ts && node --import tsx scripts/gen-states.ts && node --import tsx scripts/gen-rust.ts && node --import tsx scripts/gen-go.ts && oxfmt packages",
     "web": "pnpm --filter @heroicons-animated/web",
     "web:dev": "pnpm --filter @heroicons-animated/web dev",
     "web:build": "pnpm --filter @heroicons-animated/web build",

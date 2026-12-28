@@ -99,7 +99,7 @@ const CollectionPage = ({ data }: { data: CollectionDetail }) => {
                   className="h-8 gap-1.5 px-3 font-mono text-sm tabular-nums"
                   variant="secondary"
                 >
-                  ${PRICING.PRO}
+                  ${PRICING.PERSONAL}
                 </Badge>
               </a>
             )}
