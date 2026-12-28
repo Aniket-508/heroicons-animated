@@ -1,0 +1,12 @@
+[package]
+name = "heroicons-animated"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "Animated Heroicons for Rust: every frame of an icon's motion as SVG, for any renderer"
+license = "MIT"
+homepage = "https://www.heroicons-animated.com"
+repository = "https://github.com/Aniket-508/heroicons-animated"
+keywords = ["heroicons", "icons", "svg", "animation", "ui"]
+categories = ["gui", "multimedia::images"]
+include = ["/src/**/*.rs", "/README.md", "/LICENSE"]
