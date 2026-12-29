@@ -84,7 +84,10 @@
     0 0 0 0.5px rgb(0 0 0 / 0.08), 0 8px 40px 0 rgb(0 0 0 / 0.05),
     0 12px 32px -16px rgb(0 0 0 / 0.15);
 
-  --header-height: 64px;
+  /* The site header's height (components/header.tsx). Blume's sticky docs
+     sidebar, table of contents, drawer and anchor offsets follow it below. */
+  --header-height: 56px;
+  --blume-drawer-top: var(--header-height);
 
   --shell-fg-muted: #333333;
 
@@ -124,6 +127,32 @@
 [data-blume-doc-grid] {
   --accent: var(--blume-accent);
   --accent-foreground: var(--blume-accent-foreground);
+}
+
+/* Purple fills always carry white text. Blume picks dark ink for its accent
+   in dark mode; doubled `:root` outranks its generated `:root[data-theme]`. */
+:root:root,
+:root:root[data-theme="dark"] {
+  --blume-accent-foreground: #fff;
+  --blume-action-foreground: #fff;
+}
+
+/* Blume places its chrome under its own 4rem header; this header is
+   `--header-height` tall. Anchors land just under it, as Blume's 4.5rem do. */
+html {
+  scroll-padding-top: calc(var(--header-height) + 0.5rem);
+}
+
+aside[data-blume-toc] {
+  top: var(--header-height);
+  height: calc(100dvh - var(--header-height));
+}
+
+@media (min-width: 64rem) {
+  #blume-nav-drawer {
+    top: var(--header-height);
+    height: calc(100dvh - var(--header-height));
+  }
 }
 
 /* Squircles everywhere the browser draws them. A squircle corner reads smaller

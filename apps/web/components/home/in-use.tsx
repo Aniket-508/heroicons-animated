@@ -3,7 +3,7 @@
 // hover, as it would in a real product.
 import type { ReactNode } from "react";
 
-import { HoverIcon } from "@/components/home/hover-icon";
+import { HoverIcon } from "@/components/hover-icon";
 import { CardDescription, CardTitle } from "@/components/ui/card";
 import { Raised } from "@/components/ui/raised";
 import { cn } from "@/lib/utils";

@@ -1,7 +1,7 @@
-import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 
+import { HoverIcon } from "@/components/hover-icon";
 import {
   InputGroup,
   InputGroupAddon,
@@ -24,6 +24,7 @@ const SearchInput = ({
   totalCount,
 }: SearchInputProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
+  const [focused, setFocused] = useState(false);
 
   const focusInput = () => {
     inputRef.current?.focus();
@@ -67,7 +68,11 @@ const SearchInput = ({
   return (
     <InputGroup className="bg-card h-10">
       <InputGroupAddon>
-        <MagnifyingGlassIcon aria-hidden="true" />
+        <HoverIcon
+          className="size-4"
+          name="magnifying-glass"
+          playing={focused}
+        />
       </InputGroupAddon>
       <InputGroupInput
         aria-label="Search icons"
@@ -77,7 +82,9 @@ const SearchInput = ({
         autoComplete="off"
         autoCorrect="off"
         type="search"
+        onBlur={() => setFocused(false)}
         onChange={(e) => setSearchValue(e.target.value)}
+        onFocus={() => setFocused(true)}
         placeholder="Search icons..."
         ref={inputRef}
         spellCheck="false"

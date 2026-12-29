@@ -20,6 +20,7 @@ const ROUTES = [
   { pattern: "/api/pro/webhook", entrypoint: "./pro/endpoints/webhook.ts" },
   { pattern: "/api/pro/key", entrypoint: "./pro/endpoints/key.ts" },
   { pattern: "/api/pro/archive", entrypoint: "./pro/endpoints/archive.ts" },
+  { pattern: "/api/pro/skill", entrypoint: "./pro/endpoints/skill.ts" },
   // The machine API for the CLI and agents, the Pro shadcn registry, the
   // hosted MCP server and the npm registry of the `-pro` packages. Nothing in
   // public/ sits under /r/pro/, so the registry route can't shadow a file.
@@ -34,7 +35,8 @@ const ROUTES = [
     pattern: "/r/pro/[item].json",
     entrypoint: "./pro/endpoints/registry-item.ts",
   },
-  { pattern: "/mcp", entrypoint: "./pro/endpoints/mcp.ts" },
+  // /mcp itself is the MCP product page.
+  { pattern: "/api/mcp", entrypoint: "./pro/endpoints/mcp.ts" },
   { pattern: "/api/npm/[...path]", entrypoint: "./pro/endpoints/npm.ts" },
 ].filter((route) =>
   existsSync(fileURLToPath(new URL(route.entrypoint, import.meta.url)))

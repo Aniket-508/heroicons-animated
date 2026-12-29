@@ -1,7 +1,7 @@
 import { ICONS } from "@heroicons-animated/catalog";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 
-import { HoverIcon } from "@/components/home/hover-icon";
+import { HoverIcon } from "@/components/hover-icon";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Digits } from "@/components/ui/digits";

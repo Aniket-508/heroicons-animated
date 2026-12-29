@@ -1,0 +1,78 @@
+---
+title: Icon-design skill
+description: Install heroicons-animated-icon-design, the Pro agent skill that teaches Claude Code, Codex, Cursor and other coding agents to audit icons and draw custom ones that match heroicons-animated, with motion and sound.
+sidebar:
+  label: Skill
+---
+
+The icon-design skill teaches a coding agent how heroicons-animated icons are drawn, animated and voiced, so it can draw the icon the set doesn't have and make it sit beside the others unnoticed. It also covers the rest of an icon job: choosing what an icon should show, fixing misaligned icons in a toolbar, auditing a folder of inconsistent SVGs, and tracing a screenshot or logo into SVG.
+
+It is an [Agent Skill](https://agentskills.io): a folder with a `SKILL.md` and the references it points to, which the agent reads only when a task calls for it. It comes with Pro, and the [CLI](/docs/pro/cli#skill) installs it.
+
+## Install
+
+Log in once with your [licence key](/docs/pro/licence-keys), then install the skill in your project:
+
+```bash
+npx heroicons-animated login
+npx heroicons-animated skill
+```
+
+In CI, or instead of logging in, set `HEROICONS_ANIMATED_KEY`. Without a key, `skill` stops and says so.
+
+The skill lands in its own `heroicons-animated-icon-design` folder, inside the skills directory your agent reads:
+
+| Agent | Command | Installs to |
+| --- | --- | --- |
+| Codex and other agents that read `.agents/skills` | `npx heroicons-animated skill` | `.agents/skills/heroicons-animated-icon-design` |
+| Claude Code | `npx heroicons-animated skill --agent claude` | `.claude/skills/heroicons-animated-icon-design` |
+| Cursor | `npx heroicons-animated skill --agent cursor` | `.cursor/skills/heroicons-animated-icon-design` |
+| Any other directory | `npx heroicons-animated skill --dir <path>` | `<path>/heroicons-animated-icon-design` |
+
+`--dir` takes an absolute path too: `--dir ~/.claude/skills` installs the skill for Claude Code in every project instead of one. Commit the project's copy so everyone working on it gets the skill.
+
+## Update
+
+Run the same command again. The CLI downloads the current version and replaces the folder whole, so files a newer version dropped go too, and a failed download leaves the installed copy as it was. It prints whether it installed or updated the skill, with its version (a short hash of its files) and where it went; `--json` prints the same as JSON.
+
+## Use it
+
+Agents pick the skill up on their own when a request is about icons. Name it to be sure: in Codex, `$heroicons-animated-icon-design`; in Claude Code, ask for the heroicons-animated icon-design skill.
+
+<Prompt description="Draw a custom icon that matches **heroicons-animated**." actions={["copy"]}>
+Use the heroicons-animated-icon-design skill. This project uses heroicons-animated, which has no icon for a hot-air balloon. Draw one that matches it: outline and solid, the six styles and sharp corners, with a motion and a sound, and add it beside the icons the project already uses.
+</Prompt>
+
+More requests it is made for:
+
+- "Add a custom icon for a paper plane taking off that matches heroicons-animated, with a sound."
+- "The icons in our toolbar look misaligned and some are heavier than others. Find out why and fix them."
+- "Audit every SVG in `src/assets/icons` and list what is inconsistent."
+- "Which icon should the share button use? We use heroicons-animated."
+- "Trace this logo into an SVG at 24 × 24."
+
+Before it draws, the agent checks the icon set for an icon that already fits: with the [MCP server](/docs/pro/mcp) or the [CLI](/docs/pro/cli)'s `search`, it can find and add an existing icon instead. Install both for the full loop: the MCP server for icons that exist, the skill for the ones that don't.
+
+## What it knows
+
+`SKILL.md` routes each task to one reference, so the agent reads only what the task needs.
+
+| Reference | Covers |
+| --- | --- |
+| heroicons-animated | The Heroicons v2 geometry (24 × 24, a 1.5 stroke, round caps and joins, 2 units of padding), the layers that let one drawing render in all six styles, rounding that sharp corners can square off, the motion (one gesture of 0.4 to 1.2 s, ending at rest, respecting reduced motion) and the sound (one to four quiet strikes timed to the motion). |
+| Choose a symbol | Whether an icon helps at all, which concept and metaphor to draw, and where brand marks, favicons and cursors differ. |
+| Reference matching | Rebuilding a supplied icon, screenshot or logo one to one. |
+| Interface integration | Aligning and debugging icons in a live screen or control. |
+| System decisions | Setting or inferring a family's rules and a calibration specimen. |
+| Design principles | Exploring a family's visual character. |
+| Vector construction | Drawing new SVGs, cutouts, variants and multi-tone icons. |
+| Optical review | Fixing an icon's weight, bounds or fit when it looks wrong beside its neighbours. |
+| Review loop | Read-only reviews, codebase SVG audits, the visual pass and the reply format. |
+| Delivery | Packaging exports, manifests and migrations. |
+| Tooling | `scripts/icon_tool.py`, a Python 3.10+ tool that checks an icon manifest, audits SVGs for structural defects and renders a gallery to compare icons in light and dark. |
+
+The folder also holds worked examples: a small icon family with its manifest, and studies of joins, curves and refinements.
+
+## How it is delivered
+
+The skill is served from `https://www.heroicons-animated.com/api/pro/skill` to a valid licence key, which is why it needs Pro. Checking the key never activates it, so installing and updating don't use your key's browser places. The skill's files are covered by your [Pro licence](/license): use them in your projects, but don't publish the skill itself.

@@ -1,11 +1,4 @@
-import {
-  ChatBubbleLeftEllipsisIcon,
-  EllipsisVerticalIcon,
-  SparklesIcon,
-} from "@heroicons/react/24/outline";
-import { HeartIcon } from "@heroicons/react/24/solid";
-import type { ComponentType } from "react";
-
+import { HoverIcon, useHoverPlay } from "@/components/hover-icon";
 import {
   SoundPicker,
   ThemePicker,
@@ -21,34 +14,54 @@ import { Separator } from "@/components/ui/separator";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
-// The Pro account row (Sign in, or the account once signed in), when
-// `pnpm site` in the Pro repo has pulled Pro into `pro/` (see
-// scripts/pull-pro.mjs); the free site has no accounts.
-const pulled = import.meta.glob<{
-  AccountMenuItem: ComponentType<{ variant?: "row" | "button" }>;
-}>("../pro/licence.tsx", { eager: true });
-const AccountMenuItem = Object.values(pulled)[0]?.AccountMenuItem;
-
 const ROW =
-  "hover:bg-muted flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&>svg]:size-4 [&>svg]:shrink-0";
+  "hover:bg-muted flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
 
 const SETTING = "flex h-9 items-center justify-between gap-3 px-2.5 text-sm";
 
 // The popover's padding, undone, so dividers run edge to edge.
 const DIVIDER = "-mx-1.5 my-1.5 data-horizontal:w-auto";
 
-const LINKS = [
+const SITE_LINKS = [
+  { href: "/changelog", icon: "newspaper", label: "Changelog" },
+  { href: "/sponsor", icon: "heart", label: "Sponsor" },
+];
+
+const CONTACT_LINKS = [
   {
     href: "/contact?topic=feedback",
-    icon: ChatBubbleLeftEllipsisIcon,
+    icon: "chat-bubble-left-ellipsis",
     label: "Feedback",
   },
   {
     href: "/contact?topic=request",
-    icon: SparklesIcon,
+    icon: "sparkles",
     label: "Request an icon",
   },
 ];
+
+/** A link in the menu; its animated icon plays while hovered or focused. */
+const MenuRow = ({
+  href,
+  icon,
+  label,
+}: {
+  href: string;
+  icon: string;
+  label: string;
+}) => {
+  const { bind, playing } = useHoverPlay();
+  return (
+    <a className={ROW} href={href} {...bind}>
+      <HoverIcon
+        className="text-muted-foreground size-4"
+        name={icon}
+        playing={playing}
+      />
+      {label}
+    </a>
+  );
+};
 
 /** Theme and sound, one row each: in the ⋮ menu and the mobile drawer. */
 const Preferences = ({ className }: { className?: string }) => {
@@ -68,47 +81,50 @@ const Preferences = ({ className }: { className?: string }) => {
 };
 
 /**
- * The header's ⋮ menu from `md`: the Pro account and sponsoring, ways to
- * reach us, then theme and sound. Below `md` the drawer holds the account and
- * the preferences instead.
+ * The header's ⋮ menu from `md`: the changelog and sponsoring, ways to reach
+ * us, then theme and sound. Below `md` the drawer holds the preferences
+ * instead.
  */
-const SiteMenu = ({ className }: { className?: string }) => (
-  <Popover>
-    <PopoverTrigger
-      render={
-        <Button
-          aria-label="More"
-          className={className}
-          size="icon-lg"
-          variant="outline"
-        >
-          <EllipsisVerticalIcon aria-hidden="true" />
-        </Button>
-      }
-    />
-    <PopoverContent
-      align="end"
-      className="flex w-72 flex-col p-1.5"
-      // Focus moves in only for the keyboard. On a click it would land on
-      // the first item before the popup is placed, scrolling the page.
-      initialFocus={(openType) => openType === "keyboard"}
-    >
-      {AccountMenuItem && <AccountMenuItem />}
-      <a className={ROW} href="/sponsor">
-        <HeartIcon aria-hidden="true" className="text-primary" />
-        Sponsor
-      </a>
-      <Separator className={DIVIDER} />
-      {LINKS.map(({ href, icon: Icon, label }) => (
-        <a className={ROW} href={href} key={href}>
-          <Icon aria-hidden="true" className="text-muted-foreground" />
-          {label}
-        </a>
-      ))}
-      <Separator className={DIVIDER} />
-      <Preferences />
-    </PopoverContent>
-  </Popover>
-);
+const SiteMenu = ({ className }: { className?: string }) => {
+  const { bind, playing } = useHoverPlay();
+  return (
+    <Popover>
+      <PopoverTrigger
+        render={
+          <Button
+            aria-label="More"
+            className={className}
+            size="icon"
+            variant="outline"
+            {...bind}
+          >
+            <HoverIcon
+              className="size-4"
+              name="ellipsis-vertical"
+              playing={playing}
+            />
+          </Button>
+        }
+      />
+      <PopoverContent
+        align="end"
+        className="flex w-72 flex-col p-1.5"
+        // Focus moves in only for the keyboard. On a click it would land on
+        // the first item before the popup is placed, scrolling the page.
+        initialFocus={(openType) => openType === "keyboard"}
+      >
+        {SITE_LINKS.map((link) => (
+          <MenuRow key={link.href} {...link} />
+        ))}
+        <Separator className={DIVIDER} />
+        {CONTACT_LINKS.map((link) => (
+          <MenuRow key={link.href} {...link} />
+        ))}
+        <Separator className={DIVIDER} />
+        <Preferences />
+      </PopoverContent>
+    </Popover>
+  );
+};
 
-export { AccountMenuItem, Preferences, SiteMenu };
+export { Preferences, SiteMenu };

@@ -1,8 +1,8 @@
 # heroicons-animated
 
-The command line for [Heroicons Animated](https://www.heroicons-animated.com): search the 2,740 animated icons, add them to your project as files in your framework's format, and give AI agents the same powers over MCP.
+The command line for [Heroicons Animated](https://www.heroicons-animated.com): search the 2,740 animated icons, add them to your project as files in your framework's format, give AI agents the same powers over MCP, and install the icon-design skill that teaches them to draw matching icons.
 
-The 316 Heroicons in outline and solid are free. The extended set, the other styles (duostroke, duosolid, contrast, glass), sharp corners and sound need [Heroicons Animated Pro](https://www.heroicons-animated.com/pro).
+The 316 Heroicons in outline and solid are free. The extended set, the other styles (duostroke, duosolid, contrast, glass), sharp corners, sound and the icon-design skill need [Heroicons Animated Pro](https://www.heroicons-animated.com/pro).
 
 Needs Node.js 18.3 or later.
 
@@ -107,6 +107,24 @@ import { BeakerIcon, BoltIcon } from "@/components/icons";
 ```
 
 `add` ends by printing the install command (npm, pnpm, yarn or bun, from your lockfile) for any package the icons import that your `package.json` lacks, such as `motion` or `react-native-svg`. It exits with 1 when any icon failed.
+
+### `skill [--agent <name>] [--dir <path>] [--json]`
+
+Installs `heroicons-animated-icon-design`, the agent skill for drawing custom icons that match heroicons-animated: Heroicons' 24 grid and 1.5 stroke, the six styles and sharp corners, and motion and sound in the library's conventions. It needs Pro and uses the key from `login` or `HEROICONS_ANIMATED_KEY`.
+
+```bash
+npx heroicons-animated skill
+npx heroicons-animated skill --agent claude
+npx heroicons-animated skill --dir ~/.claude/skills
+```
+
+| Flag | Meaning |
+| --- | --- |
+| `-a, --agent <name>` | Which agent's skills directory to write into: `agents` (default, `.agents/skills`), `claude` (`.claude/skills`) or `cursor` (`.cursor/skills`). |
+| `-d, --dir <path>` | Another skills directory, relative to the project, such as your user-level one. |
+| `--json` | Print the result as JSON. |
+
+The skill goes into its own folder, `heroicons-animated-icon-design`, in that directory. Run the command again to update it: the earlier copy is replaced whole.
 
 ### `mcp`
 

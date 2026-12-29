@@ -3,8 +3,8 @@ import { SpeakerWaveIcon } from "@heroicons/react/24/outline";
 import type { ReactNode } from "react";
 
 import { StyleGlyph } from "@/components/home/glyph";
-import { HoverIcon } from "@/components/home/hover-icon";
 import { CornerPair, StyleStack } from "@/components/home/style-art";
+import { HoverIcon } from "@/components/hover-icon";
 import { FrameworkLogo } from "@/components/icons";
 import type { FrameworkMark } from "@/components/icons";
 import { Badge } from "@/components/ui/badge";

@@ -1,6 +1,6 @@
-import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { useState } from "react";
 
+import { HoverIcon, useHoverPlay } from "@/components/hover-icon";
 import { IconGlyph, IconTileGrid } from "@/components/icon-glyph";
 import { SiteFooter } from "@/components/site-footer";
 import {
@@ -16,22 +16,30 @@ import { Digits } from "@/components/ui/digits";
 import type { CategoryDetail, CategoryOverview } from "@/lib/site-icons";
 import { cn } from "@/lib/utils";
 
+// The white panel the page's content sits on, over the grey page.
+const PANEL = "bg-card shadow-raised rounded-3xl p-3 sm:p-6";
+
 /** One category's page: all its icons, each linking to its own page. */
 const CategoryPage = ({ data }: { data: CategoryDetail }) => {
   const { id, label, count, icons } = data;
   const free = icons.filter((icon) => !icon.pro).length;
+  const open = useHoverPlay();
 
   return (
     <div className="not-prose" data-site-page>
       <section className="view-container pt-10 pb-16 sm:pt-14">
         <Breadcrumb className="mb-8">
-          <BreadcrumbList className="font-mono text-xs">
+          <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="/categories">All categories</BreadcrumbLink>
+              <BreadcrumbLink href="/icons">Icons</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage>{label}</BreadcrumbPage>
+              <BreadcrumbLink href="/categories">Categories</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem className="min-w-0">
+              <BreadcrumbPage className="truncate">{label}</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -51,14 +59,21 @@ const CategoryPage = ({ data }: { data: CategoryDetail }) => {
             </p>
           </div>
           <a
-            className={cn(buttonVariants({ size: "lg" }), "h-11 px-5")}
+            className={cn(buttonVariants({ size: "lg" }), "px-4")}
             href={`/icons?category=${id}`}
+            {...open.bind}
           >
             Open in the library
-            <ArrowRightIcon aria-hidden="true" />
+            <HoverIcon
+              className="size-4"
+              name="arrow-right"
+              playing={open.playing}
+            />
           </a>
         </div>
-        <IconTileGrid icons={icons} />
+        <div className={PANEL}>
+          <IconTileGrid icons={icons} />
+        </div>
       </section>
       <SiteFooter />
     </div>
@@ -113,7 +128,12 @@ const CategoriesPage = ({ data }: { data: CategoryOverview[] }) => {
             to weather, food and finance.
           </p>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div
+          className={cn(
+            PANEL,
+            "grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          )}
+        >
           {data.map((category) => (
             <CategoryCard category={category} key={category.id} />
           ))}
