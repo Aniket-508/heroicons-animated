@@ -72,3 +72,35 @@ func TestState(t *testing.T) {
 		t.Fatal("a done icon has a drawing of its own")
 	}
 }
+
+func TestThemeColor(t *testing.T) {
+	var set func(*core.Theme)
+	inside := func(color core.Color) *nsgotest.App {
+		return nsgotest.Start(t, func(*core.Scope) core.Node {
+			return core.View{
+				Style: core.Style{Padding: core.All(20), Color: core.RGB(0xe11d48)},
+				Children: []core.Node{core.Func(func(cx *core.Scope) core.Node {
+					set = cx.SetTheme
+					return Heart.View(Options{Color: color, TestID: "icon"})
+				})},
+			}
+		}, nsgotest.Size(64, 64))
+	}
+	plain := drawn(inside(0))
+	if drawn(inside(core.CurrentColor)) != plain {
+		t.Fatal("the current color is not that of the text around the icon")
+	}
+	app := inside(core.ColorAccent)
+	before := drawn(app)
+	if before == plain {
+		t.Fatal("the theme's color changed nothing")
+	}
+	theme := core.DefaultTheme().Clone()
+	theme.Light.Accent, theme.Dark.Accent = core.RGB(0x00ff00), core.RGB(0x00ff00)
+	set(theme)
+	app.Advance(100 * time.Millisecond)
+	if drawn(app) == before {
+		t.Fatal("the icon kept the color of the theme before")
+	}
+	Heart.SVG(Options{Color: core.ColorAccent})
+}

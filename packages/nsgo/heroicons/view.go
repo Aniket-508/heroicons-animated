@@ -35,7 +35,7 @@ func (o Options) paint() paint {
 	if p.strokeWidth <= 0 {
 		p.strokeWidth = 1.5
 	}
-	if o.Color != 0 {
+	if o.Color != 0 && !o.Color.IsDeferred() {
 		r, g, b, a := o.Color.Components()
 		p.color = fmt.Sprintf("#%02X%02X%02X%02X", int(r*255+.5), int(g*255+.5), int(b*255+.5), int(a*255+.5))
 	}
@@ -49,7 +49,8 @@ func (o Options) state() State {
 	return o.State()
 }
 
-// SVG returns the icon at rest, for places that take an SVG, such as a menu.
+// SVG returns the icon at rest, for places that take an SVG, such as a menu. A theme's colour needs a view to resolve in,
+// so an icon in one takes the colour of the text around it.
 func (ic *Icon) SVG(o Options) *core.SVG {
 	return core.MustParseSVG(ic.svg(o.state(), resting, false, o.paint()))
 }
@@ -94,6 +95,7 @@ func (ic *Icon) View(o Options) core.Node {
 				SVGFunc: shown.Get,
 				Label:   o.Label,
 				Style: core.Style{
+					Color:    o.Color, // A theme's, which the drawing leaves to NSGo.
 					Position: core.Absolute, Left: core.Pt(-reach), Top: core.Pt(-reach),
 					Width: core.Pt(size + 2*reach), Height: core.Pt(size + 2*reach),
 					PointerEvents: core.PointerEventsNone,
