@@ -55,7 +55,7 @@ const formatPrice = (value: number) =>
 /** A plan's price: right from the first paint, rolling only when Team's seats change it. */
 const PlanPrice = ({ value }: { value: number }) => (
   <span
-    className="inline-block font-mono text-4xl leading-10 tabular-nums"
+    className="inline-block font-mono text-3xl leading-9 tabular-nums"
     style={{ minWidth: `${formatPrice(value).length}ch` }}
   >
     <NumberFlow
@@ -112,7 +112,7 @@ const TEAM: Feature[] = [
 
 /** The row above each plan's button: one height in every plan, so the buttons line up. */
 const OPTION_ROW =
-  "bg-secondary/60 flex h-11 items-center justify-between gap-2 rounded-full p-1 pl-4 font-sans text-sm";
+  "bg-secondary/60 flex h-11 items-center justify-between gap-2 rounded-xl p-1 pl-4 font-sans text-sm";
 
 /** A plan card: name, price, an optional option row and a button, its features in the tray below. */
 const Plan = ({
@@ -172,7 +172,7 @@ const Plan = ({
       </Badge>
     )}
     <CardHeader className="px-0">
-      <CardTitle className="text-base font-medium">
+      <CardTitle>
         <h3>{name}</h3>
       </CardTitle>
       <CardDescription>{description}</CardDescription>
@@ -206,7 +206,7 @@ const Plan = ({
   </Raised>
 );
 
-const BUY = "w-full text-base";
+const BUY = "w-full";
 
 /** The line of terms under a row of plans. */
 const PlanFootnote = ({ children }: { children: ReactNode }) => (
@@ -333,7 +333,7 @@ const PricingTable = () => {
 
 const PricingSection = () => (
   <section className="view-container py-8 sm:py-12" id="pricing">
-    <div className="mb-6 max-w-[420px]">
+    <div className="mb-6 max-w-[560px]">
       <h2 className="heading-section">
         Free icons{" "}
         <span className="text-neutral-400 dark:text-neutral-500">

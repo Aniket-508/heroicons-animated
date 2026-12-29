@@ -23,10 +23,7 @@ const Faq = () => {
           <p className="text-muted-foreground mt-2 font-sans text-base text-balance">
             Something missing?{" "}
             <a
-              className={cn(
-                buttonVariants({ variant: "link" }),
-                "h-auto p-0 text-base"
-              )}
+              className={cn(buttonVariants({ variant: "link" }), "h-auto p-0")}
               href={`${LINK.GITHUB}/issues`}
               rel="noopener noreferrer"
               target="_blank"
@@ -38,7 +35,7 @@ const Faq = () => {
         {/* The navbar's look: items in one tinted tray, a tint on hover, and
           the open question and its answer raised white. */}
         <Accordion
-          className="bg-secondary/60 gap-1 rounded-3xl p-2.5"
+          className="bg-secondary/60 gap-1 rounded-3xl p-1"
           onValueChange={(next) => {
             if (next.length > 0) {
               setOpen(next as string[]);
@@ -52,10 +49,10 @@ const Faq = () => {
               key={item.question}
               value={item.question}
             >
-              <AccordionTrigger className="px-5 py-4 text-base font-medium hover:no-underline">
+              <AccordionTrigger className="px-4 py-3 text-sm font-medium hover:no-underline">
                 {item.question}
               </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground max-w-[620px] px-5 pb-5 text-sm">
+              <AccordionContent className="text-muted-foreground max-w-[620px] px-4 pb-4 text-sm">
                 {item.answer}
               </AccordionContent>
             </AccordionItem>

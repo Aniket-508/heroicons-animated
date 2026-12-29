@@ -16,7 +16,7 @@ import type { CategoryDetail, CategoryOverview } from "@/lib/site-icons";
 import { cn } from "@/lib/utils";
 
 // The white panel the page's content sits on, over the grey page.
-const PANEL = "bg-card shadow-raised rounded-3xl p-2.5";
+const PANEL = "bg-card shadow-raised rounded-3xl p-1";
 
 /** One category's page: all its icons, each linking to its own page. */
 const CategoryPage = ({ data }: { data: CategoryDetail }) => {
@@ -75,7 +75,7 @@ const CategoryCard = ({ category }: { category: CategoryOverview }) => {
   const [hovered, setHovered] = useState(false);
   return (
     <a
-      className="bg-card shadow-edge hover:bg-muted flex flex-col gap-5 rounded-2xl p-5 transition-colors"
+      className="bg-card shadow-edge hover:bg-muted flex flex-col gap-5 rounded-2xl p-4 transition-colors"
       href={`/categories/${category.id}`}
       onBlur={() => setHovered(false)}
       onFocus={() => setHovered(true)}

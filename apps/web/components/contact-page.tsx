@@ -140,7 +140,7 @@ const ContactPage = () => {
           }
           captionClassName="justify-center text-center"
           className="mx-auto max-w-[640px]"
-          panelClassName="p-6"
+          panelClassName="p-4"
         >
           <form
             className="font-sans"
@@ -301,7 +301,7 @@ const ContactPage = () => {
 
         <div className="mx-auto mt-12 grid max-w-[640px] gap-4 sm:grid-cols-2">
           <a
-            className="bg-card shadow-edge hover:bg-muted flex flex-col gap-2 rounded-2xl p-5 font-sans transition-colors"
+            className="bg-card shadow-edge hover:bg-muted flex flex-col gap-2 rounded-2xl p-4 font-sans transition-colors"
             href={`${LINK.GITHUB}/issues`}
             rel="noopener noreferrer"
             target="_blank"
@@ -316,7 +316,7 @@ const ContactPage = () => {
             </span>
           </a>
           <a
-            className="bg-card shadow-edge hover:bg-muted flex flex-col gap-2 rounded-2xl p-5 font-sans transition-colors"
+            className="bg-card shadow-edge hover:bg-muted flex flex-col gap-2 rounded-2xl p-4 font-sans transition-colors"
             href={LINK.TWITTER}
             rel="noopener noreferrer"
             target="_blank"

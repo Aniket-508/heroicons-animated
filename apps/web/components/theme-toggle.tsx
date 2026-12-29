@@ -20,9 +20,9 @@ const CHANGE_EVENT = "ha-theme-preference";
 
 // A grey track with the chosen option raised on a card, in the foreground
 // colour: settings stay neutral and leave the brand purple to actions.
-const TRACK = "bg-secondary h-8 gap-0.5 rounded-full p-0.5";
+const TRACK = "bg-secondary h-8 gap-0.5 rounded-lg p-0.5";
 const OPTION =
-  "text-muted-foreground hover:text-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.08)] dark:aria-pressed:bg-input h-7 min-w-0 w-7 rounded-full p-0";
+  "text-muted-foreground hover:text-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.08)] dark:aria-pressed:bg-input h-7 min-w-0 w-7 rounded-md p-0";
 
 const SOUNDS = ["on", "off"] as const;
 

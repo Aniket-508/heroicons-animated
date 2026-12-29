@@ -26,7 +26,7 @@ const Session = () => {
   return (
     <Raised
       className="w-full"
-      panelClassName="gap-3 p-5 font-mono text-xs"
+      panelClassName="gap-3 p-4 font-mono text-xs"
       {...handlers}
     >
       <p className="bg-muted ml-auto max-w-[280px] rounded-2xl rounded-br-md px-3 py-2 font-sans text-sm">
@@ -124,7 +124,7 @@ const Tool = ({
 
   return (
     <div
-      className="bg-card shadow-raised flex flex-col rounded-3xl p-6"
+      className="bg-card shadow-raised flex flex-col rounded-2xl p-4"
       {...handlers}
     >
       <div className="flex items-center gap-3">
@@ -152,7 +152,7 @@ const Tools = () => (
       {TOOLS.map((tool) => (
         <Tool key={tool.name} {...tool} />
       ))}
-      <div className="bg-secondary/60 flex flex-col justify-center rounded-3xl p-6 font-sans text-sm">
+      <div className="bg-secondary/60 flex flex-col justify-center rounded-2xl p-4 font-sans text-sm">
         <p className="font-medium">Free and Pro</p>
         <p className="text-muted-foreground mt-2">
           The Heroicons in outline and solid work without a key. Every other
@@ -317,7 +317,7 @@ const ServerCard = ({
     <button
       aria-pressed={active}
       className={cn(
-        "flex flex-col rounded-2xl p-5 text-left transition-colors",
+        "flex flex-col rounded-2xl p-4 text-left transition-colors",
         active
           ? "bg-card shadow-raised"
           : "hover:bg-foreground/[0.04] text-muted-foreground"
@@ -394,7 +394,7 @@ const Setup = () => {
         title="Set up the server"
       />
       <div className="mx-auto flex max-w-[880px] flex-col gap-4">
-        <div className="bg-secondary/60 grid gap-1.5 rounded-3xl p-2.5 md:grid-cols-2">
+        <div className="bg-secondary/60 grid gap-1 rounded-3xl p-1 md:grid-cols-2">
           {SERVERS.map((item) => (
             <ServerCard
               active={item.id === server}
@@ -410,7 +410,7 @@ const Setup = () => {
               {SETUP[server][client].note}
             </p>
           }
-          panelClassName="p-5"
+          panelClassName="p-4"
         >
           <Tabs
             onValueChange={(value) => choose({ client: value as Client })}

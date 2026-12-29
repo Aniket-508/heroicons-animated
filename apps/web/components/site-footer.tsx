@@ -59,7 +59,7 @@ const SOCIALS = [
 /** Laid out after Pikaicons' footer: what it is, where to go, and the mark. */
 const SiteFooter = () => (
   <footer className="overflow-hidden pt-16 sm:pt-24">
-    <div className="view-container">
+    <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6">
       <div className="grid gap-12 lg:grid-cols-[1fr_auto]">
         <div className="max-w-[320px]">
           {/* The mark and name exactly as the header draws them. */}

@@ -20,7 +20,7 @@ const Mockup = ({
   <Raised
     caption={
       <div>
-        <CardTitle className="text-base font-medium">
+        <CardTitle>
           <h3>{title}</h3>
         </CardTitle>
       </div>
@@ -117,7 +117,7 @@ const Buttons = () => (
     ].map(({ label, name, primary }) => (
       <span
         className={cn(
-          "flex h-9 items-center gap-2 rounded-full px-3.5 text-sm font-medium",
+          "flex h-9 items-center gap-2 rounded-lg px-3.5 text-sm font-medium",
           primary ? "bg-primary text-primary-foreground" : "bg-card shadow-edge"
         )}
         key={name}
@@ -164,7 +164,7 @@ const Checkout = () => (
       <HoverIcon className="size-4" name="credit-card" />
       •••• 4242
     </div>
-    <span className="bg-primary text-primary-foreground flex h-9 items-center justify-center gap-2 rounded-full font-medium">
+    <span className="bg-primary text-primary-foreground flex h-9 items-center justify-center gap-2 rounded-lg font-medium">
       <HoverIcon className="size-4" name="check-circle" />
       Pay $48.00
     </span>
@@ -173,7 +173,7 @@ const Checkout = () => (
 
 const InUse = () => (
   <section className="view-container py-8 sm:py-12">
-    <div className="mb-6 max-w-[420px]">
+    <div className="mb-6 max-w-[560px]">
       <h2 className="heading-section">
         In a real interface,{" "}
         <span className="text-neutral-400 dark:text-neutral-500">

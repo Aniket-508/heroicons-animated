@@ -113,7 +113,7 @@ const Carousel = ({ Cell, footer, names, styles }: CarouselProps) => {
     : [];
 
   return (
-    <div className="bg-secondary/60 rounded-3xl p-2.5">
+    <div className="bg-secondary/60 rounded-3xl p-1">
       <Card
         className="relative flex-row gap-0 overflow-hidden rounded-2xl py-3 sm:py-4"
         onMouseLeave={() => setPointed(null)}

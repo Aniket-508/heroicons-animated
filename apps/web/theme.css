@@ -33,11 +33,13 @@
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: 0.875rem;
-  --radius-3xl: 1.5rem;
-  --radius-4xl: 1.75rem;
+  --radius-2xl: calc(var(--radius) * 1.8);
+  /* A tray's corners stay concentric with the panel 4px inside it. */
+  --radius-3xl: calc(var(--radius-2xl) + 0.25rem);
+  --radius-4xl: calc(var(--radius) * 2.6);
 
   --shadow-edge: var(--elevation-edge);
+  --shadow-primary: var(--elevation-primary);
   --shadow-raised: var(--elevation-raised);
   --shadow-floating: var(--elevation-floating);
   --color-shell-fg-muted: var(--shell-fg-muted);
@@ -45,6 +47,7 @@
 }
 
 :root {
+  /* The radius scale; squircle corners (below) grow it where browsers draw them. */
   --radius: 0.625rem;
   --background: oklch(97.3% 0 0);
   --foreground: #000;
@@ -71,11 +74,15 @@
   --blume-muted-foreground: var(--muted-foreground);
 
   /* Elevation, after the Interfere design system: a half-pixel hairline and
-     soft drops instead of borders. `edge` for controls (buttons, inputs),
+     soft drops instead of borders. `edge` for controls (buttons, inputs), with
+     the inner bottom line transitions.dev draws, `primary` for filled buttons,
      `raised` for cards and panels, `floating` for popups and the header. */
   --elevation-edge:
-    0 0 0 0.5px rgb(0 0 0 / 0.08), 0 1px 1px -1px rgb(0 0 0 / 0.1),
-    0 1px 2px 0 rgb(0 0 0 / 0.05);
+    0 1px 3px 0 rgb(0 0 0 / 0.04), inset 0 -1px 0 0 rgb(0 0 0 / 0.08),
+    inset 0 0 0 1px rgb(0 0 0 / 0.08);
+  --elevation-primary:
+    0 1px 2px 0 rgb(0 0 0 / 0.2), inset 0 -1px 0 0 rgb(0 0 0 / 0.2),
+    inset 0 0 0 1px rgb(0 0 0 / 0.08);
   --elevation-raised:
     0 0 0 0.5px rgb(0 0 0 / 0.08), 0 2px 3px -2px rgb(0 0 0 / 0.06),
     0 3px 12px -4px rgb(0 0 0 / 0.06), 0 4px 16px -8px rgb(0 0 0 / 0.04);
@@ -85,7 +92,7 @@
 
   /* The site header's height (components/header.tsx). Blume's sticky docs
      sidebar, table of contents, drawer and anchor offsets follow it below. */
-  --header-height: 68px;
+  --header-height: 56px;
   --blume-drawer-top: var(--header-height);
 
   --shell-fg-muted: #333333;
@@ -113,7 +120,11 @@
   --shell-fg-faint: #8e8e8e;
 
   --elevation-edge:
-    inset 0 0 0 0.5px rgb(255 255 255 / 0.08), 0 1px 2px 0 rgb(0 0 0 / 0.4);
+    0 1px 1px 0 rgb(0 0 0 / 0.24), inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.06);
+  --elevation-primary:
+    0 1px 1px 0 rgb(0 0 0 / 0.24), inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.12);
   --elevation-raised:
     0 0 0 1px rgb(255 255 255 / 0.08), 0 3px 8px -2px rgb(0 0 0 / 0.4),
     0 4px 12px -4px rgb(0 0 0 / 0.5);
@@ -153,6 +164,26 @@ aside[data-blume-toc] {
   #blume-nav-drawer {
     top: var(--header-height);
     height: calc(100dvh - var(--header-height));
+  }
+}
+
+/* Squircles everywhere the browser draws them. A squircle corner reads smaller
+   than a round one of the same radius, so the radius scale grows with it.
+   Circles and pills (`rounded-full`) stay round. In the base layer so the
+   page reset below (`revert-layer`) keeps it. */
+@supports (corner-shape: squircle) {
+  :root {
+    --radius: 1.125rem;
+  }
+
+  @layer base {
+    :where(*, ::before, ::after) {
+      corner-shape: squircle;
+    }
+
+    [class*="rounded-full"] {
+      corner-shape: round;
+    }
   }
 }
 
@@ -278,7 +309,7 @@ aside[data-blume-toc] {
   }
 
   .view-container {
-    @apply mx-auto w-full max-w-[1240px] px-3 sm:px-6;
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-6;
   }
 }
 
@@ -338,14 +369,14 @@ aside[data-blume-toc] {
 /* Pages without the docs sidebar (License, Terms, Privacy, Refunds, About,
    the blog, changelog and comparisons; Blume's `center` mode, whose nav
    drawer exists only for mobile, `lg:hidden`) read like the other site pages:
-   on the page itself, in the site's 1240px column, not on the docs card. The
+   on the page itself, in the site's 1200px column, not on the docs card. The
    article keeps the docs article's measure. */
 [data-blume-doc-grid]:has(> #blume-nav-drawer[class~="lg:hidden"])
   > #blume-content:not(:has([data-site-page])) {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1200px;
   margin-inline: auto;
-  padding-inline: 0.75rem;
+  padding-inline: 1.25rem;
   background: none;
   box-shadow: none;
 

@@ -171,8 +171,7 @@ const IconDetailPage = ({ data }: { data: IconDetail }) => {
               <GetProLink />
               <a
                 className={cn(
-                  buttonVariants({ size: "lg", variant: "outline" }),
-                  "text-base"
+                  buttonVariants({ size: "lg", variant: "outline" })
                 )}
                 href={`/icons?icon=${name}`}
               >
@@ -223,7 +222,7 @@ const IconDetailPage = ({ data }: { data: IconDetail }) => {
           <Section title="Install">
             <div className="flex max-w-[720px] flex-col gap-3">
               <CliBlock name={name} />
-              <pre className="bg-muted overflow-x-auto rounded-2xl px-4 py-3 font-mono text-sm">
+              <pre className="bg-muted overflow-x-auto rounded-xl px-3 py-2.5 font-mono text-sm">
                 <code>
                   {`import { ${component} } from "@heroicons-animated/react";\n\n<${component} size={24} />`}
                 </code>

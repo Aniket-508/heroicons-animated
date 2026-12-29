@@ -26,9 +26,9 @@ import {
 // Astro downloads these from Fontsource at build time and serves them from this
 // site. Each is one variable file per subset, asked for by its full range.
 const HEADING_FONT = {
-  name: "Parkinsans",
+  name: "DM Sans",
   provider: "fontsource" as const,
-  weights: ["300..800"],
+  weights: ["100..1000"],
 };
 
 const BODY_FONT = {

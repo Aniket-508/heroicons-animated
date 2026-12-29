@@ -176,7 +176,7 @@ const SponsorPage = () => {
         >
           {statItems(answer?.stats, answer !== null).map(({ label, value }) => (
             <div
-              className="bg-card shadow-raised flex flex-col gap-2 rounded-2xl p-6"
+              className="bg-card shadow-raised flex flex-col gap-2 rounded-2xl p-4"
               key={label}
             >
               {/* One fixed-height slot for the skeleton, dash and number,
@@ -184,10 +184,10 @@ const SponsorPage = () => {
               <div className="flex h-9 items-center">
                 {value === undefined && <Skeleton className="h-7 w-20" />}
                 {value === null && (
-                  <span className="text-muted-foreground text-3xl">–</span>
+                  <span className="text-muted-foreground text-2xl">–</span>
                 )}
                 {typeof value === "number" && (
-                  <span className="text-3xl tabular-nums">
+                  <span className="text-2xl tabular-nums">
                     {value.toLocaleString("en-US")}
                   </span>
                 )}
@@ -262,12 +262,12 @@ const SponsorPage = () => {
             Products that back {SITE.NAME} through their open-source programs.
           </p>
           <a
-            className="bg-card shadow-edge hover:bg-muted mt-6 flex w-full flex-col items-center gap-3 rounded-3xl px-12 py-10 transition-colors"
+            className="bg-card shadow-edge hover:bg-muted mt-6 flex w-full flex-col items-center gap-3 rounded-2xl px-6 py-6 transition-colors"
             href={LINK.VERCEL_OSS}
             rel="noopener noreferrer"
             target="_blank"
           >
-            <VercelLogo className="text-5xl" />
+            <VercelLogo className="text-4xl" />
             <span className="text-muted-foreground font-sans text-sm">
               Hosting sponsor
             </span>
@@ -279,7 +279,7 @@ const SponsorPage = () => {
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             {HELP.map(({ icon: Icon, title, text, href }) => (
               <a
-                className="bg-card shadow-edge hover:bg-muted flex flex-col gap-2 rounded-2xl p-5 font-sans transition-colors"
+                className="bg-card shadow-edge hover:bg-muted flex flex-col gap-2 rounded-2xl p-4 font-sans transition-colors"
                 href={href}
                 key={title}
                 rel="noopener noreferrer"

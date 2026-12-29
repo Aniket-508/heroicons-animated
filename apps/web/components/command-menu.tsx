@@ -214,7 +214,7 @@ const CommandMenu = () => {
         aria-keyshortcuts="Meta+K Control+K"
         aria-label="Search"
         // Below `md` an icon button like its neighbours; from `md` a field.
-        className="bg-card shadow-edge hover:bg-muted focus-visible:ring-ring/50 md:bg-secondary/70 md:text-muted-foreground md:hover:bg-secondary md:hover:text-foreground flex size-9 shrink-0 items-center justify-center gap-2 rounded-full text-sm outline-none focus-visible:ring-3 md:w-56 md:justify-start md:px-3.5 md:shadow-none"
+        className="bg-card shadow-edge hover:bg-muted focus-visible:ring-ring/50 md:bg-secondary/70 md:text-muted-foreground md:hover:bg-secondary md:hover:text-foreground flex size-9 shrink-0 items-center justify-center gap-2 rounded-lg text-sm outline-none focus-visible:ring-3 md:w-56 md:justify-start md:px-3.5 md:shadow-none"
         {...trigger.bind}
       >
         <HoverIcon
@@ -227,7 +227,7 @@ const CommandMenu = () => {
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/10 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 supports-backdrop-filter:backdrop-blur-xs" />
-        <Dialog.Popup className="bg-popover text-popover-foreground ring-foreground/10 fixed top-[12vh] left-1/2 z-50 flex w-[min(640px,calc(100vw-2rem))] -translate-x-1/2 flex-col overflow-hidden rounded-2xl shadow-lg ring-1 transition duration-150 outline-none data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0">
+        <Dialog.Popup className="bg-popover text-popover-foreground ring-foreground/10 fixed top-[12vh] left-1/2 z-50 flex w-[min(640px,calc(100vw-2rem))] -translate-x-1/2 flex-col overflow-hidden rounded-xl shadow-lg ring-1 transition duration-150 outline-none data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0">
           <Dialog.Title className="sr-only">Search the site</Dialog.Title>
           <div className="border-border flex items-center gap-2.5 border-b px-4">
             <HoverIcon

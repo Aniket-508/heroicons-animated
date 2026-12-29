@@ -30,7 +30,7 @@ const ProductCta = ({
   secondary?: { href: string; icon?: string; label: string };
 }) => (
   <section className="view-container py-8 sm:py-12">
-    <Raised panelClassName="overflow-hidden px-6 py-16 text-center">
+    <Raised panelClassName="overflow-hidden px-6 py-12 text-center">
       <div
         aria-hidden="true"
         className="absolute inset-0 grid grid-cols-[repeat(auto-fill,minmax(56px,1fr))] content-center gap-y-6 [mask-image:radial-gradient(ellipse_at_center,transparent_25%,black_75%)] text-neutral-300 dark:text-neutral-700"

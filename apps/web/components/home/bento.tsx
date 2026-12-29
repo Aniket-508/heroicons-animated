@@ -31,7 +31,7 @@ const Tile = ({
   <Raised
     caption={
       <div>
-        <CardTitle className="text-base font-medium">
+        <CardTitle>
           <h3>{title}</h3>
         </CardTitle>
         <CardDescription className="mt-0.5 text-sm">{body}</CardDescription>
@@ -193,7 +193,7 @@ const FormatCloud = () => (
 
 const Bento = () => (
   <section className="view-container py-8 sm:py-12">
-    <div className="mb-6 max-w-[420px]">
+    <div className="mb-6 max-w-[560px]">
       <h2 className="heading-section">
         The library{" "}
         <span className="text-neutral-400 dark:text-neutral-500">

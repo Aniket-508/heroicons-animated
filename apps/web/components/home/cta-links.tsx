@@ -44,7 +44,6 @@ const IconLink = ({
       className={cn(
         buttonVariants({ size: "lg", variant }),
         icon && "pl-3.5",
-        "text-base",
         className
       )}
       href={href}
@@ -68,15 +67,11 @@ const GetProLink = ({
   className?: string;
 }) => (
   <a
-    className={cn(
-      buttonVariants({ size: "lg" }),
-      "gap-2 pr-1.5 text-base",
-      className
-    )}
+    className={cn(buttonVariants({ size: "lg" }), "gap-2 pr-1.5", className)}
     href={href}
   >
     Get Pro
-    <span className="bg-primary-foreground/15 flex h-7 items-center rounded-full px-2.5 font-mono text-sm tabular-nums">
+    <span className="bg-primary-foreground/15 flex h-7 items-center rounded-md px-2 font-mono text-xs tabular-nums">
       ${PRICING.PERSONAL}
     </span>
   </a>

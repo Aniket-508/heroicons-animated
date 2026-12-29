@@ -30,10 +30,7 @@ const Hero = () => (
       </p>
       <div className="mt-8 flex items-center gap-3">
         <a
-          className={cn(
-            buttonVariants({ size: "lg" }),
-            "gap-2 pr-1.5 text-base"
-          )}
+          className={cn(buttonVariants({ size: "lg" }), "gap-2 pr-1.5")}
           href="/pricing"
         >
           Get Pro
@@ -42,10 +39,7 @@ const Hero = () => (
           </Badge>
         </a>
         <a
-          className={cn(
-            buttonVariants({ variant: "outline", size: "lg" }),
-            "text-base"
-          )}
+          className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
           href="/icons"
         >
           Browse icons

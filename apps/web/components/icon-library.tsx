@@ -101,7 +101,7 @@ const isFilter = (value: string | null): value is LibraryFilter =>
 const LG = "(min-width: 1024px)";
 
 const STYLE_TAB =
-  "rounded-full! px-3 capitalize data-pressed:bg-card data-pressed:shadow-xs";
+  "rounded-lg px-3 capitalize data-pressed:bg-card data-pressed:shadow-xs";
 
 /** Mirrors search and category to the query string, keeping the router's state. */
 const writeQuery = (key: string, value: string | null) => {
@@ -480,7 +480,7 @@ const IconLibrary = () => {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <ToggleGroup
                   aria-label="Style"
-                  className="bg-muted rounded-full p-1"
+                  className="bg-muted rounded-xl p-1"
                   size="sm"
                   spacing={0}
                   value={["outline"]}
@@ -574,7 +574,7 @@ const IconLibrary = () => {
           aria-label="Icon details"
           className="hidden w-80 shrink-0 lg:block"
         >
-          <Card className="flex h-full flex-col gap-0 overflow-hidden rounded-3xl p-5">
+          <Card className="flex h-full flex-col gap-0 overflow-hidden rounded-3xl p-3">
             <IconInspector {...inspectorProps} />
           </Card>
         </aside>

@@ -45,7 +45,7 @@ const Compare = () => {
         </p>
       }
       className="w-full"
-      panelClassName="items-center gap-6 px-6 py-8"
+      panelClassName="items-center gap-5 px-4 py-6"
     >
       <Tabs onValueChange={(value) => setView(String(value))} value={view}>
         <TabsList>
@@ -171,11 +171,11 @@ const Ability = ({ body, icon, title }: (typeof ABILITIES)[number]) => {
 
   return (
     <div
-      className="bg-card shadow-raised flex flex-col rounded-3xl p-6"
+      className="bg-card shadow-raised flex flex-col rounded-2xl p-4"
       {...handlers}
     >
       <HoverIcon className="size-6" name={icon} playing={hovered} />
-      <h3 className="mt-4 font-sans text-base font-medium">{title}</h3>
+      <h3 className="mt-3 font-sans text-sm font-medium">{title}</h3>
       <p className="text-muted-foreground mt-1 font-sans text-sm">{body}</p>
     </div>
   );
@@ -221,13 +221,13 @@ const Install = () => (
     <ol className="mx-auto grid gap-4 md:grid-cols-3">
       {STEPS.map((step, index) => (
         <li
-          className="bg-card shadow-raised flex flex-col rounded-3xl p-6"
+          className="bg-card shadow-raised flex flex-col rounded-2xl p-4"
           key={step.title}
         >
           <span className="bg-secondary flex size-8 items-center justify-center rounded-full font-mono text-sm">
             {index + 1}
           </span>
-          <h3 className="mt-4 font-sans text-base font-medium">{step.title}</h3>
+          <h3 className="mt-3 font-sans text-sm font-medium">{step.title}</h3>
           <p className="text-muted-foreground mt-1 flex-1 font-sans text-sm">
             {step.body}
           </p>
@@ -290,7 +290,7 @@ const SkillPage = () => (
     </section>
     <section className="view-container py-8 sm:py-12">
       <SectionHeading title="What's in the folder" />
-      <ul className="bg-secondary/60 grid gap-1.5 rounded-3xl p-2.5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="bg-secondary/60 grid gap-1 rounded-3xl p-1 sm:grid-cols-2 lg:grid-cols-3">
         {INCLUDED.map((item) => (
           <IncludedItem key={item.label} {...item} />
         ))}

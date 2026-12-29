@@ -310,7 +310,7 @@ const DrawerLink = ({
   return (
     <a
       aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
-      className="text-muted-foreground hover:bg-muted hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground flex h-9 items-center gap-2 rounded-md px-2.5 text-sm transition-colors aria-[current=page]:font-medium"
+      className="text-muted-foreground hover:bg-muted hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground flex h-9 items-center gap-2 rounded-lg px-2.5 text-sm transition-colors aria-[current=page]:font-medium"
       href={item.href}
       {...bind}
     >
@@ -357,8 +357,6 @@ const Header = ({ pathname: initial = "" }: { pathname?: string }) => {
     pathname.startsWith("/changelog") ||
     pathname.startsWith("/blog/") ||
     pathname.startsWith("/compare/");
-  // The docs and the library fill the window, so the header lines up with them.
-  const fullWidth = pathname.startsWith("/docs") || pathname === "/icons";
   const docsNavOpen = useDocsNavOpen();
   // Rebuilt by every client-router swap, so looked up as it opens.
   const drawer = docsNavOpen
@@ -374,12 +372,7 @@ const Header = ({ pathname: initial = "" }: { pathname?: string }) => {
         className="bg-background/80 sticky top-0 z-40 h-(--header-height) backdrop-blur-lg"
         data-blume-header=""
       >
-        <div
-          className={cn(
-            "mx-auto flex h-full w-full items-center gap-2 px-3 sm:px-6",
-            !fullWidth && "max-w-[1240px]"
-          )}
-        >
+        <div className="mx-auto flex h-full w-full max-w-[1600px] items-center gap-2 px-4 sm:px-6">
           <a
             aria-label="Heroicons Animated - Home"
             className="focus-visible:outline-primary flex shrink-0 items-center gap-2 font-sans text-base font-medium focus-visible:outline-1 focus-visible:outline-offset-4"
@@ -387,7 +380,7 @@ const Header = ({ pathname: initial = "" }: { pathname?: string }) => {
           >
             {/* The mark alone, until the wordmark joins it at `lg`, matches
                 the header's buttons. */}
-            <Logo className="text-primary w-7 lg:w-[18px]" />
+            <Logo className="text-primary w-8 lg:w-[18px]" />
             <span className="hidden lg:inline">heroicons-animated</span>
           </a>
           <nav

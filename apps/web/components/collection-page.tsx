@@ -33,7 +33,7 @@ const Parade = ({ icons }: { icons: CollectionDetail["icons"] }) => {
 
   const lit = pointed ?? (step < 0 ? null : step % icons.length);
   return (
-    <div className="bg-card shadow-edge grid grid-cols-4 gap-y-6 rounded-3xl px-4 py-8 sm:grid-cols-8 sm:py-10">
+    <div className="bg-card shadow-edge grid grid-cols-4 gap-y-6 rounded-3xl px-4 py-6 sm:grid-cols-8">
       {icons.map((icon, index) => (
         <a
           aria-label={icon.name}
@@ -81,10 +81,7 @@ const CollectionPage = ({ data }: { data: CollectionDetail }) => {
           <div className="flex flex-wrap gap-3">
             {free < icons.length && <GetProLink />}
             <a
-              className={cn(
-                buttonVariants({ size: "lg", variant: "outline" }),
-                "text-base"
-              )}
+              className={cn(buttonVariants({ size: "lg", variant: "outline" }))}
               href="/icons"
             >
               Browse all icons
