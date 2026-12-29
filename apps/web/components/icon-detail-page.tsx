@@ -177,7 +177,12 @@ const IconDetailPage = ({ data }: { data: IconDetail }) => {
                 pro ? (
                   "Outline, standard corners"
                 ) : (
-                  <Button onClick={replay} size="sm" variant="ghost">
+                  <Button
+                    disabled={state !== undefined && state !== "idle"}
+                    onClick={replay}
+                    size="sm"
+                    variant="ghost"
+                  >
                     Play
                   </Button>
                 )
