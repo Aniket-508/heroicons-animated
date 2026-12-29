@@ -65,7 +65,7 @@ export interface InspectorSettings {
 
 const FORMAT_ITEMS = [
   ...FORMATS.map((format) => ({ value: format.id, label: format.label })),
-  { value: "png", label: "PNG · Pro" },
+  { value: "png", label: "PNG (Pro)" },
 ];
 const SIZE_ITEMS = [16, 20, 24, 32, 40, 48].map((size) => ({
   value: size,
@@ -89,10 +89,10 @@ const STYLE_SWATCH: Record<IconStyle, string> = {
 
 const STYLE_NOTE: Record<IconStyle, string> = {
   outline: "Outline",
-  solid: "Solid · animating soon",
-  duotone: "Duotone · Pro",
-  tonal: "Tonal · Pro",
-  glass: "Glass · Pro",
+  solid: "Solid, animating soon",
+  duotone: "Duotone (Pro)",
+  tonal: "Tonal (Pro)",
+  glass: "Glass (Pro)",
 };
 
 const CATEGORY_LABEL: Record<string, string> = Object.fromEntries(
@@ -327,10 +327,10 @@ const IconInspector = ({
       <div className="flex h-full flex-col gap-5">
         <nav
           aria-label="Breadcrumb"
-          className="text-muted-foreground flex min-w-0 shrink-0 items-center gap-1.5 font-mono text-xs whitespace-nowrap"
+          className="text-muted-foreground flex min-w-0 shrink-0 items-center gap-1.5 text-sm whitespace-nowrap"
         >
           <a className="hover:text-primary shrink-0" href="/icons">
-            icons
+            Icons
           </a>
           <span aria-hidden="true">›</span>
           <span className="shrink-0">{CATEGORY_LABEL[icon.category]}</span>
@@ -345,7 +345,7 @@ const IconInspector = ({
 
         <div className="shrink-0">
           {/* The icon's own page, from the library. */}
-          <h2 className="font-sans text-xl">
+          <h2 className="font-display text-lg font-medium">
             <a
               className="hover:text-primary underline-offset-4 hover:underline"
               href={`/icons/${icon.name}`}
@@ -353,9 +353,6 @@ const IconInspector = ({
               {kebabToPascalCase(icon.name)}
             </a>
           </h2>
-          <p className="text-muted-foreground mt-0.5 font-mono text-xs">
-            Animated {icon.name.replaceAll("-", " ")} icon
-          </p>
         </div>
 
         {/* Only below the preview scrolls; the fade hints at more. */}
@@ -545,7 +542,7 @@ const IconInspector = ({
               </Button>
               <OpenInV0Action name={icon.name} />
             </div>
-            <p className="text-muted-foreground flex items-start gap-1.5 font-mono text-xs">
+            <p className="text-muted-foreground flex items-start gap-1.5 text-sm">
               <InformationCircleIcon
                 aria-hidden="true"
                 className="mt-px size-3.5 shrink-0"
@@ -562,7 +559,7 @@ const IconInspector = ({
             <h3 className="mb-2 font-sans text-sm">Keywords</h3>
             <div className="flex flex-wrap gap-1.5">
               {icon.keywords.map((keyword) => (
-                <Badge className="font-mono" key={keyword} variant="secondary">
+                <Badge key={keyword} variant="secondary">
                   {keyword}
                 </Badge>
               ))}
@@ -584,7 +581,7 @@ const IconInspector = ({
                       className="flex items-center justify-center"
                       name={item.name}
                     />
-                    <span className="text-muted-foreground text-2xs w-full truncate text-center font-mono font-normal">
+                    <span className="text-muted-foreground w-full truncate text-center font-mono text-xs font-normal">
                       {item.name}
                     </span>
                   </Button>

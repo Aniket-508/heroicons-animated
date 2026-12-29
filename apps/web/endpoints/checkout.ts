@@ -2,7 +2,7 @@
 // redirects to it. Team
 // is pay-what-you-want with its 5-seat price as the minimum, so the session
 // carries the price for the chosen seats. Buyers come back to /icons, where
-// the licence key Dodo appends unlocks Pro. Needs DODO_API_KEY.
+// the license key Dodo appends unlocks Pro. Needs DODO_API_KEY.
 import type { APIRoute } from "astro";
 
 import { CHECKOUT, PRICING, SITE } from "@/constants";

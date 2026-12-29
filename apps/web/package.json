@@ -23,7 +23,6 @@
     "@number-flow/react": "^0.6.2",
     "@vercel/blob": "^2.9.0",
     "@web-kits/audio": "^0.2.0",
-    "allo-font": "^1.2.5",
     "blume": "^2.3.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

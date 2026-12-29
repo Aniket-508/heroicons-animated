@@ -1,7 +1,3 @@
-import { createRequire } from "node:module";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-
 import { defineConfig } from "blume";
 import { script } from "blume/analytics";
 import { vercel } from "blume/deploy";
@@ -27,60 +23,25 @@ import {
   contactMarkdown,
 } from "./lib/llms";
 
-// Allo (allo-font, OFL) for text: one variable file for every upright weight,
-// and a drawn oblique per weight. Blume takes the range as "100..900"; the
-// Blume patch (patches/blume.patch) hands it to Astro as "100 900", which is
-// how Astro reads a range, so the preload matches the file.
-const alloFonts = path.join(
-  path.dirname(
-    createRequire(import.meta.url).resolve("allo-font/package.json")
-  ),
-  "fonts/webfonts"
-);
-
-const OBLIQUES = [
-  "Thin",
-  "ExtraLight",
-  "Light",
-  "",
-  "Medium",
-  "SemiBold",
-  "Bold",
-  "ExtraBold",
-  "Black",
-];
-
-// Paper Mono (paper.design/mono, OFL) for code and small labels: its variable
-// file, vendored in fonts/paper-mono since it isn't published as a package.
-const PAPER_MONO = {
-  name: "Paper Mono",
-  fallback: "mono" as const,
-  variants: [
-    {
-      src: fileURLToPath(
-        new URL("fonts/paper-mono/PaperMono-Variable.woff2", import.meta.url)
-      ),
-      weight: "100..800",
-      style: "normal" as const,
-    },
-  ],
+// Astro downloads these from Fontsource at build time and serves them from this
+// site. Each is one variable file per subset, asked for by its full range.
+const HEADING_FONT = {
+  name: "Parkinsans",
+  provider: "fontsource" as const,
+  weights: ["300..800"],
 };
 
-const ALLO = {
-  name: "Allo",
-  fallback: "sans" as const,
-  variants: [
-    {
-      src: path.join(alloFonts, "AlloVariable.woff2"),
-      weight: "100..900",
-      style: "normal" as const,
-    },
-    ...OBLIQUES.map((weight, index) => ({
-      src: path.join(alloFonts, `Allo-${weight}Oblique.woff2`),
-      weight: (index + 1) * 100,
-      style: "italic" as const,
-    })),
-  ],
+const BODY_FONT = {
+  name: "Inter",
+  provider: "fontsource" as const,
+  weights: ["100..900"],
+};
+
+const MONO_FONT = {
+  name: "Paper Mono",
+  provider: "fontsource" as const,
+  fallback: "mono" as const,
+  weights: ["100..800"],
 };
 
 export default defineConfig({
@@ -90,7 +51,7 @@ export default defineConfig({
     accent: "#8b5cf6",
     background: { light: "#f5f5f5", dark: "#171717" },
     mode: "system",
-    fonts: { display: ALLO, body: ALLO, mono: PAPER_MONO },
+    fonts: { display: HEADING_FONT, body: BODY_FONT, mono: MONO_FONT },
   },
   content: {
     // Pages written by hand live in content/ (the library is

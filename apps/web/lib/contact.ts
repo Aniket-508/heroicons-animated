@@ -7,7 +7,7 @@ const CONTACT_TOPICS = [
   { id: "general", label: "General question" },
   { id: "request", label: "Request an icon" },
   { id: "feedback", label: "Feedback" },
-  { id: "pro", label: "Pro and licences" },
+  { id: "pro", label: "Pro and licenses" },
   { id: "sponsor", label: "Sponsorship" },
   { id: "brand", label: "Press and brand" },
   { id: "bug", label: "Report a bug" },

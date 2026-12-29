@@ -1,7 +1,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* The Pro library pulled by scripts/pull-pro.mjs is gitignored, which
    Tailwind's source detection skips: scan it explicitly. */
@@ -33,9 +33,9 @@
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-2xl: 0.875rem;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 1.75rem;
 
   --shadow-edge: var(--elevation-edge);
   --shadow-raised: var(--elevation-raised);
@@ -45,7 +45,6 @@
 }
 
 :root {
-  /* The radius scale; squircle corners (below) grow it where browsers draw them. */
   --radius: 0.625rem;
   --background: oklch(97.3% 0 0);
   --foreground: #000;
@@ -86,7 +85,7 @@
 
   /* The site header's height (components/header.tsx). Blume's sticky docs
      sidebar, table of contents, drawer and anchor offsets follow it below. */
-  --header-height: 56px;
+  --header-height: 68px;
   --blume-drawer-top: var(--header-height);
 
   --shell-fg-muted: #333333;
@@ -110,6 +109,8 @@
   --destructive: oklch(0.704 0.191 22.216);
   --border: #262626;
   --input: #262626;
+  --shell-fg-muted: #d4d4d4;
+  --shell-fg-faint: #8e8e8e;
 
   --elevation-edge:
     inset 0 0 0 0.5px rgb(255 255 255 / 0.08), 0 1px 2px 0 rgb(0 0 0 / 0.4);
@@ -155,43 +156,23 @@ aside[data-blume-toc] {
   }
 }
 
-/* Squircles everywhere the browser draws them. A squircle corner reads smaller
-   than a round one of the same radius, so the radius scale grows with it.
-   Circles and pills (`rounded-full`) stay round. In the base layer so the
-   page reset below (`revert-layer`) keeps it. */
-@supports (corner-shape: squircle) {
-  :root {
-    --radius: 1.125rem;
-  }
-
-  @layer base {
-    :where(*, ::before, ::after) {
-      corner-shape: squircle;
-    }
-
-    [class*="rounded-full"] {
-      corner-shape: round;
-    }
-  }
-}
-
 @theme {
-  /* Below Tailwind's `text-xs`: tag-sized labels (the PRO badge on a tile). */
-  --text-2xs: 0.625rem;
-  --text-2xs--line-height: calc(1 / 0.625);
+  /* Proportions after transitions.dev: 13px controls and captions, 15px text,
+     16px leads. Headings use the `heading-*` utilities below. */
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.125rem;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.375rem;
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.5rem;
 
-  /* The heading sizes carry their own tracking and leading, tighter as they
-     grow, so headings and big figures set only a size. */
+  /* Big figures: tracking and leading tighten as they grow. */
   --text-xl--letter-spacing: -0.02em;
   --text-2xl--letter-spacing: -0.025em;
   --text-3xl--letter-spacing: -0.035em;
   --text-3xl--line-height: 1.2;
   --text-4xl--letter-spacing: -0.035em;
   --text-4xl--line-height: 1.1;
-  --text-5xl--letter-spacing: -0.04em;
-  --text-5xl--line-height: 1.05;
-  --text-6xl--letter-spacing: -0.04em;
-  --text-6xl--line-height: 1.05;
 
   --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
   --animate-marquee-reverse: marquee var(--marquee-duration, 40s) linear
@@ -214,6 +195,29 @@ aside[data-blume-toc] {
       transform: scaleY(1);
     }
   }
+}
+
+/* Headings: a page's title, and each section's. */
+@utility heading-page {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 500;
+  line-height: 2rem;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+
+  @media (min-width: 40rem) {
+    font-size: 2.875rem;
+    line-height: 3.25rem;
+  }
+}
+
+@utility heading-section {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.8125rem;
+  text-wrap: balance;
 }
 
 @layer base {
@@ -274,7 +278,7 @@ aside[data-blume-toc] {
   }
 
   .view-container {
-    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-6;
+    @apply mx-auto w-full max-w-[1240px] px-3 sm:px-6;
   }
 }
 
@@ -295,17 +299,53 @@ aside[data-blume-toc] {
   box-shadow: var(--elevation-raised);
 }
 
+/* Blume's own pages take the site's heading and text sizes. */
+#blume-content:not(:has([data-site-page])) {
+  .prose {
+    font-size: 0.9375rem;
+    line-height: 1.5rem;
+  }
+
+  h1 {
+    font-size: 1.625rem;
+    font-weight: 500;
+    line-height: 2rem;
+    letter-spacing: -0.005em;
+  }
+
+  h2 {
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.8125rem;
+    letter-spacing: normal;
+  }
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5rem;
+    letter-spacing: normal;
+  }
+
+  @media (min-width: 40rem) {
+    h1 {
+      font-size: 2.875rem;
+      line-height: 3.25rem;
+    }
+  }
+}
+
 /* Pages without the docs sidebar (License, Terms, Privacy, Refunds, About,
    the blog, changelog and comparisons; Blume's `center` mode, whose nav
    drawer exists only for mobile, `lg:hidden`) read like the other site pages:
-   on the page itself, in the site's 1200px column, not on the docs card. The
+   on the page itself, in the site's 1240px column, not on the docs card. The
    article keeps the docs article's measure. */
 [data-blume-doc-grid]:has(> #blume-nav-drawer[class~="lg:hidden"])
   > #blume-content:not(:has([data-site-page])) {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1240px;
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: 0.75rem;
   background: none;
   box-shadow: none;
 
@@ -401,10 +441,6 @@ aside[data-blume-toc] {
   line-height: 1.5;
 }
 
-.dark {
-  --shell-fg-muted: #d4d4d4;
-  --shell-fg-faint: #8e8e8e;
-}
 .sound-slash {
   stroke-dasharray: 1 2;
   stroke-dashoffset: 1.02;

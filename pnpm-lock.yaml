@@ -67,9 +67,6 @@ importers:
       '@web-kits/audio':
         specifier: ^0.2.0
         version: 0.2.0(react@19.3.1)
-      allo-font:
-        specifier: ^1.2.5
-        version: 1.2.5
       blume:
         specifier: ^2.3.0
         version: 2.3.0(patch_hash=6ac61b43b9a7b3128dc0438fd1d9bc7d78a7ec7848339cf63fc26c770de434e2)(@shikijs/themes@4.6.1)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(@vercel/blob@2.9.0)(@vercel/functions@3.13.0)(babel-plugin-react-compiler@1.0.0)(csstype@3.2.4)(esbuild@0.28.2)(less@4.9.1)(next@16.0.10(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.109.0))(preact@11.3.0)(prettier@3.10.2)(rollup@4.55.1)(sass-embedded@1.109.0)(sass@1.109.0)(svelte@5.60.2)(terser@5.51.4)(tsx@4.23.15)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.47(typescript@5.9.3))(yaml@2.9.1)
@@ -4634,9 +4631,6 @@ packages:
 
   alien-signals@3.2.1:
     resolution: {integrity: sha512-I8FjmltrfnDFoZedi5CG8DghVYNhzb/Ijluz7tCSJH0xpd0484Kowhbb1XDYOxfJpU1p5wnM2X54dA+IfGyD1g==}
-
-  allo-font@1.2.5:
-    resolution: {integrity: sha512-hoSYcoFJorHiFsGQHN3puTRe6QFKairuTrdNZVggy188wk4CrisJQSzl6NzUqzaxfAFP23361kl/1WcA3kujug==}
 
   am-i-vibing@0.5.0:
     resolution: {integrity: sha512-KLcsDhqf1XRrJmJr+9I/C0EX2K+sGrAGZFgkmd84c8TJO9zJBu+/kFInjazu1KfJWFhWDKdRWkpBzEs7s35DVA==}
@@ -13618,8 +13612,6 @@ snapshots:
       require-from-string: 2.0.2
 
   alien-signals@3.2.1: {}
-
-  allo-font@1.2.5: {}
 
   am-i-vibing@0.5.0:
     dependencies:

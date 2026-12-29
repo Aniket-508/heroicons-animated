@@ -24,7 +24,6 @@ import { AnimatedIcon } from "@/components/animated-icon";
 import { IconInspector } from "@/components/icon-inspector";
 import type { InspectorSettings } from "@/components/icon-inspector";
 import { SearchInput } from "@/components/search-input";
-import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Digits } from "@/components/ui/digits";
@@ -102,7 +101,7 @@ const isFilter = (value: string | null): value is LibraryFilter =>
 const LG = "(min-width: 1024px)";
 
 const STYLE_TAB =
-  "rounded-lg px-2.5 capitalize data-pressed:bg-card data-pressed:shadow-xs";
+  "rounded-full! px-3 capitalize data-pressed:bg-card data-pressed:shadow-xs";
 
 /** Mirrors search and category to the query string, keeping the router's state. */
 const writeQuery = (key: string, value: string | null) => {
@@ -160,7 +159,7 @@ const Sidebar = ({
         label="All icons"
         onClick={() => onCategory(null)}
       />
-      <p className="text-muted-foreground mt-4 mb-1 px-3 font-mono text-xs tracking-wider uppercase">
+      <p className="text-muted-foreground mt-4 mb-1 px-3 text-xs font-medium">
         Core
       </p>
       {FILTERS.map((item) => (
@@ -172,8 +171,8 @@ const Sidebar = ({
           onClick={() => onCategory(item.id)}
         />
       ))}
-      <p className="text-primary mt-4 mb-1 flex items-center gap-1.5 px-3 font-mono text-xs tracking-wider uppercase">
-        Extended · Pro
+      <p className="text-muted-foreground mt-4 mb-1 px-3 text-xs font-medium">
+        Extended, with Pro
       </p>
       {EXTENDED_PREVIEW.map((label) => (
         <a
@@ -186,15 +185,12 @@ const Sidebar = ({
         >
           <LockClosedIcon aria-hidden="true" />
           <span className="flex-1 truncate text-left">{label}</span>
-          <Badge variant="secondary">Pro</Badge>
         </a>
       ))}
     </nav>
     <Separator />
     <div className="flex flex-col gap-2 p-3">
-      <p className="text-muted-foreground px-3 font-mono text-xs">
-        Licence: Free
-      </p>
+      <p className="text-muted-foreground px-3 text-sm">Free plan</p>
       <a
         className={cn(
           buttonVariants({ variant: "secondary", size: "lg" }),
@@ -464,7 +460,7 @@ const IconLibrary = () => {
               <div className="flex gap-2">
                 <Button
                   aria-label="Open categories"
-                  className="h-10 xl:hidden"
+                  className="xl:hidden"
                   onClick={() => setDrawerOpen(true)}
                   size="lg"
                   variant="secondary"
@@ -484,7 +480,7 @@ const IconLibrary = () => {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <ToggleGroup
                   aria-label="Style"
-                  className="bg-muted rounded-xl p-1"
+                  className="bg-muted rounded-full p-1"
                   size="sm"
                   spacing={0}
                   value={["outline"]}
@@ -524,9 +520,10 @@ const IconLibrary = () => {
                     )
                   )}
                 </ToggleGroup>
-                <p className="text-muted-foreground font-mono text-xs">
+                <p className="text-muted-foreground text-sm">
                   <Digits>{results.length}</Digits>{" "}
-                  {results.length === 1 ? "icon" : "icons"} · {activeLabel}
+                  {results.length === 1 ? "icon" : "icons"}
+                  {category ? ` in ${activeLabel}` : ""}
                 </p>
               </div>
             </div>
@@ -602,7 +599,7 @@ const IconLibrary = () => {
           <DrawerHeader className="sr-only">
             <DrawerTitle>Icon details</DrawerTitle>
             <DrawerDescription>
-              Preview, customise and copy {selected.name}.
+              Preview, customize and copy {selected.name}.
             </DrawerDescription>
           </DrawerHeader>
           <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto p-5 pt-3">

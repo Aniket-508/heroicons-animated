@@ -58,8 +58,8 @@ const SOCIALS = [
 
 /** Laid out after Pikaicons' footer: what it is, where to go, and the mark. */
 const SiteFooter = () => (
-  <footer className="overflow-hidden pt-20">
-    <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6">
+  <footer className="overflow-hidden pt-16 sm:pt-24">
+    <div className="view-container">
       <div className="grid gap-12 lg:grid-cols-[1fr_auto]">
         <div className="max-w-[320px]">
           {/* The mark and name exactly as the header draws them. */}
@@ -82,11 +82,11 @@ const SiteFooter = () => (
               <p className="text-muted-foreground font-sans text-sm">
                 {group.title}
               </p>
-              <ul className="mt-4 flex flex-col gap-3">
+              <ul className="mt-3 flex flex-col gap-2.5">
                 {group.links.map((link) => (
                   <li key={link.href}>
                     <a
-                      className="text-foreground hover:text-primary font-sans text-base transition-colors"
+                      className="text-foreground hover:text-primary font-sans text-sm transition-colors"
                       href={link.href}
                       {...(isExternal(link.href)
                         ? { rel: "noopener noreferrer", target: "_blank" }

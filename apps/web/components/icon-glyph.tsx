@@ -53,8 +53,17 @@ const IconGlyph = ({
     />
   );
 
-/** A link to an icon's page: the icon, its name, and a Pro mark. */
-const IconTile = ({ icon }: { icon: IconRef }) => {
+/** Which icons carry a mark: the Pro ones, or the free ones where most are Pro. */
+type TileMark = "free" | "pro";
+
+/** A link to an icon's page: the icon, its name, and its mark. */
+const IconTile = ({
+  icon,
+  mark = "pro",
+}: {
+  icon: IconRef;
+  mark?: TileMark;
+}) => {
   const [hovered, setHovered] = useState(false);
   return (
     <a
@@ -65,12 +74,12 @@ const IconTile = ({ icon }: { icon: IconRef }) => {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {icon.pro && (
+      {(mark === "pro") === Boolean(icon.pro) && (
         <Badge
-          className="text-2xs absolute top-1.5 right-1.5 h-4 px-1.5 font-mono tracking-wider uppercase"
-          variant="pro"
+          className="absolute top-1.5 right-1.5 h-4 px-1.5"
+          variant={mark === "pro" ? "pro" : "secondary"}
         >
-          pro
+          {mark === "pro" ? "Pro" : "Free"}
         </Badge>
       )}
       <IconGlyph className="size-7" icon={icon} playing={hovered} />
@@ -82,10 +91,16 @@ const IconTile = ({ icon }: { icon: IconRef }) => {
 };
 
 /** Icon tiles in as many columns as fit. */
-const IconTileGrid = ({ icons }: { icons: IconRef[] }) => (
+const IconTileGrid = ({
+  icons,
+  mark,
+}: {
+  icons: IconRef[];
+  mark?: TileMark;
+}) => (
   <div className="grid grid-cols-[repeat(auto-fill,minmax(112px,1fr))] gap-2">
     {icons.map((icon) => (
-      <IconTile icon={icon} key={icon.name} />
+      <IconTile icon={icon} key={icon.name} mark={mark} />
     ))}
   </div>
 );

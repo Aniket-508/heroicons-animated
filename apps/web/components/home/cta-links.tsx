@@ -26,40 +26,35 @@ const IconLink = ({
   icon,
   children,
   variant = "default",
-  trailing = false,
   className,
   external = false,
 }: {
   href: string;
-  /** A catalog icon name. */
-  icon: string;
+  /** A catalog icon name, when the icon says something the label does not. */
+  icon?: string;
   children: ReactNode;
   variant?: "default" | "outline" | "ghost";
-  /** The icon after the label, as an arrow is. */
-  trailing?: boolean;
   className?: string;
   external?: boolean;
 }) => {
   const { hovered, handlers } = useHovered();
-  const glyph = (
-    <HoverIcon className="size-4 shrink-0" name={icon} playing={hovered} />
-  );
 
   return (
     <a
       className={cn(
         buttonVariants({ size: "lg", variant }),
-        "px-4",
-        trailing ? "pr-3.5" : "pl-3.5",
+        icon && "pl-3.5",
+        "text-base",
         className
       )}
       href={href}
       {...(external ? { rel: "noopener noreferrer", target: "_blank" } : {})}
       {...handlers}
     >
-      {!trailing && glyph}
+      {icon && (
+        <HoverIcon className="size-4 shrink-0" name={icon} playing={hovered} />
+      )}
       {children}
-      {trailing && glyph}
     </a>
   );
 };
@@ -71,30 +66,20 @@ const GetProLink = ({
 }: {
   href?: string;
   className?: string;
-}) => {
-  const { hovered, handlers } = useHovered();
-
-  return (
-    <a
-      className={cn(
-        buttonVariants({ size: "lg" }),
-        "gap-2 pr-1 pl-3.5",
-        className
-      )}
-      href={href}
-      {...handlers}
-    >
-      <HoverIcon
-        className="size-4 shrink-0"
-        name="sparkles"
-        playing={hovered}
-      />
-      Get Pro
-      <span className="bg-primary-foreground/20 flex h-7 items-center rounded-md px-2 font-mono text-xs tabular-nums">
-        ${PRICING.PERSONAL}
-      </span>
-    </a>
-  );
-};
+}) => (
+  <a
+    className={cn(
+      buttonVariants({ size: "lg" }),
+      "gap-2 pr-1.5 text-base",
+      className
+    )}
+    href={href}
+  >
+    Get Pro
+    <span className="bg-primary-foreground/15 flex h-7 items-center rounded-full px-2.5 font-mono text-sm tabular-nums">
+      ${PRICING.PERSONAL}
+    </span>
+  </a>
+);
 
 export { GetProLink, IconLink, useHovered };

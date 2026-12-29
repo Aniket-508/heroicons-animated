@@ -15,7 +15,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 const ROW =
-  "hover:bg-muted flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
+  "hover:bg-muted flex h-9 items-center gap-2.5 rounded-md px-2.5 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
 
 const SETTING = "flex h-9 items-center justify-between gap-3 px-2.5 text-sm";
 
@@ -35,7 +35,7 @@ const CONTACT_LINKS = [
   },
   {
     href: "/contact?topic=request",
-    icon: "sparkles",
+    icon: "plus-circle",
     label: "Request an icon",
   },
 ];

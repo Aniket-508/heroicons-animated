@@ -5,12 +5,12 @@ import {
   CodeBracketIcon,
   CommandLineIcon,
   CubeIcon,
+  CursorArrowRippleIcon,
   KeyIcon,
   LifebuoyIcon,
   MinusIcon,
   PlusIcon,
   ScaleIcon,
-  SparklesIcon,
   SpeakerWaveIcon,
   Square2StackIcon,
   SquaresPlusIcon,
@@ -18,7 +18,7 @@ import {
   UserGroupIcon,
 } from "@heroicons/react/24/outline";
 import type { Format } from "@number-flow/react";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import type { ComponentType, ReactNode } from "react";
 
 import { Badge } from "@/components/ui/badge";
@@ -29,6 +29,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Digits } from "@/components/ui/digits";
 import { NumberFlow } from "@/components/ui/number-flow";
 import { Raised } from "@/components/ui/raised";
 import {
@@ -51,50 +52,20 @@ const priceFormat = (value: number): Format => ({
 const formatPrice = (value: number) =>
   new Intl.NumberFormat("en-US", priceFormat(value)).format(value);
 
-/**
- * A plan's price in NumberFlow: it counts up from $0 the first time it
- * scrolls into view, then rolls to every new price (the Team seats).
- */
-const PlanPrice = ({ value }: { value: number }) => {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [seen, setSeen] = useState(false);
-
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) {
-      return;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setSeen(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    // A block of its own, so the observer has a box to see, as wide as the
-    // final price from the start: the regular price beside it stays put as
-    // the digits count up from $0.
-    <span
-      className="inline-block font-mono text-4xl leading-10 tabular-nums"
-      ref={ref}
-      style={{ minWidth: `${formatPrice(value).length}ch` }}
-    >
-      <NumberFlow
-        format={priceFormat(value)}
-        // "$79" in every browser locale, not "US$ 79".
-        locales="en-US"
-        value={seen ? value : 0}
-      />
-    </span>
-  );
-};
+/** A plan's price: right from the first paint, rolling only when Team's seats change it. */
+const PlanPrice = ({ value }: { value: number }) => (
+  <span
+    className="inline-block font-mono text-4xl leading-10 tabular-nums"
+    style={{ minWidth: `${formatPrice(value).length}ch` }}
+  >
+    <NumberFlow
+      format={priceFormat(value)}
+      // "$79" in every browser locale, not "US$ 79".
+      locales="en-US"
+      value={value}
+    />
+  </span>
+);
 
 type Feature = {
   icon: ComponentType<{ className?: string }>;
@@ -105,7 +76,7 @@ type Feature = {
 // their sounds. Pro is everything drawn on top of that.
 const FREE: Feature[] = [
   {
-    icon: SparklesIcon,
+    icon: CursorArrowRippleIcon,
     text: `${ICONS.length} Heroicons, animated in outline and solid`,
   },
   { icon: SpeakerWaveIcon, text: "A sound for each of them" },
@@ -114,7 +85,7 @@ const FREE: Feature[] = [
     text: `${FRAMEWORKS.length} frameworks and plain SVG`,
   },
   { icon: CommandLineIcon, text: "shadcn registry and CLI" },
-  { icon: ScaleIcon, text: "MIT licence, open source" },
+  { icon: ScaleIcon, text: "MIT license, open source" },
 ];
 
 const PERSONAL: Feature[] = [
@@ -133,7 +104,7 @@ const PERSONAL: Feature[] = [
 ];
 
 const TEAM: Feature[] = [
-  { icon: UserGroupIcon, text: "One licence for the whole team" },
+  { icon: UserGroupIcon, text: "One license for the whole team" },
   { icon: KeyIcon, text: "One key, shared across seats" },
   { icon: BriefcaseIcon, text: "Commercial use across your company" },
   { icon: LifebuoyIcon, text: "Priority icon requests and support" },
@@ -141,7 +112,7 @@ const TEAM: Feature[] = [
 
 /** The row above each plan's button: one height in every plan, so the buttons line up. */
 const OPTION_ROW =
-  "bg-secondary/60 flex h-11 items-center justify-between gap-2 rounded-xl p-1 pl-4 font-sans text-sm";
+  "bg-secondary/60 flex h-11 items-center justify-between gap-2 rounded-full p-1 pl-4 font-sans text-sm";
 
 /** A plan card: name, price, an optional option row and a button, its features in the tray below. */
 const Plan = ({
@@ -188,12 +159,11 @@ const Plan = ({
         </ul>
       </>
     }
-    captionClassName="text-foreground block px-6 pt-6 pb-5 font-sans text-sm"
+    captionClassName="text-foreground block px-6 pt-5 pb-4 font-sans text-sm"
     className={cn(badge && "bg-primary/15")}
     panelClassName={cn(
-      "flex-none gap-0 px-7 py-7",
-      badge &&
-        "ring-primary shadow-[0_24px_48px_-24px_color-mix(in_oklab,var(--color-primary),transparent_40%)] ring-2"
+      "flex-none gap-0 px-6 py-6",
+      badge && "ring-primary ring-2"
     )}
   >
     {badge && (
@@ -202,7 +172,7 @@ const Plan = ({
       </Badge>
     )}
     <CardHeader className="px-0">
-      <CardTitle className="text-lg font-normal">
+      <CardTitle className="text-base font-medium">
         <h3>{name}</h3>
       </CardTitle>
       <CardDescription>{description}</CardDescription>
@@ -216,15 +186,13 @@ const Plan = ({
       <p className="mt-6 flex h-10 flex-nowrap items-baseline gap-x-1.5">
         <PlanPrice value={price} />
         {regular === undefined ? (
-          <span className="text-muted-foreground font-mono text-xs">
-            {priceNote}
-          </span>
+          <span className="text-muted-foreground text-sm">{priceNote}</span>
         ) : (
           <>
             <s className="text-muted-foreground font-mono text-base tabular-nums">
               {formatPrice(regular)}
             </s>
-            <span className="text-primary font-mono text-xs whitespace-nowrap">
+            <span className="text-primary text-sm whitespace-nowrap">
               launch price
             </span>
           </>
@@ -238,13 +206,11 @@ const Plan = ({
   </Raised>
 );
 
-const BUY = "h-11 w-full";
+const BUY = "w-full text-base";
 
 /** The line of terms under a row of plans. */
 const PlanFootnote = ({ children }: { children: ReactNode }) => (
-  <p className="text-muted-foreground text-center font-mono text-xs">
-    {children}
-  </p>
+  <p className="text-muted-foreground text-center text-sm">{children}</p>
 );
 
 const FootnoteLink = ({
@@ -280,18 +246,11 @@ const PricingTable = () => {
               Browse free icons
             </a>
           }
-          description="For everyone, forever."
+          description="The open-source set."
           features={FREE}
           lead="Everything open source:"
           name="Free"
-          option={
-            <p className={OPTION_ROW}>
-              No sign-up, no key
-              <span className="text-muted-foreground pr-3 font-mono text-xs">
-                MIT
-              </span>
-            </p>
-          }
+          option={<p className={OPTION_ROW}>No sign-up, no key</p>}
           price={0}
           priceNote="forever"
         />
@@ -309,21 +268,17 @@ const PricingTable = () => {
           features={PERSONAL}
           lead="Everything in Free, plus:"
           name="Personal"
-          option={
-            <p className={OPTION_ROW}>
-              1 seat, every project
-              <span className="text-muted-foreground pr-3 font-mono text-xs">
-                lifetime updates
-              </span>
-            </p>
-          }
+          option={<p className={OPTION_ROW}>1 seat, every project</p>}
           price={PRICING.PERSONAL}
           regular={REGULAR_PRICING.PERSONAL}
         />
         <Plan
           action={
             <a
-              className={cn(buttonVariants({ size: "lg" }), BUY)}
+              className={cn(
+                buttonVariants({ size: "lg", variant: "outline" }),
+                BUY
+              )}
               href={proCheckoutUrl("team", seats)}
             >
               Get Team, {seats} seats
@@ -335,14 +290,13 @@ const PricingTable = () => {
               <span className="flex items-baseline">
                 <NumberFlow className="font-mono tabular-nums" value={seats} />
                 &nbsp;seats
-                <span className="text-muted-foreground ml-2 font-mono text-xs tabular-nums">
-                  +{formatPrice(PRICING.EXTRA_SEAT)} each
+                <span className="text-muted-foreground ml-2 text-xs">
+                  +<Digits>{formatPrice(PRICING.EXTRA_SEAT)}</Digits> each
                 </span>
               </span>
               <div className="flex gap-1">
                 <Button
                   aria-label="Remove a seat"
-                  className="rounded-lg"
                   disabled={seats <= PRICING.TEAM_SEATS}
                   onClick={() => setSeats(seats - 1)}
                   size="icon"
@@ -352,7 +306,6 @@ const PricingTable = () => {
                 </Button>
                 <Button
                   aria-label="Add a seat"
-                  className="rounded-lg"
                   onClick={() => setSeats(seats + 1)}
                   size="icon"
                   variant="outline"
@@ -370,21 +323,21 @@ const PricingTable = () => {
         />
       </div>
       <PlanFootnote>
-        plus tax where it applies ·{" "}
-        <FootnoteLink href="/terms">terms</FootnoteLink> ·{" "}
-        <FootnoteLink href="/refunds">refunds</FootnoteLink>
+        Prices exclude tax. See the{" "}
+        <FootnoteLink href="/terms">terms</FootnoteLink> and{" "}
+        <FootnoteLink href="/refunds">refund policy</FootnoteLink>.
       </PlanFootnote>
     </div>
   );
 };
 
 const PricingSection = () => (
-  <section className="view-container py-24" id="pricing">
-    <div className="mb-10 max-w-[600px]">
-      <h2 className="font-sans text-3xl font-semibold sm:text-4xl">
-        Free forever.{" "}
+  <section className="view-container py-8 sm:py-12" id="pricing">
+    <div className="mb-6 max-w-[420px]">
+      <h2 className="heading-section">
+        Free icons{" "}
         <span className="text-neutral-400 dark:text-neutral-500">
-          Pro, once.
+          and Pro for one payment
         </span>
       </h2>
     </div>

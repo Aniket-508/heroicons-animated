@@ -61,7 +61,7 @@ const NAV_LINKS: NavItem[] = [
 const NAV_OPEN = "data-blume-nav-open";
 const LG = "(min-width: 64rem)";
 
-// The browser's Pro licence, which the Pro overlay (pro/licence.tsx) keeps in
+// The browser's Pro license, which the Pro overlay (pro/licence.tsx) keeps in
 // localStorage and announces with this event when it changes.
 const LICENCE_KEY = "ha-pro-licence";
 const LICENCE_EVENT = "ha-pro-licence";
@@ -215,7 +215,7 @@ const ProductRow = ({
 };
 
 const NAV_LINK =
-  "text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground data-popup-open:text-foreground px-2.5 font-normal";
+  "text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground data-popup-open:text-foreground px-3 font-medium";
 
 /** Library, Skill and MCP, under one trigger that opens on hover or click. */
 const ProductsMenu = ({ pathname }: { pathname: string }) => {
@@ -271,7 +271,7 @@ const AccountButton = ({ className }: { className?: string }) => {
   const { bind, playing } = useHoverPlay();
   return (
     <a
-      className={cn(buttonVariants(), "px-3", className)}
+      className={cn(buttonVariants(), "px-3.5", className)}
       href={signedIn ? "/account" : "/login"}
       {...bind}
     >
@@ -310,7 +310,7 @@ const DrawerLink = ({
   return (
     <a
       aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
-      className="text-muted-foreground hover:bg-muted hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground flex h-8 items-center gap-2 rounded-lg px-2.5 text-sm transition-colors aria-[current=page]:font-medium"
+      className="text-muted-foreground hover:bg-muted hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground flex h-9 items-center gap-2 rounded-md px-2.5 text-sm transition-colors aria-[current=page]:font-medium"
       href={item.href}
       {...bind}
     >
@@ -357,6 +357,8 @@ const Header = ({ pathname: initial = "" }: { pathname?: string }) => {
     pathname.startsWith("/changelog") ||
     pathname.startsWith("/blog/") ||
     pathname.startsWith("/compare/");
+  // The docs and the library fill the window, so the header lines up with them.
+  const fullWidth = pathname.startsWith("/docs") || pathname === "/icons";
   const docsNavOpen = useDocsNavOpen();
   // Rebuilt by every client-router swap, so looked up as it opens.
   const drawer = docsNavOpen
@@ -372,7 +374,12 @@ const Header = ({ pathname: initial = "" }: { pathname?: string }) => {
         className="bg-background/80 sticky top-0 z-40 h-(--header-height) backdrop-blur-lg"
         data-blume-header=""
       >
-        <div className="mx-auto flex h-full w-full max-w-[1600px] items-center gap-2 px-4 sm:px-6">
+        <div
+          className={cn(
+            "mx-auto flex h-full w-full items-center gap-2 px-3 sm:px-6",
+            !fullWidth && "max-w-[1240px]"
+          )}
+        >
           <a
             aria-label="Heroicons Animated - Home"
             className="focus-visible:outline-primary flex shrink-0 items-center gap-2 font-sans text-base font-medium focus-visible:outline-1 focus-visible:outline-offset-4"
@@ -380,7 +387,7 @@ const Header = ({ pathname: initial = "" }: { pathname?: string }) => {
           >
             {/* The mark alone, until the wordmark joins it at `lg`, matches
                 the header's buttons. */}
-            <Logo className="text-primary w-8 lg:w-[18px]" />
+            <Logo className="text-primary w-7 lg:w-[18px]" />
             <span className="hidden lg:inline">heroicons-animated</span>
           </a>
           <nav
@@ -424,7 +431,7 @@ const Header = ({ pathname: initial = "" }: { pathname?: string }) => {
             className="border-border bg-popover sticky bottom-0 -mx-3 -mb-3 flex flex-col gap-1 border-t px-3 pt-4 pb-3 md:hidden"
             data-site-drawer-foot=""
           >
-            <AccountButton className="h-9 w-full" />
+            <AccountButton className="w-full" />
             <Preferences className="px-2.5" />
           </div>,
           drawer
