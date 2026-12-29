@@ -1,10 +1,9 @@
-import type { JSX } from "solid-js";
-import { createSignal, mergeProps, splitProps } from "solid-js";
-import { Motion } from "solid-motionone";
-import { resolveTransition, resolveValues } from "@/lib/motion-compat";
+import type { JSX } from "@solidjs/web";
+import { createSignal, merge, omit } from "solid-js";
+import { Motion } from "@/lib/motion";
+import { resolveTransition, resolveValues } from "@/lib/variants";
 import type { IconTrigger } from "@/icon-trigger";
 import { useIconTrigger } from "@/lib/use-icon-trigger";
-import { cn } from "@/lib/utils";
 
 export interface ArrowLeftEndOnRectangleIconHandle {
   startAnimation: () => void;
@@ -32,13 +31,14 @@ const ARROW_VARIANTS = {
 const ArrowLeftEndOnRectangleIcon = (
   rawProps: ArrowLeftEndOnRectangleIconProps
 ) => {
-  const props = mergeProps({ size: 28 }, rawProps);
-  const [local, others] = splitProps(props, [
+  const props = merge({ size: 28 }, rawProps);
+  const local = props;
+  const others = omit(props,
     "class",
     "size",
     "ref",
     "trigger",
-  ]);
+  );
   const [variant, setVariant] = createSignal("normal");
 
   const icon = {
@@ -53,7 +53,7 @@ const ArrowLeftEndOnRectangleIcon = (
 
   return (
     <div
-      class={cn(local.class)}
+      class={local.class}
       ref={setRoot}
       {...others}
     >

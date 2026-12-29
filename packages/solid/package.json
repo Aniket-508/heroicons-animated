@@ -1,7 +1,7 @@
 {
   "name": "@heroicons-animated/solid",
   "version": "1.1.0",
-  "description": "Beautifully animated Heroicons for SolidJS",
+  "description": "Beautifully animated Heroicons for Solid 2",
   "keywords": [
     "animated",
     "heroicons",
@@ -57,15 +57,17 @@
     "postpack": "rm -f LICENSE 2>/dev/null || true"
   },
   "devDependencies": {
-    "solid-js": "^1.9.5",
-    "solid-motionone": "^1.0.4",
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@solidjs/web": "^2.0.5",
+    "motion": "^15.0.2",
+    "solid-js": "^2.0.5",
     "typescript": "^5.9.3",
     "vite": "^8.4.2",
-    "vite-plugin-dts": "^5.1.2",
-    "vite-plugin-solid": "^2.11.17"
+    "vite-plugin-dts": "^5.1.2"
   },
   "peerDependencies": {
-    "solid-js": "^1.8.0",
-    "solid-motionone": "^1.0.0"
+    "@solidjs/web": "^2.0.0",
+    "motion": ">=12.0.0",
+    "solid-js": "^2.0.0"
   }
 }
