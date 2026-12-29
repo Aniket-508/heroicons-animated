@@ -1,5 +1,11 @@
 # heroicons-animated
 
+## 0.3.0
+
+### Minor Changes
+
+- [#18](https://github.com/Aniket-508/heroicons-animated/pull/18) [`7f2e023`](https://github.com/Aniket-508/heroicons-animated/commit/7f2e023c01f9e71223b5423f5fe3b18bc6a25681) Thanks [@Aniket-508](https://github.com/Aniket-508)! - Add the `skill` command, which installs the heroicons-animated skill for coding agents.
+
 ## 0.2.0
 
 ### Minor Changes
