@@ -5,7 +5,7 @@
 // relative (jiti does not apply the `@/` alias).
 //
 // The extended icons listed here set `showcase` in their icon.json in the Pro
-// repo, so the page plays them for visitors without a licence.
+// repo, so the page plays them for visitors without a license.
 
 interface Collection {
   id: string;

@@ -20,7 +20,7 @@ const ProLogin = proPage("LoginPage");
 
 const Unavailable = () => (
   <section className="view-container flex min-h-[60vh] flex-col items-center justify-center gap-4 text-center">
-    <h1 className="font-sans text-3xl font-semibold">
+    <h1 className="heading-section">
       Pro accounts aren&apos;t part of this build
     </h1>
     <a className={buttonVariants({ size: "lg" })} href="/pricing">

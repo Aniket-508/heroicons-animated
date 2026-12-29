@@ -1,6 +1,5 @@
 import { createRequire } from "node:module";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 import { defineConfig } from "blume";
 import { script } from "blume/analytics";
@@ -50,20 +49,13 @@ const OBLIQUES = [
   "Black",
 ];
 
-// Paper Mono (paper.design/mono, OFL) for code and small labels: its variable
-// file, vendored in fonts/paper-mono since it isn't published as a package.
+// Paper Mono for code and small labels. Astro downloads it from Fontsource at
+// build time and serves it from this site.
 const PAPER_MONO = {
   name: "Paper Mono",
+  provider: "fontsource" as const,
   fallback: "mono" as const,
-  variants: [
-    {
-      src: fileURLToPath(
-        new URL("fonts/paper-mono/PaperMono-Variable.woff2", import.meta.url)
-      ),
-      weight: "100..800",
-      style: "normal" as const,
-    },
-  ],
+  weights: ["100..800"],
 };
 
 const ALLO = {

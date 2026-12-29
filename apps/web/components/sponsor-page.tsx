@@ -10,8 +10,6 @@ import {
   ShareIcon,
   StarIcon,
 } from "@heroicons/react/24/outline";
-import { HeartIcon } from "@heroicons/react/24/solid";
-import type { Format } from "@number-flow/react";
 import { useEffect, useState } from "react";
 import type { ComponentType } from "react";
 
@@ -24,7 +22,6 @@ import {
 } from "@/components/pricing-table";
 import { SiteFooter } from "@/components/site-footer";
 import { buttonVariants } from "@/components/ui/button";
-import { NumberFlow } from "@/components/ui/number-flow";
 import { Raised } from "@/components/ui/raised";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -78,30 +75,6 @@ const PERK_ICON: Record<string, ComponentType<{ className?: string }>> = {
   "Shoutout on X": MegaphoneIcon,
 };
 
-/** Live counts as "441K+"; the fixed ones in full. */
-const COMPACT: Format = { maximumFractionDigits: 1, notation: "compact" };
-
-/**
- * A count that rolls up from zero once it's known: it mounts at 0, then
- * NumberFlow animates to the value.
- */
-const StatNumber = ({ value, live }: { value: number; live: boolean }) => {
-  const [rolled, setRolled] = useState(false);
-  useEffect(() => {
-    // oxlint-disable-next-line react/set-state-in-effect -- the roll starts after the first paint at 0
-    setRolled(true);
-  }, []);
-  return (
-    <NumberFlow
-      className="font-mono text-3xl tabular-nums"
-      format={live ? COMPACT : undefined}
-      locales="en-US"
-      suffix={live ? "+" : undefined}
-      value={rolled ? value : 0}
-    />
-  );
-};
-
 /**
  * The four headline numbers. The live ones are undefined while /api/stats
  * loads (a skeleton) and null when their source couldn't be read (a dash).
@@ -109,47 +82,18 @@ const StatNumber = ({ value, live }: { value: number; live: boolean }) => {
 const statItems = (stats: Stats | undefined, loaded: boolean) => [
   {
     label: "Pageviews last month",
-    live: true,
     value: loaded ? (stats?.pageviewsLastMonth ?? null) : undefined,
   },
   {
     label: "GitHub stars",
-    live: true,
     value: loaded ? (stats?.stars ?? null) : undefined,
   },
   {
     label: "npm downloads last month",
-    live: true,
     value: loaded ? (stats?.downloadsLastMonth ?? null) : undefined,
   },
-  { label: "Icons with Pro", live: false, value: PRO.ICONS },
+  { label: "Icons with Pro", value: PRO.ICONS },
 ];
-
-/**
- * A tier's row of sponsors: none yet, so an invitation to be the first,
- * which turns to "Take this spot" with a heart on hover.
- */
-const SponsorRow = ({ tier, size }: { tier: string; size: string }) => (
-  <div className="flex flex-col items-center gap-3">
-    <h2 className="text-muted-foreground font-sans text-sm">{tier} sponsors</h2>
-    <a
-      className={cn(
-        "group border-border text-muted-foreground hover:text-foreground hover:border-primary/40 grid place-items-center rounded-2xl border border-dashed font-sans text-sm transition-colors",
-        size
-      )}
-      href="#tiers"
-    >
-      {/* Both in one cell, so the box keeps its size as they swap. */}
-      <span className="col-start-1 row-start-1 transition-opacity group-hover:opacity-0">
-        Be the first {tier} sponsor
-      </span>
-      <span className="col-start-1 row-start-1 flex items-center gap-2 opacity-0 transition-opacity group-hover:opacity-100">
-        <HeartIcon aria-hidden="true" className="text-primary size-4" />
-        Take this spot
-      </span>
-    </a>
-  </div>
-);
 
 const SponsorPage = () => {
   const [thanked, setThanked] = useState(false);
@@ -179,18 +123,18 @@ const SponsorPage = () => {
 
   return (
     <div className="not-prose" data-site-page>
-      <section className="view-container pt-16 pb-16 sm:pt-24">
-        <div className="mx-auto mb-12 flex max-w-[640px] flex-col items-center text-center">
-          <h1 className="font-sans text-4xl font-semibold sm:text-6xl">
+      <section className="view-container pt-10 pb-8 sm:pt-16 sm:pb-12">
+        <div className="mx-auto mb-8 flex max-w-[640px] flex-col items-center text-center">
+          <h1 className="heading-page">
             Keep the icons
             <span className="text-neutral-400 dark:text-neutral-500">
               {" "}
-              free.
+              free
             </span>
           </h1>
           {/* Back from checkout, the thanks takes the subtitle's place at
               about its length, so nothing below moves when it appears. */}
-          <p className="text-muted-foreground mt-5 font-sans text-lg text-balance">
+          <p className="text-muted-foreground mt-4 font-sans text-base text-balance">
             {thanked ? (
               <>
                 <span className="text-primary">
@@ -212,7 +156,7 @@ const SponsorPage = () => {
         <Raised
           caption={
             <span>
-              live from{" "}
+              Updated hourly from{" "}
               <a
                 className="hover:text-foreground underline underline-offset-2"
                 href={UMAMI_SHARE_URL}
@@ -221,54 +165,46 @@ const SponsorPage = () => {
               >
                 Umami
               </a>
-              , GitHub and npm · updated hourly
+              , GitHub and npm
             </span>
           }
           captionClassName="justify-center text-center"
-          className="mx-auto max-w-[960px]"
+          className="w-full"
           // Each stat is its own card: the panel around them draws nothing.
           // `!`: tailwind-merge doesn't know `shadow-raised` is a shadow.
           panelClassName="grid grid-cols-2 gap-1.5 bg-transparent shadow-none! sm:grid-cols-4"
         >
-          {statItems(answer?.stats, answer !== null).map(
-            ({ label, value, live }) => (
-              <div
-                className="bg-card shadow-raised flex flex-col gap-2 rounded-2xl p-6"
-                key={label}
-              >
-                {/* One fixed-height slot for the skeleton, dash and number,
+          {statItems(answer?.stats, answer !== null).map(({ label, value }) => (
+            <div
+              className="bg-card shadow-raised flex flex-col gap-2 rounded-2xl p-4"
+              key={label}
+            >
+              {/* One fixed-height slot for the skeleton, dash and number,
                     so the card keeps its height as the count arrives. */}
-                <div className="flex h-9 items-center">
-                  {value === undefined && <Skeleton className="h-7 w-20" />}
-                  {value === null && (
-                    <span className="text-muted-foreground font-mono text-3xl">
-                      –
-                    </span>
-                  )}
-                  {typeof value === "number" && (
-                    <StatNumber live={live} value={value} />
-                  )}
-                </div>
-                <span className="text-muted-foreground font-sans text-sm">
-                  {label}
-                </span>
+              <div className="flex h-9 items-center">
+                {value === undefined && <Skeleton className="h-7 w-20" />}
+                {value === null && (
+                  <span className="text-muted-foreground text-2xl">–</span>
+                )}
+                {typeof value === "number" && (
+                  <span className="text-2xl tabular-nums">
+                    {value.toLocaleString("en-US")}
+                  </span>
+                )}
               </div>
-            )
-          )}
+              <span className="text-muted-foreground font-sans text-sm">
+                {label}
+              </span>
+            </div>
+          ))}
         </Raised>
 
-        <div className="mx-auto mt-16 flex max-w-[960px] flex-col gap-10">
-          <SponsorRow size="h-28 w-full max-w-[420px]" tier="Diamond" />
-          <SponsorRow size="h-20 w-full max-w-[320px]" tier="Gold" />
-          <SponsorRow size="h-14 w-full max-w-[240px]" tier="Silver" />
-        </div>
-
-        <div className="mx-auto mt-24 max-w-[1040px] scroll-mt-24" id="tiers">
-          <div className="mb-10 text-center">
-            <h2 className="font-sans text-3xl font-semibold">
+        <div className="mt-16 scroll-mt-24 sm:mt-24" id="tiers">
+          <div className="mb-6 text-center">
+            <h2 className="heading-section">
               Put your logo in front of developers
             </h2>
-            <p className="text-muted-foreground mt-3 font-sans text-balance">
+            <p className="text-muted-foreground mt-2 font-sans text-base text-balance">
               Pick a tier and reach the people building with {SITE.NAME}. Cancel
               anytime.
             </p>
@@ -279,7 +215,13 @@ const SponsorPage = () => {
                 <Plan
                   action={
                     <a
-                      className={cn(buttonVariants({ size: "lg" }), BUY)}
+                      className={cn(
+                        buttonVariants({
+                          size: "lg",
+                          variant: index === 0 ? "default" : "outline",
+                        }),
+                        BUY
+                      )}
                       href={checkoutUrl(
                         tier.product,
                         undefined,
@@ -289,7 +231,7 @@ const SponsorPage = () => {
                       Sponsor as {tier.name}
                     </a>
                   }
-                  badge={index === 0 ? "Most impact" : undefined}
+                  badge={index === 0 ? "Largest logo" : undefined}
                   description={tier.description}
                   features={tier.perks.map((perk) => ({
                     icon: PERK_ICON[perk] ?? CheckIcon,
@@ -304,39 +246,40 @@ const SponsorPage = () => {
               ))}
             </div>
             <PlanFootnote>
-              payments by Dodo Payments, our merchant of record ·{" "}
-              <FootnoteLink href="/terms#sponsorships">terms</FootnoteLink> ·{" "}
-              <FootnoteLink href="/refunds#sponsorships">refunds</FootnoteLink>
+              Dodo Payments, our merchant of record, takes the payment. See the{" "}
+              <FootnoteLink href="/terms#sponsorships">terms</FootnoteLink> and{" "}
+              <FootnoteLink href="/refunds#sponsorships">
+                refund policy
+              </FootnoteLink>
+              .
             </PlanFootnote>
           </div>
         </div>
 
-        <div className="mx-auto mt-24 flex max-w-[880px] flex-col items-center text-center">
-          <h2 className="font-sans text-xl font-semibold">Platform sponsors</h2>
+        <div className="mx-auto mt-16 flex max-w-[640px] flex-col items-center text-center sm:mt-24">
+          <h2 className="heading-section">Platform sponsors</h2>
           <p className="text-muted-foreground mt-2 font-sans text-sm text-balance">
             Products that back {SITE.NAME} through their open-source programs.
           </p>
           <a
-            className="bg-card shadow-edge hover:bg-muted mt-8 flex min-w-[320px] flex-col items-center gap-3 rounded-3xl px-12 py-10 transition-colors"
+            className="bg-card shadow-edge hover:bg-muted mt-6 flex w-full flex-col items-center gap-3 rounded-2xl px-6 py-6 transition-colors"
             href={LINK.VERCEL_OSS}
             rel="noopener noreferrer"
             target="_blank"
           >
-            <VercelLogo className="text-5xl" />
+            <VercelLogo className="text-4xl" />
             <span className="text-muted-foreground font-sans text-sm">
               Hosting sponsor
             </span>
           </a>
         </div>
 
-        <div className="mx-auto mt-24 max-w-[880px]">
-          <h2 className="text-center font-sans text-xl font-semibold">
-            Other ways to help
-          </h2>
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
+        <div className="mt-16 sm:mt-24">
+          <h2 className="heading-section text-center">Other ways to help</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
             {HELP.map(({ icon: Icon, title, text, href }) => (
               <a
-                className="bg-card shadow-edge hover:bg-muted flex flex-col gap-2 rounded-2xl p-5 font-sans transition-colors"
+                className="bg-card shadow-edge hover:bg-muted flex flex-col gap-2 rounded-2xl p-4 font-sans transition-colors"
                 href={href}
                 key={title}
                 rel="noopener noreferrer"
@@ -350,8 +293,8 @@ const SponsorPage = () => {
           </div>
         </div>
 
-        <div className="mx-auto mt-24 flex max-w-[640px] flex-col items-center text-center">
-          <h2 className="font-sans text-xl font-semibold">
+        <div className="mx-auto mt-16 flex max-w-[640px] flex-col items-center text-center sm:mt-24">
+          <h2 className="heading-section">
             Questions, or need a custom package?
           </h2>
           <p className="text-muted-foreground mt-2 font-sans text-sm text-balance">
@@ -361,7 +304,7 @@ const SponsorPage = () => {
           <a
             className={cn(
               buttonVariants({ size: "lg", variant: "outline" }),
-              "mt-6 px-4"
+              "mt-6"
             )}
             href="/contact?topic=sponsor"
           >

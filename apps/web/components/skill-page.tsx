@@ -11,7 +11,6 @@ import { SectionHeading } from "@/components/home/section-heading";
 import { HoverIcon } from "@/components/hover-icon";
 import { ProductCta } from "@/components/product-cta";
 import { SiteFooter } from "@/components/site-footer";
-import { Badge } from "@/components/ui/badge";
 import { Raised } from "@/components/ui/raised";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -46,7 +45,7 @@ const Compare = () => {
         </p>
       }
       className="w-full"
-      panelClassName="items-center gap-6 px-6 py-8"
+      panelClassName="items-center gap-5 px-4 py-6"
     >
       <Tabs onValueChange={(value) => setView(String(value))} value={view}>
         <TabsList>
@@ -73,7 +72,7 @@ const Compare = () => {
             <GenericGlyph className="size-48" />
           )}
         </span>
-        <ul className="flex flex-col gap-2 font-mono text-xs">
+        <ul className="flex flex-col gap-2 text-sm">
           {(view === "skill"
             ? [
                 ["grid", "24 × 24, 2px padding"],
@@ -91,7 +90,7 @@ const Compare = () => {
               ]
           ).map(([label, value]) => (
             <li className="flex gap-3" key={label}>
-              <span className="text-muted-foreground w-12">{label}</span>
+              <span className="text-muted-foreground w-14">{label}</span>
               <span
                 className={
                   view === "skill" ? "text-foreground" : "text-destructive"
@@ -108,27 +107,24 @@ const Compare = () => {
 };
 
 const Hero = () => (
-  <section className="view-container grid items-center gap-12 pt-14 pb-16 lg:grid-cols-[1fr_minmax(0,520px)] lg:gap-16 lg:pt-20">
+  <section className="view-container grid items-center gap-12 pt-10 pb-8 lg:grid-cols-[1fr_minmax(0,520px)] lg:gap-16 lg:pt-16 lg:pb-12">
     <div className="flex flex-col items-start">
-      <Badge className="mb-6 h-6 px-2.5" variant="secondary">
-        Skill · included in Pro
-      </Badge>
-      <h1 className="font-sans text-4xl font-semibold sm:text-6xl">
-        The icon-design skill.
+      <h1 className="heading-page">
+        The icon-design skill
         <span className="text-neutral-400 dark:text-neutral-500">
           {" "}
-          Your agent draws like Heroicons.
+          teaches your agent to draw like Heroicons
         </span>
       </h1>
-      <p className="text-muted-foreground mt-6 max-w-[520px] font-sans text-lg text-balance">
+      <p className="text-muted-foreground mt-4 max-w-[520px] font-sans text-base text-balance">
         Teach your coding agent to draw the icon that&rsquo;s missing, in
         Heroicons&rsquo; grid, stroke and curves and with our animation
         conventions. It audits and aligns the icons you already have, and traces
-        screenshots and logos into clean SVG.
+        screenshots and logos into clean SVG. Included in Pro.
       </p>
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <GetProLink />
-        <IconLink href={DOCS} icon="book-open" variant="outline">
+        <IconLink href={DOCS} variant="outline">
           Read the docs
         </IconLink>
       </div>
@@ -175,27 +171,23 @@ const Ability = ({ body, icon, title }: (typeof ABILITIES)[number]) => {
 
   return (
     <div
-      className="bg-card shadow-raised flex flex-col rounded-3xl p-6"
+      className="bg-card shadow-raised flex flex-col rounded-2xl p-4"
       {...handlers}
     >
-      <span className="bg-primary/10 text-primary flex size-10 items-center justify-center rounded-xl">
-        <HoverIcon className="size-5" name={icon} playing={hovered} />
-      </span>
-      <h3 className="mt-5 font-sans text-lg font-medium">{title}</h3>
-      <p className="text-muted-foreground mt-2 font-sans text-sm">{body}</p>
+      <HoverIcon className="size-6" name={icon} playing={hovered} />
+      <h3 className="mt-3 font-sans text-sm font-medium">{title}</h3>
+      <p className="text-muted-foreground mt-1 font-sans text-sm">{body}</p>
     </div>
   );
 };
 
 const Abilities = () => (
-  <section className="view-container py-24">
+  <section className="view-container py-8 sm:py-12">
     <SectionHeading
-      description="The skill gives your agent the rules a Heroicons designer works by, and the order to apply them in, so what it draws sits beside the real set."
-      eyebrow="What it does"
-      muted="Not guesses."
-      title="Icons drawn to a system."
+      muted="draws, audits, traces and packages icons"
+      title="What the skill does:"
     />
-    <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {ABILITIES.map((ability) => (
         <Ability key={ability.title} {...ability} />
       ))}
@@ -205,7 +197,7 @@ const Abilities = () => (
 
 const STEPS = [
   {
-    body: "Buy Pro and your licence key arrives by email.",
+    body: "Buy Pro and your license key arrives by email.",
     title: "Get a key",
   },
   {
@@ -220,25 +212,23 @@ const STEPS = [
 ];
 
 const Install = () => (
-  <section className="view-container scroll-mt-24 py-24" id="install">
+  <section className="view-container scroll-mt-24 py-8 sm:py-12" id="install">
     <SectionHeading
       center
       description="Works with Claude Code, Codex, Cursor and every agent that reads skills."
-      eyebrow="Installation"
-      muted="Two commands."
-      title="Install it in your project."
+      title="Install with two commands"
     />
-    <ol className="mx-auto grid max-w-[960px] gap-3 md:grid-cols-3">
+    <ol className="mx-auto grid gap-4 md:grid-cols-3">
       {STEPS.map((step, index) => (
         <li
-          className="bg-card shadow-raised flex flex-col rounded-3xl p-6"
+          className="bg-card shadow-raised flex flex-col rounded-2xl p-4"
           key={step.title}
         >
           <span className="bg-secondary flex size-8 items-center justify-center rounded-full font-mono text-sm">
             {index + 1}
           </span>
-          <h3 className="mt-5 font-sans text-lg font-medium">{step.title}</h3>
-          <p className="text-muted-foreground mt-2 flex-1 font-sans text-sm">
+          <h3 className="mt-3 font-sans text-sm font-medium">{step.title}</h3>
+          <p className="text-muted-foreground mt-1 flex-1 font-sans text-sm">
             {step.body}
           </p>
           {step.code && <CopyCode className="mt-5" code={step.code} command />}
@@ -275,7 +265,7 @@ const IncludedItem = ({ icon, label, note }: (typeof INCLUDED)[number]) => {
     >
       <HoverIcon className="size-5" name={icon} playing={hovered} />
       <span className="font-sans text-sm font-medium">{label}</span>
-      <span className="text-muted-foreground ml-auto font-sans text-xs">
+      <span className="text-muted-foreground ml-auto font-sans text-sm">
         {note}
       </span>
     </li>
@@ -287,37 +277,29 @@ const SkillPage = () => (
     <Hero />
     <Abilities />
     <Install />
-    <section className="view-container py-24">
+    <section className="view-container py-8 sm:py-12">
       <SectionHeading
         center
         description="Paste one into your agent in a project with the skill installed."
-        eyebrow="Try it"
-        muted="Plain words."
-        title="Prompts to start with."
+        title="Example prompts"
       />
       <Prompts
         note="The agent picks the right part of the skill for each one"
         prompts={PROMPTS}
       />
     </section>
-    <section className="view-container py-24">
-      <SectionHeading
-        description="Everything the skill holds, in your project, versioned with your code."
-        eyebrow="What's included"
-        muted="Yours to keep."
-        title="One folder."
-      />
-      <ul className="bg-secondary/60 grid gap-1.5 rounded-3xl p-1.5 sm:grid-cols-2 lg:grid-cols-3">
+    <section className="view-container py-8 sm:py-12">
+      <SectionHeading title="What's in the folder" />
+      <ul className="bg-secondary/60 grid gap-1 rounded-3xl p-1 sm:grid-cols-2 lg:grid-cols-3">
         {INCLUDED.map((item) => (
           <IncludedItem key={item.label} {...item} />
         ))}
       </ul>
     </section>
     <ProductCta
-      accent="drawn your way."
       body="The skill comes with Pro, with every icon, style and sharp corner, the MCP server and the CLI, for one payment."
-      secondary={{ href: DOCS, icon: "book-open", label: "Read the docs" }}
-      title="The missing icon,"
+      secondary={{ href: DOCS, label: "Read the docs" }}
+      title="Draw the missing icon with Pro"
     />
     <SiteFooter />
   </div>

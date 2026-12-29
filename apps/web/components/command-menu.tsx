@@ -214,7 +214,7 @@ const CommandMenu = () => {
         aria-keyshortcuts="Meta+K Control+K"
         aria-label="Search"
         // Below `md` an icon button like its neighbours; from `md` a field.
-        className="bg-card shadow-edge hover:bg-muted focus-visible:ring-ring/50 md:bg-secondary/70 md:text-muted-foreground md:hover:bg-secondary md:hover:text-foreground flex size-8 shrink-0 items-center justify-center gap-2 rounded-lg text-sm outline-none focus-visible:ring-3 md:w-56 md:justify-start md:px-2.5 md:shadow-none"
+        className="bg-control shadow-edge hover:bg-muted focus-visible:ring-ring/50 md:bg-secondary/70 md:text-muted-foreground md:hover:bg-secondary md:hover:text-foreground flex size-9 shrink-0 items-center justify-center gap-2 rounded-lg text-sm outline-none focus-visible:ring-3 md:w-56 md:justify-start md:px-3.5 md:shadow-none"
         {...trigger.bind}
       >
         <HoverIcon

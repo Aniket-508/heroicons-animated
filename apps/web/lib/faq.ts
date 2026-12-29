@@ -34,13 +34,13 @@ export const FAQ = [
       "Yes. The free icons are MIT licensed. Pro covers unlimited personal and commercial projects, client work included. The only thing you can't do is resell or redistribute the icons themselves as an icon set.",
   },
   {
-    question: "Which Pro licence do I need?",
+    question: "Which Pro license do I need?",
     answer: `Personal covers one person, freelancers included. Team covers ${PRICING.TEAM_SEATS} people at one company, and you can add more seats.`,
   },
   {
     question: "How do I get the Pro icons after buying?",
     answer:
-      "Your licence key arrives by email, and checkout brings you back to the icon library with it filled in. Every icon unlocks, ready to copy or download in any style and format.",
+      "Your license key arrives by email, and checkout brings you back to the icon library with it filled in. Every icon unlocks, ready to copy or download in any style and format.",
   },
   {
     question: "Can I use Pro icons in open-source projects?",
@@ -50,6 +50,6 @@ export const FAQ = [
   {
     question: "Can I get a refund?",
     answer:
-      "Purchases are final once your licence key is issued, except where you were charged twice, the key never reached you, or Pro doesn't do what this site says. The free icons let you try everything first.",
+      "Purchases are final once your license key is issued, except where you were charged twice, the key never reached you, or Pro doesn't do what this site says. The free icons let you try everything first.",
   },
 ] as const;

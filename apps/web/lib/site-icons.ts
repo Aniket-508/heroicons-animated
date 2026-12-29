@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { CATEGORIES, ICONS } from "@heroicons-animated/catalog";
 
 import type { Collection } from "./collections";
+import { SEASON_TAGS } from "./season-tags";
 
 /** An icon a page links to: its name, and whether it needs Pro. */
 interface IconRef {
@@ -192,6 +193,9 @@ const iconDetail = (name: string): IconDetail | undefined => {
 
   const shared = new Map<SiteIcon, number>();
   for (const keyword of new Set(icon.keywords)) {
+    if (SEASON_TAGS.has(keyword)) {
+      continue;
+    }
     for (const other of byKeyword.get(keyword) ?? []) {
       if (other !== icon) {
         shared.set(other, (shared.get(other) ?? 0) + 1);

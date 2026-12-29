@@ -9,7 +9,6 @@ import type { ComponentType, ReactNode } from "react";
 import { StyleGlyph } from "@/components/home/glyph";
 import { HoverIcon } from "@/components/hover-icon";
 import { Card } from "@/components/ui/card";
-import { PRO } from "@/constants";
 import { cn } from "@/lib/utils";
 import type * as ProIconsModule from "@/pro/icons";
 import type { FreeSet, Motion, Showcase } from "@/pro/icons";
@@ -114,7 +113,7 @@ const Carousel = ({ Cell, footer, names, styles }: CarouselProps) => {
     : [];
 
   return (
-    <div className="bg-secondary/60 rounded-3xl p-1.5">
+    <div className="bg-secondary/60 rounded-3xl p-1">
       <Card
         className="relative flex-row gap-0 overflow-hidden rounded-2xl py-3 sm:py-4"
         onMouseLeave={() => setPointed(null)}
@@ -178,7 +177,7 @@ const Carousel = ({ Cell, footer, names, styles }: CarouselProps) => {
         </div>
       </Card>
       {/* Words in the sans, numbers in the mono. */}
-      <div className="text-muted-foreground flex items-center justify-between gap-4 px-4 pt-2.5 pb-1.5 font-sans text-xs">
+      <div className="text-muted-foreground flex items-center justify-between gap-4 px-3 pt-3 pb-2 font-sans text-sm">
         <span className="text-foreground shrink-0 capitalize">
           {names[wrap(lit, count)]?.replaceAll("-", " ")}
         </span>
@@ -273,11 +272,7 @@ const ProStyleMatrix = () => (
       <>
         Every icon in{" "}
         <span className="font-mono tabular-nums">{PRO_STYLES.length}</span>{" "}
-        styles ·{" "}
-        <span className="text-primary font-mono tabular-nums">
-          {PRO.ICONS.toLocaleString("en-US")}
-        </span>{" "}
-        icons
+        styles
       </>
     }
     names={PRO_NAMES}

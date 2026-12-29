@@ -2,7 +2,7 @@ const SITE = {
   NAME: "heroicons-animated",
   URL: "https://www.heroicons-animated.com",
   OG_IMAGE: "/og.png",
-  /** Licences, privacy and refunds; the legal pages name it too. */
+  /** Licenses, privacy and refunds; the legal pages name it too. */
   EMAIL: "hello@heroicons-animated.com",
   AUTHOR: {
     NAME: "Aniket Pawar",
@@ -87,7 +87,7 @@ const CHECKOUT = {
 
 /**
  * Where a purchase starts. Buyers land on `returnPath` after paying: the icon
- * library for Pro, where the licence key from the URL unlocks it.
+ * library for Pro, where the license key from the URL unlocks it.
  */
 const checkoutUrl = (
   product: string,
@@ -124,7 +124,7 @@ const SPONSOR = {
       id: "gold",
       name: "Gold",
       price: 75,
-      description: "Steady support, front and centre.",
+      description: "Steady support, front and center.",
       product: CHECKOUT.SPONSOR_GOLD,
       perks: [
         "Larger logo on the sponsors page",
@@ -154,9 +154,9 @@ const UMAMI_SHARE_URL = `https://cloud.umami.is/share/${UMAMI_SHARE_ID}`;
 // What Pro holds, for the landing and pricing copy. The art itself is never
 // in this repo; these are its counts.
 const PRO = {
-  ICONS: 2740,
+  ICONS: 4293,
   /** Icons drawn beyond Heroicons, in Heroicons' style. */
-  NEW_ICONS: 2424,
+  NEW_ICONS: 3977,
   STYLES: ["outline", "solid", "duostroke", "duosolid", "contrast", "glass"],
   /** Corner variants: standard (rounded) and sharp. */
   CORNERS: ["standard", "sharp"],

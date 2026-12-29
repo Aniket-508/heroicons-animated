@@ -188,7 +188,7 @@ npx shadcn@latest add "${SITE.URL}/r/${slug}.json"
 - **Slug**: ${slug}
 - **Category**: [${icon.category.label}](${SITE.URL}/categories/${icon.category.id})
 - **Page URL**: ${SITE.URL}/icons/${slug}
-- **License**: ${icon.pro ? "Pro licence" : "MIT"}
+- **License**: ${icon.pro ? "Pro license" : "MIT"}
 
 ## Keywords
 
@@ -270,7 +270,7 @@ ${SPONSOR.TIERS.map((tier) => `### ${tier.name}, $${tier.price}/month\n\n${tier.
 
 const contactMarkdown = (): string => `# Contact
 
-> Questions, icon requests, Pro and licences, sponsorship, press and brand, or bug reports.
+> Questions, icon requests, Pro and licenses, sponsorship, press and brand, or bug reports.
 
 Write to ${SITE.EMAIL}, or use the form at ${SITE.URL}/contact. Pick a topic with \`?topic=\`:
 

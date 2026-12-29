@@ -1,9 +1,9 @@
 ---
 title: Private npm registry
-description: Install the Pro icons as npm packages for React, Vue, Svelte, Solid, Preact, Astro, plain JavaScript or static SVG, with your licence key as the registry token.
+description: Install the Pro icons as npm packages for React, Vue, Svelte, Solid, Preact, Astro, plain JavaScript or static SVG, with your license key as the registry token.
 ---
 
-Every Pro icon, in every style and corner, is published as a set of `-pro` packages on a private npm registry. Your licence key is the token, so installing works like any other package once `.npmrc` points at the registry.
+Every Pro icon, in every style and corner, is published as a set of `-pro` packages on a private npm registry. Your license key is the token, so installing works like any other package once `.npmrc` points at the registry.
 
 ## Set up the registry
 
@@ -14,7 +14,7 @@ Add these two lines to `.npmrc` at the project root:
 //www.heroicons-animated.com/api/npm/:_authToken=${HEROICONS_ANIMATED_KEY}
 ```
 
-Then set `HEROICONS_ANIMATED_KEY` to your licence key wherever you install, and install a package:
+Then set `HEROICONS_ANIMATED_KEY` to your license key wherever you install, and install a package:
 
 ```package-install
 npm i @heroicons-animated/react-pro
@@ -33,7 +33,7 @@ Both files name the variable rather than holding the key, so they can be committ
 
 ## Packages
 
-All packages share one version and hold all 2,740 icons. Each icon has its own file, so bundlers keep only the icons you import.
+All packages share one version and hold all 4,293 icons. Each icon has its own file, so bundlers keep only the icons you import.
 
 | Package | For |
 | --- | --- |
@@ -204,5 +204,5 @@ In `core-pro`, pass it to `createIcon` or `renderSvg`. An icon without states ig
   ```
 
 - Keep all the `-pro` packages on the same version. Updates come through `npm update`, and every version stays installable, so an old lockfile keeps working.
-- **Change key** on [your account](/account) rotates the token: the lockfile doesn't change, but update the secret and your local variable before the next install. See [Licence keys](/docs/pro/licence-keys#changing-your-key).
+- **Change key** on [your account](/account) rotates the token: the lockfile doesn't change, but update the secret and your local variable before the next install. See [License keys](/docs/pro/licence-keys#changing-your-key).
 - `npm whoami --registry https://www.heroicons-animated.com/api/npm/` shows the member the key belongs to, which helps when an install answers `401`.

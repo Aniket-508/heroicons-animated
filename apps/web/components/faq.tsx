@@ -16,19 +16,14 @@ const Faq = () => {
   const [open, setOpen] = useState<string[]>([FAQ[0].question]);
 
   return (
-    <section className="view-container py-24">
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,360px)_1fr] lg:gap-16">
+    <section className="view-container py-8 sm:py-12">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,360px)_1fr] lg:gap-16">
         <div>
-          <h2 className="font-sans text-3xl font-semibold sm:text-4xl">
-            Questions
-          </h2>
-          <p className="text-muted-foreground mt-3 font-sans text-balance">
+          <h2 className="heading-section">Questions</h2>
+          <p className="text-muted-foreground mt-2 font-sans text-base text-balance">
             Something missing?{" "}
             <a
-              className={cn(
-                buttonVariants({ variant: "link" }),
-                "h-auto p-0 text-base"
-              )}
+              className={cn(buttonVariants({ variant: "link" }), "h-auto p-0")}
               href={`${LINK.GITHUB}/issues`}
               rel="noopener noreferrer"
               target="_blank"
@@ -40,7 +35,7 @@ const Faq = () => {
         {/* The navbar's look: items in one tinted tray, a tint on hover, and
           the open question and its answer raised white. */}
         <Accordion
-          className="bg-secondary/60 gap-1 rounded-3xl p-1.5"
+          className="bg-secondary/60 gap-1 rounded-3xl p-1"
           onValueChange={(next) => {
             if (next.length > 0) {
               setOpen(next as string[]);
@@ -54,10 +49,10 @@ const Faq = () => {
               key={item.question}
               value={item.question}
             >
-              <AccordionTrigger className="px-5 py-4 text-base font-normal hover:no-underline">
+              <AccordionTrigger className="px-4 py-3 text-sm font-medium hover:no-underline">
                 {item.question}
               </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground max-w-[620px] px-5 pb-5 text-sm/relaxed">
+              <AccordionContent className="text-muted-foreground max-w-[620px] px-4 pb-4 text-sm">
                 {item.answer}
               </AccordionContent>
             </AccordionItem>

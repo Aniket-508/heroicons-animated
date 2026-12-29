@@ -26,16 +26,13 @@ function Raised({
 }) {
   return (
     <div
-      className={cn(
-        "bg-secondary/60 flex flex-col rounded-3xl p-1.5",
-        className
-      )}
+      className={cn("bg-secondary/60 flex flex-col rounded-3xl p-1", className)}
       data-slot="raised"
       {...props}
     >
       <div
         className={cn(
-          "bg-card text-card-foreground shadow-raised relative flex min-h-0 flex-1 flex-col rounded-2xl text-sm [--card-spacing:--spacing(4)]",
+          "bg-card text-card-foreground shadow-raised relative flex min-h-0 flex-1 flex-col rounded-2xl text-sm [--card-spacing:--spacing(3)]",
           panelClassName
         )}
         data-slot="raised-panel"
@@ -45,7 +42,7 @@ function Raised({
       {caption && (
         <div
           className={cn(
-            "text-muted-foreground flex items-center justify-between gap-4 px-4 pt-2.5 pb-1.5 font-mono text-xs",
+            "text-muted-foreground flex items-center justify-between gap-4 px-3 pt-2 pb-1.5 text-sm",
             captionClassName
           )}
           data-slot="raised-caption"

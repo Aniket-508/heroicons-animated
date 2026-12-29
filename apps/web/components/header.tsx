@@ -6,7 +6,6 @@ import { GithubStarsButton } from "@/components/github-button";
 import { HoverIcon, useHoverPlay } from "@/components/hover-icon";
 import { Logo } from "@/components/icons";
 import { Preferences, SiteMenu } from "@/components/site-menu";
-import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Popover,
@@ -26,7 +25,6 @@ interface NavItem {
 
 interface Product extends NavItem {
   description: string;
-  badge?: "Pro" | "New";
 }
 
 const PRODUCTS: Product[] = [
@@ -37,14 +35,12 @@ const PRODUCTS: Product[] = [
     label: "Library",
   },
   {
-    badge: "Pro",
-    description: "Teach your coding agent to draw icons in our style",
+    description: "Teach your agent to draw icons in our style",
     href: "/skill",
     icon: "paint-brush",
     label: "Skill",
   },
   {
-    badge: "New",
     description: "Search and add icons from your agent",
     href: "/mcp",
     icon: "command-line",
@@ -61,7 +57,7 @@ const NAV_LINKS: NavItem[] = [
 const NAV_OPEN = "data-blume-nav-open";
 const LG = "(min-width: 64rem)";
 
-// The browser's Pro licence, which the Pro overlay (pro/licence.tsx) keeps in
+// The browser's Pro license, which the Pro overlay (pro/licence.tsx) keeps in
 // localStorage and announces with this event when it changes.
 const LICENCE_KEY = "ha-pro-licence";
 const LICENCE_EVENT = "ha-pro-licence";
@@ -177,45 +173,26 @@ const useCloseDocsNav = () => {
   }, []);
 };
 
-const ProductBadge = ({ badge }: { badge: Product["badge"] }) =>
-  badge ? (
-    <Badge variant={badge === "Pro" ? "pro" : "default"}>{badge}</Badge>
-  ) : null;
-
-/** A product in the Products dropdown: its icon, name and one line on it. */
+/** A product in the Products dropdown: its name and one line on it. */
 const ProductRow = ({
   product,
   pathname,
 }: {
   product: Product;
   pathname: string;
-}) => {
-  const { bind, playing } = useHoverPlay();
-  return (
-    <a
-      aria-current={isCurrent(pathname, product.href) ? "page" : undefined}
-      className="hover:bg-muted focus-visible:bg-muted aria-[current=page]:bg-muted flex items-start gap-3 rounded-xl p-2.5 outline-none"
-      href={product.href}
-      {...bind}
-    >
-      <span className="bg-card shadow-edge flex size-9 shrink-0 items-center justify-center rounded-lg">
-        <HoverIcon className="size-5" name={product.icon} playing={playing} />
-      </span>
-      <span className="flex min-w-0 flex-col gap-0.5">
-        <span className="flex items-center gap-2 text-sm font-medium">
-          {product.label}
-          <ProductBadge badge={product.badge} />
-        </span>
-        <span className="text-muted-foreground text-sm">
-          {product.description}
-        </span>
-      </span>
-    </a>
-  );
-};
+}) => (
+  <a
+    aria-current={isCurrent(pathname, product.href) ? "page" : undefined}
+    className="hover:bg-muted focus-visible:bg-muted aria-[current=page]:bg-muted flex flex-col gap-0.5 rounded-xl px-3 py-2 whitespace-nowrap outline-none"
+    href={product.href}
+  >
+    <span className="text-sm font-medium">{product.label}</span>
+    <span className="text-muted-foreground text-xs">{product.description}</span>
+  </a>
+);
 
 const NAV_LINK =
-  "text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground data-popup-open:text-foreground px-2.5 font-normal";
+  "text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground data-popup-open:text-foreground px-3 font-medium";
 
 /** Library, Skill and MCP, under one trigger that opens on hover or click. */
 const ProductsMenu = ({ pathname }: { pathname: string }) => {
@@ -245,7 +222,7 @@ const ProductsMenu = ({ pathname }: { pathname: string }) => {
       />
       <PopoverContent
         align="start"
-        className="flex w-88 flex-col gap-0.5 rounded-2xl p-1.5"
+        className="flex w-max flex-col gap-0.5 rounded-2xl p-1.5"
         initialFocus={(openType) => openType === "keyboard"}
         sideOffset={8}
       >
@@ -263,36 +240,41 @@ const ProductsMenu = ({ pathname }: { pathname: string }) => {
 
 /**
  * The one call to action: Log in, or Account once this browser holds a Pro
- * session. Both labels share one grid cell, so the button keeps the wider
- * one's width and doesn't shift when the session is read after hydration.
+ * session. Both share one grid cell, each centred in it, so the button keeps
+ * the wider one's width and doesn't shift when the session is read after
+ * hydration.
  */
 const AccountButton = ({ className }: { className?: string }) => {
   const signedIn = useSignedIn();
   const { bind, playing } = useHoverPlay();
+  const states = [
+    { icon: "arrow-right-end-on-rectangle", label: "Log in", shown: !signedIn },
+    { icon: "user-circle", label: "Account", shown: signedIn },
+  ];
   return (
     <a
-      className={cn(buttonVariants(), "px-3", className)}
+      className={cn(buttonVariants(), "px-3.5", className)}
       href={signedIn ? "/account" : "/login"}
       {...bind}
     >
-      <HoverIcon
-        className="size-4"
-        name={signedIn ? "user-circle" : "arrow-right-end-on-rectangle"}
-        playing={playing}
-      />
-      <span className="grid">
-        <span
-          aria-hidden={signedIn}
-          className={cn("col-start-1 row-start-1", signedIn && "invisible")}
-        >
-          Log in
-        </span>
-        <span
-          aria-hidden={!signedIn}
-          className={cn("col-start-1 row-start-1", !signedIn && "invisible")}
-        >
-          Account
-        </span>
+      <span className="grid justify-items-center">
+        {states.map(({ icon, label, shown }) => (
+          <span
+            aria-hidden={!shown}
+            className={cn(
+              "col-start-1 row-start-1 flex items-center gap-1.5",
+              !shown && "invisible"
+            )}
+            key={label}
+          >
+            <HoverIcon
+              className="size-4"
+              name={icon}
+              playing={shown && playing}
+            />
+            {label}
+          </span>
+        ))}
       </span>
     </a>
   );
@@ -303,24 +285,19 @@ const DrawerLink = ({
   item,
   pathname,
 }: {
-  item: NavItem & { badge?: Product["badge"] };
+  item: NavItem;
   pathname: string;
 }) => {
   const { bind, playing } = useHoverPlay();
   return (
     <a
       aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
-      className="text-muted-foreground hover:bg-muted hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground flex h-8 items-center gap-2 rounded-lg px-2.5 text-sm transition-colors aria-[current=page]:font-medium"
+      className="text-muted-foreground hover:bg-muted hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground flex h-9 items-center gap-2 rounded-lg px-2.5 text-sm transition-colors aria-[current=page]:font-medium"
       href={item.href}
       {...bind}
     >
       <HoverIcon className="size-4" name={item.icon} playing={playing} />
       {item.label}
-      {item.badge && (
-        <span className="ml-auto">
-          <ProductBadge badge={item.badge} />
-        </span>
-      )}
     </a>
   );
 };
@@ -424,7 +401,7 @@ const Header = ({ pathname: initial = "" }: { pathname?: string }) => {
             className="border-border bg-popover sticky bottom-0 -mx-3 -mb-3 flex flex-col gap-1 border-t px-3 pt-4 pb-3 md:hidden"
             data-site-drawer-foot=""
           >
-            <AccountButton className="h-9 w-full" />
+            <AccountButton className="w-full" />
             <Preferences className="px-2.5" />
           </div>,
           drawer

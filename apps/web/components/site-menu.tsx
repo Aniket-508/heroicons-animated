@@ -35,7 +35,7 @@ const CONTACT_LINKS = [
   },
   {
     href: "/contact?topic=request",
-    icon: "sparkles",
+    icon: "plus-circle",
     label: "Request an icon",
   },
 ];
