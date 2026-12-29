@@ -133,7 +133,7 @@ jobs:
         run: flutter test
 
   native-sources:
-    name: Generated Rust and Go
+    name: Generated Sources
     runs-on: ubuntu-latest
 
     steps:
@@ -157,9 +157,13 @@ jobs:
           node --import tsx scripts/extract-icons.ts
           node --import tsx scripts/gen-rust.ts
           node --import tsx scripts/gen-go.ts
+          node --import tsx scripts/gen-templates.ts
+          node --import tsx scripts/gen-qwik.ts
+          node --import tsx scripts/gen-tools.ts
+          pnpm exec oxfmt packages/{laravel,rails,blazor,qwik,nuxt,codemod,vscode,figma}
 
       - name: Check that nothing changed
-        run: git diff --exit-code -- packages/rust packages/mygo packages/nsgo
+        run: git diff --exit-code -- packages
 
   rust:
     name: Rust Package (${{ matrix.package }})
@@ -222,3 +226,91 @@ jobs:
 
       - name: Test
         run: go test ./...
+
+  web-packages:
+    name: Web Package Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm --filter "@heroicons-animated/{qwik,nuxt,codemod,figma}..." --filter heroicons-animated-vscode build
+
+      - name: Check types
+        run: pnpm --filter "@heroicons-animated/{qwik,nuxt,codemod,figma}" --filter heroicons-animated-vscode type-check
+
+      - name: Test
+        run: pnpm --filter "@heroicons-animated/{qwik,nuxt,codemod,figma}" --filter heroicons-animated-vscode test
+
+  laravel:
+    name: Laravel Package
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/laravel
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+
+      - name: Install dependencies
+        run: composer update --no-interaction --prefer-dist
+
+      - name: Test
+        run: vendor/bin/phpunit
+
+  rails:
+    name: Rails Package
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/rails
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+          working-directory: packages/rails
+
+      - name: Test
+        run: bundle exec rake
+
+  blazor:
+    name: Blazor Package
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Test
+        run: dotnet test packages/blazor/tests
