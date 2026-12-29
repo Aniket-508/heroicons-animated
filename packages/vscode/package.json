@@ -1,0 +1,97 @@
+{
+  "name": "heroicons-animated-vscode",
+  "displayName": "Heroicons Animated",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Search 316 animated Heroicons and insert them in React, Vue, Svelte, Blade, Rails, Razor, HTML and more.",
+  "categories": [
+    "Other",
+    "Snippets"
+  ],
+  "keywords": [
+    "animated",
+    "heroicons",
+    "icons",
+    "svg",
+    "vscode"
+  ],
+  "homepage": "https://www.heroicons-animated.com/docs/frameworks/vscode",
+  "bugs": {
+    "url": "https://github.com/Aniket-508/heroicons-animated/issues"
+  },
+  "license": "MIT",
+  "author": "Aniket-508",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aniket-508/heroicons-animated.git",
+    "directory": "packages/vscode"
+  },
+  "publisher": "heroicons-animated",
+  "main": "./dist/extension.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "type-check": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "package": "pnpm dlx @vscode/vsce package --no-dependencies",
+    "prepack": "cp ../../LICENSE . 2>/dev/null || true",
+    "postpack": "rm -f LICENSE 2>/dev/null || true"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/vscode": "~1.90.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "heroiconsAnimated",
+          "title": "Heroicons Animated",
+          "icon": "media/logo.svg"
+        }
+      ]
+    },
+    "views": {
+      "heroiconsAnimated": [
+        {
+          "type": "webview",
+          "id": "heroiconsAnimated.icons",
+          "name": "Icons"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Heroicons Animated",
+      "properties": {
+        "heroiconsAnimated.framework": {
+          "type": "string",
+          "scope": "language-overridable",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "react",
+            "vue",
+            "svelte",
+            "solid",
+            "preact",
+            "qwik",
+            "astro",
+            "hono",
+            "react-native",
+            "blade",
+            "erb",
+            "razor",
+            "svg"
+          ],
+          "description": "What to insert. auto goes by the file's language and the Heroicons Animated package its project has."
+        }
+      }
+    }
+  },
+  "activationEvents": [],
+  "engines": {
+    "vscode": "^1.90.0"
+  }
+}

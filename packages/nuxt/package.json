@@ -1,0 +1,63 @@
+{
+  "name": "@heroicons-animated/nuxt",
+  "version": "0.0.0",
+  "description": "Animated Heroicons for Nuxt, imported automatically.",
+  "keywords": [
+    "animated",
+    "heroicons",
+    "icons",
+    "motion",
+    "nuxt",
+    "nuxt-module",
+    "vue"
+  ],
+  "homepage": "https://www.heroicons-animated.com/docs/frameworks/nuxt",
+  "bugs": {
+    "url": "https://github.com/Aniket-508/heroicons-animated/issues"
+  },
+  "license": "MIT",
+  "author": "Aniket-508",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aniket-508/heroicons-animated.git",
+    "directory": "packages/nuxt"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "main": "./dist/module.js",
+  "types": "./dist/module.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/module.d.ts",
+      "import": "./dist/module.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "type-check": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "prepack": "cp ../../LICENSE . 2>/dev/null || true",
+    "postpack": "rm -f LICENSE 2>/dev/null || true"
+  },
+  "dependencies": {
+    "@heroicons-animated/vue": "workspace:^",
+    "@nuxt/kit": "^3.0.0 || ^4.0.0",
+    "motion-v": "^1.10.2"
+  },
+  "devDependencies": {
+    "@nuxt/schema": "^4.7.1",
+    "@types/node": "^22.20.8",
+    "nuxt": "^4.7.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vue": "^3.5.47"
+  },
+  "peerDependencies": {
+    "nuxt": "^3.0.0 || ^4.0.0"
+  }
+}

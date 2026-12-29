@@ -1,0 +1,16 @@
+<svg {{ $attributes->class(['heroicon', "heroicon-{$name}"])->merge([
+    'xmlns' => 'http://www.w3.org/2000/svg',
+    'width' => $size,
+    'height' => $size,
+    'viewBox' => '0 0 24 24',
+    'fill' => 'none',
+    'stroke' => $color,
+    'stroke-width' => $strokeWidth,
+    'stroke-linecap' => 'round',
+    'stroke-linejoin' => 'round',
+    'data-trigger' => $trigger === 'hover' ? null : $trigger,
+    'data-state' => $shown,
+    'role' => $label === null ? null : 'img',
+    'aria-label' => $label,
+    'aria-hidden' => $label === null ? 'true' : null,
+]) }}>{!! $body !!}</svg>
