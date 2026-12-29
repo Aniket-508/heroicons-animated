@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Heroicons Animated</title>
+    <style>
+      /*CSS*/
+      body {
+        background: var(--figma-color-bg, #fff);
+        color: var(--figma-color-text, #000);
+        font:
+          12px Inter,
+          system-ui,
+          sans-serif;
+      }
+      .options {
+        display: flex;
+        gap: 12px;
+        margin-top: 8px;
+      }
+      .options label {
+        align-items: center;
+        display: flex;
+        gap: 6px;
+      }
+      .options input {
+        font: inherit;
+        width: 56px;
+      }
+    </style>
+  </head>
+  <body>
+    <input
+      aria-label="Search icons"
+      class="search"
+      placeholder="Search icons"
+      type="search"
+    />
+    <div class="options">
+      <label
+        >Size <input id="size" max="1024" min="1" type="number" value="24"
+      /></label>
+      <label>Colour <input id="color" type="color" value="#000000" /></label>
+      <label
+        >Stroke
+        <input
+          id="stroke"
+          max="4"
+          min="0.25"
+          step="0.25"
+          type="number"
+          value="1.5"
+      /></label>
+    </div>
+    <p aria-live="polite" class="count"></p>
+    <div class="grid"></div>
+    <script>
+      /*ICONS*/
+    </script>
+    <script>
+      const value = (id) => document.getElementById(id).value;
+      globalThis.onPick = ({ body, name }) => {
+        parent.postMessage(
+          {
+            pluginMessage: {
+              body,
+              color: value("color"),
+              name,
+              size: Number(value("size")),
+              stroke: Number(value("stroke")),
+            },
+          },
+          "*"
+        );
+      };
+    </script>
+    <script>
+      /*PICKER*/
+    </script>
+  </body>
+</html>

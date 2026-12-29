@@ -17,6 +17,8 @@ Every package draws the same 316 icons from the same source. They differ in how 
 | [Solid](/docs/frameworks/solid) | `@heroicons-animated/solid` | `solid-motionone` | Hover, ref | Published |
 | [Angular](/docs/frameworks/angular) | `@heroicons-animated/angular` | CSS keyframes, or `@angular/animations` | Hover, `animate` input | Published |
 | [Preact](/docs/frameworks/preact) | `@heroicons-animated/preact` | CSS keyframes, or Motion | Hover | Published |
+| [Qwik](/docs/frameworks/qwik) | `@heroicons-animated/qwik` | CSS keyframes | Hover, mount | Not on npm yet |
+| [Nuxt](/docs/frameworks/nuxt) | `@heroicons-animated/nuxt` | Motion for Vue (`motion-v`) | Hover, template ref | Not on npm yet |
 | [Astro](/docs/frameworks/astro) | `@heroicons-animated/astro` | CSS keyframes | Hover | Published |
 | [React Native](/docs/frameworks/react-native) | `@heroicons-animated/react-native` | Reanimated | Press, ref | Published |
 | [Hono](/docs/frameworks/hono) | `@heroicons-animated/hono` | CSS keyframes, or Motion on the client | Hover, functions | Published |
@@ -29,8 +31,13 @@ Every package draws the same 316 icons from the same source. They differ in how 
 | [NSH](/docs/frameworks/nsh) | `heroicons-animated-nsh` | NSH canvas | Hover, `hover` prop | Not on crates.io yet |
 | [MyGo](/docs/frameworks/mygo) | `packages/mygo/heroicons` | MyGo frames | Hover, `Hovered` | Go module |
 | [NSGo](/docs/frameworks/nsgo) | `packages/nsgo/heroicons` | NSGo frames | Hover, `Hovered` | Go module |
+| [Laravel](/docs/frameworks/laravel) | `heroicons-animated/laravel` | CSS keyframes | Hover, mount | Source only |
+| [Rails](/docs/frameworks/rails) | `heroicons_animated` | CSS keyframes | Hover, mount | Not on RubyGems yet |
+| [Blazor](/docs/frameworks/blazor) | `HeroiconsAnimated.Blazor` | CSS keyframes | Hover, mount | Source only |
 
-The React, Vue and Solid packages, and the shadcn registry, carry each icon's full hand-made Motion animation, which can move several parts of the icon at once. React Native and Flutter have their own ports of those animations. Svelte, Angular, Preact, Hono, Vanilla JS, static SVG, SwiftUI, Jetpack Compose, Rust, NSH, MyGo and NSGo use a single-property version of the same animation (a rotation, a scale or a nudge), which is lighter and, on the web, can run in plain CSS. The Astro package uses a smaller set of shared CSS animations.
+The React, Vue, Nuxt and Solid packages, and the shadcn registry, carry each icon's full hand-made Motion animation, which can move several parts of the icon at once. React Native and Flutter have their own ports of those animations. Svelte, Angular, Preact, Hono, Vanilla JS, static SVG, SwiftUI, Jetpack Compose, Rust, NSH, MyGo, NSGo, Qwik, Laravel, Rails and Blazor use a single-property version of the same animation (a rotation, a scale or a nudge), which is lighter and, on the web, can run in plain CSS. The Astro package uses a smaller set of shared CSS animations.
+
+There are also tools: a [VS Code extension](/docs/frameworks/vscode), a [Figma plugin](/docs/frameworks/figma) and a [codemod](/docs/frameworks/codemod) that moves React apps from other icon libraries.
 
 ## Icon names
 

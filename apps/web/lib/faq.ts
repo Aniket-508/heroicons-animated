@@ -8,7 +8,7 @@ import { PRICING, PRO, SITE } from "../constants";
 export const FAQ = [
   {
     question: "What is heroicons-animated?",
-    answer: `${SITE.NAME} is an open-source library of ${ICONS.length} Heroicons, each hand-animated with Motion. Use them as components in React, Vue, Svelte, Solid, Angular, Preact, Astro, React Native and Hono, as plain JavaScript or SVG, or in SwiftUI, Jetpack Compose, Flutter, Rust, NSH, MyGo and NSGo.`,
+    answer: `${SITE.NAME} is an open-source library of ${ICONS.length} Heroicons, each hand-animated with Motion. Use them as components in React, Vue, Svelte, Solid, Angular, Preact, Astro, React Native and Hono, as plain JavaScript or SVG, or in SwiftUI, Jetpack Compose, Flutter, Rust, NSH, MyGo, NSGo, Qwik, Nuxt, Laravel, Rails and Blazor.`,
   },
   {
     question: "Is it free?",

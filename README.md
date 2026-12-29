@@ -34,7 +34,15 @@ heroicons-animated/
 │   ├── rust/                      # heroicons-animated (Rust crate)
 │   ├── nsh/                       # heroicons-animated-nsh (Native Shell)
 │   ├── mygo/                      # MyGo package
-│   └── nsgo/                      # NSGo package
+│   ├── nsgo/                      # NSGo package
+│   ├── qwik/                     # @heroicons-animated/qwik
+│   ├── nuxt/                     # @heroicons-animated/nuxt (Nuxt module)
+│   ├── laravel/                  # heroicons-animated/laravel (Blade)
+│   ├── rails/                    # heroicons_animated (Ruby gem)
+│   ├── blazor/                   # HeroiconsAnimated.Blazor (.NET)
+│   ├── vscode/                   # VS Code extension
+│   ├── figma/                    # Figma plugin
+│   └── codemod/                  # @heroicons-animated/codemod
 ```
 
 ## Packages & animation engines
@@ -63,6 +71,11 @@ Every web package offers **two animation engines**, selectable per icon:
 | [`heroicons-animated-nsh`](packages/nsh) | — | NSH canvas |
 | [`packages/mygo/heroicons`](packages/mygo) | — | MyGo frames |
 | [`packages/nsgo/heroicons`](packages/nsgo) | — | NSGo frames |
+| [`@heroicons-animated/qwik`](packages/qwik) | CSS keyframes | — |
+| [`@heroicons-animated/nuxt`](packages/nuxt) | — | [`motion-v`](https://motion.dev) |
+| [`heroicons-animated/laravel`](packages/laravel) | CSS keyframes | — |
+| [`heroicons_animated`](packages/rails) (Rails) | CSS keyframes | — |
+| [`HeroiconsAnimated.Blazor`](packages/blazor) | CSS keyframes | — |
 
 ¹ React, Vue and Solid default to Motion. For a CSS-only animation, import the shared `heroicons-animated.css` (from `@heroicons-animated/static`, `core`, `hono`, or `preact`) and add the `heroicon-<name>` class to the rendered SVG — it works with any framework (or plain HTML).
 

@@ -89,6 +89,11 @@ export default defineConfig({
       },
     },
     {
+      // Generated: `@__PURE__` has to sit before the call it marks.
+      files: ["packages/qwik/src/icons/**"],
+      rules: { "no-inline-comments": "off" },
+    },
+    {
       // `class` is optional with no default: a default would render an empty
       // `class=""` where there is no attribute today.
       files: ["packages/vue/src/icons/**"],

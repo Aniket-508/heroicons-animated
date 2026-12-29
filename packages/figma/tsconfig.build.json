@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2017",
+    "lib": ["ES2017"],
+    "module": "none",
+    "moduleDetection": "legacy",
+    "ignoreDeprecations": "5.0",
+    "types": ["@figma/plugin-typings"],
+    "skipLibCheck": true,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"]
+}

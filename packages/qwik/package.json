@@ -1,0 +1,69 @@
+{
+  "name": "@heroicons-animated/qwik",
+  "version": "0.0.0",
+  "description": "Animated Heroicons for Qwik, moved by CSS alone.",
+  "keywords": [
+    "animated",
+    "heroicons",
+    "icons",
+    "qwik",
+    "svg"
+  ],
+  "homepage": "https://www.heroicons-animated.com/docs/frameworks/qwik",
+  "bugs": {
+    "url": "https://github.com/Aniket-508/heroicons-animated/issues"
+  },
+  "license": "MIT",
+  "author": "Aniket-508",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aniket-508/heroicons-animated.git",
+    "directory": "packages/qwik"
+  },
+  "files": [
+    "dist",
+    "heroicons-animated.css",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./heroicons-animated.css": "./heroicons-animated.css",
+    "./*": {
+      "types": "./dist/icons/*.d.ts",
+      "import": "./dist/icons/*.js",
+      "default": "./dist/icons/*.js"
+    }
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "type-check": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "prepack": "cp ../../LICENSE . 2>/dev/null || true",
+    "postpack": "rm -f LICENSE 2>/dev/null || true"
+  },
+  "devDependencies": {
+    "@builder.io/qwik": "^1.20.0",
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2",
+    "vite-plugin-dts": "^5.1.2"
+  },
+  "peerDependencies": {
+    "@builder.io/qwik": "^1.5.0"
+  },
+  "qwik": "./dist/index.js"
+}

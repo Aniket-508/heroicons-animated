@@ -1,0 +1,50 @@
+:root {
+  --picker-hover: rgb(128 128 128 / 18%);
+  --picker-muted: rgb(128 128 128);
+  --picker-focus: #0d99ff;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 8px;
+}
+.search {
+  background: transparent;
+  border: 1px solid var(--picker-hover);
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+  padding: 6px 8px;
+  width: 100%;
+}
+.grid {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  margin-top: 8px;
+}
+.grid button {
+  aspect-ratio: 1;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  padding: 0;
+  place-items: center;
+}
+.grid button:hover {
+  background: var(--picker-hover);
+}
+.search:focus-visible,
+.grid button:focus-visible {
+  outline: 2px solid var(--picker-focus);
+  outline-offset: -1px;
+}
+.count {
+  color: var(--picker-muted);
+  margin: 8px 0 0;
+}
