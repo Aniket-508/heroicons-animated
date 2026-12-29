@@ -1,7 +1,7 @@
 // /mcp: the heroicons-animated MCP server. Gives coding agents tools to search
 // the icons, get one in any format and style, and add icons to the project,
 // locally through the CLI or from the hosted server.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { CopyCode } from "@/components/home/copy-code";
 import { IconLink, useHovered } from "@/components/home/cta-links";
@@ -25,13 +25,8 @@ const Session = () => {
 
   return (
     <Raised
-      caption={
-        <p className="w-full text-center font-sans">
-          Point at the session to replay the icon
-        </p>
-      }
       className="w-full"
-      panelClassName="gap-3 p-5 font-mono text-xs"
+      panelClassName="gap-3 p-4 font-mono text-xs"
       {...handlers}
     >
       <p className="bg-muted ml-auto max-w-[280px] rounded-2xl rounded-br-md px-3 py-2 font-sans text-sm">
@@ -54,9 +49,7 @@ const Session = () => {
         </p>
       </div>
       <div className="bg-card shadow-edge flex items-center gap-3 rounded-xl p-3 font-sans text-sm">
-        <span className="bg-primary/10 text-primary flex size-9 items-center justify-center rounded-lg">
-          <HoverIcon className="size-5" name="cog-6-tooth" playing={hovered} />
-        </span>
+        <HoverIcon className="size-5" name="cog-6-tooth" playing={hovered} />
         <span className="flex-1">
           Added the Settings link with an animated{" "}
           <code className="font-mono text-xs">Cog6ToothIcon</code>.
@@ -67,28 +60,23 @@ const Session = () => {
 };
 
 const Hero = () => (
-  <section className="view-container grid items-center gap-12 pt-14 pb-16 lg:grid-cols-[1fr_minmax(0,520px)] lg:gap-16 lg:pt-20">
+  <section className="view-container grid items-center gap-12 pt-10 pb-8 lg:grid-cols-[1fr_minmax(0,520px)] lg:gap-16 lg:pt-16 lg:pb-12">
     <div className="flex flex-col items-start">
-      <Badge className="mb-6 h-6 px-2.5" variant="secondary">
-        MCP server · free icons without a key
-      </Badge>
-      <h1 className="font-sans text-4xl font-semibold sm:text-6xl">
-        Icons, straight
+      <h1 className="heading-page">
+        Icons added
         <span className="text-neutral-400 dark:text-neutral-500">
           {" "}
-          from your coding agent.
+          by your coding agent
         </span>
       </h1>
-      <p className="text-muted-foreground mt-6 max-w-[520px] font-sans text-lg text-balance">
+      <p className="text-muted-foreground mt-4 max-w-[520px] font-sans text-base text-balance">
         The MCP server lets Claude Code, Cursor or VS Code search all{" "}
         {PRO.ICONS.toLocaleString("en-US")} icons, get any of them in your
         framework and style, and add them to your project, already animated.
       </p>
       <div className="mt-8 flex flex-wrap items-center gap-3">
-        <IconLink href="#setup" icon="arrow-right" trailing>
-          Set it up
-        </IconLink>
-        <IconLink href={DOCS} icon="book-open" variant="outline">
+        <IconLink href="#setup">Set it up</IconLink>
+        <IconLink href={DOCS} variant="outline">
           Read the docs
         </IconLink>
       </div>
@@ -136,42 +124,39 @@ const Tool = ({
 
   return (
     <div
-      className="bg-card shadow-raised flex flex-col rounded-3xl p-6"
+      className="bg-card shadow-raised flex flex-col rounded-2xl p-4"
       {...handlers}
     >
       <div className="flex items-center gap-3">
-        <span className="bg-primary/10 text-primary flex size-10 items-center justify-center rounded-xl">
-          <HoverIcon className="size-5" name={icon} playing={hovered} />
-        </span>
+        <HoverIcon className="size-6" name={icon} playing={hovered} />
         {local && (
           <Badge className="ml-auto h-5 px-2" variant="secondary">
             local only
           </Badge>
         )}
       </div>
-      <h3 className="mt-5 font-mono text-sm font-medium">{name}</h3>
-      <p className="text-muted-foreground mt-2 font-sans text-sm">{body}</p>
+      <h3 className="mt-4 font-mono text-sm font-medium">{name}</h3>
+      <p className="text-muted-foreground mt-1 font-sans text-sm">{body}</p>
     </div>
   );
 };
 
 const Tools = () => (
-  <section className="view-container py-24">
+  <section className="view-container py-8 sm:py-12">
     <SectionHeading
       description="The defaults match the CLI: plain SVG, outline, standard corners, CSS animation and no sound. Your agent asks for anything else."
-      eyebrow="What your agent gets"
-      muted="Five tools."
-      title="Search, get, add."
+      muted="for finding and adding icons"
+      title="Five tools"
     />
-    <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {TOOLS.map((tool) => (
         <Tool key={tool.name} {...tool} />
       ))}
-      <div className="bg-secondary/60 flex flex-col justify-center rounded-3xl p-6 font-sans text-sm">
+      <div className="bg-secondary/60 flex flex-col justify-center rounded-2xl p-4 font-sans text-sm">
         <p className="font-medium">Free and Pro</p>
         <p className="text-muted-foreground mt-2">
           The Heroicons in outline and solid work without a key. Every other
-          icon, style and the sharp corners need a Pro licence key; without one,
+          icon, style and the sharp corners need a Pro license key; without one,
           the tool answers with an error saying so.
         </p>
       </div>
@@ -225,7 +210,7 @@ const SETUP: Record<
         {
           inputs: [
             {
-              description: "heroicons-animated licence key",
+              description: "heroicons-animated license key",
               id: "heroicons-animated-key",
               password: true,
               type: "promptString",
@@ -332,7 +317,7 @@ const ServerCard = ({
     <button
       aria-pressed={active}
       className={cn(
-        "flex flex-col rounded-2xl p-5 text-left transition-colors",
+        "flex flex-col rounded-2xl p-4 text-left transition-colors",
         active
           ? "bg-card shadow-raised"
           : "hover:bg-foreground/[0.04] text-muted-foreground"
@@ -363,26 +348,58 @@ const ServerCard = ({
   );
 };
 
+interface SetupChoice {
+  client: Client;
+  server: Server;
+}
+
+/** The server and editor picked, kept in the URL so a refresh or a shared link holds them. */
+const useSetupChoice = () => {
+  const [choice, setChoice] = useState<SetupChoice>({
+    client: "claude",
+    server: "local",
+  });
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const server = SERVERS.find(({ id }) => id === params.get("server"));
+    const client = CLIENTS.find(({ id }) => id === params.get("client"));
+    // oxlint-disable-next-line react/set-state-in-effect -- hydration-safe read of the URL
+    setChoice((current) => ({
+      client: client?.id ?? current.client,
+      server: server?.id ?? current.server,
+    }));
+  }, []);
+
+  const choose = (next: Partial<SetupChoice>) => {
+    setChoice({ ...choice, ...next });
+    const url = new URL(window.location.href);
+    for (const [key, value] of Object.entries(next)) {
+      url.searchParams.set(key, value);
+    }
+    window.history.replaceState(window.history.state, "", url);
+  };
+
+  return [choice, choose] as const;
+};
+
 const Setup = () => {
-  const [server, setServer] = useState<Server>("local");
-  const [client, setClient] = useState<Client>("claude");
+  const [{ client, server }, choose] = useSetupChoice();
 
   return (
-    <section className="view-container scroll-mt-24 py-24" id="setup">
+    <section className="view-container scroll-mt-24 py-8 sm:py-12" id="setup">
       <SectionHeading
         center
         description="Run it locally so your agent can write icons into the project, or point it at the hosted server. Both serve the free icons without a key."
-        eyebrow="Setup"
-        muted="Then pick your editor."
-        title="Local or hosted."
+        title="Set up the server"
       />
-      <div className="mx-auto flex max-w-[880px] flex-col gap-3">
-        <div className="bg-secondary/60 grid gap-1.5 rounded-3xl p-1.5 md:grid-cols-2">
+      <div className="mx-auto flex max-w-[880px] flex-col gap-4">
+        <div className="bg-secondary/60 grid gap-1 rounded-3xl p-1 md:grid-cols-2">
           {SERVERS.map((item) => (
             <ServerCard
               active={item.id === server}
               key={item.id}
-              onSelect={() => setServer(item.id)}
+              onSelect={() => choose({ server: item.id })}
               server={item}
             />
           ))}
@@ -393,10 +410,10 @@ const Setup = () => {
               {SETUP[server][client].note}
             </p>
           }
-          panelClassName="p-5"
+          panelClassName="p-4"
         >
           <Tabs
-            onValueChange={(value) => setClient(value as Client)}
+            onValueChange={(value) => choose({ client: value as Client })}
             value={client}
           >
             <TabsList>
@@ -444,13 +461,11 @@ const McpPage = () => (
     <Hero />
     <Tools />
     <Setup />
-    <section className="view-container py-24">
+    <section className="view-container py-8 sm:py-12">
       <SectionHeading
         center
         description="Paste one into your agent once the server is set up."
-        eyebrow="Try it"
-        muted="Name the server."
-        title="Prompts to start with."
+        title="Example prompts"
       />
       <Prompts
         note="Mention heroicons-animated so your agent reaches for the server"
@@ -458,10 +473,9 @@ const McpPage = () => (
       />
     </section>
     <ProductCta
-      accent="for every icon."
       body="Pro unlocks every icon, style and sharp corner in the MCP server, and comes with the icon-design skill and the CLI, for one payment."
-      secondary={{ href: DOCS, icon: "book-open", label: "Read the docs" }}
-      title="One key"
+      secondary={{ href: DOCS, label: "Read the docs" }}
+      title="Every icon in your agent, with Pro"
     />
     <SiteFooter />
   </div>

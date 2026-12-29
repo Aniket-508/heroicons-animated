@@ -44,7 +44,7 @@ const PLACEHOLDER: Record<ContactTopic, string> = {
   bug: "What you did, what you expected, and what happened instead.",
   feedback: "What works, what doesn't, and what you'd change.",
   general: "How can we help?",
-  pro: "Your question about Pro, a licence or a key.",
+  pro: "Your question about Pro, a license or a key.",
   request: "The icon, what it shows and where you'd use it.",
   sponsor: "Your company, the tier you have in mind, or what you'd like.",
 };
@@ -116,16 +116,10 @@ const ContactPage = () => {
 
   return (
     <div className="not-prose" data-site-page>
-      <section className="view-container pt-16 pb-16 sm:pt-24">
-        <div className="mx-auto mb-12 flex max-w-[640px] flex-col items-center text-center">
-          <h1 className="font-sans text-4xl font-semibold sm:text-6xl">
-            Get in touch.
-            <span className="text-neutral-400 dark:text-neutral-500">
-              {" "}
-              We read everything.
-            </span>
-          </h1>
-          <p className="text-muted-foreground mt-5 font-sans text-lg text-balance">
+      <section className="view-container pt-10 pb-8 sm:pt-16 sm:pb-12">
+        <div className="mx-auto mb-8 flex max-w-[640px] flex-col items-center text-center">
+          <h1 className="heading-page">Contact us</h1>
+          <p className="text-muted-foreground mt-4 font-sans text-base text-balance">
             Ask a question, request an icon, or talk about Pro, sponsorship or
             press. Send the form and your email app opens with the message
             ready.
@@ -135,7 +129,7 @@ const ContactPage = () => {
         <Raised
           caption={
             <span>
-              or write to{" "}
+              Or write to{" "}
               <a
                 className="hover:text-foreground underline underline-offset-4"
                 href={`mailto:${SITE.EMAIL}`}
@@ -145,8 +139,8 @@ const ContactPage = () => {
             </span>
           }
           captionClassName="justify-center text-center"
-          className="mx-auto max-w-[560px]"
-          panelClassName="p-7"
+          className="mx-auto max-w-[640px]"
+          panelClassName="p-4"
         >
           <form
             className="font-sans"
@@ -165,7 +159,6 @@ const ContactPage = () => {
                       aria-invalid={fieldState.invalid}
                       aria-required="true"
                       autoComplete="name"
-                      className="h-10"
                       id="contact-name"
                       placeholder="Jane Doe"
                     />
@@ -186,7 +179,6 @@ const ContactPage = () => {
                       aria-invalid={fieldState.invalid}
                       aria-required="true"
                       autoComplete="email"
-                      className="h-10"
                       id="contact-email"
                       placeholder="jane@example.com"
                       type="email"
@@ -249,7 +241,6 @@ const ContactPage = () => {
                       {...field}
                       aria-invalid={fieldState.invalid}
                       aria-required="true"
-                      className="h-10"
                       id="contact-subject"
                       placeholder={`${LABEL[topic]}: what it's about`}
                     />
@@ -308,9 +299,9 @@ const ContactPage = () => {
           </form>
         </Raised>
 
-        <div className="mx-auto mt-12 grid max-w-[880px] gap-3 sm:grid-cols-2">
+        <div className="mx-auto mt-12 grid max-w-[640px] gap-4 sm:grid-cols-2">
           <a
-            className="bg-card shadow-edge hover:bg-muted flex flex-col gap-2 rounded-2xl p-5 font-sans transition-colors"
+            className="bg-card shadow-edge hover:bg-muted flex flex-col gap-2 rounded-2xl p-4 font-sans transition-colors"
             href={`${LINK.GITHUB}/issues`}
             rel="noopener noreferrer"
             target="_blank"
@@ -325,7 +316,7 @@ const ContactPage = () => {
             </span>
           </a>
           <a
-            className="bg-card shadow-edge hover:bg-muted flex flex-col gap-2 rounded-2xl p-5 font-sans transition-colors"
+            className="bg-card shadow-edge hover:bg-muted flex flex-col gap-2 rounded-2xl p-4 font-sans transition-colors"
             href={LINK.TWITTER}
             rel="noopener noreferrer"
             target="_blank"

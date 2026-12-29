@@ -31,15 +31,13 @@ const Tile = ({
   <Raised
     caption={
       <div>
-        <CardTitle className="font-normal">
+        <CardTitle>
           <h3>{title}</h3>
         </CardTitle>
-        <CardDescription className="mt-1.5 text-sm/relaxed">
-          {body}
-        </CardDescription>
+        <CardDescription className="mt-0.5 text-sm">{body}</CardDescription>
       </div>
     }
-    captionClassName="text-foreground block flex-1 px-5 pt-4 pb-3.5 font-sans text-sm"
+    captionClassName="text-foreground block flex-1 px-3 pt-3 pb-2 font-sans text-sm"
     className={className}
     // A fixed height, so every panel in a row matches whatever its caption.
     panelClassName="h-[220px] flex-none overflow-hidden"
@@ -117,7 +115,7 @@ const MotionFrames = () => (
         />
       ))}
     </div>
-    <div className="text-muted-foreground text-2xs flex w-[232px] justify-between font-mono">
+    <div className="text-muted-foreground flex w-[232px] justify-between font-mono text-xs">
       <span>0 s</span>
       <span>0.6 s</span>
     </div>
@@ -186,7 +184,7 @@ const FormatCloud = () => (
         <FrameworkLogo className="size-3.5" mark={FORMAT_MARK[format.id]} />
         {format.label}
         {TYPESCRIPT[format.id] && (
-          <span className="text-muted-foreground text-2xs font-mono">+TS</span>
+          <span className="text-muted-foreground font-mono text-xs">+TS</span>
         )}
       </Badge>
     ))}
@@ -194,16 +192,16 @@ const FormatCloud = () => (
 );
 
 const Bento = () => (
-  <section className="view-container py-24">
-    <div className="mb-12 max-w-[560px]">
-      <h2 className="font-sans text-3xl font-semibold sm:text-4xl">
-        Small icons.{" "}
+  <section className="view-container py-8 sm:py-12">
+    <div className="mb-6 max-w-[560px]">
+      <h2 className="heading-section">
+        The library{" "}
         <span className="text-neutral-400 dark:text-neutral-500">
-          Lots of care.
+          has every Heroicon, plus new ones drawn in the same style.
         </span>
       </h2>
     </div>
-    <div className="grid gap-3 md:grid-cols-3">
+    <div className="grid gap-4 md:grid-cols-3">
       <Tile
         body="Every icon moves its own way, drawn by hand. Hover any of them."
         className="md:col-span-2"
@@ -225,7 +223,7 @@ const Bento = () => (
         visual={<StyleStack />}
       />
       <Tile
-        body="A bell swings, a rocket lifts off, a heart beats. Never a stock wiggle."
+        body="A bell swings, a rocket lifts off, a heart beats."
         title="A motion for each one"
         visual={<MotionFrames />}
       />

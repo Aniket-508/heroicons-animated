@@ -4,33 +4,28 @@
 import type { ReactNode } from "react";
 
 import { HoverIcon } from "@/components/hover-icon";
-import { CardDescription, CardTitle } from "@/components/ui/card";
+import { CardTitle } from "@/components/ui/card";
 import { Raised } from "@/components/ui/raised";
 import { cn } from "@/lib/utils";
 
 const Mockup = ({
   title,
-  body,
   children,
   className,
 }: {
   title: string;
-  body: string;
   children: ReactNode;
   className?: string;
 }) => (
   <Raised
     caption={
       <div>
-        <CardTitle className="font-normal">
+        <CardTitle>
           <h3>{title}</h3>
         </CardTitle>
-        <CardDescription className="mt-1.5 text-sm/relaxed">
-          {body}
-        </CardDescription>
       </div>
     }
-    captionClassName="text-foreground block px-5 pt-4 pb-3.5 font-sans text-sm"
+    captionClassName="text-foreground block px-3 pt-3 pb-2 font-sans text-sm"
     className={className}
     panelClassName="overflow-hidden"
   >
@@ -64,7 +59,7 @@ const Sidebar = () => (
         <HoverIcon className="size-4" name={name} />
         {label}
         {index === 1 && (
-          <span className="bg-primary text-primary-foreground text-2xs ml-auto rounded-full px-1.5">
+          <span className="bg-primary text-primary-foreground ml-auto rounded-full px-1.5 text-xs">
             3
           </span>
         )}
@@ -100,7 +95,7 @@ const TabBar = () => (
     {TABS.map(({ label, name }, index) => (
       <div
         className={cn(
-          "text-2xs flex flex-col items-center gap-1",
+          "flex flex-col items-center gap-1 text-xs",
           index === 0 ? "text-primary" : "text-muted-foreground"
         )}
         key={name}
@@ -123,7 +118,9 @@ const Buttons = () => (
       <span
         className={cn(
           "flex h-9 items-center gap-2 rounded-lg px-3.5 text-sm font-medium",
-          primary ? "bg-primary text-primary-foreground" : "bg-card shadow-edge"
+          primary
+            ? "bg-primary text-primary-foreground"
+            : "bg-control shadow-edge"
         )}
         key={name}
       >
@@ -177,44 +174,32 @@ const Checkout = () => (
 );
 
 const InUse = () => (
-  <section className="view-container py-24">
-    <div className="mb-12 max-w-[560px]">
-      <h2 className="font-sans text-3xl font-semibold sm:text-4xl">
-        Right at home{" "}
+  <section className="view-container py-8 sm:py-12">
+    <div className="mb-6 max-w-[560px]">
+      <h2 className="heading-section">
+        In a real interface,{" "}
         <span className="text-neutral-400 dark:text-neutral-500">
-          in your product.
+          each icon moves when its control is used.
         </span>
       </h2>
     </div>
-    <div className="grid gap-3 md:grid-cols-3">
-      <Mockup
-        body="Nav icons that answer the pointer."
-        title="Sidebars"
-        className="md:row-span-2"
-      >
+    <div className="grid gap-4 md:grid-cols-3">
+      <Mockup title="Sidebars" className="md:row-span-2">
         <Sidebar />
       </Mockup>
-      <Mockup
-        body="A bell that rings when something happens."
-        title="Notifications"
-        className="md:col-span-2"
-      >
+      <Mockup title="Notifications" className="md:col-span-2">
         <Notification />
       </Mockup>
-      <Mockup body="Tabs that feel tapped." title="Tab bars">
+      <Mockup title="Tab bars">
         <TabBar />
       </Mockup>
-      <Mockup body="Actions that show what they do." title="Buttons">
+      <Mockup title="Buttons">
         <Buttons />
       </Mockup>
-      <Mockup body="Controls with a little life." title="Media">
+      <Mockup title="Media">
         <Player />
       </Mockup>
-      <Mockup
-        body="Every step of a checkout, confirmed."
-        title="Commerce"
-        className="md:col-span-2"
-      >
+      <Mockup title="Commerce" className="md:col-span-2">
         <Checkout />
       </Mockup>
     </div>
