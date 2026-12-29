@@ -15,14 +15,14 @@ const Hero = () => (
         </span>
       </h1>
       {/* A bold promise, then what it means for the reader's product. */}
-      <p className="text-muted-foreground mt-4 max-w-[520px] font-sans text-base text-balance sm:text-lg">
+      <p className="text-muted-foreground mt-4 max-w-[520px] font-sans text-base text-balance">
         <strong className="text-foreground font-medium">
           Give every click a little life.
         </strong>{" "}
         Every Heroicon is animated by hand to move, and sound, like the thing it
         shows. Drop them into React, Vue, Svelte or any stack you ship.
       </p>
-      <p className="text-muted-foreground mt-3 max-w-[520px] font-sans text-base text-balance sm:text-lg">
+      <p className="text-muted-foreground mt-3 max-w-[520px] font-sans text-base text-balance">
         <strong className="text-foreground font-medium">
           Your coding agent adds them for you.
         </strong>{" "}

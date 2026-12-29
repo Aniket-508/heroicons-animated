@@ -119,7 +119,7 @@ const ContactPage = () => {
       <section className="view-container pt-10 pb-8 sm:pt-16 sm:pb-12">
         <div className="mx-auto mb-8 flex max-w-[640px] flex-col items-center text-center">
           <h1 className="heading-page">Contact us</h1>
-          <p className="text-muted-foreground mt-4 font-sans text-base text-balance sm:text-lg">
+          <p className="text-muted-foreground mt-4 font-sans text-base text-balance">
             Ask a question, request an icon, or talk about Pro, sponsorship or
             press. Send the form and your email app opens with the message
             ready.

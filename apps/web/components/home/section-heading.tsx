@@ -39,7 +39,7 @@ const SectionHeading = ({
       <p
         className={cn(
           "text-muted-foreground font-sans text-balance",
-          Heading === "h1" ? "mt-4 text-base sm:text-lg" : "mt-2 text-base"
+          Heading === "h1" ? "mt-4 text-base" : "mt-2 text-base"
         )}
       >
         {description}

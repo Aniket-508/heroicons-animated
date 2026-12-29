@@ -26,7 +26,6 @@ import type { InspectorSettings } from "@/components/icon-inspector";
 import { SearchInput } from "@/components/search-input";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Digits } from "@/components/ui/digits";
 import {
   Drawer,
   DrawerContent,
@@ -35,6 +34,7 @@ import {
   DrawerTitle,
 } from "@/components/ui/drawer";
 import { Raised } from "@/components/ui/raised";
+import { RollingNumber } from "@/components/ui/rolling-number";
 import { Separator } from "@/components/ui/separator";
 import { inPlace } from "@/components/ui/sonner";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -521,7 +521,7 @@ const IconLibrary = () => {
                   )}
                 </ToggleGroup>
                 <p className="text-muted-foreground text-sm">
-                  <Digits>{results.length}</Digits>{" "}
+                  <RollingNumber value={results.length} />{" "}
                   {results.length === 1 ? "icon" : "icons"}
                   {category ? ` in ${activeLabel}` : ""}
                 </p>

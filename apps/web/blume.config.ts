@@ -1,3 +1,6 @@
+import { createRequire } from "node:module";
+import path from "node:path";
+
 import { defineConfig } from "blume";
 import { script } from "blume/analytics";
 import { vercel } from "blume/deploy";
@@ -23,25 +26,53 @@ import {
   contactMarkdown,
 } from "./lib/llms";
 
-// Astro downloads these from Fontsource at build time and serves them from this
-// site. Each is one variable file per subset, asked for by its full range.
-const HEADING_FONT = {
-  name: "DM Sans",
-  provider: "fontsource" as const,
-  weights: ["100..1000"],
-};
+// Allo (allo-font, OFL) for text: one variable file for every upright weight,
+// and a drawn oblique per weight. Blume takes the range as "100..900"; the
+// Blume patch (patches/blume.patch) hands it to Astro as "100 900", which is
+// how Astro reads a range, so the preload matches the file.
+const alloFonts = path.join(
+  path.dirname(
+    createRequire(import.meta.url).resolve("allo-font/package.json")
+  ),
+  "fonts/webfonts"
+);
 
-const BODY_FONT = {
-  name: "Inter",
-  provider: "fontsource" as const,
-  weights: ["100..900"],
-};
+const OBLIQUES = [
+  "Thin",
+  "ExtraLight",
+  "Light",
+  "",
+  "Medium",
+  "SemiBold",
+  "Bold",
+  "ExtraBold",
+  "Black",
+];
 
-const MONO_FONT = {
+// Paper Mono for code and small labels. Astro downloads it from Fontsource at
+// build time and serves it from this site.
+const PAPER_MONO = {
   name: "Paper Mono",
   provider: "fontsource" as const,
   fallback: "mono" as const,
   weights: ["100..800"],
+};
+
+const ALLO = {
+  name: "Allo",
+  fallback: "sans" as const,
+  variants: [
+    {
+      src: path.join(alloFonts, "AlloVariable.woff2"),
+      weight: "100..900",
+      style: "normal" as const,
+    },
+    ...OBLIQUES.map((weight, index) => ({
+      src: path.join(alloFonts, `Allo-${weight}Oblique.woff2`),
+      weight: (index + 1) * 100,
+      style: "italic" as const,
+    })),
+  ],
 };
 
 export default defineConfig({
@@ -51,7 +82,7 @@ export default defineConfig({
     accent: "#8b5cf6",
     background: { light: "#f5f5f5", dark: "#171717" },
     mode: "system",
-    fonts: { display: HEADING_FONT, body: BODY_FONT, mono: MONO_FONT },
+    fonts: { display: ALLO, body: ALLO, mono: PAPER_MONO },
   },
   content: {
     // Pages written by hand live in content/ (the library is

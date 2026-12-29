@@ -345,7 +345,7 @@ const IconInspector = ({
 
         <div className="shrink-0">
           {/* The icon's own page, from the library. */}
-          <h2 className="font-display text-lg font-medium">
+          <h2 className="font-display text-base font-medium">
             <a
               className="hover:text-primary underline-offset-4 hover:underline"
               href={`/icons/${icon.name}`}

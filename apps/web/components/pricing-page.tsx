@@ -16,7 +16,7 @@ const PricingPage = () => (
             and Pro for one payment
           </span>
         </h1>
-        <p className="text-muted-foreground mt-4 font-sans text-base text-balance sm:text-lg">
+        <p className="text-muted-foreground mt-4 font-sans text-base text-balance">
           The animated outline and solid icons, each with its sound, are free
           and MIT licensed. Pro adds{" "}
           <Digits>{PRO.NEW_ICONS.toLocaleString("en-US")}</Digits> new icons

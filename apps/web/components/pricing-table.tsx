@@ -17,7 +17,6 @@ import {
   SwatchIcon,
   UserGroupIcon,
 } from "@heroicons/react/24/outline";
-import type { Format } from "@number-flow/react";
 import { useState } from "react";
 import type { ComponentType, ReactNode } from "react";
 
@@ -30,8 +29,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Digits } from "@/components/ui/digits";
-import { NumberFlow } from "@/components/ui/number-flow";
 import { Raised } from "@/components/ui/raised";
+import { RollingNumber } from "@/components/ui/rolling-number";
 import {
   FRAMEWORKS,
   PRICING,
@@ -41,8 +40,8 @@ import {
 } from "@/constants";
 import { cn } from "@/lib/utils";
 
-/** "$79", "$1,012", "$4.50": as NumberFlow draws them, so widths reserved from it match. */
-const priceFormat = (value: number): Format => ({
+/** "$79", "$1,012", "$4.50". */
+const priceFormat = (value: number): Intl.NumberFormatOptions => ({
   currency: "USD",
   maximumFractionDigits: 2,
   minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
@@ -58,12 +57,7 @@ const PlanPrice = ({ value }: { value: number }) => (
     className="inline-block font-mono text-3xl leading-9 tabular-nums"
     style={{ minWidth: `${formatPrice(value).length}ch` }}
   >
-    <NumberFlow
-      format={priceFormat(value)}
-      // "$79" in every browser locale, not "US$ 79".
-      locales="en-US"
-      value={value}
-    />
+    <RollingNumber format={priceFormat(value)} value={value} />
   </span>
 );
 
@@ -179,18 +173,17 @@ const Plan = ({
     </CardHeader>
     <CardContent className="px-0">
       {/* One row however wide the card: the price, the regular one struck
-          through, then the offer. Its height is fixed: the price's box
-          changes when NumberFlow takes over from the server text (it sets
-          its own line height and digit masks), and that moved the row's
-          baseline, so the card grew or shrank by a pixel or two. */}
+          through, then the offer. */}
       <p className="mt-6 flex h-10 flex-nowrap items-baseline gap-x-1.5">
         <PlanPrice value={price} />
         {regular === undefined ? (
           <span className="text-muted-foreground text-sm">{priceNote}</span>
         ) : (
           <>
-            <s className="text-muted-foreground font-mono text-base tabular-nums">
-              {formatPrice(regular)}
+            {/* Drawn, not `line-through`: a text decoration doesn't reach
+                the inline-flex row SoftRoll puts its digits in. */}
+            <s className="text-muted-foreground relative font-mono text-base tabular-nums no-underline after:absolute after:inset-x-0 after:top-1/2 after:h-px after:bg-current">
+              <RollingNumber format={priceFormat(regular)} value={regular} />
             </s>
             <span className="text-primary text-sm whitespace-nowrap">
               launch price
@@ -288,7 +281,7 @@ const PricingTable = () => {
           option={
             <div className={OPTION_ROW}>
               <span className="flex items-baseline">
-                <NumberFlow className="font-mono tabular-nums" value={seats} />
+                <RollingNumber className="font-mono" value={seats} />
                 &nbsp;seats
                 <span className="text-muted-foreground ml-2 text-xs">
                   +<Digits>{formatPrice(PRICING.EXTRA_SEAT)}</Digits> each

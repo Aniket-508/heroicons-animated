@@ -118,7 +118,9 @@ const Buttons = () => (
       <span
         className={cn(
           "flex h-9 items-center gap-2 rounded-lg px-3.5 text-sm font-medium",
-          primary ? "bg-primary text-primary-foreground" : "bg-card shadow-edge"
+          primary
+            ? "bg-primary text-primary-foreground"
+            : "bg-control shadow-edge"
         )}
         key={name}
       >

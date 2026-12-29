@@ -69,7 +69,7 @@ const Hero = () => (
           by your coding agent
         </span>
       </h1>
-      <p className="text-muted-foreground mt-4 max-w-[520px] font-sans text-base text-balance sm:text-lg">
+      <p className="text-muted-foreground mt-4 max-w-[520px] font-sans text-base text-balance">
         The MCP server lets Claude Code, Cursor or VS Code search all{" "}
         {PRO.ICONS.toLocaleString("en-US")} icons, get any of them in your
         framework and style, and add them to your project, already animated.

@@ -116,7 +116,7 @@ const Hero = () => (
           teaches your agent to draw like Heroicons
         </span>
       </h1>
-      <p className="text-muted-foreground mt-4 max-w-[520px] font-sans text-base text-balance sm:text-lg">
+      <p className="text-muted-foreground mt-4 max-w-[520px] font-sans text-base text-balance">
         Teach your coding agent to draw the icon that&rsquo;s missing, in
         Heroicons&rsquo; grid, stroke and curves and with our animation
         conventions. It audits and aligns the icons you already have, and traces

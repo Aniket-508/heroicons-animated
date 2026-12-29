@@ -12,6 +12,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-control: var(--control);
+  --color-control-hover: var(--control-hover);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -51,6 +53,10 @@
   --radius: 0.625rem;
   --background: oklch(97.3% 0 0);
   --foreground: #000;
+  /* Buttons, inputs and tracks: in dark mode lighter than the page and the
+     cards, so they stand out on both. */
+  --control: #fff;
+  --control-hover: #f5f5f5;
   --card: #fff;
   --card-foreground: #000;
   --popover: #fff;
@@ -80,9 +86,7 @@
   --elevation-edge:
     0 1px 3px 0 rgb(0 0 0 / 0.04), inset 0 -1px 0 0 rgb(0 0 0 / 0.08),
     inset 0 0 0 1px rgb(0 0 0 / 0.08);
-  --elevation-primary:
-    0 1px 2px 0 rgb(0 0 0 / 0.2), inset 0 -1px 0 0 rgb(0 0 0 / 0.2),
-    inset 0 0 0 1px rgb(0 0 0 / 0.08);
+  --elevation-primary: 0 1px 2px 0 rgb(0 0 0 / 0.2);
   --elevation-raised:
     0 0 0 0.5px rgb(0 0 0 / 0.08), 0 2px 3px -2px rgb(0 0 0 / 0.06),
     0 3px 12px -4px rgb(0 0 0 / 0.06), 0 4px 16px -8px rgb(0 0 0 / 0.04);
@@ -103,6 +107,8 @@
 :root[data-theme="dark"] {
   --background: #171717;
   --foreground: #fff;
+  --control: #262626;
+  --control-hover: #333;
   --card: #0a0a0a;
   --card-foreground: #fff;
   --popover: #0a0a0a;
@@ -120,11 +126,9 @@
   --shell-fg-faint: #8e8e8e;
 
   --elevation-edge:
-    0 1px 1px 0 rgb(0 0 0 / 0.24), inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    0 1px 2px 0 rgb(0 0 0 / 0.24), inset 0 0 0 1px rgb(255 255 255 / 0.1),
     inset 0 1px 0 0 rgb(255 255 255 / 0.06);
-  --elevation-primary:
-    0 1px 1px 0 rgb(0 0 0 / 0.24), inset 0 0 0 1px rgb(255 255 255 / 0.08),
-    inset 0 1px 0 0 rgb(255 255 255 / 0.12);
+  --elevation-primary: 0 1px 2px 0 rgb(0 0 0 / 0.2);
   --elevation-raised:
     0 0 0 1px rgb(255 255 255 / 0.08), 0 3px 8px -2px rgb(0 0 0 / 0.4),
     0 4px 12px -4px rgb(0 0 0 / 0.5);
@@ -188,15 +192,6 @@ aside[data-blume-toc] {
 }
 
 @theme {
-  /* Proportions after transitions.dev: 13px controls and captions, 15px text,
-     16px leads. Headings use the `heading-*` utilities below. */
-  --text-sm: 0.8125rem;
-  --text-sm--line-height: 1.125rem;
-  --text-base: 0.9375rem;
-  --text-base--line-height: 1.375rem;
-  --text-lg: 1rem;
-  --text-lg--line-height: 1.5rem;
-
   /* Big figures: tracking and leading tighten as they grow. */
   --text-xl--letter-spacing: -0.02em;
   --text-2xl--letter-spacing: -0.025em;
@@ -230,25 +225,13 @@ aside[data-blume-toc] {
 
 /* Headings: a page's title, and each section's. */
 @utility heading-page {
-  font-family: var(--font-display);
-  font-size: 1.625rem;
-  font-weight: 500;
-  line-height: 2rem;
+  @apply font-display text-2xl font-medium text-balance sm:text-5xl;
   letter-spacing: -0.005em;
-  text-wrap: balance;
-
-  @media (min-width: 40rem) {
-    font-size: 2.875rem;
-    line-height: 3.25rem;
-  }
 }
 
 @utility heading-section {
-  font-family: var(--font-display);
-  font-size: 1.375rem;
-  font-weight: 500;
-  line-height: 1.8125rem;
-  text-wrap: balance;
+  @apply font-display text-xl font-medium text-balance sm:text-2xl;
+  letter-spacing: normal;
 }
 
 @layer base {
@@ -316,13 +299,17 @@ aside[data-blume-toc] {
 /* Every page renders full-bleed inside Blume's `custom` page mode, as an
    island in the content column. The rules below are unlayered so they win over
    that column's utility classes and Blume's own unlayered `.prose` rules. */
-#blume-content:has([data-site-page]) {
+[data-blume-doc-grid]:has(> #blume-nav-drawer[class~="lg:hidden"])
+  > #blume-content {
   padding: 0;
 }
 
 /* Docs pages: the article sits on a raised card, the sidebar and table of
-   contents on the shell. */
-#blume-content:not(:has([data-site-page])) {
+   contents on the shell. They are told by the sidebar, which comes before the
+   content: a page streams in, and a rule waiting for something inside the
+   content would first draw the card on every page, then move it. */
+[data-blume-doc-grid]:not(:has(> #blume-nav-drawer[class~="lg:hidden"]))
+  > #blume-content {
   margin-block: 0.75rem;
   padding-top: 3.5rem;
   border-radius: var(--radius-3xl);
@@ -333,21 +320,25 @@ aside[data-blume-toc] {
 /* Blume's own pages take the site's heading and text sizes. */
 #blume-content:not(:has([data-site-page])) {
   .prose {
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.5rem;
   }
 
+  .blume-table-scroll table {
+    font-size: 0.875rem;
+  }
+
   h1 {
-    font-size: 1.625rem;
+    font-size: 1.5rem;
     font-weight: 500;
     line-height: 2rem;
     letter-spacing: -0.005em;
   }
 
   h2 {
-    font-size: 1.375rem;
+    font-size: 1.5rem;
     font-weight: 500;
-    line-height: 1.8125rem;
+    line-height: 2rem;
     letter-spacing: normal;
   }
 
@@ -360,8 +351,8 @@ aside[data-blume-toc] {
 
   @media (min-width: 40rem) {
     h1 {
-      font-size: 2.875rem;
-      line-height: 3.25rem;
+      font-size: 3rem;
+      line-height: 1;
     }
   }
 }
@@ -372,13 +363,11 @@ aside[data-blume-toc] {
    on the page itself, in the site's 1200px column, not on the docs card. The
    article keeps the docs article's measure. */
 [data-blume-doc-grid]:has(> #blume-nav-drawer[class~="lg:hidden"])
-  > #blume-content:not(:has([data-site-page])) {
+  > #blume-content:has(> article[class~="max-w-[54rem]"]) {
   width: 100%;
   max-width: 1200px;
-  margin-inline: auto;
-  padding-inline: 1.25rem;
-  background: none;
-  box-shadow: none;
+  margin: 0.75rem auto;
+  padding: 3.5rem 1.25rem 2.5rem;
 
   > article {
     max-width: var(--container-content);
@@ -387,7 +376,7 @@ aside[data-blume-toc] {
 
 @media (min-width: 40rem) {
   [data-blume-doc-grid]:has(> #blume-nav-drawer[class~="lg:hidden"])
-    > #blume-content:not(:has([data-site-page])) {
+    > #blume-content:has(> article[class~="max-w-[54rem]"]) {
     padding-inline: 1.5rem;
   }
 }

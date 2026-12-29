@@ -125,7 +125,7 @@ const IconDetailPage = ({ data }: { data: IconDetail }) => {
                 </Badge>
               )}
             </h1>
-            <p className="text-muted-foreground mt-4 max-w-[560px] font-sans text-base text-balance sm:text-lg">
+            <p className="text-muted-foreground mt-4 max-w-[560px] font-sans text-base text-balance">
               An animated {words} icon
               {pro
                 ? " drawn in Heroicons' style, in six styles with standard or sharp corners."

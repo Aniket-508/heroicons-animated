@@ -67,7 +67,7 @@ const CollectionPage = ({ data }: { data: CollectionDetail }) => {
         <div className="mb-6 flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
             <h1 className="heading-page">{label} icons</h1>
-            <p className="text-muted-foreground mt-3 font-sans text-base text-balance sm:text-lg">
+            <p className="text-muted-foreground mt-3 font-sans text-base text-balance">
               <Digits>{icons.length}</Digits> animated {label} icons, drawn in
               Heroicons&apos; style
               {free > 0 && free < icons.length && (

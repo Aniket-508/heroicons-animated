@@ -134,7 +134,7 @@ const SponsorPage = () => {
           </h1>
           {/* Back from checkout, the thanks takes the subtitle's place at
               about its length, so nothing below moves when it appears. */}
-          <p className="text-muted-foreground mt-4 font-sans text-base text-balance sm:text-lg">
+          <p className="text-muted-foreground mt-4 font-sans text-base text-balance">
             {thanked ? (
               <>
                 <span className="text-primary">

@@ -44,7 +44,7 @@ const CategoryPage = ({ data }: { data: CategoryDetail }) => {
         <div className="mb-6 flex flex-wrap items-end justify-between gap-6">
           <div>
             <h1 className="heading-page">{label}</h1>
-            <p className="text-muted-foreground mt-3 font-sans text-base text-balance sm:text-lg">
+            <p className="text-muted-foreground mt-3 font-sans text-base text-balance">
               <Digits>{count}</Digits> animated icons
               {free > 0 && free < count && (
                 <>
@@ -110,7 +110,7 @@ const CategoriesPage = ({ data }: { data: CategoryOverview[] }) => {
       <section className="view-container pt-6 pb-8 sm:pt-10 sm:pb-12">
         <div className="mb-6">
           <h1 className="heading-page">Icon categories</h1>
-          <p className="text-muted-foreground mt-3 font-sans text-base text-balance sm:text-lg">
+          <p className="text-muted-foreground mt-3 font-sans text-base text-balance">
             <Digits>{total.toLocaleString("en-US")}</Digits> animated icons in{" "}
             <Digits>{data.length}</Digits> categories, from interface and arrows
             to weather, food and finance.
