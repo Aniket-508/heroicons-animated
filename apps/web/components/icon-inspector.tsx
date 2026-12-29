@@ -595,10 +595,4 @@ const IconInspector = ({
   );
 };
 
-export {
-  IconInspector,
-  PLAY_MS,
-  PreviewIcon,
-  ReplayButton,
-  useIconPreviewState,
-};
+export { IconInspector, PreviewIcon, ReplayButton, useIconPreviewState };

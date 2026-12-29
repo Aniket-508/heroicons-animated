@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { CliBlock } from "@/components/cli-block";
 import { GetProLink } from "@/components/home/cta-links";
 import { IconGlyph, IconTileGrid } from "@/components/icon-glyph";
-import { PLAY_MS, useIconPreviewState } from "@/components/icon-inspector";
+import { useIconPreviewState } from "@/components/icon-inspector";
 import { IconStatePicker } from "@/components/icon-state-picker";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
@@ -23,6 +23,9 @@ import { FRAMEWORKS, LINK, SITE } from "@/constants";
 import { reactComponentName } from "@/lib/kebab-to-pascal";
 import type { IconDetail } from "@/lib/site-icons";
 import { cn } from "@/lib/utils";
+
+// Some icons loop until they are stopped; long enough for every one that ends.
+const PLAY_MS = 2500;
 
 const Detail = ({ term, children }: { term: string; children: ReactNode }) => (
   <div className="flex gap-4 py-2.5">
@@ -63,7 +66,6 @@ const IconDetailPage = ({ data }: { data: IconDetail }) => {
   const replay = () => {
     hover(false);
     window.requestAnimationFrame(() => setHovered(true));
-    // Some icons loop until they are stopped.
     stopTimer.current = window.setTimeout(() => setHovered(false), PLAY_MS);
   };
   const words = name.replaceAll("-", " ");
