@@ -1,6 +1,6 @@
 {
   "name": "@heroicons-animated/nuxt",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Animated Heroicons for Nuxt, imported automatically.",
   "keywords": [
     "animated",
