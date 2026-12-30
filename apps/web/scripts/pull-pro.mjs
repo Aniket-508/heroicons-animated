@@ -94,13 +94,23 @@ const pullWithDeployKey = () => {
   try {
     // Environment variables often lose the key's final newline; ssh needs it.
     writeFileSync(keyFile, `${deployKey.trim()}\n`, { mode: 0o600 });
-    execFileSync("git", ["clone", "--depth", "1", "--quiet", REPO, dir], {
-      env: {
-        ...process.env,
-        GIT_SSH_COMMAND: `ssh -i "${keyFile}" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="${path.join(work, "known_hosts")}"`,
-      },
-      stdio: ["ignore", "inherit", "inherit"],
-    });
+    const git = (...args) =>
+      execFileSync("git", args, {
+        env: {
+          ...process.env,
+          GIT_SSH_COMMAND: `ssh -i "${keyFile}" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="${path.join(work, "known_hosts")}"`,
+        },
+        stdio: ["ignore", "inherit", "inherit"],
+      });
+    // `social/` holds hundreds of MB of marketing videos and images the site
+    // never reads. Without blobs up front, the checkout downloads only the rest.
+    git(
+      ..."clone --depth 1 --filter=blob:none --no-checkout --quiet".split(" "),
+      REPO,
+      dir
+    );
+    git("-C", dir, "sparse-checkout", "set", "--no-cone", "/*", "!/social/");
+    git("-C", dir, "checkout", "--quiet");
     rmSync(keyFile, { force: true });
     execFileSync("pnpm", ["install", "--frozen-lockfile", "--dir", dir], {
       stdio: "inherit",
