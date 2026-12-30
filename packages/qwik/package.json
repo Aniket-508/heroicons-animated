@@ -1,6 +1,6 @@
 {
   "name": "@heroicons-animated/qwik",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Animated Heroicons for Qwik, moved by CSS alone.",
   "keywords": [
     "animated",
