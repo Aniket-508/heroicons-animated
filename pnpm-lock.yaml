@@ -88,6 +88,9 @@ importers:
       motion:
         specifier: ^15.0.2
         version: 15.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      nodemailer:
+        specifier: ^10.6.11
+        version: 10.6.11
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -131,6 +134,9 @@ importers:
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
+      '@types/nodemailer':
+        specifier: ^8.0.2
+        version: 8.0.2
       '@types/react':
         specifier: ^19.3.3
         version: 19.3.3
@@ -4912,6 +4918,9 @@ packages:
   '@types/node@26.6.12':
     resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
+  '@types/nodemailer@8.0.2':
+    resolution: {integrity: sha512-c7M5ox8p0nEOfbJ2E9Qcmt8/QCu/VzsiAhzBiZbvky2PhKZDHpKB3sQHBM5MEZNkCfBOaS6S9//AGPRTNB7IaA==}
+
   '@types/react-dom@19.3.0':
     resolution: {integrity: sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==}
     peerDependencies:
@@ -8261,6 +8270,10 @@ packages:
     resolution: {integrity: sha512-d5F42lBs2joQkGNrIMVwWvM9wfSqvU/a3Lg+1GJMbNhflgOE6riYjwjkfCyNzNpvblWPeLIUn5Z78Rx6mAGXBg==}
     engines: {node: '>=18'}
 
+  nodemailer@10.6.11:
+    resolution: {integrity: sha512-Y5u2wkYQx/PmCG7UdN35eBSbp6SZV4fk59TRmgSWtqDFgoSZyOJI1tbCeCmyTUQGq/tmlS4Wl2an/reKg/g71Q==}
+    engines: {node: '>=20.0.0'}
+
   nopt@8.1.0:
     resolution: {integrity: sha512-ieGu42u/Qsa4TFktmaKEwM6MQH0pOWnaB3htzh0JRtx84+Mebc0cbZYN5bC+6WTZ4+77xrL9Pn5m7CV6VIkV7A==}
     engines: {node: ^18.17.0 || >=20.5.0}
@@ -11182,6 +11195,19 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@babel/helper-create-class-features-plugin@7.29.20(@babel/core@8.1.0)':
+    dependencies:
+      '@babel/core': 8.1.0
+      '@babel/helper-annotate-as-pure': 7.29.17
+      '@babel/helper-member-expression-to-functions': 7.29.18
+      '@babel/helper-optimise-call-expression': 7.29.17
+      '@babel/helper-replace-supers': 7.29.17(@babel/core@8.1.0)
+      '@babel/helper-skip-transparent-expression-wrappers': 7.29.17
+      '@babel/traverse': 7.29.20
+      semver: 6.3.2
+    transitivePeerDependencies:
+      - supports-color
+
   '@babel/helper-create-regexp-features-plugin@7.29.17(@babel/core@7.29.19)':
     dependencies:
       '@babel/core': 7.29.19
@@ -12144,6 +12170,17 @@ snapshots:
       '@babel/helper-plugin-utils': 7.29.17
       '@babel/helper-skip-transparent-expression-wrappers': 7.29.17
       '@babel/plugin-syntax-typescript': 7.29.17(@babel/core@7.29.21)
+    transitivePeerDependencies:
+      - supports-color
+
+  '@babel/plugin-transform-typescript@7.29.20(@babel/core@8.1.0)':
+    dependencies:
+      '@babel/core': 8.1.0
+      '@babel/helper-annotate-as-pure': 7.29.17
+      '@babel/helper-create-class-features-plugin': 7.29.20(@babel/core@8.1.0)
+      '@babel/helper-plugin-utils': 7.29.17
+      '@babel/helper-skip-transparent-expression-wrappers': 7.29.17
+      '@babel/plugin-syntax-typescript': 7.29.17(@babel/core@8.1.0)
     transitivePeerDependencies:
       - supports-color
 
@@ -14723,7 +14760,7 @@ snapshots:
 
   '@react-native/babel-plugin-codegen@0.87.1(@babel/core@8.1.0)':
     dependencies:
-      '@babel/traverse': 7.29.18
+      '@babel/traverse': 7.29.20
       '@react-native/codegen': 0.87.1(@babel/core@8.1.0)
     transitivePeerDependencies:
       - '@babel/core'
@@ -14758,7 +14795,7 @@ snapshots:
       '@babel/plugin-transform-react-jsx-source': 7.29.7(@babel/core@8.1.0)
       '@babel/plugin-transform-regenerator': 7.29.18(@babel/core@8.1.0)
       '@babel/plugin-transform-runtime': 7.29.18(@babel/core@8.1.0)
-      '@babel/plugin-transform-typescript': 7.29.19(@babel/core@8.1.0)
+      '@babel/plugin-transform-typescript': 7.29.20(@babel/core@8.1.0)
       '@babel/plugin-transform-unicode-regex': 7.29.17(@babel/core@8.1.0)
       '@react-native/babel-plugin-codegen': 0.87.1(@babel/core@8.1.0)
       babel-plugin-syntax-hermes-parser: 0.36.1
@@ -14780,7 +14817,7 @@ snapshots:
   '@react-native/codegen@0.87.1(@babel/core@8.1.0)':
     dependencies:
       '@babel/core': 8.1.0
-      '@babel/parser': 7.29.19
+      '@babel/parser': 7.29.21
       hermes-parser: 0.36.1
       invariant: 2.2.4
       nullthrows: 1.1.1
@@ -15828,6 +15865,10 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
+  '@types/nodemailer@8.0.2':
+    dependencies:
+      '@types/node': 26.6.12
+
   '@types/react-dom@19.3.0(@types/react@19.3.3)':
     dependencies:
       '@types/react': 19.3.3
@@ -16860,7 +16901,7 @@ snapshots:
 
   babel-plugin-react-compiler@1.0.0:
     dependencies:
-      '@babel/types': 7.29.18
+      '@babel/types': 7.29.20
     optional: true
 
   babel-plugin-syntax-hermes-parser@0.28.1:
@@ -19379,7 +19420,7 @@ snapshots:
 
   metro-babel-transformer@0.87.3:
     dependencies:
-      '@babel/core': 7.29.19
+      '@babel/core': 7.29.21
       flow-enums-runtime: 0.0.6
       flow-parser: 0.336.0
       metro-cache-key: 0.87.3
@@ -19523,9 +19564,9 @@ snapshots:
 
   metro-source-map@0.87.3:
     dependencies:
-      '@babel/core': 7.29.19
-      '@babel/traverse': 7.29.18
-      '@babel/types': 7.29.18
+      '@babel/core': 7.29.21
+      '@babel/traverse': 7.29.20
+      '@babel/types': 7.29.20
       flow-enums-runtime: 0.0.6
       invariant: 2.2.4
       metro-symbolicate: 0.87.3
@@ -19570,10 +19611,10 @@ snapshots:
 
   metro-transform-plugins@0.87.3:
     dependencies:
-      '@babel/core': 7.29.19
-      '@babel/generator': 7.29.19
+      '@babel/core': 7.29.21
+      '@babel/generator': 7.29.21
       '@babel/template': 7.29.17
-      '@babel/traverse': 7.29.18
+      '@babel/traverse': 7.29.20
       flow-enums-runtime: 0.0.6
       nullthrows: 1.1.1
     transitivePeerDependencies:
@@ -19601,10 +19642,10 @@ snapshots:
 
   metro-transform-worker@0.87.3:
     dependencies:
-      '@babel/core': 7.29.19
-      '@babel/generator': 7.29.19
-      '@babel/parser': 7.29.19
-      '@babel/types': 7.29.18
+      '@babel/core': 7.29.21
+      '@babel/generator': 7.29.21
+      '@babel/parser': 7.29.21
+      '@babel/types': 7.29.20
       '@jridgewell/sourcemap-codec': 1.6.0
       flow-enums-runtime: 0.0.6
       metro: 0.87.3
@@ -19667,13 +19708,13 @@ snapshots:
 
   metro@0.87.3:
     dependencies:
-      '@babel/code-frame': 7.29.17
-      '@babel/core': 7.29.19
-      '@babel/generator': 7.29.19
-      '@babel/parser': 7.29.19
+      '@babel/code-frame': 7.29.20
+      '@babel/core': 7.29.21
+      '@babel/generator': 7.29.21
+      '@babel/parser': 7.29.21
       '@babel/template': 7.29.17
-      '@babel/traverse': 7.29.18
-      '@babel/types': 7.29.18
+      '@babel/traverse': 7.29.20
+      '@babel/types': 7.29.20
       accepts: 2.0.0
       connect: 3.7.0
       debug: 4.4.3
@@ -20406,6 +20447,8 @@ snapshots:
   node-mock-http@1.0.5: {}
 
   node-releases@2.0.69: {}
+
+  nodemailer@10.6.11: {}
 
   nopt@8.1.0:
     dependencies:

@@ -9,6 +9,7 @@ const ROUTES = [
   { pattern: "/api/open-in-v0", entrypoint: "./endpoints/open-in-v0.ts" },
   { pattern: "/api/stats", entrypoint: "./endpoints/stats.ts" },
   { pattern: "/api/checkout", entrypoint: "./endpoints/checkout.ts" },
+  { pattern: "/api/contact", entrypoint: "./endpoints/contact.ts" },
   // The Pro licence check, email sign-in, account, member badges and the
   // licensed-only art bundles live with the Pro library in the private repo;
   // they exist only when scripts/pull-pro.mjs has pulled that into `pro/`.

@@ -4,9 +4,8 @@ import {
   CodeBracketIcon,
 } from "@heroicons/react/24/outline";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
-import { z } from "zod";
 
 import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
@@ -29,14 +28,15 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { LINK, SITE } from "@/constants";
-import { CONTACT_TOPICS } from "@/lib/contact";
-import type { ContactTopic } from "@/lib/contact";
+import {
+  CONTACT_TOPICS,
+  contactSchema,
+  TOPIC_IDS,
+  TOPIC_LABEL,
+} from "@/lib/contact";
+import type { ContactFormValues, ContactTopic } from "@/lib/contact";
 
-const TOPIC_IDS = CONTACT_TOPICS.map((topic) => topic.id);
-const TOPIC_ID_SET = new Set(TOPIC_IDS);
-const LABEL: Record<ContactTopic, string> = Object.fromEntries(
-  CONTACT_TOPICS.map((topic) => [topic.id, topic.label])
-) as Record<ContactTopic, string>;
+const TOPIC_ID_SET = new Set<ContactTopic>(TOPIC_IDS);
 
 /** What the message box suggests for each topic. */
 const PLACEHOLDER: Record<ContactTopic, string> = {
@@ -49,27 +49,33 @@ const PLACEHOLDER: Record<ContactTopic, string> = {
   sponsor: "Your company, the tier you have in mind, or what you'd like.",
 };
 
-const contactSchema = z.object({
-  topic: z.enum(TOPIC_IDS as [ContactTopic, ...ContactTopic[]]),
-  name: z.string().trim().min(1, "Tell us your name."),
-  email: z
-    .string()
-    .trim()
-    .min(1, "Enter your email so we can reply.")
-    .refine(
-      (value) => z.email().safeParse(value).success,
-      "Enter a valid email address."
-    ),
-  subject: z.string().trim().min(1, "Give your message a subject."),
-  message: z.string().trim().min(1, "Write a message so we know how to help."),
-  noEmails: z.boolean(),
-});
+const SEND_FAILED =
+  "Your message could not be sent. Please try again or email us directly.";
 
-type ContactFormValues = z.infer<typeof contactSchema>;
+/** Posts to `/api/contact`; returns an error message, or `null` once sent. */
+const sendMessage = async (values: ContactFormValues) => {
+  const body = new FormData();
+  for (const [name, value] of Object.entries(values)) {
+    body.set(name, String(value));
+  }
+  try {
+    const response = await fetch("/api/contact", { body, method: "POST" });
+    if (response.ok) {
+      return null;
+    }
+    const result: { message?: string } = await response.json();
+    return result.message ?? SEND_FAILED;
+  } catch {
+    return SEND_FAILED;
+  }
+};
+
+/** The confirmation replaces the focused submit button, so it takes focus. */
+const focusOnMount = (node: HTMLElement | null) => node?.focus();
 
 /**
- * The contact form. It opens the visitor's email app with the message ready
- * to send to the site's address, so nothing is stored here.
+ * The contact form. `/api/contact` (endpoints/contact.ts) emails the message to
+ * our inbox, so nothing is stored here.
  */
 const ContactPage = () => {
   // oxlint-disable-next-line react/incompatible-library -- React Hook Form owns the form state and cannot be memoized
@@ -81,10 +87,13 @@ const ContactPage = () => {
       noEmails: false,
       subject: "",
       topic: "general",
+      website: "",
     },
     mode: "onSubmit",
     resolver: zodResolver(contactSchema),
   });
+  const [isSent, setIsSent] = useState(false);
+  const { errors, isSubmitting } = form.formState;
   const topic = useWatch({ control: form.control, name: "topic" });
 
   // `?topic=` picks the topic: the footer's "Request an icon" opens `request`.
@@ -95,23 +104,13 @@ const ContactPage = () => {
     }
   }, [form]);
 
-  const send = (values: ContactFormValues) => {
-    const body = [
-      values.message,
-      "",
-      "—",
-      `Name: ${values.name}`,
-      `Reply to: ${values.email}`,
-      `Topic: ${LABEL[values.topic]}`,
-      ...(values.noEmails ? ["Don't send me emails: yes"] : []),
-    ].join("\n");
-    const params = new URLSearchParams({
-      body,
-      subject: `${LABEL[values.topic]}: ${values.subject}`,
-    });
-    window.location.assign(
-      `mailto:${SITE.EMAIL}?${params.toString().replaceAll("+", "%20")}`
-    );
+  const send = async (values: ContactFormValues) => {
+    const error = await sendMessage(values);
+    if (error) {
+      form.setError("root", { message: error });
+    } else {
+      setIsSent(true);
+    }
   };
 
   return (
@@ -121,8 +120,7 @@ const ContactPage = () => {
           <h1 className="heading-page">Contact us</h1>
           <p className="text-muted-foreground mt-4 font-sans text-base text-balance">
             Ask a question, request an icon, or talk about Pro, sponsorship or
-            press. Send the form and your email app opens with the message
-            ready.
+            press. We reply by email.
           </p>
         </div>
 
@@ -142,161 +140,185 @@ const ContactPage = () => {
           className="mx-auto max-w-[640px]"
           panelClassName="p-4"
         >
-          <form
-            className="font-sans"
-            noValidate
-            onSubmit={form.handleSubmit(send)}
-          >
-            <FieldGroup>
-              <Controller
-                control={form.control}
-                name="name"
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="contact-name">Name</FieldLabel>
-                    <Input
-                      {...field}
-                      aria-invalid={fieldState.invalid}
-                      aria-required="true"
-                      autoComplete="name"
-                      id="contact-name"
-                      placeholder="Jane Doe"
-                    />
-                    {fieldState.invalid && (
-                      <FieldError errors={[fieldState.error]} />
-                    )}
-                  </Field>
-                )}
+          {isSent ? (
+            <p
+              className="py-6 text-center font-sans outline-none"
+              ref={focusOnMount}
+              tabIndex={-1}
+            >
+              Thanks, your message is on its way. We will reply by email.
+            </p>
+          ) : (
+            <form
+              className="font-sans"
+              noValidate
+              onSubmit={form.handleSubmit(send)}
+            >
+              <input
+                {...form.register("website")}
+                aria-hidden="true"
+                autoComplete="off"
+                className="hidden"
+                tabIndex={-1}
+                type="text"
               />
-              <Controller
-                control={form.control}
-                name="email"
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="contact-email">Email</FieldLabel>
-                    <Input
-                      {...field}
-                      aria-invalid={fieldState.invalid}
-                      aria-required="true"
-                      autoComplete="email"
-                      id="contact-email"
-                      placeholder="jane@example.com"
-                      type="email"
-                    />
-                    {fieldState.invalid && (
-                      <FieldError errors={[fieldState.error]} />
-                    )}
-                  </Field>
-                )}
-              />
-              <Controller
-                control={form.control}
-                name="topic"
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="contact-topic">Topic</FieldLabel>
-                    <Select
-                      items={CONTACT_TOPICS.map(({ id, label }) => ({
-                        label,
-                        value: id,
-                      }))}
-                      name={field.name}
-                      onValueChange={(next) =>
-                        next && field.onChange(next as ContactTopic)
-                      }
-                      value={field.value}
-                    >
-                      <SelectTrigger
+              <FieldGroup>
+                <Controller
+                  control={form.control}
+                  name="name"
+                  render={({ field, fieldState }) => (
+                    <Field data-invalid={fieldState.invalid}>
+                      <FieldLabel htmlFor="contact-name">Name</FieldLabel>
+                      <Input
+                        {...field}
                         aria-invalid={fieldState.invalid}
-                        className="w-full data-[size=default]:h-10"
-                        id="contact-topic"
-                        onBlur={() => field.onBlur()}
-                        ref={field.ref}
+                        aria-required="true"
+                        autoComplete="name"
+                        id="contact-name"
+                        placeholder="Jane Doe"
+                      />
+                      {fieldState.invalid && (
+                        <FieldError errors={[fieldState.error]} />
+                      )}
+                    </Field>
+                  )}
+                />
+                <Controller
+                  control={form.control}
+                  name="email"
+                  render={({ field, fieldState }) => (
+                    <Field data-invalid={fieldState.invalid}>
+                      <FieldLabel htmlFor="contact-email">Email</FieldLabel>
+                      <Input
+                        {...field}
+                        aria-invalid={fieldState.invalid}
+                        aria-required="true"
+                        autoComplete="email"
+                        id="contact-email"
+                        placeholder="jane@example.com"
+                        type="email"
+                      />
+                      {fieldState.invalid && (
+                        <FieldError errors={[fieldState.error]} />
+                      )}
+                    </Field>
+                  )}
+                />
+                <Controller
+                  control={form.control}
+                  name="topic"
+                  render={({ field, fieldState }) => (
+                    <Field data-invalid={fieldState.invalid}>
+                      <FieldLabel htmlFor="contact-topic">Topic</FieldLabel>
+                      <Select
+                        items={CONTACT_TOPICS.map(({ id, label }) => ({
+                          label,
+                          value: id,
+                        }))}
+                        name={field.name}
+                        onValueChange={(next) =>
+                          next && field.onChange(next as ContactTopic)
+                        }
+                        value={field.value}
                       >
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectGroup>
-                          {CONTACT_TOPICS.map(({ id, label }) => (
-                            <SelectItem className="h-10" key={id} value={id}>
-                              {label}
-                            </SelectItem>
-                          ))}
-                        </SelectGroup>
-                      </SelectContent>
-                    </Select>
-                    {fieldState.invalid && (
-                      <FieldError errors={[fieldState.error]} />
-                    )}
-                  </Field>
-                )}
-              />
-              <Controller
-                control={form.control}
-                name="subject"
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="contact-subject">Subject</FieldLabel>
-                    <Input
-                      {...field}
-                      aria-invalid={fieldState.invalid}
-                      aria-required="true"
-                      id="contact-subject"
-                      placeholder={`${LABEL[topic]}: what it's about`}
-                    />
-                    {fieldState.invalid && (
-                      <FieldError errors={[fieldState.error]} />
-                    )}
-                  </Field>
-                )}
-              />
-              <Controller
-                control={form.control}
-                name="message"
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="contact-message">Message</FieldLabel>
-                    <Textarea
-                      {...field}
-                      aria-invalid={fieldState.invalid}
-                      aria-required="true"
-                      className="min-h-32"
-                      id="contact-message"
-                      placeholder={PLACEHOLDER[topic]}
-                    />
-                    {fieldState.invalid && (
-                      <FieldError errors={[fieldState.error]} />
-                    )}
-                  </Field>
-                )}
-              />
-              <Controller
-                control={form.control}
-                name="noEmails"
-                render={({ field }) => (
-                  <Field orientation="horizontal">
-                    <Checkbox
-                      checked={field.value}
-                      id="contact-no-emails"
-                      name={field.name}
-                      onBlur={() => field.onBlur()}
-                      onCheckedChange={(checked) => field.onChange(checked)}
-                    />
-                    <FieldLabel
-                      className="text-muted-foreground font-normal"
-                      htmlFor="contact-no-emails"
-                    >
-                      {`Don't send me emails about ${SITE.NAME}`}
-                    </FieldLabel>
-                  </Field>
-                )}
-              />
-              <Button className="w-full" size="lg" type="submit">
-                <EnvelopeIcon aria-hidden="true" />
-                Send message
-              </Button>
-            </FieldGroup>
-          </form>
+                        <SelectTrigger
+                          aria-invalid={fieldState.invalid}
+                          className="w-full data-[size=default]:h-10"
+                          id="contact-topic"
+                          onBlur={() => field.onBlur()}
+                          ref={field.ref}
+                        >
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectGroup>
+                            {CONTACT_TOPICS.map(({ id, label }) => (
+                              <SelectItem className="h-10" key={id} value={id}>
+                                {label}
+                              </SelectItem>
+                            ))}
+                          </SelectGroup>
+                        </SelectContent>
+                      </Select>
+                      {fieldState.invalid && (
+                        <FieldError errors={[fieldState.error]} />
+                      )}
+                    </Field>
+                  )}
+                />
+                <Controller
+                  control={form.control}
+                  name="subject"
+                  render={({ field, fieldState }) => (
+                    <Field data-invalid={fieldState.invalid}>
+                      <FieldLabel htmlFor="contact-subject">Subject</FieldLabel>
+                      <Input
+                        {...field}
+                        aria-invalid={fieldState.invalid}
+                        aria-required="true"
+                        id="contact-subject"
+                        placeholder={`${TOPIC_LABEL[topic]}: what it's about`}
+                      />
+                      {fieldState.invalid && (
+                        <FieldError errors={[fieldState.error]} />
+                      )}
+                    </Field>
+                  )}
+                />
+                <Controller
+                  control={form.control}
+                  name="message"
+                  render={({ field, fieldState }) => (
+                    <Field data-invalid={fieldState.invalid}>
+                      <FieldLabel htmlFor="contact-message">Message</FieldLabel>
+                      <Textarea
+                        {...field}
+                        aria-invalid={fieldState.invalid}
+                        aria-required="true"
+                        className="min-h-32"
+                        id="contact-message"
+                        placeholder={PLACEHOLDER[topic]}
+                      />
+                      {fieldState.invalid && (
+                        <FieldError errors={[fieldState.error]} />
+                      )}
+                    </Field>
+                  )}
+                />
+                <Controller
+                  control={form.control}
+                  name="noEmails"
+                  render={({ field }) => (
+                    <Field orientation="horizontal">
+                      <Checkbox
+                        checked={field.value}
+                        id="contact-no-emails"
+                        name={field.name}
+                        onBlur={() => field.onBlur()}
+                        onCheckedChange={(checked) => field.onChange(checked)}
+                      />
+                      <FieldLabel
+                        className="text-muted-foreground font-normal"
+                        htmlFor="contact-no-emails"
+                      >
+                        {`Don't send me emails about ${SITE.NAME}`}
+                      </FieldLabel>
+                    </Field>
+                  )}
+                />
+                {errors.root && <FieldError errors={[errors.root]} />}
+                <Button
+                  className="w-full"
+                  disabled={isSubmitting}
+                  size="lg"
+                  type="submit"
+                >
+                  <EnvelopeIcon aria-hidden="true" />
+                  {isSubmitting ? "Sending…" : "Send message"}
+                </Button>
+              </FieldGroup>
+            </form>
+          )}
         </Raised>
 
         <div className="mx-auto mt-12 grid max-w-[640px] gap-4 sm:grid-cols-2">
