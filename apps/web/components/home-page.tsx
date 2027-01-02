@@ -3,11 +3,9 @@ import { ICONS } from "@heroicons-animated/catalog";
 import { Faq } from "@/components/faq";
 import { Bento } from "@/components/home/bento";
 import { Hero } from "@/components/home/hero";
-import { InUse } from "@/components/home/in-use";
 import { JsonLd } from "@/components/json-ld";
-import { PricingSection } from "@/components/pricing-table";
-import { ProductCta } from "@/components/product-cta";
 import { SiteFooter } from "@/components/site-footer";
+import { Testimonials } from "@/components/testimonials";
 import { LINK, SITE } from "@/constants";
 import { FAQ } from "@/lib/faq";
 
@@ -50,10 +48,8 @@ const HomePage = () => (
     <JsonLd data={FAQ_PAGE} />
     <Hero />
     <Bento />
-    <InUse />
-    <PricingSection />
+    <Testimonials />
     <Faq />
-    <ProductCta />
     <SiteFooter />
   </div>
 );

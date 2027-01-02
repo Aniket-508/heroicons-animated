@@ -53,28 +53,37 @@ const IconGlyph = ({
     />
   );
 
-/** Which icons carry a mark: the Pro ones, or the free ones where most are Pro. */
-type TileMark = "free" | "pro";
+/**
+ * Which icons carry a mark: the Pro ones, the free ones where most are Pro, or
+ * none where a heading already says it.
+ */
+type TileMark = "free" | "pro" | "none";
 
 /** A link to an icon's page: the icon, its name, and its mark. */
 const IconTile = ({
   icon,
   mark = "pro",
+  flat = false,
 }: {
   icon: IconRef;
   mark?: TileMark;
+  /** No card of its own, for tiles on a panel. */
+  flat?: boolean;
 }) => {
   const [hovered, setHovered] = useState(false);
   return (
     <a
-      className="bg-card shadow-edge hover:bg-muted relative flex min-w-0 flex-col items-center gap-3 rounded-2xl px-2 pt-5 pb-3 transition-colors"
+      className={cn(
+        "hover:bg-muted relative flex min-w-0 flex-col items-center rounded-2xl px-2 transition-colors",
+        flat ? "gap-4 pt-7 pb-4" : "bg-card shadow-edge gap-3 pt-5 pb-3"
+      )}
       href={`/icons/${icon.name}`}
       onBlur={() => setHovered(false)}
       onFocus={() => setHovered(true)}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {(mark === "pro") === Boolean(icon.pro) && (
+      {mark === (icon.pro ? "pro" : "free") && (
         <Badge
           className="absolute top-1.5 right-1.5 h-4 px-1.5"
           variant={mark === "pro" ? "pro" : "secondary"}
@@ -94,13 +103,22 @@ const IconTile = ({
 const IconTileGrid = ({
   icons,
   mark,
+  flat = false,
 }: {
   icons: IconRef[];
   mark?: TileMark;
+  flat?: boolean;
 }) => (
-  <div className="grid grid-cols-[repeat(auto-fill,minmax(112px,1fr))] gap-2">
+  <div
+    className={cn(
+      "grid",
+      flat
+        ? "grid-cols-[repeat(auto-fill,minmax(128px,1fr))]"
+        : "grid-cols-[repeat(auto-fill,minmax(112px,1fr))] gap-2"
+    )}
+  >
     {icons.map((icon) => (
-      <IconTile icon={icon} key={icon.name} mark={mark} />
+      <IconTile flat={flat} icon={icon} key={icon.name} mark={mark} />
     ))}
   </div>
 );

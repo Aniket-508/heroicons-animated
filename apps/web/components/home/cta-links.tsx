@@ -71,7 +71,7 @@ const GetProLink = ({
     href={href}
   >
     Get Pro
-    <span className="bg-primary-foreground/15 flex h-7 items-center rounded-md px-2 font-mono text-xs tabular-nums">
+    <span className="bg-primary-foreground/15 flex h-7 items-center rounded-md px-2.5 font-mono text-sm tabular-nums">
       ${PRICING.PERSONAL}
     </span>
   </a>

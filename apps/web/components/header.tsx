@@ -5,7 +5,9 @@ import { CommandMenu } from "@/components/command-menu";
 import { GithubStarsButton } from "@/components/github-button";
 import { HoverIcon, useHoverPlay } from "@/components/hover-icon";
 import { Logo } from "@/components/icons";
+import { ProReminder } from "@/components/pro-reminder";
 import { Preferences, SiteMenu } from "@/components/site-menu";
+import { usePreferenceControls } from "@/components/theme-toggle";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Popover,
@@ -334,12 +336,14 @@ const Header = ({ pathname: initial = "" }: { pathname?: string }) => {
     pathname.startsWith("/changelog") ||
     pathname.startsWith("/blog/") ||
     pathname.startsWith("/compare/");
+  const signedIn = useSignedIn();
   const docsNavOpen = useDocsNavOpen();
   // Rebuilt by every client-router swap, so looked up as it opens.
   const drawer = docsNavOpen
     ? document.querySelector<HTMLElement>("[data-blume-nav-drawer]")
     : null;
   useCloseDocsNav();
+  usePreferenceControls();
 
   return (
     // Interface sounds for the whole page: the header is on every page and
@@ -435,6 +439,7 @@ const Header = ({ pathname: initial = "" }: { pathname?: string }) => {
           </nav>,
           drawer
         )}
+      <ProReminder pathname={pathname} signedIn={signedIn} />
       <Toaster position="bottom-center" />
     </SoundEffects>
   );

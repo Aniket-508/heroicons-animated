@@ -325,19 +325,5 @@ const PricingTable = () => {
   );
 };
 
-const PricingSection = () => (
-  <section className="view-container py-8 sm:py-12" id="pricing">
-    <div className="mb-6 max-w-[560px]">
-      <h2 className="heading-section">
-        Free icons{" "}
-        <span className="text-neutral-400 dark:text-neutral-500">
-          and Pro for one payment
-        </span>
-      </h2>
-    </div>
-    <PricingTable />
-  </section>
-);
-
-export { BUY, FootnoteLink, Plan, PlanFootnote, PricingSection, PricingTable };
+export { BUY, FootnoteLink, Plan, PlanFootnote, PricingTable };
 export type { Feature };

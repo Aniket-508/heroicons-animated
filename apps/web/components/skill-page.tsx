@@ -9,7 +9,6 @@ import { StyleGlyph } from "@/components/home/glyph";
 import { Prompts } from "@/components/home/prompts";
 import { SectionHeading } from "@/components/home/section-heading";
 import { HoverIcon } from "@/components/hover-icon";
-import { ProductCta } from "@/components/product-cta";
 import { SiteFooter } from "@/components/site-footer";
 import { Raised } from "@/components/ui/raised";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -296,11 +295,6 @@ const SkillPage = () => (
         ))}
       </ul>
     </section>
-    <ProductCta
-      body="The skill comes with Pro, with every icon, style and sharp corner, the MCP server and the CLI, for one payment."
-      secondary={{ href: DOCS, label: "Read the docs" }}
-      title="Draw the missing icon with Pro"
-    />
     <SiteFooter />
   </div>
 );

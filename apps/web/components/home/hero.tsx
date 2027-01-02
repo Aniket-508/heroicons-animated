@@ -1,8 +1,6 @@
+import { GetProLink } from "@/components/home/cta-links";
 import { StyleMatrix } from "@/components/home/style-art";
-import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { PRICING } from "@/constants";
-import { cn } from "@/lib/utils";
 
 const Hero = () => (
   <section className="view-container grid items-center gap-12 pt-10 pb-8 lg:grid-cols-[1fr_minmax(0,560px)] lg:gap-16 lg:pt-16 lg:pb-12">
@@ -29,17 +27,9 @@ const Hero = () => (
         One command from the shadcn registry, already moving.
       </p>
       <div className="mt-8 flex items-center gap-3">
+        <GetProLink />
         <a
-          className={cn(buttonVariants({ size: "lg" }), "gap-2 pr-1.5")}
-          href="/pricing"
-        >
-          Get Pro
-          <Badge className="bg-primary-foreground/15 text-primary-foreground h-7 px-2.5 font-mono text-sm tabular-nums">
-            ${PRICING.PERSONAL}
-          </Badge>
-        </a>
-        <a
-          className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
+          className={buttonVariants({ variant: "outline", size: "lg" })}
           href="/icons"
         >
           Browse icons

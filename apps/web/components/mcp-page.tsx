@@ -8,7 +8,6 @@ import { IconLink, useHovered } from "@/components/home/cta-links";
 import { Prompts } from "@/components/home/prompts";
 import { SectionHeading } from "@/components/home/section-heading";
 import { HoverIcon } from "@/components/hover-icon";
-import { ProductCta } from "@/components/product-cta";
 import { SiteFooter } from "@/components/site-footer";
 import { Badge } from "@/components/ui/badge";
 import { Raised } from "@/components/ui/raised";
@@ -472,11 +471,6 @@ const McpPage = () => (
         prompts={PROMPTS}
       />
     </section>
-    <ProductCta
-      body="Pro unlocks every icon, style and sharp corner in the MCP server, and comes with the icon-design skill and the CLI, for one payment."
-      secondary={{ href: DOCS, label: "Read the docs" }}
-      title="Every icon in your agent, with Pro"
-    />
     <SiteFooter />
   </div>
 );

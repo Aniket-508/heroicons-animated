@@ -218,11 +218,13 @@ const MovingSvg = ({
   motion,
   playing,
   prefix,
+  className,
 }: {
   svg: string;
   motion?: Motion;
   playing: boolean;
   prefix: string;
+  className?: string;
 }) => {
   const box = useRef<HTMLSpanElement>(null);
   const markup = useMemo(
@@ -237,7 +239,10 @@ const MovingSvg = ({
   }, [playing, motion]);
   return (
     <span
-      className="flex size-6 shrink-0 items-center justify-center [&_svg]:size-full"
+      className={cn(
+        "flex size-6 shrink-0 items-center justify-center [&_svg]:size-full",
+        className
+      )}
       // oxlint-disable-next-line react/no-danger -- Pro SVG shipped with the project
       dangerouslySetInnerHTML={markup}
       ref={box}
@@ -245,24 +250,50 @@ const MovingSvg = ({
   );
 };
 
-/** A Pro cell, reading the showcase snapshot bundled at build time. */
-const ProCell = ({ index, lit, name, style }: CellProps) => {
+/**
+ * A showcase icon in any Pro style, from the snapshot bundled at build time.
+ * Without the Pro set it is the free animated outline.
+ */
+const StyleIcon = ({
+  name,
+  variant,
+  playing,
+  prefix,
+  className,
+}: {
+  name: string;
+  variant: string;
+  playing: boolean;
+  /** Unique on the page: the SVG's gradients are referenced by it. */
+  prefix: string;
+  className?: string;
+}) => {
   if (!proArt) {
-    return null;
+    return <HoverIcon className={className} name={name} playing={playing} />;
   }
   const svg =
-    style === "outline" || style === "solid"
-      ? proArt.free.svgs[style][name]
-      : proArt.showcase.styles[style as keyof Showcase["styles"]]?.[name];
+    variant === "outline" || variant === "solid"
+      ? proArt.free.svgs[variant][name]
+      : proArt.showcase.styles[variant as keyof Showcase["styles"]]?.[name];
   return svg ? (
     <MovingSvg
+      className={className}
       motion={proArt.free.motion[name]}
-      playing={lit}
-      prefix={`hero-${style}-${name}-${index}`}
+      playing={playing}
+      prefix={prefix}
       svg={svg}
     />
   ) : null;
 };
+
+const ProCell = ({ index, lit, name, style }: CellProps) => (
+  <StyleIcon
+    name={name}
+    playing={lit}
+    prefix={`hero-${style}-${name}-${index}`}
+    variant={style}
+  />
+);
 
 /** The Pro carousel: every showcase icon in all six styles. */
 const ProStyleMatrix = () => (
@@ -283,4 +314,4 @@ const ProStyleMatrix = () => (
 const StyleMatrix =
   proArt && proIcons && proMotion ? ProStyleMatrix : FreeStyleMatrix;
 
-export { StyleMatrix };
+export { StyleIcon, StyleMatrix };

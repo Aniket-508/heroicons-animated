@@ -19,10 +19,11 @@ const DARK_QUERY = "(prefers-color-scheme: dark)";
 const CHANGE_EVENT = "ha-theme-preference";
 
 // A grey track with the chosen option raised on a card, in the foreground
-// colour: settings stay neutral and leave the brand purple to actions.
+// colour: settings stay neutral and leave the brand purple to actions. In dark
+// mode raised means lighter than the track, as cards are darker than it.
 const TRACK = "bg-secondary h-8 gap-0.5 rounded-lg p-0.5";
 const OPTION =
-  "text-muted-foreground hover:text-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.08)] dark:aria-pressed:bg-input h-7 min-w-0 w-7 rounded-md p-0";
+  "text-muted-foreground hover:text-foreground aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.08)] dark:aria-pressed:bg-neutral-600 h-7 min-w-0 w-7 rounded-md p-0";
 
 const SOUNDS = ["on", "off"] as const;
 
@@ -122,16 +123,23 @@ const setThemePreference = (preference: ThemePreference) => {
   window.dispatchEvent(new Event(CHANGE_EVENT));
 };
 
-/**
- * The saved theme preference, "system" in the server render. While it is
- * "system", an OS change repaints the page. Ctrl/⌘ U or D flips light and dark.
- */
-const useThemePreference = () => {
-  const preference = useSyncExternalStore(
+/** The saved theme preference, "system" in the server render. */
+const useThemePreference = () =>
+  useSyncExternalStore(
     subscribePreference,
     readPreference,
     () => "system" as const
   );
+
+/**
+ * Keeps the preferences working on every page, whether or not a picker is on
+ * screen: D (or Ctrl/⌘ U) flips light and dark, S turns interface sounds on
+ * and off, and while the theme is "system" an OS change repaints the page.
+ * Call it once, from the header.
+ */
+const usePreferenceControls = () => {
+  const preference = useThemePreference();
+  const muted = useSoundMuted();
 
   useEffect(() => {
     if (preference !== "system") {
@@ -152,7 +160,7 @@ const useThemePreference = () => {
     { preventDefault: true }
   );
 
-  return preference;
+  useHotkeys("s", () => setSoundMuted(!muted), { preventDefault: true });
 };
 
 /** System, light and dark, with each option named in a tooltip. */
@@ -187,6 +195,7 @@ const SoundPicker = () => {
   const muted = useSoundMuted();
   return (
     <ToggleGroup
+      aria-keyshortcuts="S"
       aria-label="Interface sounds"
       className={TRACK}
       onValueChange={(next) => {
@@ -211,5 +220,4 @@ const SoundPicker = () => {
   );
 };
 
-export { setThemePreference, SoundPicker, ThemePicker, useThemePreference };
-export type { ThemePreference };
+export { SoundPicker, ThemePicker, usePreferenceControls, useThemePreference };

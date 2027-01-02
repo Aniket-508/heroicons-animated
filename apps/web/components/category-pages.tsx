@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { GetProLink } from "@/components/home/cta-links";
 import { IconGlyph, IconTileGrid } from "@/components/icon-glyph";
 import { SiteFooter } from "@/components/site-footer";
 import {
@@ -12,16 +13,32 @@ import {
 } from "@/components/ui/breadcrumb";
 import { buttonVariants } from "@/components/ui/button";
 import { Digits } from "@/components/ui/digits";
-import type { CategoryDetail, CategoryOverview } from "@/lib/site-icons";
-import { cn } from "@/lib/utils";
+import { Raised } from "@/components/ui/raised";
+import { Separator } from "@/components/ui/separator";
+import type {
+  CategoryDetail,
+  CategoryOverview,
+  IconRef,
+} from "@/lib/site-icons";
 
-// The white panel the page's content sits on, over the grey page.
-const PANEL = "bg-card shadow-raised rounded-3xl p-1";
+/** The free or the Pro icons of a category, under a heading as in the library. */
+const IconGroup = ({ label, icons }: { label: string; icons: IconRef[] }) => (
+  <section aria-label={label}>
+    <div className="text-muted-foreground flex items-center gap-3 px-3 pt-3 pb-2 text-sm">
+      <h2 className="text-foreground shrink-0 font-medium">{label}</h2>
+      <Digits>{icons.length}</Digits>
+      <Separator className="flex-1" />
+    </div>
+    <IconTileGrid flat icons={icons} mark="none" />
+  </section>
+);
 
 /** One category's page: all its icons, each linking to its own page. */
 const CategoryPage = ({ data }: { data: CategoryDetail }) => {
   const { id, label, count, icons } = data;
-  const free = icons.filter((icon) => !icon.pro).length;
+  const freeIcons = icons.filter((icon) => !icon.pro);
+  const proIcons = icons.filter((icon) => icon.pro);
+  const free = freeIcons.length;
 
   return (
     <div className="not-prose" data-site-page>
@@ -54,15 +71,22 @@ const CategoryPage = ({ data }: { data: CategoryDetail }) => {
               . Each moves and sounds like the thing it shows.
             </p>
           </div>
-          <a
-            className={buttonVariants({ size: "lg" })}
-            href={`/icons?category=${id}`}
-          >
-            Open in the library
-          </a>
+          <div className="flex flex-wrap gap-3">
+            {proIcons.length > 0 && <GetProLink />}
+            <a
+              className={buttonVariants({ size: "lg", variant: "outline" })}
+              href={`/icons?category=${id}`}
+            >
+              Open in the library
+            </a>
+          </div>
         </div>
-        <div className={PANEL}>
-          <IconTileGrid icons={icons} />
+        {/* One panel, its tiles flat on it, as the library draws them. */}
+        <div className="bg-card shadow-raised flex flex-col gap-4 rounded-3xl p-2 sm:p-3">
+          {free > 0 && <IconGroup icons={freeIcons} label="Free icons" />}
+          {proIcons.length > 0 && (
+            <IconGroup icons={proIcons} label="Pro icons" />
+          )}
         </div>
       </section>
       <SiteFooter />
@@ -70,34 +94,42 @@ const CategoryPage = ({ data }: { data: CategoryDetail }) => {
   );
 };
 
-/** A category on /categories: its name, count and a few of its icons. */
+/** A category on /categories: a few of its icons, its name and count under them. */
 const CategoryCard = ({ category }: { category: CategoryOverview }) => {
   const [hovered, setHovered] = useState(false);
   return (
     <a
-      className="bg-card shadow-edge hover:bg-muted flex flex-col gap-5 rounded-2xl p-4 transition-colors"
+      aria-label={`${category.label}, ${category.count} icons`}
+      className="focus-visible:outline-ring rounded-3xl outline-offset-2 focus-visible:outline-2"
       href={`/categories/${category.id}`}
       onBlur={() => setHovered(false)}
       onFocus={() => setHovered(true)}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      <div className="text-muted-foreground grid grid-cols-4 gap-4">
-        {category.sample.map((icon) => (
-          <IconGlyph
-            className="size-6 justify-self-center"
-            icon={icon}
-            key={icon.name}
-            playing={hovered}
-          />
-        ))}
-      </div>
-      <div className="flex items-baseline justify-between gap-3 font-sans">
-        <span className="truncate font-medium">{category.label}</span>
-        <Digits className="text-muted-foreground shrink-0 text-sm">
-          {category.count}
-        </Digits>
-      </div>
+      <Raised
+        caption={
+          <>
+            <span className="text-foreground truncate font-medium">
+              {category.label}
+            </span>
+            <Digits className="shrink-0">{category.count}</Digits>
+          </>
+        }
+        captionClassName="pt-2.5 pb-2 font-sans"
+        className="hover:bg-secondary transition-colors"
+      >
+        <div className="text-foreground grid grid-cols-4 gap-y-7 px-3 py-7">
+          {category.sample.map((icon) => (
+            <IconGlyph
+              className="size-6 justify-self-center"
+              icon={icon}
+              key={icon.name}
+              playing={hovered}
+            />
+          ))}
+        </div>
+      </Raised>
     </a>
   );
 };
@@ -116,12 +148,7 @@ const CategoriesPage = ({ data }: { data: CategoryOverview[] }) => {
             to weather, food and finance.
           </p>
         </div>
-        <div
-          className={cn(
-            PANEL,
-            "grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-          )}
-        >
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {data.map((category) => (
             <CategoryCard category={category} key={category.id} />
           ))}

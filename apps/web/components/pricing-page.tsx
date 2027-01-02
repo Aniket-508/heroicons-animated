@@ -1,7 +1,7 @@
 import { Faq } from "@/components/faq";
 import { PricingTable } from "@/components/pricing-table";
-import { ProductCta } from "@/components/product-cta";
 import { SiteFooter } from "@/components/site-footer";
+import { Testimonials } from "@/components/testimonials";
 import { Digits } from "@/components/ui/digits";
 import { PRO } from "@/constants";
 
@@ -26,8 +26,8 @@ const PricingPage = () => (
       </div>
       <PricingTable />
     </section>
+    <Testimonials />
     <Faq />
-    <ProductCta />
     <SiteFooter />
   </div>
 );
