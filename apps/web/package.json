@@ -15,13 +15,13 @@
     "postbuild": "node scripts/agent-markdown.mjs"
   },
   "dependencies": {
+    "@anaarsonist/ruido": "^0.2.10",
     "@base-ui/react": "^1.9.0",
     "@heroicons-animated/catalog": "workspace:*",
     "@heroicons-animated/react": "workspace:*",
     "@heroicons/react": "^2.2.0",
     "@hookform/resolvers": "^7.0.13",
     "@vercel/blob": "^2.9.0",
-    "@web-kits/audio": "^0.2.0",
     "allo-font": "^1.2.5",
     "blume": "^2.3.0",
     "class-variance-authority": "^0.7.1",
