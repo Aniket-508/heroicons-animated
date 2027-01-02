@@ -49,7 +49,7 @@ const PRICING_MARKDOWN = `| Plan | Price | For |
 | --- | --- | --- |
 | Free | $0, MIT | ${ICONS.length} Heroicons animated in outline and solid, each with its sound; ${FRAMEWORKS.length} frameworks and plain SVG |
 | Personal | $${PRICING.PERSONAL} once at launch ($${REGULAR_PRICING.PERSONAL} after) | One person: ${PRO.ICONS} icons with sound, the Pro styles and sharp corners |
-| Team | $${PRICING.TEAM} once at launch ($${REGULAR_PRICING.TEAM} after) | ${PRICING.TEAM_SEATS} seats, +$${PRICING.EXTRA_SEAT} per extra seat |
+| Team | $${PRICING.TEAM} once at launch ($${REGULAR_PRICING.TEAM} after) | ${PRICING.TEAM_SEATS} seats, +$${PRICING.EXTRA_SEAT} per extra seat at launch ($${REGULAR_PRICING.EXTRA_SEAT} after) |
 
 One payment, no subscription.`;
 

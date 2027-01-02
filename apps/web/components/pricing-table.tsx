@@ -220,9 +220,10 @@ const FootnoteLink = ({
 
 const PricingTable = () => {
   const [seats, setSeats] = useState<number>(PRICING.TEAM_SEATS);
-  // Extra seats cost the same at launch and after, so only the base differs.
-  const extraSeats = (seats - PRICING.TEAM_SEATS) * PRICING.EXTRA_SEAT;
-  const teamPrice = PRICING.TEAM + extraSeats;
+  const extraSeats = seats - PRICING.TEAM_SEATS;
+  const teamPrice = PRICING.TEAM + extraSeats * PRICING.EXTRA_SEAT;
+  const regularTeamPrice =
+    REGULAR_PRICING.TEAM + extraSeats * REGULAR_PRICING.EXTRA_SEAT;
 
   return (
     <div className="flex flex-col gap-6">
@@ -312,7 +313,7 @@ const PricingTable = () => {
           lead="Everything in Personal, plus:"
           name="Team"
           price={teamPrice}
-          regular={REGULAR_PRICING.TEAM + extraSeats}
+          regular={regularTeamPrice}
         />
       </div>
       <PlanFootnote>
