@@ -31,13 +31,7 @@ import {
 import { Digits } from "@/components/ui/digits";
 import { Raised } from "@/components/ui/raised";
 import { RollingNumber } from "@/components/ui/rolling-number";
-import {
-  FRAMEWORKS,
-  PRICING,
-  PRO,
-  proCheckoutUrl,
-  REGULAR_PRICING,
-} from "@/constants";
+import { FRAMEWORKS, PRICING, PRO, proCheckoutUrl } from "@/constants";
 import { cn } from "@/lib/utils";
 
 /** "$79", "$1,012", "$4.50". */
@@ -113,7 +107,6 @@ const Plan = ({
   name,
   description,
   price,
-  regular,
   priceNote,
   lead,
   features,
@@ -124,10 +117,8 @@ const Plan = ({
   name: string;
   description: string;
   price: number;
-  /** The regular price, struck through beside `price` while an offer runs. */
-  regular?: number;
-  /** A word after the price; an offer shows its own block instead. */
-  priceNote?: string;
+  /** How often it is paid, after the price. */
+  priceNote: string;
   lead: string;
   features: Feature[];
   /** Set on the plan to point out: a label over it, and a ring. */
@@ -172,24 +163,9 @@ const Plan = ({
       <CardDescription>{description}</CardDescription>
     </CardHeader>
     <CardContent className="px-0">
-      {/* One row however wide the card: the price, the regular one struck
-          through, then the offer. */}
-      <p className="mt-6 flex h-10 flex-nowrap items-baseline gap-x-1.5">
+      <p className="mt-6 flex h-10 items-baseline gap-x-1.5">
         <PlanPrice value={price} />
-        {regular === undefined ? (
-          <span className="text-muted-foreground text-sm">{priceNote}</span>
-        ) : (
-          <>
-            {/* Drawn, not `line-through`: a text decoration doesn't reach
-                the inline-flex row SoftRoll puts its digits in. */}
-            <s className="text-muted-foreground relative font-mono text-base tabular-nums no-underline after:absolute after:inset-x-0 after:top-1/2 after:h-px after:bg-current">
-              <RollingNumber format={priceFormat(regular)} value={regular} />
-            </s>
-            <span className="text-primary text-sm whitespace-nowrap">
-              launch price
-            </span>
-          </>
-        )}
+        <span className="text-muted-foreground text-sm">{priceNote}</span>
       </p>
       <div className="mt-6 flex flex-col gap-2">
         {option}
@@ -220,10 +196,8 @@ const FootnoteLink = ({
 
 const PricingTable = () => {
   const [seats, setSeats] = useState<number>(PRICING.TEAM_SEATS);
-  const extraSeats = seats - PRICING.TEAM_SEATS;
-  const teamPrice = PRICING.TEAM + extraSeats * PRICING.EXTRA_SEAT;
-  const regularTeamPrice =
-    REGULAR_PRICING.TEAM + extraSeats * REGULAR_PRICING.EXTRA_SEAT;
+  const teamPrice =
+    PRICING.TEAM + (seats - PRICING.TEAM_SEATS) * PRICING.EXTRA_SEAT;
 
   return (
     <div className="flex flex-col gap-6">
@@ -264,7 +238,7 @@ const PricingTable = () => {
           name="Personal"
           option={<p className={OPTION_ROW}>1 seat, every project</p>}
           price={PRICING.PERSONAL}
-          regular={REGULAR_PRICING.PERSONAL}
+          priceNote="once"
         />
         <Plan
           action={
@@ -313,7 +287,7 @@ const PricingTable = () => {
           lead="Everything in Personal, plus:"
           name="Team"
           price={teamPrice}
-          regular={regularTeamPrice}
+          priceNote="once"
         />
       </div>
       <PlanFootnote>

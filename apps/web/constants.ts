@@ -51,19 +51,12 @@ const PACKAGE_MANAGER = {
   BUN: "bun",
 } as const;
 
-// Launch prices, in USD, one payment: what Dodo charges.
+// Prices in USD, one payment: what Dodo charges.
 const PRICING = {
   PERSONAL: 19,
   TEAM: 45,
   TEAM_SEATS: 5,
   EXTRA_SEAT: 7,
-} as const;
-
-// The prices after launch, shown struck through beside the launch ones.
-const REGULAR_PRICING = {
-  PERSONAL: 49,
-  TEAM: 119,
-  EXTRA_SEAT: 19,
 } as const;
 
 /**
@@ -194,7 +187,6 @@ export {
   PRICING,
   PRO,
   proCheckoutUrl,
-  REGULAR_PRICING,
   SITE,
   SPONSOR,
   UMAMI_SHARE_ID,

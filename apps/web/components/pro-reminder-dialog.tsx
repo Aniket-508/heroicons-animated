@@ -11,7 +11,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Digits } from "@/components/ui/digits";
-import { PRICING, PRO, proCheckoutUrl, REGULAR_PRICING } from "@/constants";
+import { PRICING, PRO, proCheckoutUrl } from "@/constants";
 import { TESTIMONIALS } from "@/lib/testimonials";
 import { cn } from "@/lib/utils";
 
@@ -21,14 +21,12 @@ const PLANS = [
     name: "Personal",
     note: "1 seat",
     price: PRICING.PERSONAL,
-    regular: REGULAR_PRICING.PERSONAL,
   },
   {
     id: "team",
     name: "Team",
     note: `${PRICING.TEAM_SEATS} seats`,
     price: PRICING.TEAM,
-    regular: REGULAR_PRICING.TEAM,
   },
 ] as const;
 
@@ -155,11 +153,11 @@ const ProReminderDialog = ({
                 />
                 <span className="font-medium">{plan.name}</span>
                 <span className="text-muted-foreground">{plan.note}</span>
-                <span className="ml-auto flex items-baseline gap-1.5 font-mono tabular-nums">
-                  <s className="text-muted-foreground text-xs">
-                    ${plan.regular}
-                  </s>
-                  <span className="text-base">${plan.price}</span>
+                <span className="ml-auto flex items-baseline gap-1.5">
+                  <span className="font-mono text-base tabular-nums">
+                    ${plan.price}
+                  </span>
+                  <span className="text-muted-foreground">once</span>
                 </span>
               </label>
             ))}
