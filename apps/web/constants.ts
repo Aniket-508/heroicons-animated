@@ -53,10 +53,10 @@ const PACKAGE_MANAGER = {
 
 // Launch prices, in USD, one payment: what Dodo charges.
 const PRICING = {
-  PERSONAL: 29,
-  TEAM: 69,
+  PERSONAL: 19,
+  TEAM: 45,
   TEAM_SEATS: 5,
-  EXTRA_SEAT: 11,
+  EXTRA_SEAT: 7,
 } as const;
 
 // The prices after launch, shown struck through beside the launch ones.
